@@ -2585,7 +2585,7 @@ function renderStage() {
     '・第 ' + (S.question_index + 1) + ' / ' + S.question_total + ' 題</span>' +
     '<span>' + esc(q.type_label) + '・' + esc(q.difficulty) + '・本題 ' + q.award_value + ' 分' +
     (q.round === 4 ? '（回合 4 雙倍）' : '') + (S.hint_shown ? '（提示減半）' : '') + '</span></div>' +
-    '<div class="kq-prompt">' + esc(q.prompt) + '</div>' +
+    '<div class="kq-prompt">' + esc(playerPrompt(q)) + '</div>' +
     (S.answer_format === 'choice' && q.options && S.countdown_seconds <= 0
       ? '<div class="kq-options">' + q.options.map((o, i) =>
           '<div class="kq-opt kq-' + i +
@@ -2782,6 +2782,20 @@ function versusHtml(S, withAdjust) {
     '</div>';
   return '<div class="versus">' + card(rows[0]) + '<div class="vs">VS</div>' + card(rows[1]) + '</div>' +
     (rows[0].score === rows[1].score ? '<p class="muted" style="text-align:center">目前平手</p>' : '');
+}
+const PLAYER_PROMPTS = {
+  drama_clip: '🎬 這是哪一部台劇？',
+  drama_still: '🖼️ 這是哪一部台劇？',
+  drama_meme: '😂 這是哪一部台劇？',
+  drama_quote: '💬 這句台詞出自哪一部台劇？',
+  drama_theme_song: '🎵 這是哪一部台劇的主題曲？',
+  music_intro: '🎧 這首歌是？',
+  music_lyrics: '🎤 這首歌是？',
+  music_bridge: '🎧 這首歌是？',
+  music_ending: '🎧 這首歌是？',
+};
+function playerPrompt(q) {
+  return PLAYER_PROMPTS[q.type] || '🤔 答案是？';
 }
 function toggleFullscreen() {
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
