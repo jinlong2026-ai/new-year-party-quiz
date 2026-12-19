@@ -2029,6 +2029,10 @@ position:absolute;left:6.2%;top:7.8%;width:74.6%!important;height:84%!important;
 max-height:none!important;object-fit:cover;border:0!important;outline:0!important}
 .answer-reveal{color:#14532d!important;background:#dcfce7;border:3px solid #16a34a;
 border-radius:1rem;padding:.6rem 1rem;font-weight:950}
+@keyframes revealUp{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:none}}
+.reveal-team{animation:revealUp .8s ease both}
+.reveal-members{animation:revealUp .8s ease 1.6s both}
+.reveal-awards{animation:revealUp .8s ease 2.8s both}
 #fsbtn{display:none}
 body.display #fsbtn{display:block!important;position:fixed;right:.9rem;bottom:.7rem;z-index:80;
 font-size:1.35rem;padding:.25rem .45rem;background:none;border:0;box-shadow:none;
@@ -2165,7 +2169,7 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
 .avatar-grid button{padding:.45rem .1rem;border-radius:.9rem;font-size:1.9rem;line-height:1.15;background:#ffffff14;border:2px solid transparent;color:#1c2340}
 .avatar-grid button small{display:block;font-size:.78rem;font-weight:900;color:#1c2340;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .avatar-grid button.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 16px #f5b30166;transform:scale(1.06)}
-.scorebar{height:.7rem;border-radius:.35rem;background:#ffffff26;overflow:hidden;margin:.5rem auto;max-width:320px}
+.scorebar{height:1.4rem;border-radius:.35rem;background:#ffffff26;overflow:hidden;margin:.5rem auto;max-width:320px}
 .scorebar i{display:block;height:100%;width:0;border-radius:.35rem;transition:width .9s ease}
 .team-red .scorebar i{background:linear-gradient(90deg,#ff8a75,#e53935)}
 .team-blue .scorebar i{background:linear-gradient(90deg,#7cc4ff,#1e88e5)}
@@ -2559,7 +2563,7 @@ function settlementHtml(S) {
     '">' + m.score + '</span> 分</td><td class="muted">答對 ' + m.correct_count +
     '・答錯 ' + m.wrong_count + '</td></tr>').join('')
     : '<tr><td class="muted">尚無成員</td></tr>';
-  const teamCard = t => '<div class="teamcard team-' + esc(t.color || '') + '">' +
+  const teamCard = t => '<div class="teamcard reveal-team team-' + esc(t.color || '') + '">' +
     '<div class="tname"><span class="dot"></span>' + esc(t.name) + '（' +
     esc(t.color_label || '') + '）</div>' +
     '<div class="tscore" data-anim-score="team:' + t.entity_id +
@@ -2568,7 +2572,7 @@ function settlementHtml(S) {
       ? Math.round(t.score / Math.max(...st.teams.map(x => x.score), 1) * 100)
       : 0) + '">' + t.score + '</div><div class="scorebar"><i></i></div>' +
     '<p class="muted">本回合 ' + (t.round_score >= 0 ? '+' : '') + t.round_score +
-    ' 分</p><table>' + memberRows(t) + '</table></div>';
+    ' 分</p><table class="reveal-members">' + memberRows(t) + '</table></div>';
   const ranking = st.players.map((m, i) =>
     '<tr><td>' + (i + 1) + '</td><td>' + avatarHtml(m.avatar_emoji, m.avatar_bg) + ' ' + esc(m.nickname) + '（' +
     esc(m.team_name || '') + '）</td>' +
@@ -2579,8 +2583,8 @@ function settlementHtml(S) {
     (S.phase === 'finished' ? '最終結算' : '回合 ' + st.round + ' 結算') +
     '</h2><div class="versus">' +
     st.teams.map(teamCard).join('<div class="vs">VS</div>') + '</div>' +
-    '<h3>👤 個人排名</h3><table>' + ranking + '</table>' +
-    (S.phase === 'finished' ? awardsHtml(S, true) : '');
+    '<div class="reveal-members"><h3>👤 個人排名</h3><table>' + ranking + '</table></div>' +
+    (S.phase === 'finished' ? '<div class="reveal-awards">' + awardsHtml(S, true) + '</div>' : '');
 }
 function renderStage() {
   const el = document.getElementById('stage');
@@ -2776,7 +2780,7 @@ function render() {
   renderTestPanel();
   const fxKey = S.phase + '|' + (S.winner ? S.winner.player_id + '@' + S.question_index : '');
   if (fxKey !== lastFxKey) {
-    if (S.phase === 'finished' && lastFxKey) celebrate('champion');
+    if ((S.phase === 'finished' || S.phase === 'round_end') && lastFxKey) { fanfare(); if (S.phase === 'finished') celebrate('champion'); }
     else if (S.winner && lastFxKey) celebrate('buzz');
     lastFxKey = fxKey;
   }
@@ -2837,6 +2841,19 @@ const PLAYER_PROMPTS = {
 };
 function playerPrompt(q) {
   return PLAYER_PROMPTS[q.type] || '🤔 答案是？';
+}
+function fanfare() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523,659,784,1047,784,1047].forEach((f,i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.18, ctx.currentTime + i*.22);
+      g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + i*.22 + .5);
+      o.connect(g).connect(ctx.destination);
+      o.start(ctx.currentTime + i*.22); o.stop(ctx.currentTime + i*.22 + .55);
+    });
+  } catch (e) {}
 }
 function toggleFullscreen() {
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -3111,7 +3128,7 @@ function render(S) {
   renderAnswerBox(S);
   const fxKey = S.phase;
   if (fxKey !== lastFxKey) {
-    if (S.phase === 'finished' && lastFxKey) celebrate('champion');
+    if ((S.phase === 'finished' || S.phase === 'round_end') && lastFxKey) { fanfare(); if (S.phase === 'finished') celebrate('champion'); }
     lastFxKey = fxKey;
   }
 }

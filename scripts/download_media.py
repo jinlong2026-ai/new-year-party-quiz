@@ -380,6 +380,13 @@ def load_questions(args):
                 continue
             if types and q["type"] not in types:
                 continue
+            if getattr(args, "music_seconds", None) and q["type"].startswith(("music", "drama_theme")):
+                m = q.get("media") or {}
+                if m.get("start") is not None and m.get("end") is not None:
+                    if q["type"] == "music_ending":
+                        m["start"] = max(0, m["end"] - args.music_seconds)
+                    else:
+                        m["end"] = m["start"] + args.music_seconds
             out.append((doc["bank_id"], q))
     return out
 
@@ -403,6 +410,8 @@ def main():
     parser.add_argument("--mask", choices=sorted(MASK_PRESETS),
                         default="default",
                         help="遮蔽預設：default（角+上下帶）/corners/full/none")
+    parser.add_argument("--music-seconds", type=int, default=None,
+                        help="音樂題自訂下載秒數（如 20/30/45），結尾題往前取")
     parser.add_argument("--mask-region", action="append", default=[],
                         metavar="ID:X,Y,W,H",
                         help="為指定題目追加遮蔽區（比例 0~1），可重複")
