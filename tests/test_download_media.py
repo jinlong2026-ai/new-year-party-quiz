@@ -1,0 +1,26 @@
+import argparse, importlib.util, pathlib, unittest
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("dm", ROOT/"scripts/download_media.py")
+dm = importlib.util.module_from_spec(spec); spec.loader.exec_module(dm)
+
+class MaskTest(unittest.TestCase):
+    def test_bottom_not_masked(self):
+        for preset in dm.MASK_PRESETS:
+            regs = dm.mask_regions({"id":"x","notes":"左下 logo 下三分之一"}, preset, {})
+            self.assertFalse([r for r in regs if r[1] > 0.5 and r[3] < 0.9], preset)
+
+class ForceReloadTest(unittest.TestCase):
+    def test_force_deletes_old_files_before_download(self):
+        q = {"id":"test-q99","type":"drama_clip",
+             "media":{"url":"https://www.youtube.com/watch?v=invalid","start":0,"end":5}}
+        for d in dm.DIRS.values(): d.mkdir(parents=True, exist_ok=True)
+        old = [dm.target_path(q), dm.reveal_path(q), dm.DIRS["raw"]/"test-q99.mp4.part"]
+        for f in old: f.write_bytes(b"old")
+        args = argparse.Namespace(force=True, dry_run=False, no_reveal=False,
+                                  mask="default", keep_raw=False)
+        status, _ = dm.process_question(q, args, ["false"], {})
+        self.assertEqual(status, "failed")  # 下載失敗
+        for f in old: self.assertFalse(f.exists(), f)  # 舊檔已先刪除
+
+if __name__ == "__main__":
+    unittest.main()

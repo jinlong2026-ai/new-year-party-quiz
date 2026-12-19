@@ -25,12 +25,12 @@
     python3 scripts/download_media.py --bank bank-1 --type drama_clip,drama_meme
     python3 scripts/download_media.py --only b4-q01,b4-q02,b4-q14
     python3 scripts/download_media.py --bank bank-4 --dry-run
-    python3 scripts/download_media.py --bank bank-4 --force        # 已完成也重做
+    python3 scripts/download_media.py --bank bank-4 --force        # 重載：先刪舊檔再下載
     python3 scripts/download_media.py --bank bank-4 --keep-raw     # 保留原始片段
     python3 scripts/download_media.py --only b4-q01 --mask corners # 只遮上方兩角
     python3 scripts/download_media.py --only b4-q01 --mask-region b4-q01:0.55,0.3,0.45,0.4
 
-已完成的題目預設跳過（可中斷續跑）。下載的版權影音只供活動現場使用，
+已完成的題目預設跳過（可中斷續跑）；--force 重載時先刪除原本的處理檔/揭曉檔/raw，再重新下載處理。下載的版權影音只供活動現場使用，
 media/ 已列入 .gitignore，**不要 commit 進公開 repo**。
 """
 import argparse
@@ -200,6 +200,21 @@ def download_raw(q, ytdlp, dry_run):
     return raw, True, ""
 
 
+def delete_existing(q):
+    """重載前先刪除原本檔案：處理檔、揭曉檔與 raw 殘檔，避免新舊混雜。"""
+    removed = []
+    candidates = [target_path(q), reveal_path(q)]
+    candidates += list(DIRS["raw"].glob(f"{q['id']}.*"))
+    candidates += list(DIRS["raw"].glob(f"{q['id']}-src*"))
+    for path in candidates:
+        if path and path.exists():
+            path.unlink()
+            removed.append(str(path.relative_to(ROOT)))
+    if removed:
+        print(f"{q['id']}: 重載前先刪除舊檔 {', '.join(removed)}")
+    return removed
+
+
 def process_question(q, args, ytdlp, overrides):
     """回傳 (status, detail_dict)。status: ok/skipped/failed/no_url"""
     media = q.get("media") or {}
@@ -216,11 +231,15 @@ def process_question(q, args, ytdlp, overrides):
         return "skipped", {"file": rel(target),
                            "reveal_file": rel(reveal) if reveal
                            and reveal.exists() else None}
+    if args.force and not args.dry_run:
+        delete_existing(q)
     cat = category(q["type"])
     regions = mask_regions(q, args.mask, overrides) if cat != "audio" else []
     print(f"{q['id']} {q['type']} -> {rel(target)}"
           + (f"（遮蔽 {len(regions)} 區）" if regions else ""))
     if args.dry_run:
+        if args.force:
+            print("  [dry-run] 會先刪除舊檔再重載")
         print(f"  [dry-run] 下載 {url} start={media.get('start')} "
               f"end={media.get('end')}，處理方式={cat}"
               + (f"，遮蔽區={regions}" if regions else ""))
@@ -333,7 +352,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true",
                         help="只列出將下載與處理什麼，不實際執行")
     parser.add_argument("--force", action="store_true",
-                        help="已完成也重做")
+                        help="重載：先刪除舊檔再重新下載處理")
     parser.add_argument("--keep-raw", action="store_true",
                         help="保留 media/raw/ 原始下載片段")
     parser.add_argument("--no-reveal", action="store_true",

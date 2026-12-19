@@ -58,7 +58,7 @@ python3 scripts/download_media.py --bank all      # 確認沒問題再下五套
 | `media/reveal/` | 片段／截圖 | 未遮蔽版，揭曉後才顯示 |
 | `media/raw/` | 全部 | 原始下載片段（`--keep-raw` 才保留，預設處理後刪除） |
 
-常用參數：`--type drama_clip,drama_meme` 只下某題型、`--only b4-q01` 只下單題、`--dry-run` 先看清單、`--force` 重做、`--mask corners` 只遮上方兩角、`--mask-region b4-q01:0.1,0.2,0.3,0.2` 為單題追加遮蔽區（比例座標）。題目 `notes` 的遮蔽提示（如左右邊欄）會自動加遮；下方字幕預設不遮。下載的版權影音僅供活動現場使用，`media/` 已 `.gitignore` 排除，**不要提交進 repo**。
+常用參數：`--type drama_clip,drama_meme` 只下某題型、`--only b4-q01` 只下單題、`--dry-run` 先看清單、`--force` 重載（先刪除舊檔再重新下載處理）、`--mask corners` 只遮上方兩角、`--mask-region b4-q01:0.1,0.2,0.3,0.2` 為單題追加遮蔽區（比例座標）。題目 `notes` 的遮蔽提示（如左右邊欄）會自動加遮；下方字幕預設不遮。下載的版權影音僅供活動現場使用，`media/` 已 `.gitignore` 排除，**不要提交進 repo**。
 
 - **猜歌只播聲音**：新年主題遮罩（🎵＋等化器＋進度條），不顯示 MV 畫面與歌名；播放／暫停／重播，片段到秒數自動停。
 - **台劇片段／截圖**：播遮蔽版，上方劇名 logo 已被深色塊遮住、下方字幕保留；揭曉後切未遮蔽版並顯示來源連結。
