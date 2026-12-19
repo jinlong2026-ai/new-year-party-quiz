@@ -1985,6 +1985,9 @@ body.display main{display:block;height:100dvh;padding:2vh 2vw}
 body.display main>section{display:grid;grid-template-columns:7fr 3fr;grid-template-rows:1fr;
 align-items:center;height:100%;gap:1.2rem}
 body.display #lobby{grid-column:1/-1;grid-row:1;width:100%;text-align:center;justify-self:center}
+body.display .qrwrap{flex-direction:column;justify-content:center;text-align:center}
+body.display .display-wait{display:block}
+.display-wait{display:none}
 body.display #mediacard{grid-column:1;grid-row:1}
 body.display #stage{grid-column:2;grid-row:1}
 body.display #testpanel{display:none!important}
@@ -2406,6 +2409,7 @@ function renderLobby() {
     '</select><input id="ipmanual" placeholder="或手動輸入 IP" size="15">' +
     '<button class="secondary" onclick="setIp()">切換 IP 重新產生 QR</button></div>' +
     '<p class="muted">手機與主持人筆電要連同一個 Wi-Fi；掃描後只需填暱稱、選隊伍。</p>' +
+    '<p class="big display-wait">⏳ 等待主持人開始</p>' +
     '</div></div>' +
     '<h2 class="hostsetup">⚙️ 開場設定</h2><div class="row"><label>題庫</label><select id="banksel">' +
     S.banks.map(b => '<option value="' + b.bank_id + '"' +
@@ -2573,6 +2577,7 @@ function renderStage() {
   const el = document.getElementById('stage');
   if (S.phase === 'lobby') {
     renderMedia(null);
+    if (document.body.classList.contains('display')) { el.innerHTML=''; return; }
     el.innerHTML = '<p class="big" style="text-align:center">' + esc(S.message) + '</p>' +
       '<p class="muted" style="text-align:center">選好題庫與隊伍後按「開始遊戲」。</p>';
     return;
