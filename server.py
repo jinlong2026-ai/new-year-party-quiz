@@ -1980,6 +1980,16 @@ body.projector .projectorbar:hover{opacity:1}
 body.display button,body.display .projectorbar,body.display .hostonly,
 body.display #stage .row{display:none!important}
 body.display{cursor:none}
+body.display main{display:flex;flex-direction:column;justify-content:center;
+min-height:100dvh;padding:2vh 2vw}
+body.display #mediabox{height:auto}
+body.display .audiomask{background:transparent;box-shadow:none;padding:1rem}
+body.display .audiomask .note{font-size:clamp(6rem,18vh,11rem)}
+#fsbtn{display:none}
+body.display #fsbtn{display:block;position:fixed;right:1.2rem;bottom:1.2rem;z-index:80;
+font-size:1.15rem;padding:.8rem 1.3rem;border-radius:999px;opacity:.92}
+body.display:fullscreen #fsbtn{opacity:0}
+body.display:fullscreen #fsbtn:hover{opacity:.92}
 /* 知識管理系統配色：和紙米白＋陶土橙＋大地色（明亮日系） */
 body::before{opacity:.35}
 body::after{background:#e8dcc6;opacity:.55}
@@ -2156,6 +2166,7 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
     <div id="players"></div></div>
   </aside>
 </main>
+<button id="fsbtn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
 <div class="projectorbar"><span>📽️ 投影模式｜空白 播放/暫停・O 開放作答・1 結束作答結算・H 提示・R 揭曉・N 下一題・P 退出</span>
 <button class="secondary" onclick="toggleProjector()">退出投影</button></div>
 <script>
@@ -2760,6 +2771,10 @@ function versusHtml(S, withAdjust) {
     '</div>';
   return '<div class="versus">' + card(rows[0]) + '<div class="vs">VS</div>' + card(rows[1]) + '</div>' +
     (rows[0].score === rows[1].score ? '<p class="muted" style="text-align:center">目前平手</p>' : '');
+}
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else document.documentElement.requestFullscreen().catch(() => {});
 }
 function openDisplay() {
   window.open('/display?token=' + encodeURIComponent(token), '_blank');
