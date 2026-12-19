@@ -1989,7 +1989,7 @@ body.display #mediacard{grid-column:1;grid-row:1}
 body.display #stage{grid-column:2;grid-row:1}
 body.display #testpanel{display:none!important}
 body.display .kq-options{grid-template-columns:1fr}
-body.display #mediabox video,body.display #mediabox img{
+body.display #mediabox video,body.display #mediabox img:not(.vinyl-img){
 border:26px solid #6b4226;outline:6px solid #8a5a3b;border-radius:2.2rem;
 box-shadow:0 26px 60px rgba(59,47,47,.45),inset 0 0 0 4px #3b2f2f;background:#000}
 body.display #mediabox{position:relative}
@@ -2017,7 +2017,7 @@ body.display #mediacard,body.display #stage{width:100%;margin:0!important}
 body.display #mediabox{height:auto;flex:none}
 body.display #stage{flex:none}
 body.display #mediacard{flex:none}
-body.display #mediabox video,body.display #mediabox img{height:auto;max-height:68dvh;
+body.display #mediabox video,body.display #mediabox img:not(.vinyl-img){height:auto;max-height:68dvh;
 width:auto;max-width:min(92vw,1100px)}
 body.display .audiomask{background:transparent;box-shadow:none;padding:1rem}
 body.display .audiomask .note{font-size:clamp(6rem,18vh,11rem)}
