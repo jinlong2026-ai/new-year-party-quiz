@@ -124,7 +124,7 @@ def target_path(q):
 def reveal_path(q):
     cat = category(q["type"])
     if cat == "audio":
-        return None
+        return DIRS["reveal"] / f"{q['id']}.m4a" if (q.get("media") or {}).get("reveal_start") is not None else None
     return DIRS["reveal"] / f"{q['id']}{'.jpg' if cat == 'still' else '.mp4'}"
 
 
@@ -205,7 +205,10 @@ def download_raw(q, ytdlp, dry_run):
         sec_start = start or 0
         section = f"*{sec_start}-{sec_start + 3}"
     elif start is not None and end is not None:
-        section = f"*{start}-{end}"
+        rs, re_ = media.get("reveal_start"), media.get("reveal_end")
+        lo = min(start, rs) if rs is not None else start
+        hi = max(end, re_) if re_ is not None else end
+        section = f"*{lo}-{hi}"
     elif start is not None:
         section = f"*{start}-inf"
     else:
@@ -317,11 +320,17 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
     dur = (end - start) if (start is not None and end is not None) else None
     try:
         if cat == "audio":
-            cmd = ["ffmpeg", "-y", "-i", str(raw), "-vn"]
+            rs, re_ = media.get("reveal_start"), media.get("reveal_end")
+            lo = min(start, rs) if (rs is not None and start is not None) else (start or 0)
+            cmd = ["ffmpeg", "-y", "-ss", str((start or 0) - lo), "-i", str(raw), "-vn"]
             if dur:
                 cmd += ["-t", str(dur)]
             cmd += ["-c:a", "aac", "-b:a", "160k", str(target)]
             ok, err = run(cmd)
+            if ok and reveal and rs is not None and not args.no_reveal:
+                rdur = (re_ - rs) if re_ is not None else 30
+                run(["ffmpeg", "-y", "-ss", str(rs - lo), "-i", str(raw), "-vn",
+                     "-t", str(rdur), "-c:a", "aac", "-b:a", "160k", str(reveal)])
         elif cat == "still":
             # raw 為截圖秒起 3 秒片段，取第 0.5 秒幀（避開切點黑幀）
             ok, err = run(["ffmpeg", "-y", "-ss", "0.5", "-i", str(raw),
@@ -367,7 +376,7 @@ def load_questions(args):
             continue
         banks.append(doc)
     if args.bank and args.bank != "all" and not banks:
-        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-5 或 all）")
+        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-6 或 all）")
     only = set(args.only.split(",")) if args.only else None
     types = set(args.type.split(",")) if args.type else None
     if types and not types <= ALL_TYPES:
@@ -395,7 +404,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="下載 YouTube 片段並依題型遮蔽處理到 media/ 分類資料夾")
     parser.add_argument("--bank", default=None,
-                        help="bank-1..bank-5 或 all（預設 all）")
+                        help="bank-1..bank-6 或 all（預設 all）")
     parser.add_argument("--type", help="只處理指定題型，逗號分隔，"
                         "如 drama_clip,drama_meme")
     parser.add_argument("--only", help="只處理指定題目 id，逗號分隔")

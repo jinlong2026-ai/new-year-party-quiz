@@ -2371,9 +2371,10 @@ function renderMedia(q) {
     ? '<p class="muted" style="text-align:center">來源：<a href="' + esc(m.url) +
       '" target="_blank" rel="noopener">' + esc(m.source || m.url) + '</a></p>' : '';
   if (isMusic) {
-    if (!localUrl) { box.innerHTML = notDownloadedHtml(q); return; }
+    const playUrl = (revealed && revealUrl) ? revealUrl : localUrl;
+    if (!playUrl) { box.innerHTML = notDownloadedHtml(q); return; }
     box.innerHTML = audioMaskHtml(q,
-      '<audio id="localaudio" preload="auto" autoplay src="' + esc(localUrl) + '"></audio>') +
+      '<audio id="localaudio" preload="auto" autoplay src="' + esc(playUrl) + '"></audio>') +
       sourceLink;
     const audio = document.getElementById('localaudio');
     audio.addEventListener('timeupdate', () => {
