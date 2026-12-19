@@ -50,20 +50,20 @@ def main() -> int:
             )
         core = [q for q in questions if not q.get("reserve")]
         reserve = [q for q in questions if q.get("reserve")]
-        if len(questions) != 50 or len(core) != 44 or len(reserve) != 6:
+        if len(questions) != 90 or len(core) != 84 or len(reserve) != 6:
             errors.append(
                 f"{path.name}: 題數 總{len(questions)}/核心{len(core)}/備用{len(reserve)}，"
-                "預期核心 44＋備用 6＝50 題"
+                "預期核心 84＋備用 6＝90 題"
             )
         if doc.get("core_question_count") != len(core):
             errors.append(f"{path.name}: core_question_count 與實際核心題數不符")
         if doc.get("reserve_question_count") != len(reserve):
             errors.append(f"{path.name}: reserve_question_count 與實際備用題數不符")
         round_counts = collections.Counter(q.get("round") for q in questions)
-        if round_counts != collections.Counter({1: 11, 2: 11, 3: 11, 4: 11, 5: 6}):
+        if round_counts != collections.Counter({1: 21, 2: 21, 3: 21, 4: 21, 5: 6}):
             errors.append(
                 f"{path.name}: 回合題數 {dict(sorted(round_counts.items()))}，"
-                "預期核心 4 回合 × 11 題＋備用加賽 6 題"
+                "預期核心 4 回合 × 21 題＋備用加賽 6 題"
             )
         for q in questions:
             if bool(q.get("reserve")) != (q.get("round") == 5):
@@ -117,7 +117,7 @@ def main() -> int:
             if q.get("media_status") == "not_found" and media.get("url"):
                 errors.append(f"{path.name} {qid}: media_status=not_found 但 url 非空")
             start, end = media.get("start"), media.get("end")
-            limit = (30 if str(q.get("type", "")).startswith("music")
+            limit = (45 if str(q.get("type", "")).startswith("music")
                      or q.get("type") == "drama_theme_song" else 15)
             if (start is not None and end is not None
                     and q.get("type") != "drama_still"

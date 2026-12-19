@@ -1,16 +1,16 @@
 # 題庫資料格式（schema）
 
-每套題庫一個 JSON 檔：`data/banks/bank-{1,2,3}.json`。
+每套題庫一個 JSON 檔：`data/banks/bank-{1..6}.json`。
 
 ## 檔案層級
 
 | 欄位 | 型別 | 說明 |
 |---|---|---|
-| `bank_id` | string | `bank-1`／`bank-2`／`bank-3` |
+| `bank_id` | string | `bank-1`～`bank-6` |
 | `title` | string | 題庫名稱（主持人選庫畫面顯示） |
 | `target_duration_minutes` | number | 目標遊玩時間（120） |
-| `question_count` | number | 總題數（50），須等於 `questions` 長度 |
-| `core_question_count` | number | 核心題數（44，單獨約 2 小時） |
+| `question_count` | number | 總題數（90），須等於 `questions` 長度 |
+| `core_question_count` | number | 核心題數（84） |
 | `reserve_question_count` | number | 備用加賽題數（6，預設不啟用） |
 | `status` | string | 整體狀態，如 `media_researched` |
 | `questions` | array | 題目陣列，依遊玩順序排列 |
@@ -21,7 +21,7 @@
 |---|---|---|---|
 | `id` | string | ✓ | 全域唯一，核心 `b{庫}-q{兩位數}`（如 `b1-q01`）、備用 `b{庫}-r{兩位數}`（如 `b1-r01`） |
 | `bank` | string | ✓ | 所屬 `bank_id` |
-| `round` | number | ✓ | 核心回合 1–4（每回合 11 題）；5 為備用加賽 |
+| `round` | number | ✓ | 核心回合 1–4（每回合 21 題）；5 為備用加賽 |
 | `reserve` | boolean | ✓ | `false` 核心題（預設出題）；`true` 備用加賽題（主持人啟用後接續，須與 `round: 5` 一致） |
 | `type` | string | ✓ | 題型，見下表 |
 | `prompt` | string | ✓ | 給玩家看的題目說明（不含答案） |

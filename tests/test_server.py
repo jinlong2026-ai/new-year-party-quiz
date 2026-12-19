@@ -373,10 +373,10 @@ class RedBlueTest(unittest.TestCase):
         self.assertEqual(state["teams"][0]["color"], "red")
         self.host("rename_team", team_id="team-1", name="紅隊")
 
-        # 預設只玩核心 44 題，備用 6 題不計入
+        # 預設只玩核心 84 題，備用 6 題不計入
         status, data = self.call("GET", f"/api/state?role=host&token={HOST_TOKEN}")
-        self.assertEqual(data["state"]["question_total"], 44)
-        self.assertEqual(data["state"]["core_question_total"], 44)
+        self.assertEqual(data["state"]["question_total"], 84)
+        self.assertEqual(data["state"]["core_question_total"], 84)
         self.assertEqual(data["state"]["reserve_question_total"], 6)
         self.assertFalse(data["state"]["reserve_enabled"])
         self.assertTrue(data["state"]["reserve_available"])
@@ -393,13 +393,13 @@ class RedBlueTest(unittest.TestCase):
         self.assertEqual(board["team-1"]["color"], "red")
         self.assertEqual(board["team-2"]["color"], "blue")
 
-        # 跳到最後一題（第 44 題），答案不下發玩家（回合結算按繼續）
-        for _ in range(43):
+        # 跳到最後一題（第 84 題），答案不下發玩家（回合結算按繼續）
+        for _ in range(83):
             state = self.host("next_question")["state"]
             if state["phase"] == "round_end":
                 self.assertIsNotNone(state["settlement"])
                 state = self.host("continue_round")["state"]
-        self.assertEqual(state["question_index"], 43)
+        self.assertEqual(state["question_index"], 83)
         self.assertEqual(state["host_question"]["round"], 4)
         status, data = self.call(
             "GET", f"/api/state?role=player&token={tokens['阿紅']}")
@@ -422,7 +422,7 @@ class RedBlueTest(unittest.TestCase):
         self.assertGreater(board["team-2"]["score"], 0)
         self.assertEqual(state["last_result"]["entity_color"], "blue")
 
-        # 核心 44 題玩完先回合結算，按繼續後結束；一鍵接續備用加賽題
+        # 核心 84 題玩完先回合結算，按繼續後結束；一鍵接續備用加賽題
         state = self.host("next_question")["state"]
         self.assertEqual(state["phase"], "round_end")
         self.assertEqual(state["settlement"]["round"], 4)
@@ -431,8 +431,8 @@ class RedBlueTest(unittest.TestCase):
         self.assertIsNotNone(state["settlement"])
         state = self.host("enable_reserve")["state"]
         self.assertEqual(state["phase"], "playing")
-        self.assertEqual(state["question_index"], 44)
-        self.assertEqual(state["question_total"], 50)
+        self.assertEqual(state["question_index"], 84)
+        self.assertEqual(state["question_total"], 90)
         self.assertTrue(state["reserve_enabled"])
         self.assertTrue(state["host_question"]["reserve"])
         self.assertEqual(state["host_question"]["round"], 5)
@@ -449,14 +449,14 @@ class RedBlueTest(unittest.TestCase):
         board = {r["entity_id"]: r for r in state["leaderboard"]}
         self.assertGreater(board["team-1"]["score"], 0)
 
-        # 重置後備用回到預設停用；大廳也可先啟用，開始即 50 題
+        # 重置後備用回到預設停用；大廳也可先啟用，開始即 90 題
         state = self.host("reset")["state"]
         self.assertFalse(state["reserve_enabled"])
-        self.assertEqual(state["question_total"], 44)
+        self.assertEqual(state["question_total"], 84)
         state = self.host("enable_reserve")["state"]
-        self.assertEqual(state["question_total"], 50)
+        self.assertEqual(state["question_total"], 90)
         state = self.host("start_game")["state"]
-        self.assertEqual(state["question_total"], 50)
+        self.assertEqual(state["question_total"], 90)
         self.assertFalse(state["host_question"]["reserve"])
 
         # 主持人/玩家頁含紅藍對戰呈現
@@ -525,7 +525,7 @@ class SettlementTest(unittest.TestCase):
         board = {r["player_id"]: r for r in game.player_leaderboard()}
         self.assertEqual(board[red["id"]]["score"], before + 30)
         # 跳到回合1最後一題並結束 -> round_end 結算含隊總分與成員個人分
-        while game.q_index < 10:
+        while game.q_index < 20:
             game.host_action("next_question", {})
         game.host_action("next_question", {})
         self.assertEqual(game.phase, "round_end")
@@ -706,7 +706,7 @@ class TestModeTest(unittest.TestCase):
         self.assertEqual(state["phase"], "playing")
         self.assertEqual(state["player_count"], 4)
         self.assertTrue(all(p["virtual"] for p in state["players"]))
-        self.assertEqual(len(state["test_questions"]), 50)
+        self.assertEqual(len(state["test_questions"]), 90)
         self.assertIn("media_downloaded", state["test_questions"][0])
         self.assertIn("download_media.py --only",
                       state["test_questions"][0]["download_command"])
