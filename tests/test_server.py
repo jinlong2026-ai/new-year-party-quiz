@@ -306,7 +306,7 @@ class ServerFlowTest(unittest.TestCase):
         board = {r["entity_id"]: r["score"] for r in state["leaderboard"]}
         status, data = self.call("GET", f"/api/state?role=player&token={alice}")
         self.assertEqual(data["state"]["me"]["nickname"], "小明")
-        self.assertEqual(data["state"]["me"]["score"], board["team-1"])
+        self.assertNotIn("score", data["state"]["me"])  # 手機不顯示分數
 
         # 結束與重置回大廳（玩家保留）
         state = self.host("finish")["state"]
@@ -777,33 +777,48 @@ class TestModeTest(unittest.TestCase):
         self.assertIn("退出測試模式", server.HOST_HTML)
 
 
-if __name__ == "__main__":
-    unittest.main()
+class PhoneNoScoreTest(unittest.TestCase):
+    """手機不顯示分數、無搶答鈕：只作答，播放與分數全在電視。"""
+    def test_player_page_has_no_buzz_or_scores(self):
+        html = server.PLAYER_HTML
+        self.assertNotIn('id="buzz"', html)
+        self.assertNotIn('id="miniscore"', html)
+        self.assertNotIn('id="boardcard"', html)
+        self.assertIn('id="answerbox"', html)
+
 
 class PhoneAnswerTest(unittest.TestCase):
-    def test_choice_and_input_answer_flow(self):
+    def test_everyone_answers_no_buzz_no_phone_scores(self):
         srv = server
         game = srv.Game(srv.load_banks(), room_code="TEST")
         game.host_action("select_bank", {"bank_id": "bank-4"})
         red = game.join_player("TEST", "小紅", "team-1", None)
         blue = game.join_player("TEST", "小藍", "team-2", None)
         game.host_action("start_game", {})
-        # b4-q01 台劇片段 -> 混合模式四選一，選項含正解共 4 個
         self.assertEqual(game.answer_format(), "choice")
         opts = game.question_options()
         self.assertEqual(len(opts), 4)
         self.assertIn(game.question["answer"], opts)
-        game.host_action("open_buzz", {})
-        game.buzz(red["token"])
-        # 非搶答者不能作答、看不到作答內容
+        # 未開放不能作答
         with self.assertRaises(srv.GameError):
-            game.submit_answer(blue["token"], game.question["answer"])
-        result = game.submit_answer(red["token"], game.question["answer"])
-        self.assertEqual(result["auto_match"], "full")
-        self.assertNotIn("submitted_answer",
-                         game.player_state(blue["token"])["winner"])
-        self.assertEqual(game.host_state()["winner"]["submitted_answer"],
-                         game.question["answer"])
-        # 全部輸入模式
-        game.host_action("set_answer_mode", {"answer_mode": "input"})
-        self.assertEqual(game.answer_format(), "input")
+            game.submit_answer(red["token"], game.question["answer"])
+        game.host_action("open_answering", {})
+        # 每個人都能回答（不搶答）
+        game.submit_answer(red["token"], game.question["answer"])
+        wrong = [o for o in opts if o != game.question["answer"]][0]
+        game.submit_answer(blue["token"], wrong)
+        with self.assertRaises(srv.GameError):  # 不能重複作答
+            game.submit_answer(red["token"], wrong)
+        # 手機 payload 不含分數/排行榜
+        ps = game.player_state(red["token"])
+        self.assertEqual(ps["leaderboard"], [])
+        self.assertNotIn("score", ps["me"])
+        self.assertTrue(ps["me"]["submitted"])
+        # 結算：紅隊全對拿滿題分，藍隊 0；個人分歸答對者
+        points = game.award_value(game.question)
+        game.host_action("close_answering", {})
+        self.assertEqual(game.scores.get("team-1"), points)
+        self.assertEqual(game.scores.get("team-2", 0), 0)
+        self.assertEqual(game.player_scores.get(red["id"]), points)
+        self.assertEqual(game.phase, "revealed")
+        self.assertEqual(len(game.host_state()["submissions"]), 2)

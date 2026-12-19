@@ -492,7 +492,11 @@ class Game:
         self.message = "等待主持人開始"
         self.last_result = None
         self.test_mode = False  # 主持人單人測試模式（虛擬玩家，不需真人加入）
-        self.test_buzz_counts = {}  # team_id -> 已模擬搶答次數（輪流派成員）
+        self.test_buzz_counts = {}
+        self.answering_open = False  # 全員手機作答（不搶答）
+        self.submissions = {}        # player_id -> {answer, auto_match, reaction_ms}
+        self.scored = False          # 本題已結算
+        self.submissions_visible = False  # 主持人秀出全員回答
 
     # -- 基本查詢 ---------------------------------------------------------
     @property
@@ -738,13 +742,15 @@ class Game:
                       "", str(text or "")).lower()
 
     def submit_answer(self, token, text):
-        """搶到者手機作答（四選一或輸入）；系統比對僅供主持人參考，判定仍由主持人。"""
+        """全員手機作答：開放期間每人送一次（四選一或輸入），送出後鎖定。"""
         with self.lock:
             player = self.player_by_token(token)
             if not player:
                 raise GameError("玩家身分無效，請重新加入", 401)
-            if not self.winner or self.winner["player_id"] != player["id"]:
-                raise GameError("只有搶到的人可以作答", 409)
+            if self.phase != "playing" or not self.answering_open:
+                raise GameError("目前未開放作答", 409)
+            if player["id"] in self.submissions:
+                raise GameError("你已經作答過了", 409)
             text = str(text or "").strip()[:80]
             if not text:
                 raise GameError("答案不能空白")
@@ -758,11 +764,13 @@ class Game:
                                or self._norm_answer(a) in norm)
                      for a in accepted):
                 match = "partial"
-            self.winner["submitted_answer"] = text
-            self.winner["auto_match"] = match
-            self.message = f"{player['nickname']} 已在手機作答，等主持人判定"
+            self.submissions[player["id"]] = {
+                "answer": text, "auto_match": match,
+                "reaction_ms": int((time.monotonic() - self.open_at) * 1000)
+                    if self.open_at else None}
             self.broadcast()
-            return {"submitted_answer": text, "auto_match": match}
+            return {"submitted": True,
+                    "submitted_count": len(self.submissions)}
 
     def buzz(self, token):
         """搶答：伺服器收到 POST 的時間為準，第一名鎖定，其餘拒絕。"""
@@ -781,7 +789,7 @@ class Game:
             now = time.monotonic()
             if simulated_reaction_ms is not None and self.phase == "playing" \
                     and self.buzz_state in ("closed", "open") and not self.winner:
-                # 模擬搶答自動視為已開放，並以指定反應時間回推 open_at
+                # 模擬作答自動視為已開放，並以指定反應時間回推 open_at
                 self.buzz_state = "open"
                 self.open_at = now - simulated_reaction_ms / 1000
             entity = self.entity_of(player)
@@ -913,7 +921,7 @@ class Game:
         self.last_overtake = None
         self.q_index = 0
         self._load_question()
-        self.message = "遊戲開始！播放線索後開放搶答"
+        self.message = "遊戲開始！播放線索後開放全員作答"
 
     def _load_question(self):
         self.phase = "playing"
@@ -924,6 +932,10 @@ class Game:
         self.hint_shown = False
         self.open_at = None
         self.last_result = None
+        self.answering_open = False
+        self.submissions = {}
+        self.scored = False
+        self.submissions_visible = False
 
     def act_open_buzz(self, p):
         if self.phase != "playing" or not self.question:
@@ -938,6 +950,78 @@ class Game:
         if self.buzz_state == "open":
             self.buzz_state = "closed"
             self.message = "搶答已關閉"
+
+    def act_open_answering(self, p):
+        if self.phase != "playing" or not self.question:
+            raise GameError("目前沒有進行中的題目", 409)
+        if self.scored:
+            raise GameError("本題已結算，請進下一題", 409)
+        self.answering_open = True
+        self.open_at = time.monotonic()
+        self.message = "開放作答！大家在手機回答"
+
+    def act_show_submissions(self, p):
+        """全員輸入完後，主持人把每個人的回答秀在電視上（結算前先看笑點）。"""
+        if self.phase != "playing" or not self.question:
+            raise GameError("目前沒有進行中的題目", 409)
+        if len(self.submissions) < len(self.players):
+            raise GameError(
+                f"還有人沒作答（{len(self.submissions)}/{len(self.players)}）", 409)
+        self.submissions_visible = True
+        self.answering_open = False
+        self.message = "全員回答揭曉！"
+        return {"submissions_visible": True}
+
+    def act_close_answering(self, p):
+        """結束作答並自動結算：答對全分、部分吻合半分、答錯 0 分。
+        個人分照給；隊伍分依答對比例給（人數不同也公平）。"""
+        if self.phase != "playing" or not self.question or self.scored:
+            raise GameError("目前沒有可結算的題目", 409)
+        self.answering_open = False
+        self.scored = True
+        q = self.question
+        points = self.award_value(q)
+        weights = {"full": 1.0, "partial": 0.5, "none": 0.0}
+        team_weight, team_size = {}, {}
+        for player in self.players.values():
+            entity = self.entity_of(player)
+            team_size[entity] = team_size.get(entity, 0) + 1
+            sub = self.submissions.get(player["id"])
+            weight = weights[sub["auto_match"]] if sub else 0.0
+            team_weight[entity] = team_weight.get(entity, 0.0) + weight
+            stats = self.player_stats.setdefault(
+                player["id"], {"correct": 0, "wrong": 0})
+            if sub and weight > 0:
+                personal = int(points * weight)
+                self.player_scores[player["id"]] = \
+                    self.player_scores.get(player["id"], 0) + personal
+                self.player_round_scores[player["id"]] = \
+                    self.player_round_scores.get(player["id"], 0) + personal
+                stats["correct"] += 1
+                reaction = sub.get("reaction_ms")
+                if sub["auto_match"] == "full" and reaction is not None and (
+                        stats.get("best_reaction_ms") is None
+                        or reaction < stats["best_reaction_ms"]):
+                    stats["best_reaction_ms"] = reaction
+                    stats["best_question_id"] = q["id"]
+                    stats["best_question_answer"] = q["answer"]
+            elif sub:
+                stats["wrong"] += 1
+        deltas = {}
+        for entity, size in team_size.items():
+            delta = int(round(points * team_weight.get(entity, 0.0) / size)) \
+                if size else 0
+            deltas[entity] = delta
+            if delta:
+                self._add_points(entity, None, delta)
+        correct = sum(1 for sub in self.submissions.values()
+                      if sub["auto_match"] != "none")
+        self.last_result = {"type": "scored", "correct_count": correct,
+                            "submitted_count": len(self.submissions),
+                            "team_deltas": deltas}
+        self.phase = "revealed"
+        self.message = f"結算完成：{correct}/{len(self.submissions)} 人答對"
+        return self.last_result
 
     def act_show_hint(self, p):
         self.hint_shown = True
@@ -1073,7 +1157,7 @@ class Game:
         self.players.pop(p.get("player_id"), None)
 
     # -- 主持人單人測試模式 -------------------------------------------------
-    # 不需真人掃 QR：自動建立紅藍各 2 名虛擬玩家，主持人一鍵模擬搶答，
+    # 不需真人掃 QR：自動建立紅藍各 2 名虛擬玩家，主持人一鍵模擬作答，
     # 用既有判答/計分/結算/頒獎流程完整走完；退出即清除虛擬玩家與分數。
     VIRTUAL_PLAYERS = (
         ("紅隊測試員A", "team-1", "fox"), ("紅隊測試員B", "team-1", "pig"),
@@ -1166,6 +1250,27 @@ class Game:
             player = members[count % len(members)]
             self.test_buzz_counts[team_id] = count + 1
         return self._buzz_player(player, simulated_reaction_ms=reaction)
+
+    def act_test_answer_all(self, p):
+        """測試模式：虛擬玩家全員模擬作答（隨機答對/答錯）。"""
+        self._require_test_mode()
+        if self.phase != "playing" or not self.question:
+            raise GameError("目前沒有進行中的題目", 409)
+        if not self.answering_open:
+            self.act_open_answering({})
+        rng = random.Random()
+        for player in list(self.players.values()):
+            if player["id"] in self.submissions:
+                continue
+            answer = self.question["answer"] if rng.random() < 0.6 \
+                else rng.choice(self.question_options())
+            self.submissions[player["id"]] = {
+                "answer": answer,
+                "auto_match": "full" if answer == self.question["answer"]
+                              else "none",
+                "reaction_ms": rng.randint(800, 6000)}
+        self.message = "虛擬玩家已全員作答"
+        return {"submitted_count": len(self.submissions)}
 
     def act_test_jump(self, p):
         """快速跳題：index（0 起）/ question_id / round 三選一。
@@ -1280,6 +1385,9 @@ class Game:
                 and not self.reserve_enabled,
             "buzz_state": self.buzz_state, "answer_mode": self.answer_mode,
             "answer_format": self.answer_format(),
+            "answering_open": self.answering_open,
+            "submitted_count": len(self.submissions),
+            "scored": self.scored, "submissions_visible": self.submissions_visible,
             "winner": self.winner,
             "locked_entities": sorted(self.locked_entities),
             "teams": self.teams,
@@ -1312,12 +1420,11 @@ class Game:
     def player_state(self, token):
         with self.lock:
             state = self._common_state()
-            # 其他玩家看不到搶答者輸入的答案，避免抄襲
-            if state["winner"]:
-                me_player = self.player_by_token(token)
-                if not me_player or state["winner"]["player_id"] != me_player["id"]:
-                    state["winner"] = {k: v for k, v in state["winner"].items()
-                                        if k not in ("submitted_answer", "auto_match")}
+            # 手機不顯示分數：排行榜/結算/獎項只在電視（主持人畫面）
+            state["leaderboard"] = []
+            state["player_leaderboard"] = []
+            state["settlement"] = None
+            state["awards"] = None
             player = self.player_by_token(token)
             if player:
                 entity = self.entity_of(player)
@@ -1330,15 +1437,12 @@ class Game:
                     "entity_name": self.entity_name(entity),
                     **{f"entity_{k}": v
                        for k, v in self.entity_color(entity).items()},
-                    "score": self.scores.get(entity, 0),
-                    "personal_score": self.player_scores.get(player["id"], 0),
-                    "personal_round_score":
-                        self.player_round_scores.get(player["id"], 0),
+                    "submitted": player["id"] in self.submissions,
                     "locked": entity in self.locked_entities,
                     "is_winner": bool(self.winner and
                                       self.winner["player_id"] == player["id"]),
                     "options": self.question_options()
-                        if self.winner and self.winner["player_id"] == player["id"]
+                        if self.answering_open
                         and self.answer_format() == "choice" else [],
                 }
             else:
@@ -1364,6 +1468,14 @@ class Game:
     def host_state(self):
         with self.lock:
             state = self._common_state()
+            state["submissions"] = [
+                {"nickname": self.players[pid]["nickname"],
+                 "entity_name": self.entity_name(
+                     self.entity_of(self.players[pid])),
+                 "answer": sub["answer"], "auto_match": sub["auto_match"],
+                 "reaction_ms": sub.get("reaction_ms")}
+                for pid, sub in self.submissions.items()
+                if pid in self.players] if (self.scored or self.submissions_visible) else []
             q = self.question
             state.update({
                 "banks": [{"bank_id": b["bank_id"], "title": b["title"],
@@ -1914,7 +2026,7 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
     <div id="players"></div></div>
   </aside>
 </main>
-<div class="projectorbar"><span>📽️ 投影模式｜空白 播放/暫停・O 開放搶答・1 答對全分・2 半分・3 答錯・H 提示・R 揭曉・N 下一題・P 退出</span>
+<div class="projectorbar"><span>📽️ 投影模式｜空白 播放/暫停・O 開放作答・1 結束作答結算・H 提示・R 揭曉・N 下一題・P 退出</span>
 <button class="secondary" onclick="toggleProjector()">退出投影</button></div>
 <script>
 const token = new URLSearchParams(location.search).get('token') || '';
@@ -2124,7 +2236,7 @@ function renderLobby() {
     'onclick="act(\\'start_game\\')">▶️ 開始遊戲</button>' +
     '<button class="secondary" style="font-size:1.15rem" ' +
     'onclick="act(\\'start_test_mode\\')">🧪 測試模式（單人，不需玩家加入）</button></div>' +
-    '<p class="muted">測試模式會自動建立紅藍虛擬玩家，主持人一鍵模擬搶答、跳題檢查媒體；退出後清除測試分數，不影響正式局。</p>';
+    '<p class="muted">測試模式會自動建立紅藍虛擬玩家，主持人一鍵模擬作答、跳題檢查媒體；退出後清除測試分數，不影響正式局。</p>';
   if (S.join_url !== lastJoinUrl) {
     lastJoinUrl = S.join_url;
     document.getElementById('qrimg').src =
@@ -2303,39 +2415,41 @@ function renderStage() {
   if (S.phase === 'revealed') {
     h += '<div class="clue">✅ ' + esc(S.revealed_answer) + '</div>' +
       '<p style="text-align:center">' + esc(S.message) + '</p>' +
+      ((S.submissions && S.submissions.length)
+        ? '<div style="max-width:720px;margin:0 auto;text-align:left">' +
+          S.submissions.map(x => '<div>' +
+            (x.auto_match === 'full' ? '✅' : x.auto_match === 'partial' ? '◐' : '❌') +
+            ' ' + esc(x.nickname) + '（' + esc(x.entity_name) + '）：' +
+            esc(x.answer) +
+            (x.reaction_ms != null ? ' <span class="muted">' +
+              (x.reaction_ms / 1000).toFixed(1) + ' 秒</span>' : '') +
+            '</div>').join('') + '</div>' : '') +
       '<div class="row" style="justify-content:center">' +
       '<button class="good" style="font-size:1.2rem" onclick="showAnswer=false;act(\\'next_question\\')">下一題 ▶️</button>' +
       (S.reserve_available
         ? '<button class="secondary" onclick="act(\\'enable_reserve\\')">＋ 啟用備用加賽題</button>' : '') +
       '</div>';
   } else {
-    if (S.winner) {
-      h += '<div class="winner winnerbanner team-' + esc(S.winner.entity_color || '') +
-        '" style="background:var(--tc,#555)">🔔 ' + esc(S.winner.nickname) + '（' +
-        esc(S.winner.entity_name) + (S.winner.entity_color_label ? '・' + esc(S.winner.entity_color_label) : '') + '）搶到了！' +
-        (S.winner.reaction_ms != null ? '<div class="muted" style="font-size:1rem">反應 ' +
-          (S.winner.reaction_ms / 1000).toFixed(2) + ' 秒</div>' : '') +
-        (S.winner.submitted_answer
-          ? '<div style="font-size:1.6rem;margin-top:.4rem">📱 作答：' +
-            esc(S.winner.submitted_answer) +
-            (S.winner.auto_match === 'full' ? ' <span>（系統比對：吻合）</span>'
-             : S.winner.auto_match === 'partial' ? ' <span>（系統比對：部分吻合）</span>'
-             : ' <span>（系統比對：不吻合）</span>') + '</div>'
-          : '<div class="muted" style="font-size:1rem">等待手機作答…（' +
-            (S.answer_format === 'choice' ? '四選一' : '輸入題') + '）</div>') +
-        '</div>' +
+    if (S.answering_open) {
+      h += '<div class="winner">📱 全員作答中（' +
+        (S.answer_format === 'choice' ? '四選一' : '輸入題') + '）<br>' +
+        '<span style="font-size:1.4rem">已作答 ' + S.submitted_count +
+        ' / ' + S.player_count + ' 人</span></div>' +
         '<div class="row" style="justify-content:center">' +
-        '<button class="good" onclick="act(\\'judge_correct\\',{fraction:\\'full\\'})">✅ 答對（全分）</button>' +
-        '<button class="good" onclick="act(\\'judge_correct\\',{fraction:\\'half\\'})">◐ 答對（半分）</button>' +
-        '<button class="bad" onclick="act(\\'judge_wrong\\')">❌ 答錯（鎖定並重新開放）</button></div>';
-    } else if (S.buzz_state === 'open') {
-      h += '<div class="winner">🔔 開放搶答中…</div>' +
-        '<div class="row" style="justify-content:center">' +
-        '<button class="secondary" onclick="act(\\'close_buzz\\')">關閉搶答</button></div>';
+        (S.submitted_count >= S.player_count && S.player_count > 0
+          ? '<button class="good" style="font-size:1.2rem" onclick="act(\'show_submissions\')">👀 秀出全員回答</button>' : '') +
+        '<button class="good" style="font-size:1.2rem" onclick="act(\'close_answering\')">⏹️ 結束作答並結算</button></div>';
+    } else if (S.submissions_visible && S.submissions && S.submissions.length) {
+      h += '<div class="winner">👀 全員回答</div>' +
+        '<div style="max-width:760px;margin:0 auto;text-align:left;font-size:1.35rem;line-height:1.7">' +
+        S.submissions.map(x => '<div>💬 ' + esc(x.nickname) + '（' +
+          esc(x.entity_name) + '）：<b>' + esc(x.answer) + '</b></div>').join('') +
+        '</div><div class="row" style="justify-content:center">' +
+        '<button class="good" style="font-size:1.2rem" onclick="act(\'close_answering\')">⏹️ 結算計分</button></div>';
     } else {
       h += '<p style="text-align:center" class="muted">' + esc(S.message) + '</p>' +
         '<div class="row" style="justify-content:center">' +
-        '<button class="good" style="font-size:1.2rem" onclick="act(\\'open_buzz\\')">🔔 開放搶答</button></div>';
+        '<button class="good" style="font-size:1.2rem" onclick="act(\'open_answering\')">📱 開放全員作答</button></div>';
     }
     h += '<div class="row" style="justify-content:center">' +
       (S.hint_shown ? '<span>💡 提示：' + esc(q.hint) + '</span>'
@@ -2387,7 +2501,7 @@ function renderTestPanel() {
     : '';
   el.innerHTML =
     '<h2>🧪 測試模式控制台</h2>' + mediaNote +
-    '<div class="row"><b>模擬搶答</b>' +
+    '<div class="row"><b>模擬作答</b>' +
     '<button class="bad" ' + (canBuzz ? '' : 'disabled') +
     ' onclick="testBuzz(\\'team-1\\')">🔴 紅隊搶答</button>' +
     '<button ' + (canBuzz ? '' : 'disabled') +
@@ -2419,47 +2533,6 @@ function renderTestPanel() {
     '</div>';
 }
 
-let lastAnswerKey = '';
-async function submitAnswer(text) {
-  const r = await fetch('/api/player/answer', {method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({player_token: token, answer: text})});
-  const d = await r.json();
-  document.getElementById('answermsg').textContent =
-    d.ok ? '✅ 已送出，等主持人判定' : (d.error || '送出失敗');
-}
-function renderAnswerBox() {
-  const box = document.getElementById('answerbox');
-  const mine = S.phase === 'playing' && S.me && S.me.is_winner;
-  box.style.display = mine ? '' : 'none';
-  if (!mine) { lastAnswerKey = ''; return; }
-  const submitted = S.winner && S.winner.submitted_answer;
-  document.getElementById('answertitle').textContent = submitted
-    ? '📱 你已作答：' + submitted
-    : (S.answer_format === 'choice' ? '📱 四選一，請點答案' : '📱 輸入題，請打答案');
-  const key = (S.question ? S.question.question_id : '') + '|' +
-    S.answer_format + '|' + (submitted || '');
-  if (key === lastAnswerKey) return;
-  lastAnswerKey = key;
-  const optBox = document.getElementById('options');
-  const inputWrap = document.getElementById('inputwrap');
-  document.getElementById('answermsg').textContent = submitted ? '✅ 已送出，等主持人判定' : '';
-  if (submitted) { optBox.innerHTML = ''; inputWrap.style.display = 'none'; return; }
-  if (S.answer_format === 'choice') {
-    inputWrap.style.display = 'none';
-    optBox.innerHTML = (S.me.options || []).map((o, i) =>
-      '<button class="secondary" style="font-size:1.25rem;padding:1rem" ' +
-      'onclick="submitAnswer(this.dataset.v)" data-v="' + esc(o) + '">' +
-      'ABCD'[i] + '. ' + esc(o) + '</button>').join('');
-  } else {
-    optBox.innerHTML = '';
-    inputWrap.style.display = '';
-    const input = document.getElementById('answerinput');
-    input.value = ''; input.focus();
-    document.getElementById('answersubmit').onclick = () => submitAnswer(input.value);
-    input.onkeydown = e => { if (e.key === 'Enter') submitAnswer(input.value); };
-  }
-}
 function render() {
   if (!S) return;
   document.getElementById('headinfo').textContent =
@@ -2533,10 +2606,10 @@ document.addEventListener('keydown', e => {
   if (k === 'p') { toggleProjector(); return; }
   if (!document.body.classList.contains('projector')) return;
   if (e.code === 'Space') { e.preventDefault(); mediaToggle(); }
-  else if (k === 'o') act('open_buzz');
-  else if (k === '1') act('judge_correct', {fraction:'full'});
-  else if (k === '2') act('judge_correct', {fraction:'half'});
-  else if (k === '3') act('judge_wrong');
+  else if (k === 'o') act('open_answering');
+  else if (k === '1') act('close_answering');
+  
+  
   else if (k === 'h') act('show_hint');
   else if (k === 'r') act('reveal');
   else if (k === 'n') act('next_question');
@@ -2561,10 +2634,35 @@ PLAYER_HTML = """<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>玩家加入｜跨年同樂活動</title><style>""" + _CSS + """
 body{padding:1rem;max-width:560px;margin:0 auto}
-#buzz{width:100%;height:38vh;font-size:2.7rem;border-radius:1.6rem;color:#fff;font-weight:950;
+#buzz{width:100%;height:62vh;min-height:62vh;font-size:2.7rem;border-radius:1.6rem;color:#fff;font-weight:950;
 background:radial-gradient(circle at 50% 32%,#ff8a75,#e53935 62%,#b71c1c);
-border:3px solid rgba(255,209,102,.85);text-shadow:0 3px 10px rgba(0,0,0,.45)}
+border:3px solid rgba(255,209,102,.85);text-shadow:0 3px 10px rgba(0,0,0,.45);touch-action:manipulation}
 #buzz.open{animation:buzzpulse .85s ease-out infinite}
+/* 手機幾乎只有搶答鈕：播放全在電視，玩家眼睛盯電視、手按大鈕。
+   buzz-focus＝大廳/答題/揭曉（隱藏派對標題與大排行榜，只留一行資訊＋大鈕＋迷你比分）；
+   settlement-view＝回合結算/最終頒獎（恢復完整結算，隱藏搶答鈕與迷你比分）。 */
+#gamebox{display:flex;flex-direction:column;gap:.55rem}
+#buzzwrap{margin:0}
+#miniscore{text-align:center;font-weight:950;font-size:1.05rem;padding:.45rem .5rem;
+border-radius:999px;background:rgba(5,10,36,.72);border:1.5px solid var(--line)}
+body.buzz-focus{padding:.55rem .65rem}
+body.buzz-focus #gamebox{height:calc(100dvh - 1.1rem)}
+body.buzz-focus #partyhead,body.buzz-focus #boardcard,
+body.buzz-focus #qprompt{display:none}
+body.buzz-focus #topcard{display:flex;align-items:center;gap:.45rem;flex-wrap:nowrap;
+overflow:hidden;padding:.45rem .6rem;border-radius:.9rem;text-align:left;
+font-size:.88rem;line-height:1.25}
+body.buzz-focus #who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.buzz-focus #who .avatar{width:1.6rem;height:1.6rem;font-size:1rem}
+body.buzz-focus #qinfo{white-space:nowrap;font-size:.92rem;font-weight:900}
+body.buzz-focus #status{white-space:nowrap;margin:0;font-weight:900;color:var(--gold)}
+body.buzz-focus #buzzwrap{flex:1;display:flex;min-height:62vh}
+body.buzz-focus #buzz{height:auto;flex:1;font-size:clamp(2.6rem,12vw,4rem)}
+/* 搶到的人要在手機作答（四選一/輸入）：大鈕縮小讓作答區完整露出 */
+body.buzz-focus.answering #gamebox{height:auto;min-height:calc(100dvh - 1.1rem)}
+body.buzz-focus.answering #buzzwrap{flex:none;min-height:0}
+body.buzz-focus.answering #buzz{min-height:16vh;height:16vh;font-size:1.8rem}
+body.settlement-view #buzzwrap,body.settlement-view #miniscore{display:none}
 #buzz:disabled{background:linear-gradient(180deg,#26306e,#141d4d);color:var(--muted);
 border-color:var(--line);text-shadow:none}
 #buzz.mine{background:radial-gradient(circle at 50% 32%,#7dffb0,#17a34a 65%,#0b6e31);
@@ -2591,7 +2689,7 @@ input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
 .overtake-banner{text-align:center;font-size:clamp(1.8rem,5vw,3rem);font-weight:950;color:var(--gold);animation:pop .5s ease-out;margin:.6rem 0}
 @media (prefers-reduced-motion:reduce){.teamcard.overtaking,.floatpoints,.overtake-banner{animation:none}.scorebar i{transition:none}}
 </style></head><body>
-<div style="text-align:center"><div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><span class="ny-badge ny-year"></span></div>
+<div id="partyhead" style="text-align:center"><div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><span class="ny-badge ny-year"></span></div>
 <div class="card" id="joinbox">
   <label>房間碼</label><input id="room" autocomplete="off">
   <label>暱稱</label><input id="nick" maxlength="20" placeholder="大家怎麼叫你">
@@ -2603,13 +2701,12 @@ input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
   <p class="muted" id="joinmsg"></p>
 </div>
 <div id="gamebox" style="display:none">
-  <div class="card" style="text-align:center">
+  <div class="card" id="topcard" style="text-align:center">
     <div id="who" class="muted"></div>
     <div id="qinfo" class="big"></div>
     <p id="qprompt" class="muted"></p>
     <p id="status"></p>
   </div>
-  <p><button id="buzz" disabled>等待開放</button></p>
   <div class="card" id="answerbox" style="display:none;text-align:center">
     <h3 id="answertitle">📱 請作答</h3>
     <div id="options" style="display:grid;gap:.6rem"></div>
@@ -2620,7 +2717,6 @@ input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
     </div>
     <p id="answermsg" class="muted"></p>
   </div>
-  <div class="card"><h3>🏆 排行榜</h3><div id="board"></div></div>
 </div>
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g,
@@ -2684,60 +2780,111 @@ function startEvents() {
   es = new EventSource('/api/events?role=player&token=' + encodeURIComponent(token));
   es.onmessage = e => render(JSON.parse(e.data));
 }
+let lastAnswerKey = '';
+async function submitAnswer(text) {
+  const r = await fetch('/api/player/answer', {method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({player_token: token, answer: text})});
+  const d = await r.json();
+  document.getElementById('answermsg').textContent =
+    d.ok ? '✅ 已送出，看電視等結算' : (d.error || '送出失敗');
+}
+function renderAnswerBox(S) {
+  const box = document.getElementById('answerbox');
+  const mine = S.phase === 'playing' && S.me && S.answering_open;
+  box.style.display = mine ? '' : 'none';
+  if (!mine) { lastAnswerKey = ''; return; }
+  const submitted = S.me.submitted ? '已送出' : null;
+  document.getElementById('answertitle').textContent = submitted
+    ? '📱 你已作答'
+    : (S.answer_format === 'choice' ? '📱 四選一，請點答案' : '📱 輸入題，請打答案');
+  const key = (S.question ? S.question.question_id : '') + '|' +
+    S.answer_format + '|' + (submitted || '');
+  if (key === lastAnswerKey) return;
+  lastAnswerKey = key;
+  const optBox = document.getElementById('options');
+  const inputWrap = document.getElementById('inputwrap');
+  document.getElementById('answermsg').textContent = submitted ? '✅ 已送出，看電視等結算' : '';
+  if (submitted) { optBox.innerHTML = ''; inputWrap.style.display = 'none'; return; }
+  if (S.answer_format === 'choice') {
+    inputWrap.style.display = 'none';
+    optBox.innerHTML = (S.me.options || []).map((o, i) =>
+      '<button class="secondary" style="font-size:1.25rem;padding:1rem" ' +
+      'onclick="submitAnswer(this.dataset.v)" data-v="' + esc(o) + '">' +
+      'ABCD'[i] + '. ' + esc(o) + '</button>').join('');
+  } else {
+    optBox.innerHTML = '';
+    inputWrap.style.display = '';
+    const input = document.getElementById('answerinput');
+    input.value = ''; input.focus();
+    document.getElementById('answersubmit').onclick = () => submitAnswer(input.value);
+    input.onkeydown = e => { if (e.key === 'Enter') submitAnswer(input.value); };
+  }
+}
+// 底部一行紅藍迷你比分（答題時取代大排行榜，眼睛盯電視）。
+// data-anim-score 用獨立的 mini: key，與結算 teamcard 的 team: key 分開，
+// 兩邊各自滾動數字、互不吃掉對方的 prevScores；迷你比分不在 .teamcard 內，
+// animateScores 的 closest('.teamcard') 為 null 時本來就安全跳過飄字/分數條。
+function miniScoreHtml(S) {
+  const anim = (key, score) => '<span data-anim-score="mini:' + key +
+    '" data-score="' + score + '">' + score + '</span>';
+  if (S.mode === 'team' && S.leaderboard.length === 2) {
+    const rows = S.teams.map(t =>
+      S.leaderboard.find(r => r.entity_id === t.id));
+    if (rows[0] && rows[1]) {
+      const dot = r => r.color === 'red' ? '🔴' : r.color === 'blue' ? '🔵' : '⚪';
+      return dot(rows[0]) + ' ' + esc(rows[0].name) + ' ' +
+        anim(rows[0].entity_id, rows[0].score) + ' ・ ' +
+        anim(rows[1].entity_id, rows[1].score) + ' ' +
+        esc(rows[1].name) + ' ' + dot(rows[1]);
+    }
+  }
+  return '🏆 你的分數 ' + anim(S.me.entity_id, S.me.score);
+}
 function render(S) {
   if (!S.me) {  // token 失效（伺服器重啟等），回到加入畫面
+    document.body.classList.remove('buzz-focus', 'settlement-view', 'answering');
+    document.body.dataset.phase = '';
     document.getElementById('joinbox').style.display = '';
     document.getElementById('gamebox').style.display = 'none';
     loadLobby();
     return;
   }
+  // 手機幾乎只有搶答鈕：大廳/答題/揭曉進 buzz-focus（大鈕＋一行資訊＋迷你比分），
+  // 回合結算/最終頒獎進 settlement-view（恢復完整結算/排行榜/獎項，隱藏大鈕）。
+  const focus = ['lobby', 'playing', 'revealed'].includes(S.phase);
+  const settlement = ['round_end', 'finished'].includes(S.phase);
+  document.body.dataset.phase = S.phase;
+  document.body.classList.toggle('buzz-focus', focus);
+  document.body.classList.toggle('settlement-view', settlement);
+  document.body.classList.toggle('answering',
+    S.phase === 'playing' && !!S.answering_open);
   document.getElementById('joinbox').style.display = 'none';
   document.getElementById('gamebox').style.display = '';
   document.getElementById('who').innerHTML =
     avatarHtml(S.me.avatar_emoji, S.me.avatar_bg) + ' ' + esc(S.me.nickname) + ' <span class="chip team-' + esc(S.me.entity_color || '') + '">' +
     esc(S.me.entity_name) + (S.me.entity_color_label ? '・' + esc(S.me.entity_color_label) : '') +
-    '</span>・隊伍 ' + S.me.score + ' 分・個人 ' +
-    (S.me.personal_score || 0) + ' 分';
+    '</span>';
   const q = S.question;
   document.getElementById('qinfo').textContent =
     S.phase === 'lobby' ? '等待主持人開始…'
     : S.phase === 'finished' ? '🏆 遊戲結束'
     : S.phase === 'round_end' ? '📊 回合 ' + S.settlement_round + ' 結算'
-    : q ? (q.reserve ? '備用加賽' : '回合 ' + q.round) + '・' + q.type_label + '・' + q.points + ' 分' : '';
+    : q && focus ? (q.reserve ? '備用・' : '') + q.type_label
+    : q ? (q.reserve ? '備用加賽' : '回合 ' + q.round) + '・' + q.type_label : '';
   document.getElementById('qprompt').textContent =
     S.phase === 'revealed' && S.revealed_answer ? '✅ 答案：' + S.revealed_answer
     : q ? q.prompt + '（答：' + q.answer_parts.join('＋') + '）看投影幕線索！' : '';
-  const btn = document.getElementById('buzz');
   const status = document.getElementById('status');
-  btn.className = ''; btn.style.background = '';
-  if (S.phase !== 'playing') {
-    btn.disabled = true; btn.textContent = S.phase === 'revealed' ? '本題結束' : '等待中';
-    status.textContent = S.message;
-  } else if (S.me.is_winner) {
-    btn.disabled = true; btn.className = 'mine'; btn.textContent = '🎉 你搶到了！';
-    status.textContent = '請在手機作答（下方四選一／輸入）';
-  } else if (S.me.locked) {
-    btn.disabled = true; btn.textContent = '🚫 本題已鎖定';
-    status.textContent = '答錯鎖定中，看其他隊搶答';
-  } else if (S.buzz_state === 'open') {
-    btn.disabled = false; btn.className = 'open'; btn.textContent = '🔔 搶答！';
-    if (S.me.entity_color_hex) btn.style.background = S.me.entity_color_hex;
-    status.textContent = '開放搶答中，快按！';
-  } else if (S.buzz_state === 'locked' && S.winner) {
-    btn.disabled = true; btn.textContent = '已被搶答';
-    status.textContent = S.winner.nickname + '（' + S.winner.entity_name + '）搶到了';
-  } else {
-    btn.disabled = true; btn.textContent = '等待開放';
-    status.textContent = S.message;
-  }
-  renderAnswerBox();
-  document.getElementById('board').innerHTML = overtakeBanner(S) +
-    (S.settlement ? settlementHtml(S) : versusHtml(S));
-  animateScores(document);
-  const fxKey = S.phase + '|' + (S.me.is_winner ? 'mine@' + (q ? q.id : '') : '');
+  status.textContent = S.phase !== 'playing'
+    ? (focus ? (S.phase === 'lobby' ? '看電視大廳' : '看電視揭曉') : S.message)
+    : S.me.submitted ? '✅ 已作答'
+    : S.answering_open ? '📱 作答開放中！'
+    : '看電視線索';
+  renderAnswerBox(S);
+  const fxKey = S.phase;
   if (fxKey !== lastFxKey) {
     if (S.phase === 'finished' && lastFxKey) celebrate('champion');
-    else if (S.me.is_winner && lastFxKey) celebrate('buzz');
     lastFxKey = fxKey;
   }
 }
@@ -2865,15 +3012,6 @@ function versusHtml(S) {
   return '<div class="versus">' + card(rows[0]) + '<div class="vs">VS</div>' + card(rows[1]) + '</div>' +
     (rows[0].score === rows[1].score ? '<p class="muted" style="text-align:center">目前平手</p>' : '');
 }
-document.getElementById('buzz').onclick = async () => {
-  const btn = document.getElementById('buzz');
-  btn.disabled = true;
-  const r = await fetch('/api/player/buzz', {method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({player_token: token})});
-  const d = await r.json();
-  if (!d.ok) document.getElementById('status').textContent = d.error;
-};
 if (token) startEvents();  // 斷線重連：以 localStorage 的 token 恢復身分
 </script>""" + _FX + """</body></html>"""
 
