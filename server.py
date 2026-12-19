@@ -1987,8 +1987,10 @@ body.display #stage{flex:none}
 body.display #mediabox video,body.display #mediabox img{max-height:46dvh}
 body.display .audiomask{background:transparent;box-shadow:none;padding:1rem}
 body.display .audiomask .note{font-size:clamp(6rem,18vh,11rem)}
+body.display .audiomask .muted,body.display .audiomask .progress,
+body.display .audiomask .row{display:none!important}
 #fsbtn{display:none}
-body.display #fsbtn{display:block;position:fixed;right:1.2rem;bottom:1.2rem;z-index:80;
+body.display #fsbtn{display:block!important;position:fixed;right:1.2rem;bottom:1.2rem;z-index:80;
 font-size:1.15rem;padding:.8rem 1.3rem;border-radius:999px;opacity:.92}
 body.display:fullscreen #fsbtn{opacity:0}
 body.display:fullscreen #fsbtn:hover{opacity:.92}
