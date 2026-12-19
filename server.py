@@ -1987,7 +1987,9 @@ height:100%;gap:.4rem}
 body.display #mediacard,body.display #stage{width:100%;margin:0!important}
 body.display #mediabox{height:auto;flex:none}
 body.display #stage{flex:none}
-body.display #mediabox video,body.display #mediabox img{max-height:46dvh}
+body.display #mediacard{flex:none}
+body.display #mediabox video,body.display #mediabox img{height:auto;max-height:42dvh;
+width:auto;max-width:min(92vw,1100px)}
 body.display .audiomask{background:transparent;box-shadow:none;padding:1rem}
 body.display .audiomask .note{font-size:clamp(6rem,18vh,11rem)}
 body.display .audiomask .muted,body.display .audiomask .progress,
