@@ -1835,15 +1835,15 @@ def main():
 # ----------------------------------------------------------------- 頁面 ---
 
 _CSS = """
-:root{--bg:#060b26;--card:#101a42;--ink:#fff8e7;--muted:#c3cdf5;--accent:#ffb020;
---gold:#ffd166;--gold2:#ff9e2c;--good:#2ecc71;--bad:#ff5a5a;--line:#46539c}
+:root{--bg:#faf3e7;--card:#fffdf8;--ink:#3b2f2f;--muted:#8a7a6a;--accent:#c96f3b;
+--gold:#c96f3b;--gold2:#a8542a;--good:#5a7d4f;--bad:#b5443c;--line:#e3d5c0}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:system-ui,"Noto Sans TC",sans-serif;color:var(--ink);
 background:
- radial-gradient(560px 380px at 8% -6%,rgba(255,70,70,.34),transparent 62%),
- radial-gradient(620px 420px at 96% -8%,rgba(30,136,229,.40),transparent 62%),
- radial-gradient(760px 460px at 50% -18%,rgba(255,209,102,.30),transparent 60%),
- linear-gradient(180deg,#050a24 0%,#0a1440 46%,#131b52 78%,#1a1450 100%);
+ radial-gradient(560px 380px at 8% -6%,rgba(201,111,59,.18),transparent 62%),
+ radial-gradient(620px 420px at 96% -8%,rgba(90,125,79,.16),transparent 62%),
+ radial-gradient(760px 460px at 50% -18%,rgba(217,164,65,.20),transparent 60%),
+ linear-gradient(180deg,#fdf8ee 0%,#faf3e7 46%,#f5ead8 100%);
 background-attachment:fixed;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9;
 background-image:
@@ -1980,6 +1980,34 @@ body.projector .projectorbar:hover{opacity:1}
 body.display button,body.display .projectorbar,body.display .hostonly,
 body.display #stage .row{display:none!important}
 body.display{cursor:none}
+/* 知識管理系統配色：和紙米白＋陶土橙＋大地色（明亮日系） */
+body::before{opacity:.35}
+body::after{background:#e8dcc6;opacity:.55}
+.card{background:linear-gradient(165deg,#fffdf8,#fdf6ea);border:1.5px solid var(--line);
+box-shadow:0 12px 30px rgba(120,84,50,.14)}
+.card h2,.card h3{color:#a8542a}
+.party-title{background:linear-gradient(92deg,#a8542a,#c96f3b 45%,#d9a441);
+-webkit-background-clip:text;background-clip:text}
+.party-sub{color:#8a7a6a}
+.ny-badge{border-color:#c96f3b;color:#a8542a;background:rgba(201,111,59,.1)}
+button{background:linear-gradient(180deg,#d98a54,#c96f3b);color:#fff8ee;
+box-shadow:0 6px 16px rgba(201,111,59,.35)}
+button.secondary{background:#fffdf8;color:var(--ink);border:1.5px solid var(--line)}
+button.good{background:linear-gradient(180deg,#7a9a6a,#5a7d4f);color:#fff}
+button.bad{background:linear-gradient(180deg,#c05a50,#b5443c);color:#fff}
+input,select{background:#fffdf8;color:var(--ink);border:1.5px solid var(--line)}
+.kq-prompt{color:#3b2f2f;text-shadow:none}
+.kq-opt{color:#3b2f2f;background:linear-gradient(165deg,#fffdf8,#fdf1de);
+border:2px solid #e3d5c0;box-shadow:0 8px 20px rgba(120,84,50,.16)}
+.kq-opt .shape{background:linear-gradient(180deg,#d98a54,#c96f3b);color:#fff8ee}
+.kq-opt.correct{border-color:#5a7d4f;background:linear-gradient(165deg,#eef3e6,#e2ecd6);
+box-shadow:0 0 0 3px #5a7d4f,0 12px 30px rgba(90,125,79,.35)}
+.kq-count{background:#fffdf8;color:#a8542a;border-color:#c96f3b}
+.teamcard{background:linear-gradient(170deg,#fffdf8,#fdf1de);box-shadow:0 10px 26px rgba(120,84,50,.16)}
+.teamcard .tscore{color:#3b2f2f;text-shadow:none}
+.winnerbanner{box-shadow:0 12px 30px rgba(120,84,50,.3)}
+body.projector.show-answers #answerspanel{background:rgba(253,248,238,.92)}
+body.projector #stage{background:none}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;
  transition:none!important}}
