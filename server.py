@@ -1981,8 +1981,10 @@ body.display button,body.display .projectorbar,body.display .hostonly,
 body.display #stage .row{display:none!important}
 body.display{cursor:none}
 body.display main{display:flex;flex-direction:column;justify-content:center;
-min-height:100dvh;padding:2vh 2vw}
-body.display #mediabox{height:auto}
+height:auto;min-height:100dvh;padding:2vh 2vw;gap:.4rem}
+body.display #mediabox{height:auto;flex:none}
+body.display #stage{flex:none}
+body.display #mediabox video,body.display #mediabox img{max-height:46dvh}
 body.display .audiomask{background:transparent;box-shadow:none;padding:1rem}
 body.display .audiomask .note{font-size:clamp(6rem,18vh,11rem)}
 #fsbtn{display:none}
