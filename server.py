@@ -1977,7 +1977,7 @@ body.projector .projectorbar{display:flex;gap:1rem;justify-content:center;align-
 position:fixed;left:0;right:0;bottom:0;padding:.35rem;background:rgba(5,10,36,.72);
 color:#c3cdf5;font-size:.85rem;opacity:.25;transition:opacity .2s;z-index:50}
 body.projector .projectorbar:hover{opacity:1}
-body.display .testbanner,body.display .testpanel{display:none!important}
+body.display .testbanner,body.display .testpanel,body.display .hostsetup{display:none!important}
 body.display button,body.display .projectorbar,body.display .hostonly,
 body.display #stage .row{display:none!important}
 body.display{cursor:auto}
@@ -2379,7 +2379,7 @@ function renderLobby() {
     '<button class="secondary" onclick="setIp()">切換 IP 重新產生 QR</button></div>' +
     '<p class="muted">手機與主持人筆電要連同一個 Wi-Fi；掃描後只需填暱稱、選隊伍。</p>' +
     '</div></div>' +
-    '<h2>⚙️ 開場設定</h2><div class="row"><label>題庫</label><select id="banksel">' +
+    '<h2 class="hostsetup">⚙️ 開場設定</h2><div class="row"><label>題庫</label><select id="banksel">' +
     S.banks.map(b => '<option value="' + b.bank_id + '"' +
       (b.bank_id === S.bank_id ? ' selected' : '') + '>' + esc(b.title) +
       '（核心 ' + (b.core_question_count || b.question_count) + ' 題＋備用 ' +
@@ -2407,7 +2407,7 @@ function renderLobby() {
     'onclick="act(\\'start_game\\')">▶️ 開始遊戲</button>' +
     '<button class="secondary" style="font-size:1.15rem" ' +
     'onclick="act(\\'start_test_mode\\')">🧪 測試模式（單人，不需玩家加入）</button></div>' +
-    '<p class="muted">測試模式會自動建立紅藍虛擬玩家，主持人一鍵模擬作答、跳題檢查媒體；退出後清除測試分數，不影響正式局。</p>';
+    '<p class="muted hostsetup">測試模式會自動建立紅藍虛擬玩家，主持人一鍵模擬作答、跳題檢查媒體；退出後清除測試分數，不影響正式局。</p>';
   if (S.join_url !== lastJoinUrl) {
     lastJoinUrl = S.join_url;
     document.getElementById('qrimg').src =
