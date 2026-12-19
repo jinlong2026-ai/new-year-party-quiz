@@ -73,6 +73,17 @@ def local_media_name(question_id, reveal=False):
                 return f"{question_id}{ext}"
     return None
 
+
+def local_media_version(question_id, reveal=False):
+    name = local_media_name(question_id, reveal=reveal)
+    if not name:
+        return None
+    try:
+        return int((MEDIA_DIR / name).stat().st_mtime)
+    except OSError:
+        return None
+
+
 TYPE_LABELS = {
     "drama_clip": "台劇片段", "drama_still": "台劇畫面", "drama_quote": "經典台詞",
     "drama_meme": "八點檔迷因", "music_intro": "音樂前奏", "music_lyrics": "歌詞關鍵字",
@@ -1303,6 +1314,9 @@ class Game:
                     "prompt": q["prompt"], "clue_text": q["clue_text"],
                     "media": {**q["media"],
                               "local_name": local_media_name(q["id"]),
+                              "local_version": local_media_version(q["id"]),
+                              "local_reveal_version":
+                                  local_media_version(q["id"], reveal=True),
                               "local_reveal_name":
                                   local_media_name(q["id"], reveal=True)},
                     "media_status": q["media_status"],
@@ -1916,7 +1930,7 @@ function renderMedia(q) {
   if (!q) { card.style.display = 'none'; mediaKey = ''; return; }
   const m = q.media || {};
   const revealed = S.phase === 'revealed';
-  const key = q.id + '|' + (m.local_name || '') + '|' +
+  const key = q.id + '|' + (m.local_name || '') + '@' + (m.local_version || '') + '|' +
     (m.local_reveal_name || '') + '|' + (revealed ? 'revealed' : 'live');
   card.style.display = '';
   head.textContent = q.type_label + '・第 ' + (S.question_index + 1) + ' / ' +
@@ -1925,11 +1939,11 @@ function renderMedia(q) {
   mediaKey = key; stopProgress();
   playState = {playing:false, offset:0, startedAt:0, dur:segDur(q)};
   const isMusic = MUSIC_TYPES.includes(q.type);
-  const toUrl = name => name
+  const toUrl = (name, ver) => name
     ? '/media-cache/' + name.split('/').map(encodeURIComponent).join('/') +
-      '?token=' + encodeURIComponent(token) : null;
-  const localUrl = toUrl(m.local_name);
-  const revealUrl = toUrl(m.local_reveal_name);
+      '?token=' + encodeURIComponent(token) + '&v=' + (ver || '') : null;
+  const localUrl = toUrl(m.local_name, m.local_version);
+  const revealUrl = toUrl(m.local_reveal_name, m.local_reveal_version);
   const sourceLink = revealed && m.url
     ? '<p class="muted" style="text-align:center">來源：<a href="' + esc(m.url) +
       '" target="_blank" rel="noopener">' + esc(m.source || m.url) + '</a></p>' : '';
