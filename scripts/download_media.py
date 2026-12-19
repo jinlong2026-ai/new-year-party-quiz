@@ -13,7 +13,7 @@
     media/manifest.json   每題狀態／檔案／失敗原因（可續跑）
 
 遮蔽預設（可用 --mask 與 --mask-region 覆寫，題目 notes 的提示會自動加區）：
-    左上與右上 logo 角＋上方劇名／標題帶，以不透明深色塊遮蔽。
+    左上與右上 logo 小角＋上方劇名帶，遮蔽總面積不超過畫面 20%。
     下方不遮（保留字幕，劇名大多在上方）；notes 出現「左右邊欄」「遮中右」
     等提示時自動加遮該區，下方遮蔽只在 --mask-region 明確指定時才做。
 
@@ -59,17 +59,51 @@ VIDEO_TYPES = {"drama_clip", "drama_meme", "drama_quote"}
 ALL_TYPES = MUSIC_TYPES | VIDEO_TYPES | {"drama_still"}
 
 # 遮蔽區以畫面比例表示 (x, y, w, h)，0~1。下方一律不遮（保留字幕），劇名/logo 大多在上方。
+MASK_MAX_AREA = 0.20  # 遮蔽總面積上限：畫面的 20%，超過自動縮小
 MASK_PRESETS = {
-    # 預設：左右上 logo 角＋上方劇名/標題帶
-    "default": [(0.0, 0.0, 0.32, 0.24), (0.68, 0.0, 0.32, 0.24),
-                (0.0, 0.0, 1.0, 0.12)],
-    # 只遮上方兩角
-    "corners": [(0.0, 0.0, 0.30, 0.18), (0.70, 0.0, 0.30, 0.18)],
-    # 上方加強遮蔽（劇名大字/標題帶較高時用），下方仍保留字幕
-    "full": [(0.0, 0.0, 0.34, 0.26), (0.66, 0.0, 0.34, 0.26),
-             (0.0, 0.0, 1.0, 0.18)],
+    # 預設：左右上 logo 小角＋上方劇名帶（聯集約 10%）
+    "default": [(0.0, 0.0, 0.24, 0.14), (0.76, 0.0, 0.24, 0.14),
+                (0.0, 0.0, 1.0, 0.07)],
+    # 只遮上方兩小角（約 5%）
+    "corners": [(0.0, 0.0, 0.22, 0.12), (0.78, 0.0, 0.22, 0.12)],
+    # 上方加強遮蔽（劇名大字時用，約 15%），下方仍保留字幕
+    "full": [(0.0, 0.0, 0.26, 0.18), (0.74, 0.0, 0.26, 0.18),
+             (0.0, 0.0, 1.0, 0.12)],
     "none": [],
 }
+
+
+def mask_area(regions):
+    """遮蔽聯集面積比例（200x200 格點估算）。"""
+    n = 200
+    covered = 0
+    for gy in range(n):
+        y = (gy + 0.5) / n
+        row = [(x, x + w) for x, ry, w, h in regions if ry <= y < ry + h]
+        if not row:
+            continue
+        for gx in range(n):
+            x = (gx + 0.5) / n
+            if any(a <= x < b for a, b in row):
+                covered += 1
+    return covered / (n * n)
+
+
+def cap_mask_area(regions, max_area=MASK_MAX_AREA):
+    """總遮蔽超過上限時，逐步縮小最大區塊（先縮高、再縮寬）到上限內。"""
+    regions = [list(r) for r in regions]
+    while regions and mask_area(regions) > max_area:
+        i = max(range(len(regions)), key=lambda k: regions[k][2] * regions[k][3])
+        x, y, w, h = regions[i]
+        if h > 0.04:
+            regions[i][3] = round(h * 0.8, 4)
+        elif w > 0.04:
+            regions[i][2] = round(w * 0.8, 4)
+            if x > 0.5:  # 右側區塊縮寬時貼齊右邊
+                regions[i][0] = round(x + w - regions[i][2], 4)
+        else:
+            regions.pop(i)
+    return [tuple(r) for r in regions]
 
 
 def category(qtype):
@@ -119,11 +153,11 @@ def mask_regions(q, preset, overrides):
         regions = [tuple(r) for r in custom]
     # 下方不自動遮（保留字幕）；左下/右下 logo 等特殊情況用 --mask-region 指定
     if "左右邊欄" in notes or "裁左右" in notes:
-        regions += [(0.0, 0.0, 0.12, 1.0), (0.88, 0.0, 0.12, 1.0)]
+        regions += [(0.0, 0.0, 0.06, 1.0), (0.94, 0.0, 0.06, 1.0)]
     if "遮中右" in notes:
-        regions.append((0.48, 0.16, 0.52, 0.54))
+        regions.append((0.55, 0.18, 0.40, 0.22))  # 中右大字卡，小範圍遮
     if "上方" in notes and ("大字" in notes or "劇名" in notes):
-        regions.append((0.0, 0.0, 1.0, 0.20))
+        regions.append((0.0, 0.0, 1.0, 0.12))
     regions += overrides.get(q["id"], [])
     # 去重、夾在 0~1
     seen, out = set(), []
@@ -133,7 +167,7 @@ def mask_regions(q, preset, overrides):
         if r[2] > 0 and r[3] > 0 and r not in seen:
             seen.add(r)
             out.append(r)
-    return out
+    return cap_mask_area(out)
 
 
 def mask_filter(regions):

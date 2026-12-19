@@ -24,3 +24,10 @@ class ForceReloadTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class MaskAreaCapTest(unittest.TestCase):
+    def test_mask_never_exceeds_20_percent(self):
+        for preset in dm.MASK_PRESETS:
+            for notes in ("", "遮中右 左右邊欄 上方劇名大字"):
+                regs = dm.mask_regions({"id":"x","notes":notes}, preset, {})
+                self.assertLessEqual(dm.mask_area(regs), 0.20, (preset, notes, regs))
