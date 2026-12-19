@@ -1982,8 +1982,20 @@ body.display button,body.display .projectorbar,body.display .hostonly,
 body.display #stage .row{display:none!important}
 body.display{cursor:auto}
 body.display main{display:block;height:100dvh;padding:2vh 2vw}
-body.display main>section{display:flex;flex-direction:column;justify-content:center;
-height:100%;gap:.4rem}
+body.display main>section{display:grid;grid-template-columns:7fr 3fr;align-items:center;
+height:100%;gap:1.2rem}
+body.display #lobby{grid-column:1/-1}
+body.display .kq-options{grid-template-columns:1fr}
+body.display #mediabox video,body.display #mediabox img{
+border:14px solid #3b2f2f;border-radius:1.6rem;box-shadow:0 18px 44px rgba(59,47,47,.35),
+inset 0 0 0 3px #8a7a6a;background:#000}
+.vinyl{width:min(38vh,320px);height:min(38vh,320px);border-radius:50%;margin:0 auto;
+background:repeating-radial-gradient(circle,#1c1c1c 0 3px,#2b2b2b 3px 6px);
+display:grid;place-items:center;box-shadow:0 18px 44px rgba(59,47,47,.4);
+animation:vinylspin 3.2s linear infinite}
+.vinyl i{width:34%;height:34%;border-radius:50%;display:grid;place-items:center;
+background:radial-gradient(circle,#fdf6ea 0 12%,#c96f3b 13% 100%);font-size:1.6rem;font-style:normal}
+@keyframes vinylspin{to{transform:rotate(360deg)}}
 body.display #mediacard,body.display #stage{width:100%;margin:0!important}
 body.display #mediabox{height:auto;flex:none}
 body.display #stage{flex:none}
@@ -2264,7 +2276,7 @@ function mediaReplay() {
 function mediaToggle() { playState.playing ? mediaPause(false) : mediaPlay(); }
 function audioMaskHtml(q, inner) {
   const dur = segDur(q);
-  return '<div class="audiomask" id="audiomask"><div class="note">🎵</div>' +
+  return '<div class="audiomask" id="audiomask"><div class="vinyl"><i>🎵</i></div>' +
     '<div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
     '<p class="muted">猜歌題只播放聲音，不顯示畫面與歌名</p>' +
     (q.clue_text ? '<p style="font-size:1.3rem">' + esc(q.clue_text) + '</p>' : '') +
