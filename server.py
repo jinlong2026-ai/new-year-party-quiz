@@ -1993,8 +1993,10 @@ body.display .audiomask .note{font-size:clamp(6rem,18vh,11rem)}
 body.display .audiomask .muted,body.display .audiomask .progress,
 body.display .audiomask .row{display:none!important}
 #fsbtn{display:none}
-body.display #fsbtn{display:block!important;position:fixed;right:1.2rem;bottom:1.2rem;z-index:80;
-font-size:1.15rem;padding:.8rem 1.3rem;border-radius:999px;opacity:.92}
+body.display #fsbtn{display:block!important;position:fixed;right:.9rem;bottom:.7rem;z-index:80;
+font-size:1.35rem;padding:.25rem .45rem;background:none;border:0;box-shadow:none;
+color:#8a7a6a;opacity:.55;line-height:1}
+body.display #fsbtn:hover{opacity:1}
 body.display:fullscreen #fsbtn{opacity:0}
 body.display:fullscreen #fsbtn:hover{opacity:.92}
 /* 知識管理系統配色：和紙米白＋陶土橙＋大地色（明亮日系） */
@@ -2173,7 +2175,7 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
     <div id="players"></div></div>
   </aside>
 </main>
-<button id="fsbtn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
+<button id="fsbtn" onclick="toggleFullscreen()" title="全螢幕">⛶</button>
 <div class="projectorbar"><span>📽️ 投影模式｜空白 播放/暫停・O 開放作答・1 結束作答結算・H 提示・R 揭曉・N 下一題・P 退出</span>
 <button class="secondary" onclick="toggleProjector()">退出投影</button></div>
 <script>
