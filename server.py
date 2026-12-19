@@ -480,6 +480,7 @@ class Game:
         self.last_overtake = None     # 最近反超/追平事件（含 seq）
         self.overtake_seq = 0
         self.wrong_penalty = "half"  # none | half | full
+        self.answer_mode = "mixed"  # mixed | choice | input（手機作答方式）
         self.reserve_enabled = False  # 備用加賽題預設不計入核心流程
         self.q_index = 0
         self.buzz_state = "closed"   # closed | open | locked
@@ -703,6 +704,66 @@ class Game:
                 return player
         return None
 
+    def answer_format(self, q=None):
+        q = q or self.question
+        if self.answer_mode in ("choice", "input"):
+            return self.answer_mode
+        # 混合：畫面題四選一（好點選），聲音/台詞題輸入（考真功夫）
+        return "choice" if q and q["type"] in (
+            "drama_clip", "drama_still", "drama_meme") else "input"
+
+    def question_options(self, q=None):
+        """四選一選項：正解＋同類答案池抽 3 個干擾項（以題 id 為種子固定順序）。"""
+        q = q or self.question
+        if not q:
+            return []
+        group = ("drama" if q["type"].startswith("drama") else "music")
+        pool = []
+        for bank in self.banks.values():
+            for other in bank["questions"]:
+                if other["answer"] == q["answer"]:
+                    continue
+                og = "drama" if other["type"].startswith("drama") else "music"
+                if og == group and other["answer"] not in pool:
+                    pool.append(other["answer"])
+        rng = random.Random(q["id"])
+        distractors = rng.sample(pool, min(3, len(pool)))
+        options = distractors + [q["answer"]]
+        rng.shuffle(options)
+        return options
+
+    @staticmethod
+    def _norm_answer(text):
+        return re.sub(r"[\s《》〈〉「」『』・\-—_.,，。!！?？:：;；()（）]",
+                      "", str(text or "")).lower()
+
+    def submit_answer(self, token, text):
+        """搶到者手機作答（四選一或輸入）；系統比對僅供主持人參考，判定仍由主持人。"""
+        with self.lock:
+            player = self.player_by_token(token)
+            if not player:
+                raise GameError("玩家身分無效，請重新加入", 401)
+            if not self.winner or self.winner["player_id"] != player["id"]:
+                raise GameError("只有搶到的人可以作答", 409)
+            text = str(text or "").strip()[:80]
+            if not text:
+                raise GameError("答案不能空白")
+            q = self.question
+            norm = self._norm_answer(text)
+            accepted = [q["answer"]] + list(q.get("acceptable_answers") or [])
+            match = "none"
+            if any(norm == self._norm_answer(a) for a in accepted):
+                match = "full"
+            elif any(norm and (norm in self._norm_answer(a)
+                               or self._norm_answer(a) in norm)
+                     for a in accepted):
+                match = "partial"
+            self.winner["submitted_answer"] = text
+            self.winner["auto_match"] = match
+            self.message = f"{player['nickname']} 已在手機作答，等主持人判定"
+            self.broadcast()
+            return {"submitted_answer": text, "auto_match": match}
+
     def buzz(self, token):
         """搶答：伺服器收到 POST 的時間為準，第一名鎖定，其餘拒絕。"""
         with self.lock:
@@ -789,6 +850,13 @@ class Game:
         if p.get("wrong_penalty") not in ("none", "half", "full"):
             raise GameError("扣分選項錯誤")
         self.wrong_penalty = p["wrong_penalty"]
+
+    def act_set_answer_mode(self, p):
+        mode = p.get("answer_mode")
+        if mode not in ("mixed", "choice", "input"):
+            raise GameError("答題方式不正確")
+        self.answer_mode = mode
+        return {"answer_mode": mode}
 
     def act_add_team(self, p):
         raise GameError("本活動固定紅藍兩隊，不能新增隊伍（可改隊名）", 409)
@@ -1210,7 +1278,8 @@ class Game:
             "reserve_enabled": self.reserve_enabled,
             "reserve_available": bool(self.reserve_questions())
                 and not self.reserve_enabled,
-            "buzz_state": self.buzz_state,
+            "buzz_state": self.buzz_state, "answer_mode": self.answer_mode,
+            "answer_format": self.answer_format(),
             "winner": self.winner,
             "locked_entities": sorted(self.locked_entities),
             "teams": self.teams,
@@ -1243,6 +1312,12 @@ class Game:
     def player_state(self, token):
         with self.lock:
             state = self._common_state()
+            # 其他玩家看不到搶答者輸入的答案，避免抄襲
+            if state["winner"]:
+                me_player = self.player_by_token(token)
+                if not me_player or state["winner"]["player_id"] != me_player["id"]:
+                    state["winner"] = {k: v for k, v in state["winner"].items()
+                                        if k not in ("submitted_answer", "auto_match")}
             player = self.player_by_token(token)
             if player:
                 entity = self.entity_of(player)
@@ -1262,6 +1337,9 @@ class Game:
                     "locked": entity in self.locked_entities,
                     "is_winner": bool(self.winner and
                                       self.winner["player_id"] == player["id"]),
+                    "options": self.question_options()
+                        if self.winner and self.winner["player_id"] == player["id"]
+                        and self.answer_format() == "choice" else [],
                 }
             else:
                 state["me"] = None
@@ -1534,6 +1612,10 @@ class Handler(BaseHTTPRequestHandler):
             elif parsed.path == "/api/player/buzz":
                 winner = self.game.buzz(body.get("player_token"))
                 self._send(200, {"ok": True, "winner": winner})
+            elif parsed.path == "/api/player/answer":
+                result = self.game.submit_answer(
+                    body.get("player_token"), body.get("answer"))
+                self._send(200, {"ok": True, **result})
             elif parsed.path == "/api/host/action":
                 if not self._host_authorized(params, body):
                     raise GameError("主持人權限不足", 401)
@@ -2025,6 +2107,10 @@ function renderLobby() {
     '<label>答錯扣分</label><select id="pensel">' +
     [['none','不扣分'],['half','扣一半'],['full','扣全分']].map(([v,t]) =>
       '<option value="' + v + '"' + (S.wrong_penalty === v ? ' selected' : '') + '>' + t + '</option>').join('') +
+    '</select><label>手機作答</label><select id="anssel">' +
+    [['mixed','混合（畫面題四選一・聲音題輸入）'],['choice','全部四選一'],['input','全部輸入']]
+      .map(([v,t]) => '<option value="' + v + '"' +
+        (S.answer_mode === v ? ' selected' : '') + '>' + t + '</option>').join('') +
     '</select></div>' +
     '<div class="row">' + (S.reserve_enabled
       ? '<span>✅ 已啟用備用加賽題（核心 ' + S.core_question_total + ' 題後接續 ' +
@@ -2051,6 +2137,7 @@ function renderLobby() {
   document.getElementById('banksel').onchange = e => act('select_bank', {bank_id: e.target.value});
   document.getElementById('modesel').onchange = e => act('set_mode', {mode: e.target.value});
   document.getElementById('pensel').onchange = e => act('set_penalty', {wrong_penalty: e.target.value});
+  document.getElementById('anssel').onchange = e => act('set_answer_mode', {answer_mode: e.target.value});
   if (teamSig !== lastTeamSig || !document.getElementById('teamedit').innerHTML) {
     lastTeamSig = teamSig;
     document.getElementById('teamedit').innerHTML = S.mode !== 'team' ? '' :
@@ -2227,7 +2314,16 @@ function renderStage() {
         '" style="background:var(--tc,#555)">🔔 ' + esc(S.winner.nickname) + '（' +
         esc(S.winner.entity_name) + (S.winner.entity_color_label ? '・' + esc(S.winner.entity_color_label) : '') + '）搶到了！' +
         (S.winner.reaction_ms != null ? '<div class="muted" style="font-size:1rem">反應 ' +
-          (S.winner.reaction_ms / 1000).toFixed(2) + ' 秒</div>' : '') + '</div>' +
+          (S.winner.reaction_ms / 1000).toFixed(2) + ' 秒</div>' : '') +
+        (S.winner.submitted_answer
+          ? '<div style="font-size:1.6rem;margin-top:.4rem">📱 作答：' +
+            esc(S.winner.submitted_answer) +
+            (S.winner.auto_match === 'full' ? ' <span>（系統比對：吻合）</span>'
+             : S.winner.auto_match === 'partial' ? ' <span>（系統比對：部分吻合）</span>'
+             : ' <span>（系統比對：不吻合）</span>') + '</div>'
+          : '<div class="muted" style="font-size:1rem">等待手機作答…（' +
+            (S.answer_format === 'choice' ? '四選一' : '輸入題') + '）</div>') +
+        '</div>' +
         '<div class="row" style="justify-content:center">' +
         '<button class="good" onclick="act(\\'judge_correct\\',{fraction:\\'full\\'})">✅ 答對（全分）</button>' +
         '<button class="good" onclick="act(\\'judge_correct\\',{fraction:\\'half\\'})">◐ 答對（半分）</button>' +
@@ -2323,6 +2419,47 @@ function renderTestPanel() {
     '</div>';
 }
 
+let lastAnswerKey = '';
+async function submitAnswer(text) {
+  const r = await fetch('/api/player/answer', {method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({player_token: token, answer: text})});
+  const d = await r.json();
+  document.getElementById('answermsg').textContent =
+    d.ok ? '✅ 已送出，等主持人判定' : (d.error || '送出失敗');
+}
+function renderAnswerBox() {
+  const box = document.getElementById('answerbox');
+  const mine = S.phase === 'playing' && S.me && S.me.is_winner;
+  box.style.display = mine ? '' : 'none';
+  if (!mine) { lastAnswerKey = ''; return; }
+  const submitted = S.winner && S.winner.submitted_answer;
+  document.getElementById('answertitle').textContent = submitted
+    ? '📱 你已作答：' + submitted
+    : (S.answer_format === 'choice' ? '📱 四選一，請點答案' : '📱 輸入題，請打答案');
+  const key = (S.question ? S.question.question_id : '') + '|' +
+    S.answer_format + '|' + (submitted || '');
+  if (key === lastAnswerKey) return;
+  lastAnswerKey = key;
+  const optBox = document.getElementById('options');
+  const inputWrap = document.getElementById('inputwrap');
+  document.getElementById('answermsg').textContent = submitted ? '✅ 已送出，等主持人判定' : '';
+  if (submitted) { optBox.innerHTML = ''; inputWrap.style.display = 'none'; return; }
+  if (S.answer_format === 'choice') {
+    inputWrap.style.display = 'none';
+    optBox.innerHTML = (S.me.options || []).map((o, i) =>
+      '<button class="secondary" style="font-size:1.25rem;padding:1rem" ' +
+      'onclick="submitAnswer(this.dataset.v)" data-v="' + esc(o) + '">' +
+      'ABCD'[i] + '. ' + esc(o) + '</button>').join('');
+  } else {
+    optBox.innerHTML = '';
+    inputWrap.style.display = '';
+    const input = document.getElementById('answerinput');
+    input.value = ''; input.focus();
+    document.getElementById('answersubmit').onclick = () => submitAnswer(input.value);
+    input.onkeydown = e => { if (e.key === 'Enter') submitAnswer(input.value); };
+  }
+}
 function render() {
   if (!S) return;
   document.getElementById('headinfo').textContent =
@@ -2473,6 +2610,16 @@ input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
     <p id="status"></p>
   </div>
   <p><button id="buzz" disabled>等待開放</button></p>
+  <div class="card" id="answerbox" style="display:none;text-align:center">
+    <h3 id="answertitle">📱 請作答</h3>
+    <div id="options" style="display:grid;gap:.6rem"></div>
+    <div id="inputwrap" style="display:none">
+      <input id="answerinput" placeholder="輸入答案（劇名／歌名＋歌手）" autocomplete="off"
+        style="width:100%;font-size:1.2rem;padding:.7rem">
+      <button id="answersubmit" class="good" style="width:100%;font-size:1.2rem;margin-top:.6rem">送出答案</button>
+    </div>
+    <p id="answermsg" class="muted"></p>
+  </div>
   <div class="card"><h3>🏆 排行榜</h3><div id="board"></div></div>
 </div>
 <script>
@@ -2568,7 +2715,7 @@ function render(S) {
     status.textContent = S.message;
   } else if (S.me.is_winner) {
     btn.disabled = true; btn.className = 'mine'; btn.textContent = '🎉 你搶到了！';
-    status.textContent = '請口頭作答，等主持人判定';
+    status.textContent = '請在手機作答（下方四選一／輸入）';
   } else if (S.me.locked) {
     btn.disabled = true; btn.textContent = '🚫 本題已鎖定';
     status.textContent = '答錯鎖定中，看其他隊搶答';
@@ -2583,6 +2730,7 @@ function render(S) {
     btn.disabled = true; btn.textContent = '等待開放';
     status.textContent = S.message;
   }
+  renderAnswerBox();
   document.getElementById('board').innerHTML = overtakeBanner(S) +
     (S.settlement ? settlementHtml(S) : versusHtml(S));
   animateScores(document);

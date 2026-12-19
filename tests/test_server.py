@@ -779,3 +779,31 @@ class TestModeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class PhoneAnswerTest(unittest.TestCase):
+    def test_choice_and_input_answer_flow(self):
+        srv = server
+        game = srv.Game(srv.load_banks(), room_code="TEST")
+        game.host_action("select_bank", {"bank_id": "bank-4"})
+        red = game.join_player("TEST", "小紅", "team-1", None)
+        blue = game.join_player("TEST", "小藍", "team-2", None)
+        game.host_action("start_game", {})
+        # b4-q01 台劇片段 -> 混合模式四選一，選項含正解共 4 個
+        self.assertEqual(game.answer_format(), "choice")
+        opts = game.question_options()
+        self.assertEqual(len(opts), 4)
+        self.assertIn(game.question["answer"], opts)
+        game.host_action("open_buzz", {})
+        game.buzz(red["token"])
+        # 非搶答者不能作答、看不到作答內容
+        with self.assertRaises(srv.GameError):
+            game.submit_answer(blue["token"], game.question["answer"])
+        result = game.submit_answer(red["token"], game.question["answer"])
+        self.assertEqual(result["auto_match"], "full")
+        self.assertNotIn("submitted_answer",
+                         game.player_state(blue["token"])["winner"])
+        self.assertEqual(game.host_state()["winner"]["submitted_answer"],
+                         game.question["answer"])
+        # 全部輸入模式
+        game.host_action("set_answer_mode", {"answer_mode": "input"})
+        self.assertEqual(game.answer_format(), "input")
