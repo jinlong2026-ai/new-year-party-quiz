@@ -43,40 +43,212 @@
       }
     },
     {
-      "id": "b5-q02",
+      "id": "b5-q08",
       "bank": "bank-5",
       "round": 1,
       "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
       "clue_text": null,
       "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=R2s-H_crYkc",
-        "start": 1,
-        "end": 13,
-        "source": "滾石唱片 ROCK RECORDS",
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=gkbC1bgwaG4",
+        "start": 3,
+        "end": 18,
+        "source": "三立娛樂",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《倔強》—五月天",
+      "answer": "《命中注定我愛你》",
       "acceptable_answers": [
-        "倔強",
-        "倔強 五月天",
-        "五月天 倔強"
+        "命中注定我愛你"
       ],
-      "hint": "2004 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "2008 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 100,
       "difficulty": "easy",
-      "year": 2004,
+      "year": 2008,
       "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；RMS起音約1.5秒，取1-13；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 263 秒）（本題與 b1-q21 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：三立娛樂。查證：三立娛樂官方預告；抽幀確認3-28秒為薑母島劇情畫面，約31秒起劇名卡故end=28；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名大字（end前）；字幕為台詞可保留或遮（影片總長 37 秒）（本題與 b1-q17 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 依長度上限15秒修剪片段：3-28→3-18，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "歌名",
-          "歌手"
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b5-q19",
+      "bank": "bank-5",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=i2QCyvUiyWc",
+        "start": 55,
+        "end": 70,
+        "source": "民視戲劇館 Formosa TV Dramas",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《意難忘》",
+      "acceptable_answers": [
+        "意難忘"
+      ],
+      "hint": "2004 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2004,
+      "verification_status": "media_verified",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方『經典印象【意難忘EP2】』；抽幀60/80s為小南國對峙戲、字幕無劇名；oEmbed 200 抽幀未見劇名logo，播放前仍檢查四角台標（影片總長 200 秒）（取代原 b5-q19 《敗犬女王》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q09 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：55-80→55-70，斷在關鍵畫面/台詞段。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b5-q23",
+      "bank": "bank-5",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=jUJfLKy-84U",
+        "start": 0,
+        "end": 12,
+        "source": "民視戲劇館 Formosa TV Dramas",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《飛龍在天》",
+      "acceptable_answers": [
+        "飛龍在天"
+      ],
+      "hint": "2000 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2000,
+      "verification_status": "media_verified",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：ytsearch民視官方預告EP193-197；oEmbed 200；抽幀0/3/6/9s為古裝打鬥與婚服對手戲，15s起劇名片尾卡故end=12 左上劇名logo與右上贊助字樣須遮蔽；勿播15s後片尾卡（影片總長 25 秒）（取代原 b5-q23 《流星花園》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q01 已查證媒體。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b5-q30",
+      "bank": "bank-5",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=x6eM__LObx0",
+        "start": 20,
+        "end": 35,
+        "source": "公視戲劇 PTS Drama",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《我們與惡的距離》",
+      "acceptable_answers": [
+        "我們與惡的距離"
+      ],
+      "hint": "2019 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "media_verified",
+      "notes": "來源：公視戲劇 PTS Drama。查證：ytsearch官方一分鐘預告；下載360p抽幀(每10秒)確認20-40秒為靈堂/人物片段，10秒文字卡與片尾避開 片段含燒錄字幕但未露劇名；播放器標題會露答案，須遮蔽標題列（影片總長 60 秒）（本題與 b3-q01 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 依長度上限15秒修剪片段：20-40→20-35，斷在關鍵畫面/台詞段。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b5-q38",
+      "bank": "bank-5",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=T2kmtCwfBCM",
+        "start": 38,
+        "end": 53,
+        "source": "Netflix Taiwan",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《欠妳的那場婚禮》",
+      "acceptable_answers": [
+        "欠妳的那場婚禮"
+      ],
+      "hint": "2026 年台劇；嚴藝文執導，張孝全、蘇慧倫主演，穿越時空回望中年婚姻與遺憾。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2026,
+      "verification_status": "media_verified",
+      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認38-58秒張孝全/蘇慧倫片段，100秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 118 秒）（本題與 b3-q25 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 依長度上限15秒修剪片段：38-58→38-53，斷在關鍵畫面/台詞段。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b5-q34",
+      "bank": "bank-5",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": "https://www.youtube.com/watch?v=4pBp8H_C09c",
+        "start": 285,
+        "end": null,
+        "source": "三立戲劇",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《放羊的星星》",
+      "acceptable_answers": [
+        "放羊的星星"
+      ],
+      "hint": "2007 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2007,
+      "verification_status": "media_verified",
+      "notes": "來源：三立戲劇。查證：三立戲劇官方EP1；下載0-360秒段抽幀確認285秒為劉荷娜特寫，以該幀為截圖；YouTube oEmbed驗證連結存在與頻道名 media_kind=image，start為截圖秒數；裁左右邊欄，遮左上小logo（影片總長 4573 秒）（本題與 b1-q34 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
         ]
       }
     },
@@ -116,228 +288,6 @@
       }
     },
     {
-      "id": "b5-q04",
-      "bank": "bank-5",
-      "round": 1,
-      "reserve": false,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=sh4BwEDtRI0",
-        "start": 17,
-        "end": 32,
-        "source": "福茂唱片",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《海豚灣戀人》",
-      "acceptable_answers": [
-        "海豚灣戀人",
-        "遺失的美好"
-      ],
-      "hint": "2003 年前後的台劇片尾曲。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2003,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《遺失的美好》—張韶涵（片尾曲）。來源：福茂唱片。查證：維基/NOWnews載遺失的美好為海豚灣戀人片尾曲（2003原聲帶）；福茂官方MV，RMS顯示14-16秒劇情停頓、17秒起人聲段，取17-32 只播聲音；避開14-16秒停頓（影片總長 284 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b1-q18 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
-        ]
-      }
-    },
-    {
-      "id": "b5-q05",
-      "bank": "bank-5",
-      "round": 1,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=ahVGWxLe-Hw",
-        "start": 1,
-        "end": 16,
-        "source": "陳雷 - Topic",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《歡喜就好》—陳雷",
-      "acceptable_answers": [
-        "歡喜就好",
-        "歡喜就好 陳雷",
-        "陳雷 歡喜就好"
-      ],
-      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 1994,
-      "verification_status": "media_verified",
-      "notes": "來源：陳雷 - Topic。查證：Topic官方音源；RMS起音1s；oEmbed 200 只播聲音（影片總長 208 秒）（本題與 b2-q29 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q06",
-      "bank": "bank-5",
-      "round": 1,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：冬天、街角、相遇",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=WObbdwgB41c",
-        "start": 23,
-        "end": 38,
-        "source": "Timeless Music",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《遇見》—孫燕姿",
-      "acceptable_answers": [
-        "遇見",
-        "遇見 孫燕姿",
-        "孫燕姿 遇見"
-      ],
-      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2003,
-      "verification_status": "media_verified",
-      "notes": "來源：Timeless Music。查證：官方4K MV；官方zh-TW字幕25.0秒為含「冬天」句，取23-38；YouTube oEmbed驗證連結存在與頻道名 只播聲音；字幕含歌詞勿顯示（影片總長 207 秒）（本題與 b1-q06 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q07",
-      "bank": "bank-5",
-      "round": 1,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=gdZLi9oWNZg",
-        "start": 78,
-        "end": 90,
-        "source": "HYBE LABELS",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《Dynamite》—BTS",
-      "acceptable_answers": [
-        "Dynamite"
-      ],
-      "hint": "2020 年英文歌，YouTube 播放破億。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2020,
-      "verification_status": "media_verified",
-      "notes": "播放破億外語歌：官方頻道 HYBE LABELS，2026-12-19 查證觀看數 2,181,251,974（約 21.8 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方英文字幕 cue：78.1 秒起副歌歌名句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌開頭；MV 前約 23 秒為劇情段勿用；只播聲音，勿顯示 MV 標題/字幕（影片總長 223 秒）只播聲音。（本題與 b3-q20 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q08",
-      "bank": "bank-5",
-      "round": 1,
-      "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
-      "clue_text": null,
-      "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=gkbC1bgwaG4",
-        "start": 3,
-        "end": 18,
-        "source": "三立娛樂",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《命中注定我愛你》",
-      "acceptable_answers": [
-        "命中注定我愛你"
-      ],
-      "hint": "2008 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2008,
-      "verification_status": "media_verified",
-      "notes": "來源：三立娛樂。查證：三立娛樂官方預告；抽幀確認3-28秒為薑母島劇情畫面，約31秒起劇名卡故end=28；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名大字（end前）；字幕為台詞可保留或遮（影片總長 37 秒）（本題與 b1-q17 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 依長度上限15秒修剪片段：3-28→3-18，斷在關鍵畫面/台詞段。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b5-q09",
-      "bank": "bank-5",
-      "round": 1,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：流言、決定、愛下去",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=ZGz1kr3Tbwk",
-        "start": 53,
-        "end": 68,
-        "source": "滾石愛情故事 In Love",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《勇氣》—梁靜茹",
-      "acceptable_answers": [
-        "勇氣",
-        "勇氣 梁靜茹",
-        "梁靜茹 勇氣"
-      ],
-      "hint": "2000 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2000,
-      "verification_status": "media_verified",
-      "notes": "來源：滾石愛情故事 In Love。查證：滾石旗下歌詞版MV duration=239；LRCLIB同步歌詞（239秒版）55.6秒為含「流言」句，取53-68；YouTube oEmbed驗證連結存在與頻道名 只播聲音，歌詞畫面勿顯示（影片總長 239 秒）（本題與 b1-q14 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
       "id": "b5-q10",
       "bank": "bank-5",
       "round": 1,
@@ -373,122 +323,9 @@
       }
     },
     {
-      "id": "b5-q11",
-      "bank": "bank-5",
-      "round": 1,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=Z8Mqw0b9ADs",
-        "start": 0,
-        "end": 12,
-        "source": "周杰倫 Jay Chou",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《青花瓷》—周杰倫",
-      "acceptable_answers": [
-        "青花瓷",
-        "青花瓷 周杰倫",
-        "周杰倫 青花瓷"
-      ],
-      "hint": "2007 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2007,
-      "verification_status": "media_verified",
-      "notes": "來源：周杰倫 Jay Chou。查證：官方MV；音訊RMS分析起音約0.75秒，前奏自0秒播放12秒；YouTube oEmbed驗證連結存在與頻道名 只播聲音，勿顯示MV標題/字幕（影片總長 243 秒）（本題與 b1-q05 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q12",
-      "bank": "bank-5",
-      "round": 2,
-      "reserve": false,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=caxiOmSWWEM",
-        "start": 1,
-        "end": 13,
-        "source": "相信音樂BinMusic",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《華燈初上》",
-      "acceptable_answers": [
-        "華燈初上",
-        "好不容易"
-      ],
-      "hint": "2021 年前後的台劇片尾曲。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2021,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《好不容易》—告五人（片尾曲）。來源：相信音樂BinMusic。查證：相信音樂官方MV標題明示戲劇片尾曲；silencedetect起音1.29秒，取1-13秒 （影片總長 327 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b3-q17 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
-        ]
-      }
-    },
-    {
-      "id": "b5-q13",
-      "bank": "bank-5",
-      "round": 2,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=gr5fNKK2FaA",
-        "start": 0,
-        "end": 12,
-        "source": "華研國際",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《Super Star》—S.H.E",
-      "acceptable_answers": [
-        "Super Star",
-        "Super Star S.H.E",
-        "S.H.E Super Star"
-      ],
-      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2003,
-      "verification_status": "media_verified",
-      "notes": "來源：華研國際。查證：華研官方MV；RMS起音約0.5秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 190 秒）（本題與 b1-q29 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
       "id": "b5-q14",
       "bank": "bank-5",
-      "round": 2,
+      "round": 1,
       "reserve": false,
       "type": "drama_meme",
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
@@ -521,379 +358,9 @@
       }
     },
     {
-      "id": "b5-q15",
-      "bank": "bank-5",
-      "round": 2,
-      "reserve": false,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=QKb30DgwZ7Y",
-        "start": 0,
-        "end": 15,
-        "source": "相信音樂BinMusic",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《下一站，幸福》",
-      "acceptable_answers": [
-        "下一站，幸福",
-        "我愛他"
-      ],
-      "hint": "2009 年前後的台劇片頭曲。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2009,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《我愛他》—丁噹（片頭曲）。來源：相信音樂BinMusic。查證：KKBOX載我愛他為下一站，幸福片頭曲；相信音樂官方MV，RMS起音0秒，取0-15 只播聲音（影片總長 294 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b1-q33 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
-        ]
-      }
-    },
-    {
-      "id": "b5-q16",
-      "bank": "bank-5",
-      "round": 2,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：茫茫人海、相遇、如果",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=8MG--WuNW1Y",
-        "start": 147,
-        "end": 162,
-        "source": "韋禮安 WeiBird",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《如果可以》—韋禮安",
-      "acceptable_answers": [
-        "如果可以",
-        "如果可以 韋禮安",
-        "韋禮安 如果可以"
-      ],
-      "hint": "2021 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2021,
-      "verification_status": "media_verified",
-      "notes": "來源：韋禮安 WeiBird。查證：官方MV英文歌詞字幕147.1-162.9秒對應『如果可以…茫茫人海…相遇』關鍵句段，取147-162秒 只播聲音遮標題/MV字幕（影片總長 275 秒）（本題與 b3-q22 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q17",
-      "bank": "bank-5",
-      "round": 2,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：分手、朋友、時間",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=JM9rx_hN1Ko",
-        "start": 74,
-        "end": 89,
-        "source": "英皇娛樂 eeg music",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《十年》—陳奕迅",
-      "acceptable_answers": [
-        "十年",
-        "十年 陳奕迅",
-        "陳奕迅 十年"
-      ],
-      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2003,
-      "verification_status": "media_verified",
-      "notes": "來源：英皇娛樂 eeg music。查證：英皇官方MV duration=204；LRCLIB同步歌詞（205秒版）76.4秒為含「朋友」句，取74-89；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 204 秒）（本題與 b1-q22 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q18",
-      "bank": "bank-5",
-      "round": 2,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=PDSkFeMVNFs",
-        "start": 2,
-        "end": 14,
-        "source": "RADWIMPS",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《前前前世》—RADWIMPS（你的名字）",
-      "acceptable_answers": [
-        "前前前世》"
-      ],
-      "hint": "2016 年前後的經典動漫歌。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2016,
-      "verification_status": "media_verified",
-      "notes": "經典動漫歌：《前前前世 (movie ver.)》—RADWIMPS（你的名字）。來源：RADWIMPS。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：1.5 秒起吉他前奏、約 12 秒人聲進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 電影版官方 MV；吉他前奏＋人聲進場；只播聲音，勿顯示畫面標題/字幕（影片總長 292 秒）只播聲音。（本題與 b3-q26 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q19",
-      "bank": "bank-5",
-      "round": 2,
-      "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
-      "clue_text": null,
-      "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=i2QCyvUiyWc",
-        "start": 55,
-        "end": 70,
-        "source": "民視戲劇館 Formosa TV Dramas",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《意難忘》",
-      "acceptable_answers": [
-        "意難忘"
-      ],
-      "hint": "2004 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2004,
-      "verification_status": "media_verified",
-      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方『經典印象【意難忘EP2】』；抽幀60/80s為小南國對峙戲、字幕無劇名；oEmbed 200 抽幀未見劇名logo，播放前仍檢查四角台標（影片總長 200 秒）（取代原 b5-q19 《敗犬女王》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q09 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：55-80→55-70，斷在關鍵畫面/台詞段。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b5-q20",
-      "bank": "bank-5",
-      "round": 2,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=EmqfzVT23gs",
-        "start": 0,
-        "end": 15,
-        "source": "江蕙 - Topic（大信唱片提供）",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《家後》—江蕙",
-      "acceptable_answers": [
-        "家後",
-        "家後 江蕙",
-        "江蕙 家後"
-      ],
-      "hint": "2010 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2010,
-      "verification_status": "media_verified",
-      "notes": "來源：江蕙 - Topic（大信唱片提供）。查證：Topic官方音源，說明欄Provided to YouTube by大信唱片；音訊RMS分析起音0.5s；oEmbed 200 只播聲音；start=0涵蓋起音（影片總長 254 秒）（本題與 b2-q05 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q21",
-      "bank": "bank-5",
-      "round": 2,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=1GA8z-Wliew",
-        "start": 0,
-        "end": 12,
-        "source": "JOLIN 蔡依林",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《日不落》—蔡依林",
-      "acceptable_answers": [
-        "日不落",
-        "日不落 蔡依林",
-        "蔡依林 日不落"
-      ],
-      "hint": "2007 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2007,
-      "verification_status": "media_verified",
-      "notes": "來源：JOLIN 蔡依林。查證：蔡依林官方頻道華納官方MV；RMS起音約1秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 222 秒）（本題與 b1-q13 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q22",
-      "bank": "bank-5",
-      "round": 2,
-      "reserve": false,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=-Km_NObPF5E",
-        "start": 0,
-        "end": 12,
-        "source": "滾石唱片 ROCK RECORDS",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《想見你》",
-      "acceptable_answers": [
-        "想見你",
-        "Someday or One Day"
-      ],
-      "hint": "2019 年前後的台劇片頭曲。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2019,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《Someday or One Day》—孫盛希（片頭曲）。來源：滾石唱片 ROCK RECORDS。查證：官方MV標題明示電視劇片頭曲；silencedetect無起始靜默，前奏0-12秒只播聲音猜劇名 （影片總長 255 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b3-q09 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
-        ]
-      }
-    },
-    {
-      "id": "b5-q23",
-      "bank": "bank-5",
-      "round": 3,
-      "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
-      "clue_text": null,
-      "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=jUJfLKy-84U",
-        "start": 0,
-        "end": 12,
-        "source": "民視戲劇館 Formosa TV Dramas",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《飛龍在天》",
-      "acceptable_answers": [
-        "飛龍在天"
-      ],
-      "hint": "2000 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2000,
-      "verification_status": "media_verified",
-      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：ytsearch民視官方預告EP193-197；oEmbed 200；抽幀0/3/6/9s為古裝打鬥與婚服對手戲，15s起劇名片尾卡故end=12 左上劇名logo與右上贊助字樣須遮蔽；勿播15s後片尾卡（影片總長 25 秒）（取代原 b5-q23 《流星花園》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q01 已查證媒體。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b5-q24",
-      "bank": "bank-5",
-      "round": 3,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=Fn7NLWHJw4s",
-        "start": 0,
-        "end": 12,
-        "source": "相信音樂BinMusic",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《派對動物》—五月天",
-      "acceptable_answers": [
-        "派對動物",
-        "派對動物 五月天",
-        "五月天 派對動物"
-      ],
-      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2016,
-      "verification_status": "media_verified",
-      "notes": "來源：相信音樂BinMusic。查證：官方MV無起始靜默，英文歌詞字幕9.7秒首句，前奏riff取0-12秒 只播聲音遮標題（影片總長 284 秒）（本題與 b3-q35 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
       "id": "b5-q25",
       "bank": "bank-5",
-      "round": 3,
+      "round": 1,
       "reserve": false,
       "type": "drama_meme",
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
@@ -926,120 +393,9 @@
       }
     },
     {
-      "id": "b5-q26",
-      "bank": "bank-5",
-      "round": 3,
-      "reserve": false,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=9dK9Krc4QNo",
-        "start": 0,
-        "end": 15,
-        "source": "Weibird0305",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《我可能不會愛你》",
-      "acceptable_answers": [
-        "我可能不會愛你",
-        "還是會"
-      ],
-      "hint": "2011 年前後的台劇片尾曲/OST。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2011,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《還是會》—韋禮安（片尾曲/OST）。來源：Weibird0305。查證：韋禮安官方頻道MV標題明示我可能不會愛你OST；RMS起音約0.5秒，取0-15 只播聲音（影片總長 236 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b1-q40 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
-        ]
-      }
-    },
-    {
-      "id": "b5-q27",
-      "bank": "bank-5",
-      "round": 3,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=SX_ViT4Ra7k",
-        "start": 65,
-        "end": 77,
-        "source": "Kenshi Yonezu  米津玄師",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《Lemon》—米津玄師 (Kenshi Yonezu)",
-      "acceptable_answers": [
-        "Lemon"
-      ],
-      "hint": "2018 年日文歌，YouTube 播放破億。",
-      "points": 300,
-      "difficulty": "hard",
-      "year": 2018,
-      "verification_status": "media_verified",
-      "notes": "播放破億外語歌：官方頻道 Kenshi Yonezu  米津玄師，2026-12-19 查證觀看數 1,008,015,185（約 10.1 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方英譯字幕 cue：65.4 秒副歌句、71.0 秒檸檬意象句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌後段含檸檬意象句；只播聲音，勿顯示 MV 標題/字幕（影片總長 274 秒）只播聲音。（本題與 b3-q40 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q28",
-      "bank": "bank-5",
-      "round": 3,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：希望、飛翔、絕望",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=be2wvNFTLMc",
-        "start": 71,
-        "end": 86,
-        "source": "福茂唱片",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《隱形的翅膀》—張韶涵",
-      "acceptable_answers": [
-        "隱形的翅膀",
-        "隱形的翅膀 張韶涵",
-        "張韶涵 隱形的翅膀"
-      ],
-      "hint": "2006 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2006,
-      "verification_status": "media_verified",
-      "notes": "來源：福茂唱片。查證：福茂官方MV；官方zh-TW字幕73.3秒為含「希望」句、80.2秒起夢想句，取71-86；YouTube oEmbed驗證連結存在與頻道名 只播聲音；字幕勿顯示（影片總長 226 秒）（本題與 b1-q30 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
       "id": "b5-q29",
       "bank": "bank-5",
-      "round": 3,
+      "round": 2,
       "reserve": false,
       "type": "drama_meme",
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
@@ -1072,230 +428,9 @@
       }
     },
     {
-      "id": "b5-q30",
-      "bank": "bank-5",
-      "round": 3,
-      "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
-      "clue_text": null,
-      "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=x6eM__LObx0",
-        "start": 20,
-        "end": 35,
-        "source": "公視戲劇 PTS Drama",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《我們與惡的距離》",
-      "acceptable_answers": [
-        "我們與惡的距離"
-      ],
-      "hint": "2019 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2019,
-      "verification_status": "media_verified",
-      "notes": "來源：公視戲劇 PTS Drama。查證：ytsearch官方一分鐘預告；下載360p抽幀(每10秒)確認20-40秒為靈堂/人物片段，10秒文字卡與片尾避開 片段含燒錄字幕但未露劇名；播放器標題會露答案，須遮蔽標題列（影片總長 60 秒）（本題與 b3-q01 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 依長度上限15秒修剪片段：20-40→20-35，斷在關鍵畫面/台詞段。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b5-q31",
-      "bank": "bank-5",
-      "round": 3,
-      "reserve": false,
-      "type": "music_ending",
-      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=Y4xCVlyCvX4",
-        "start": 243,
-        "end": 253,
-        "source": "周杰倫 Jay Chou",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《簡單愛》—周杰倫",
-      "acceptable_answers": [
-        "簡單愛",
-        "簡單愛 周杰倫",
-        "周杰倫 簡單愛"
-      ],
-      "hint": "2001 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2001,
-      "verification_status": "media_verified",
-      "notes": "來源：周杰倫 Jay Chou。查證：官方MV duration=269；RMS分析253秒後音量驟降為環境尾聲，歌曲實際結束約253，取243-253；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播253後尾聲（影片總長 269 秒）（本題與 b1-q32 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q32",
-      "bank": "bank-5",
-      "round": 3,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：打拚、命運、贏",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=Pf3Ecmnonik",
-        "start": 50,
-        "end": 65,
-        "source": "葉啟田 - Topic",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《愛拚才會贏》—葉啟田",
-      "acceptable_answers": [
-        "愛拚才會贏",
-        "愛拚才會贏 葉啟田",
-        "葉啟田 愛拚才會贏"
-      ],
-      "hint": "1988 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 1988,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：葉啟田 - Topic。查證：Topic官方音源；無字幕，50-65s依副歌（打拚/命運/贏關鍵字）位置估算，需人工試聽對準；oEmbed 200 關鍵字段落為估算（影片總長 222 秒）（本題與 b2-q14 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q33",
-      "bank": "bank-5",
-      "round": 3,
-      "reserve": false,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=QEvD6RfaNWo",
-        "start": 1,
-        "end": 13,
-        "source": "滾石唱片 ROCK RECORDS",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《影后》",
-      "acceptable_answers": [
-        "影后",
-        "Hey Girl"
-      ],
-      "hint": "2024 年前後的台劇片尾曲。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2024,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《Hey Girl》—小男孩樂團（片尾曲）。來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV標題明示Netflix影集片尾曲；silencedetect起音0.76秒，取1-13秒 （影片總長 232 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b3-q39 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
-        ]
-      }
-    },
-    {
-      "id": "b5-q34",
-      "bank": "bank-5",
-      "round": 4,
-      "reserve": false,
-      "type": "drama_still",
-      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
-      "clue_text": null,
-      "media": {
-        "kind": "image",
-        "url": "https://www.youtube.com/watch?v=4pBp8H_C09c",
-        "start": 285,
-        "end": null,
-        "source": "三立戲劇",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《放羊的星星》",
-      "acceptable_answers": [
-        "放羊的星星"
-      ],
-      "hint": "2007 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2007,
-      "verification_status": "media_verified",
-      "notes": "來源：三立戲劇。查證：三立戲劇官方EP1；下載0-360秒段抽幀確認285秒為劉荷娜特寫，以該幀為截圖；YouTube oEmbed驗證連結存在與頻道名 media_kind=image，start為截圖秒數；裁左右邊欄，遮左上小logo（影片總長 4573 秒）（本題與 b1-q34 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b5-q35",
-      "bank": "bank-5",
-      "round": 4,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：菸、酒、回頭",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=x3bDhtuC5yk",
-        "start": 24,
-        "end": 39,
-        "source": "茄子蛋EggPlantEgg",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《浪子回頭》—茄子蛋",
-      "acceptable_answers": [
-        "浪子回頭",
-        "浪子回頭 茄子蛋",
-        "茄子蛋 浪子回頭"
-      ],
-      "hint": "2017 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2017,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：茄子蛋EggPlantEgg。查證：官方MV自動中文字幕抓取遇429未取得；silencedetect 0-12秒MV靜默、12秒後吉他與主歌，推估菸/酒關鍵句約24-39秒 須人工聽確認關鍵句起點；只播聲音遮標題，勿播0-12秒靜默（影片總長 291 秒）（本題與 b3-q42 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
       "id": "b5-q36",
       "bank": "bank-5",
-      "round": 4,
+      "round": 2,
       "reserve": false,
       "type": "drama_meme",
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
@@ -1328,6 +463,1015 @@
       }
     },
     {
+      "id": "b5-q04",
+      "bank": "bank-5",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=sh4BwEDtRI0",
+        "start": 17,
+        "end": 42,
+        "source": "福茂唱片",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《海豚灣戀人》",
+      "acceptable_answers": [
+        "海豚灣戀人",
+        "遺失的美好"
+      ],
+      "hint": "2003 年前後的台劇片尾曲。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2003,
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《遺失的美好》—張韶涵（片尾曲）。來源：福茂唱片。查證：維基/NOWnews載遺失的美好為海豚灣戀人片尾曲（2003原聲帶）；福茂官方MV，RMS顯示14-16秒劇情停頓、17秒起人聲段，取17-32 只播聲音；避開14-16秒停頓（影片總長 284 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b1-q18 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名",
+          "歌名/歌手（加分）"
+        ]
+      }
+    },
+    {
+      "id": "b5-q12",
+      "bank": "bank-5",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=caxiOmSWWEM",
+        "start": 1,
+        "end": 26,
+        "source": "相信音樂BinMusic",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《華燈初上》",
+      "acceptable_answers": [
+        "華燈初上",
+        "好不容易"
+      ],
+      "hint": "2021 年前後的台劇片尾曲。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《好不容易》—告五人（片尾曲）。來源：相信音樂BinMusic。查證：相信音樂官方MV標題明示戲劇片尾曲；silencedetect起音1.29秒，取1-13秒 （影片總長 327 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b3-q17 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名",
+          "歌名/歌手（加分）"
+        ]
+      }
+    },
+    {
+      "id": "b5-q15",
+      "bank": "bank-5",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=QKb30DgwZ7Y",
+        "start": 0,
+        "end": 25,
+        "source": "相信音樂BinMusic",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《下一站，幸福》",
+      "acceptable_answers": [
+        "下一站，幸福",
+        "我愛他"
+      ],
+      "hint": "2009 年前後的台劇片頭曲。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2009,
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《我愛他》—丁噹（片頭曲）。來源：相信音樂BinMusic。查證：KKBOX載我愛他為下一站，幸福片頭曲；相信音樂官方MV，RMS起音0秒，取0-15 只播聲音（影片總長 294 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b1-q33 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名",
+          "歌名/歌手（加分）"
+        ]
+      }
+    },
+    {
+      "id": "b5-q22",
+      "bank": "bank-5",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=-Km_NObPF5E",
+        "start": 0,
+        "end": 25,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《想見你》",
+      "acceptable_answers": [
+        "想見你",
+        "Someday or One Day"
+      ],
+      "hint": "2019 年前後的台劇片頭曲。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《Someday or One Day》—孫盛希（片頭曲）。來源：滾石唱片 ROCK RECORDS。查證：官方MV標題明示電視劇片頭曲；silencedetect無起始靜默，前奏0-12秒只播聲音猜劇名 （影片總長 255 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b3-q09 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名",
+          "歌名/歌手（加分）"
+        ]
+      }
+    },
+    {
+      "id": "b5-q26",
+      "bank": "bank-5",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9dK9Krc4QNo",
+        "start": 0,
+        "end": 25,
+        "source": "Weibird0305",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《我可能不會愛你》",
+      "acceptable_answers": [
+        "我可能不會愛你",
+        "還是會"
+      ],
+      "hint": "2011 年前後的台劇片尾曲/OST。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2011,
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《還是會》—韋禮安（片尾曲/OST）。來源：Weibird0305。查證：韋禮安官方頻道MV標題明示我可能不會愛你OST；RMS起音約0.5秒，取0-15 只播聲音（影片總長 236 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b1-q40 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名",
+          "歌名/歌手（加分）"
+        ]
+      }
+    },
+    {
+      "id": "b5-q33",
+      "bank": "bank-5",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=QEvD6RfaNWo",
+        "start": 1,
+        "end": 26,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《影后》",
+      "acceptable_answers": [
+        "影后",
+        "Hey Girl"
+      ],
+      "hint": "2024 年前後的台劇片尾曲。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2024,
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《Hey Girl》—小男孩樂團（片尾曲）。來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV標題明示Netflix影集片尾曲；silencedetect起音0.76秒，取1-13秒 （影片總長 232 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b3-q39 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名",
+          "歌名/歌手（加分）"
+        ]
+      }
+    },
+    {
+      "id": "b5-q42",
+      "bank": "bank-5",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=NjI2viFFwsg",
+        "start": 0,
+        "end": 25,
+        "source": "民視戲劇館 Formosa TV Dramas",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《黃金歲月》",
+      "acceptable_answers": [
+        "黃金歲月",
+        "彩色人生"
+      ],
+      "hint": "2021 年前後的台劇主題曲。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《彩色人生》—吳申梅（主題曲）。來源：民視戲劇館 Formosa TV Dramas。查證：民視官方片頭曲OP1完整版；RMS起音0s；oEmbed 200 只播聲音猜劇名；OP畫面含劇名勿秀（影片總長 134 秒）只播聲音、勿顯示 MV 畫面與標題。（取代原 b5-q42 《公主小妹》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q34 已查證媒體。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名",
+          "歌名/歌手（加分）"
+        ]
+      }
+    },
+    {
+      "id": "b5-q44",
+      "bank": "bank-5",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Ib3_dZRMb28",
+        "start": 0,
+        "end": 25,
+        "source": "旺福 WONFU",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《俗女養成記》",
+      "acceptable_answers": [
+        "俗女養成記",
+        "一人一半"
+      ],
+      "hint": "2019 年前後的台劇主題曲。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《一人一半》—旺福（主題曲）。來源：旺福 WONFU。查證：旺福官方MV標題明示華視主題曲；無起始靜默，前奏0-12秒 （影片總長 195 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b3-q18 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名",
+          "歌名/歌手（加分）"
+        ]
+      }
+    },
+    {
+      "id": "b5-q02",
+      "bank": "bank-5",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=R2s-H_crYkc",
+        "start": 1,
+        "end": 26,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《倔強》—五月天",
+      "acceptable_answers": [
+        "倔強",
+        "倔強 五月天",
+        "五月天 倔強"
+      ],
+      "hint": "2004 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2004,
+      "verification_status": "media_verified",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；RMS起音約1.5秒，取1-13；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 263 秒）（本題與 b1-q21 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q05",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ahVGWxLe-Hw",
+        "start": 1,
+        "end": 26,
+        "source": "陳雷 - Topic",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《歡喜就好》—陳雷",
+      "acceptable_answers": [
+        "歡喜就好",
+        "歡喜就好 陳雷",
+        "陳雷 歡喜就好"
+      ],
+      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1994,
+      "verification_status": "media_verified",
+      "notes": "來源：陳雷 - Topic。查證：Topic官方音源；RMS起音1s；oEmbed 200 只播聲音（影片總長 208 秒）（本題與 b2-q29 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q11",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Z8Mqw0b9ADs",
+        "start": 0,
+        "end": 25,
+        "source": "周杰倫 Jay Chou",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《青花瓷》—周杰倫",
+      "acceptable_answers": [
+        "青花瓷",
+        "青花瓷 周杰倫",
+        "周杰倫 青花瓷"
+      ],
+      "hint": "2007 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2007,
+      "verification_status": "media_verified",
+      "notes": "來源：周杰倫 Jay Chou。查證：官方MV；音訊RMS分析起音約0.75秒，前奏自0秒播放12秒；YouTube oEmbed驗證連結存在與頻道名 只播聲音，勿顯示MV標題/字幕（影片總長 243 秒）（本題與 b1-q05 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q13",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=gr5fNKK2FaA",
+        "start": 0,
+        "end": 25,
+        "source": "華研國際",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《Super Star》—S.H.E",
+      "acceptable_answers": [
+        "Super Star",
+        "Super Star S.H.E",
+        "S.H.E Super Star"
+      ],
+      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2003,
+      "verification_status": "media_verified",
+      "notes": "來源：華研國際。查證：華研官方MV；RMS起音約0.5秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 190 秒）（本題與 b1-q29 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q18",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=PDSkFeMVNFs",
+        "start": 2,
+        "end": 27,
+        "source": "RADWIMPS",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《前前前世》—RADWIMPS（你的名字）",
+      "acceptable_answers": [
+        "前前前世》"
+      ],
+      "hint": "2016 年前後的經典動漫歌。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2016,
+      "verification_status": "media_verified",
+      "notes": "經典動漫歌：《前前前世 (movie ver.)》—RADWIMPS（你的名字）。來源：RADWIMPS。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：1.5 秒起吉他前奏、約 12 秒人聲進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 電影版官方 MV；吉他前奏＋人聲進場；只播聲音，勿顯示畫面標題/字幕（影片總長 292 秒）只播聲音。（本題與 b3-q26 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q20",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=EmqfzVT23gs",
+        "start": 0,
+        "end": 25,
+        "source": "江蕙 - Topic（大信唱片提供）",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《家後》—江蕙",
+      "acceptable_answers": [
+        "家後",
+        "家後 江蕙",
+        "江蕙 家後"
+      ],
+      "hint": "2010 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2010,
+      "verification_status": "media_verified",
+      "notes": "來源：江蕙 - Topic（大信唱片提供）。查證：Topic官方音源，說明欄Provided to YouTube by大信唱片；音訊RMS分析起音0.5s；oEmbed 200 只播聲音；start=0涵蓋起音（影片總長 254 秒）（本題與 b2-q05 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q21",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=1GA8z-Wliew",
+        "start": 0,
+        "end": 25,
+        "source": "JOLIN 蔡依林",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《日不落》—蔡依林",
+      "acceptable_answers": [
+        "日不落",
+        "日不落 蔡依林",
+        "蔡依林 日不落"
+      ],
+      "hint": "2007 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2007,
+      "verification_status": "media_verified",
+      "notes": "來源：JOLIN 蔡依林。查證：蔡依林官方頻道華納官方MV；RMS起音約1秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 222 秒）（本題與 b1-q13 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q24",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Fn7NLWHJw4s",
+        "start": 0,
+        "end": 25,
+        "source": "相信音樂BinMusic",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《派對動物》—五月天",
+      "acceptable_answers": [
+        "派對動物",
+        "派對動物 五月天",
+        "五月天 派對動物"
+      ],
+      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2016,
+      "verification_status": "media_verified",
+      "notes": "來源：相信音樂BinMusic。查證：官方MV無起始靜默，英文歌詞字幕9.7秒首句，前奏riff取0-12秒 只播聲音遮標題（影片總長 284 秒）（本題與 b3-q35 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q41",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜動畫作品名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=AW5_k_Cf4wM",
+        "start": 0,
+        "end": 25,
+        "source": "Attack on Titan Official",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "進擊的巨人",
+      "acceptable_answers": [
+        "進擊的巨人"
+      ],
+      "hint": "2013 年前後的經典動漫歌。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2013,
+      "verification_status": "media_verified",
+      "notes": "經典動漫歌：《紅蓮の弓矢》—Linked Horizon（進擊的巨人）。來源：Attack on Titan Official。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：0 秒起合唱前奏進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 Attack on Titan Official 無字幕 OP（92 秒）；德文合唱前奏；只播聲音，勿顯示畫面標題/字幕（影片總長 92 秒）只播聲音。（本題與 b3-q41 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "動畫作品名"
+        ]
+      }
+    },
+    {
+      "id": "b5-q43",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=mLk61pfiHQ0",
+        "start": 172,
+        "end": 197,
+        "source": "Golden Era 金曲年代",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《聽海》—張惠妹",
+      "acceptable_answers": [
+        "聽海",
+        "聽海 張惠妹",
+        "張惠妹 聽海"
+      ],
+      "hint": "1997 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1997,
+      "verification_status": "media_verified",
+      "notes": "來源：Golden Era 金曲年代。查證：官方MV duration=317；LRCLIB同步歌詞（318秒版）顯示169.8-196.1秒為副歌後間奏段、196.1秒主歌重入，取172-187為bridge/間奏；YouTube oEmbed驗證連結存在與頻道名 只播聲音；MV開頭海浪聲約13秒（影片總長 317 秒）（本題與 b1-q43 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q06",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：冬天、街角、相遇",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=WObbdwgB41c",
+        "start": 23,
+        "end": 48,
+        "source": "Timeless Music",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《遇見》—孫燕姿",
+      "acceptable_answers": [
+        "遇見",
+        "遇見 孫燕姿",
+        "孫燕姿 遇見"
+      ],
+      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2003,
+      "verification_status": "media_verified",
+      "notes": "來源：Timeless Music。查證：官方4K MV；官方zh-TW字幕25.0秒為含「冬天」句，取23-38；YouTube oEmbed驗證連結存在與頻道名 只播聲音；字幕含歌詞勿顯示（影片總長 207 秒）（本題與 b1-q06 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q07",
+      "bank": "bank-5",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=gdZLi9oWNZg",
+        "start": 78,
+        "end": 103,
+        "source": "HYBE LABELS",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《Dynamite》—BTS",
+      "acceptable_answers": [
+        "Dynamite"
+      ],
+      "hint": "2020 年英文歌，YouTube 播放破億。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2020,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 HYBE LABELS，2026-12-19 查證觀看數 2,181,251,974（約 21.8 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方英文字幕 cue：78.1 秒起副歌歌名句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌開頭；MV 前約 23 秒為劇情段勿用；只播聲音，勿顯示 MV 標題/字幕（影片總長 223 秒）只播聲音。（本題與 b3-q20 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q09",
+      "bank": "bank-5",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：流言、決定、愛下去",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ZGz1kr3Tbwk",
+        "start": 53,
+        "end": 78,
+        "source": "滾石愛情故事 In Love",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《勇氣》—梁靜茹",
+      "acceptable_answers": [
+        "勇氣",
+        "勇氣 梁靜茹",
+        "梁靜茹 勇氣"
+      ],
+      "hint": "2000 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2000,
+      "verification_status": "media_verified",
+      "notes": "來源：滾石愛情故事 In Love。查證：滾石旗下歌詞版MV duration=239；LRCLIB同步歌詞（239秒版）55.6秒為含「流言」句，取53-68；YouTube oEmbed驗證連結存在與頻道名 只播聲音，歌詞畫面勿顯示（影片總長 239 秒）（本題與 b1-q14 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q16",
+      "bank": "bank-5",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：茫茫人海、相遇、如果",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=8MG--WuNW1Y",
+        "start": 147,
+        "end": 172,
+        "source": "韋禮安 WeiBird",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《如果可以》—韋禮安",
+      "acceptable_answers": [
+        "如果可以",
+        "如果可以 韋禮安",
+        "韋禮安 如果可以"
+      ],
+      "hint": "2021 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "media_verified",
+      "notes": "來源：韋禮安 WeiBird。查證：官方MV英文歌詞字幕147.1-162.9秒對應『如果可以…茫茫人海…相遇』關鍵句段，取147-162秒 只播聲音遮標題/MV字幕（影片總長 275 秒）（本題與 b3-q22 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q17",
+      "bank": "bank-5",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：分手、朋友、時間",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=JM9rx_hN1Ko",
+        "start": 74,
+        "end": 99,
+        "source": "英皇娛樂 eeg music",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《十年》—陳奕迅",
+      "acceptable_answers": [
+        "十年",
+        "十年 陳奕迅",
+        "陳奕迅 十年"
+      ],
+      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2003,
+      "verification_status": "media_verified",
+      "notes": "來源：英皇娛樂 eeg music。查證：英皇官方MV duration=204；LRCLIB同步歌詞（205秒版）76.4秒為含「朋友」句，取74-89；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 204 秒）（本題與 b1-q22 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q27",
+      "bank": "bank-5",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=SX_ViT4Ra7k",
+        "start": 65,
+        "end": 90,
+        "source": "Kenshi Yonezu  米津玄師",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《Lemon》—米津玄師 (Kenshi Yonezu)",
+      "acceptable_answers": [
+        "Lemon"
+      ],
+      "hint": "2018 年日文歌，YouTube 播放破億。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2018,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 Kenshi Yonezu  米津玄師，2026-12-19 查證觀看數 1,008,015,185（約 10.1 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方英譯字幕 cue：65.4 秒副歌句、71.0 秒檸檬意象句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌後段含檸檬意象句；只播聲音，勿顯示 MV 標題/字幕（影片總長 274 秒）只播聲音。（本題與 b3-q40 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q28",
+      "bank": "bank-5",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：希望、飛翔、絕望",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=be2wvNFTLMc",
+        "start": 71,
+        "end": 96,
+        "source": "福茂唱片",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《隱形的翅膀》—張韶涵",
+      "acceptable_answers": [
+        "隱形的翅膀",
+        "隱形的翅膀 張韶涵",
+        "張韶涵 隱形的翅膀"
+      ],
+      "hint": "2006 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2006,
+      "verification_status": "media_verified",
+      "notes": "來源：福茂唱片。查證：福茂官方MV；官方zh-TW字幕73.3秒為含「希望」句、80.2秒起夢想句，取71-86；YouTube oEmbed驗證連結存在與頻道名 只播聲音；字幕勿顯示（影片總長 226 秒）（本題與 b1-q30 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q32",
+      "bank": "bank-5",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：打拚、命運、贏",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Pf3Ecmnonik",
+        "start": 50,
+        "end": 75,
+        "source": "葉啟田 - Topic",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《愛拚才會贏》—葉啟田",
+      "acceptable_answers": [
+        "愛拚才會贏",
+        "愛拚才會贏 葉啟田",
+        "葉啟田 愛拚才會贏"
+      ],
+      "hint": "1988 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1988,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：葉啟田 - Topic。查證：Topic官方音源；無字幕，50-65s依副歌（打拚/命運/贏關鍵字）位置估算，需人工試聽對準；oEmbed 200 關鍵字段落為估算（影片總長 222 秒）（本題與 b2-q14 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b5-q35",
+      "bank": "bank-5",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：菸、酒、回頭",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=x3bDhtuC5yk",
+        "start": 24,
+        "end": 49,
+        "source": "茄子蛋EggPlantEgg",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《浪子回頭》—茄子蛋",
+      "acceptable_answers": [
+        "浪子回頭",
+        "浪子回頭 茄子蛋",
+        "茄子蛋 浪子回頭"
+      ],
+      "hint": "2017 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2017,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：茄子蛋EggPlantEgg。查證：官方MV自動中文字幕抓取遇429未取得；silencedetect 0-12秒MV靜默、12秒後吉他與主歌，推估菸/酒關鍵句約24-39秒 須人工聽確認關鍵句起點；只播聲音遮標題，勿播0-12秒靜默（影片總長 291 秒）（本題與 b3-q42 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
       "id": "b5-q37",
       "bank": "bank-5",
       "round": 4,
@@ -1339,7 +1483,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=ekr2nIex040",
         "start": 6,
-        "end": 18,
+        "end": 31,
         "source": "ROSÉ",
         "verified": true
       },
@@ -1364,37 +1508,40 @@
       }
     },
     {
-      "id": "b5-q38",
+      "id": "b5-q31",
       "bank": "bank-5",
       "round": 4,
       "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
       "clue_text": null,
       "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=T2kmtCwfBCM",
-        "start": 38,
-        "end": 53,
-        "source": "Netflix Taiwan",
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Y4xCVlyCvX4",
+        "start": 243,
+        "end": 268,
+        "source": "周杰倫 Jay Chou",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《欠妳的那場婚禮》",
+      "answer": "《簡單愛》—周杰倫",
       "acceptable_answers": [
-        "欠妳的那場婚禮"
+        "簡單愛",
+        "簡單愛 周杰倫",
+        "周杰倫 簡單愛"
       ],
-      "hint": "2026 年台劇；嚴藝文執導，張孝全、蘇慧倫主演，穿越時空回望中年婚姻與遺憾。",
+      "hint": "2001 年前後的作品；先猜歌名，再補歌手可加分。",
       "points": 100,
       "difficulty": "easy",
-      "year": 2026,
+      "year": 2001,
       "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認38-58秒張孝全/蘇慧倫片段，100秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 118 秒）（本題與 b3-q25 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 依長度上限15秒修剪片段：38-58→38-53，斷在關鍵畫面/台詞段。）",
+      "notes": "來源：周杰倫 Jay Chou。查證：官方MV duration=269；RMS分析253秒後音量驟降為環境尾聲，歌曲實際結束約253，取243-253；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播253後尾聲（影片總長 269 秒）（本題與 b1-q32 重複出題，沿用已查證媒體與時間軸。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "劇名"
+          "歌名",
+          "歌手"
         ]
       }
     },
@@ -1410,7 +1557,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=ftfJRzW0MPo",
         "start": 258,
-        "end": 268,
+        "end": 283,
         "source": "華研國際",
         "verified": true
       },
@@ -1448,7 +1595,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=6lbPgfKK7m4",
         "start": 263,
-        "end": 273,
+        "end": 288,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": true
       },
@@ -1465,191 +1612,6 @@
       "year": 1997,
       "verification_status": "media_verified",
       "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞219.3-226.6s、RMS最後有聲273s，end=273、start=end-10；oEmbed 200 結尾為長器樂尾奏；MV前8s靜默勿誤用為前奏（影片總長 279 秒）（本題與 b2-q32 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q41",
-      "bank": "bank-5",
-      "round": 4,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜動畫作品名。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=AW5_k_Cf4wM",
-        "start": 0,
-        "end": 12,
-        "source": "Attack on Titan Official",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "進擊的巨人",
-      "acceptable_answers": [
-        "進擊的巨人"
-      ],
-      "hint": "2013 年前後的經典動漫歌。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2013,
-      "verification_status": "media_verified",
-      "notes": "經典動漫歌：《紅蓮の弓矢》—Linked Horizon（進擊的巨人）。來源：Attack on Titan Official。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：0 秒起合唱前奏進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 Attack on Titan Official 無字幕 OP（92 秒）；德文合唱前奏；只播聲音，勿顯示畫面標題/字幕（影片總長 92 秒）只播聲音。（本題與 b3-q41 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "動畫作品名"
-        ]
-      }
-    },
-    {
-      "id": "b5-q42",
-      "bank": "bank-5",
-      "round": 4,
-      "reserve": false,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=NjI2viFFwsg",
-        "start": 0,
-        "end": 15,
-        "source": "民視戲劇館 Formosa TV Dramas",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《黃金歲月》",
-      "acceptable_answers": [
-        "黃金歲月",
-        "彩色人生"
-      ],
-      "hint": "2021 年前後的台劇主題曲。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2021,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《彩色人生》—吳申梅（主題曲）。來源：民視戲劇館 Formosa TV Dramas。查證：民視官方片頭曲OP1完整版；RMS起音0s；oEmbed 200 只播聲音猜劇名；OP畫面含劇名勿秀（影片總長 134 秒）只播聲音、勿顯示 MV 畫面與標題。（取代原 b5-q42 《公主小妹》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q34 已查證媒體。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
-        ]
-      }
-    },
-    {
-      "id": "b5-q43",
-      "bank": "bank-5",
-      "round": 4,
-      "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=mLk61pfiHQ0",
-        "start": 172,
-        "end": 187,
-        "source": "Golden Era 金曲年代",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《聽海》—張惠妹",
-      "acceptable_answers": [
-        "聽海",
-        "聽海 張惠妹",
-        "張惠妹 聽海"
-      ],
-      "hint": "1997 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 1997,
-      "verification_status": "media_verified",
-      "notes": "來源：Golden Era 金曲年代。查證：官方MV duration=317；LRCLIB同步歌詞（318秒版）顯示169.8-196.1秒為副歌後間奏段、196.1秒主歌重入，取172-187為bridge/間奏；YouTube oEmbed驗證連結存在與頻道名 只播聲音；MV開頭海浪聲約13秒（影片總長 317 秒）（本題與 b1-q43 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-q44",
-      "bank": "bank-5",
-      "round": 4,
-      "reserve": false,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=Ib3_dZRMb28",
-        "start": 0,
-        "end": 12,
-        "source": "旺福 WONFU",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《俗女養成記》",
-      "acceptable_answers": [
-        "俗女養成記",
-        "一人一半"
-      ],
-      "hint": "2019 年前後的台劇主題曲。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2019,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《一人一半》—旺福（主題曲）。來源：旺福 WONFU。查證：旺福官方MV標題明示華視主題曲；無起始靜默，前奏0-12秒 （影片總長 195 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b3-q18 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
-        ]
-      }
-    },
-    {
-      "id": "b5-r01",
-      "bank": "bank-5",
-      "round": 5,
-      "reserve": true,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=OSCuOsaOE48",
-        "start": 0,
-        "end": 12,
-        "source": "Michael Wong - Topic",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《童話》—光良",
-      "acceptable_answers": [
-        "童話",
-        "童話 光良",
-        "光良 童話"
-      ],
-      "hint": "2005 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2005,
-      "verification_status": "media_verified",
-      "notes": "來源：Michael Wong - Topic。查證：光良Topic官方音源（避開滾石MV長劇情前段）；RMS起音約0.25秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 245 秒）（本題與 b1-r02 重複出題，沿用已查證媒體與時間軸。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1695,6 +1657,81 @@
       }
     },
     {
+      "id": "b5-r06",
+      "bank": "bank-5",
+      "round": 5,
+      "reserve": true,
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=cyhvz638Ve8",
+        "start": 0,
+        "end": 25,
+        "source": "阿爾發音樂",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《炮仔聲》",
+      "acceptable_answers": [
+        "炮仔聲",
+        "炮仔聲"
+      ],
+      "hint": "2019 年前後的台劇主題曲。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《炮仔聲》—江蕙（主題曲）。來源：阿爾發音樂。查證：官方MV；RMS起音0s；歌名即劇名、辨識度最高；oEmbed 200 只播聲音猜劇名（影片總長 296 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b2-r01 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名",
+          "歌名/歌手（加分）"
+        ]
+      }
+    },
+    {
+      "id": "b5-r01",
+      "bank": "bank-5",
+      "round": 5,
+      "reserve": true,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=OSCuOsaOE48",
+        "start": 0,
+        "end": 25,
+        "source": "Michael Wong - Topic",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《童話》—光良",
+      "acceptable_answers": [
+        "童話",
+        "童話 光良",
+        "光良 童話"
+      ],
+      "hint": "2005 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2005,
+      "verification_status": "media_verified",
+      "notes": "來源：Michael Wong - Topic。查證：光良Topic官方音源（避開滾石MV長劇情前段）；RMS起音約0.25秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 245 秒）（本題與 b1-r02 重複出題，沿用已查證媒體與時間軸。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
       "id": "b5-r03",
       "bank": "bank-5",
       "round": 5,
@@ -1706,7 +1743,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=5_eXogZgr48",
         "start": 26,
-        "end": 41,
+        "end": 51,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": true
       },
@@ -1744,7 +1781,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=in8NNzwFa-s",
         "start": 35,
-        "end": 50,
+        "end": 60,
         "source": "蘇打綠 sodagreen",
         "verified": false
       },
@@ -1782,7 +1819,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=09R8_2nJtjg",
         "start": 71,
-        "end": 83,
+        "end": 96,
         "source": "Maroon5VEVO",
         "verified": true
       },
@@ -1803,43 +1840,6 @@
         "answer_parts": [
           "歌名",
           "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b5-r06",
-      "bank": "bank-5",
-      "round": 5,
-      "reserve": true,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=cyhvz638Ve8",
-        "start": 0,
-        "end": 15,
-        "source": "阿爾發音樂",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《炮仔聲》",
-      "acceptable_answers": [
-        "炮仔聲",
-        "炮仔聲"
-      ],
-      "hint": "2019 年前後的台劇主題曲。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2019,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《炮仔聲》—江蕙（主題曲）。來源：阿爾發音樂。查證：官方MV；RMS起音0s；歌名即劇名、辨識度最高；oEmbed 200 只播聲音猜劇名（影片總長 296 秒）只播聲音、勿顯示 MV 畫面與標題。（本題與 b2-r01 重複出題，沿用已查證媒體與時間軸。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
         ]
       }
     }

@@ -43,264 +43,6 @@
       }
     },
     {
-      "id": "b2-q02",
-      "bank": "bank-2",
-      "round": 1,
-      "reserve": false,
-      "type": "drama_still",
-      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
-      "clue_text": null,
-      "media": {
-        "kind": "image",
-        "url": "https://www.youtube.com/watch?v=w-4xtNVXEL0",
-        "start": 270,
-        "end": null,
-        "source": "民視戲劇館 Formosa TV Dramas",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《春天後母心》",
-      "acceptable_answers": [
-        "春天後母心"
-      ],
-      "hint": "1998 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 300,
-      "difficulty": "hard",
-      "year": 1998,
-      "verification_status": "media_verified",
-      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方EP1全集；抽幀240-320s段，270s為迎娶場面（新郎與長輩）截圖點；oEmbed 200 media_kind=image、url為官方影片、start=截圖秒數；左上劇名logo須遮蔽（影片總長 2839 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b2-q03",
-      "bank": "bank-2",
-      "round": 1,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放外語熱門歌前奏片段（只播聲音、不露畫面），請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=9bZkp7q19f0",
-        "start": 4,
-        "end": 16,
-        "source": "officialpsy",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《Gangnam Style (강남스타일)》—PSY",
-      "acceptable_answers": [
-        "Gangnam Style (강남스타일)"
-      ],
-      "hint": "2012 年韓文歌，YouTube 播放破億。",
-      "points": 300,
-      "difficulty": "hard",
-      "year": 2012,
-      "verification_status": "media_verified",
-      "notes": "播放破億外語歌：官方頻道 officialpsy，2026-12-19 查證觀看數 6,172,753,697（約 61.7 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：0–4 秒靜音，4.0 秒起合成器前奏全音量進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 前奏電子 riff，避開開頭 4 秒靜音；只播聲音，勿顯示 MV 標題/字幕（影片總長 252 秒）只播聲音。",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q04",
-      "bank": "bank-2",
-      "round": 1,
-      "reserve": false,
-      "type": "drama_meme",
-      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
-      "clue_text": "送你一桶汽油、一枝番仔火",
-      "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=3xRRomuKTzo",
-        "start": 520,
-        "end": 535,
-        "source": "娛樂星聞（三立）",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《台灣霹靂火》",
-      "acceptable_answers": [
-        "台灣霹靂火"
-      ],
-      "hint": "2002 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2002,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：娛樂星聞（三立）。查證：三立娛樂星聞合集標題明載『一支番仔火跟一桶汽油』；抽幀380-720s見文聰對速蘭衝突段（520-550s）但未抽到汽油台詞字幕，需人工試聽全片定位確切秒數；oEmbed 200 左上霹靂火logo、右上娛樂星聞字樣須遮蔽；確切台詞秒數未定位前勿標verified（影片總長 1653 秒）（2026-12-19 依長度上限15秒修剪片段：520-550→520-535，斷在關鍵畫面/台詞段。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b2-q05",
-      "bank": "bank-2",
-      "round": 1,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=EmqfzVT23gs",
-        "start": 0,
-        "end": 15,
-        "source": "江蕙 - Topic（大信唱片提供）",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《家後》—江蕙",
-      "acceptable_answers": [
-        "家後",
-        "家後 江蕙",
-        "江蕙 家後"
-      ],
-      "hint": "2010 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2010,
-      "verification_status": "media_verified",
-      "notes": "來源：江蕙 - Topic（大信唱片提供）。查證：Topic官方音源，說明欄Provided to YouTube by大信唱片；音訊RMS分析起音0.5s；oEmbed 200 只播聲音；start=0涵蓋起音（影片總長 254 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q06",
-      "bank": "bank-2",
-      "round": 1,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：酒、真心話、掩飾",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=Y1H22SMnS5M",
-        "start": 55,
-        "end": 70,
-        "source": "Timeless Music",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《酒後的心聲》—江蕙",
-      "acceptable_answers": [
-        "酒後的心聲",
-        "酒後的心聲 江蕙",
-        "江蕙 酒後的心聲"
-      ],
-      "hint": "1992 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 1992,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：Timeless Music。查證：官方完整版MV（標題official）；無字幕軌，55-70s依副歌位置估算（含酒/真心話關鍵字段），需人工試聽對準；RMS起音0s、尾258s；oEmbed 200 關鍵字段落為估算，試聽確認後再標verified（影片總長 260 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q07",
-      "bank": "bank-2",
-      "round": 1,
-      "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=ASVTqnN_Nu8",
-        "start": 138,
-        "end": 153,
-        "source": "張清芳 Stella（豐華唱片official MV）",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《無人熟識》—張清芳",
-      "acceptable_answers": [
-        "無人熟識",
-        "無人熟識 張清芳",
-        "張清芳 無人熟識"
-      ],
-      "hint": "1993 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 300,
-      "difficulty": "hard",
-      "year": 1993,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：張清芳 Stella（豐華唱片official MV）。查證：官方MV標題明載豐華唱片official；無字幕，RMS於138s有明顯音量低谷（間奏/bridge轉折），取138-153s，需人工試聽確認為bridge；oEmbed 200 bridge判定為結構推估（影片總長 274 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q08",
-      "bank": "bank-2",
-      "round": 1,
-      "reserve": false,
-      "type": "music_ending",
-      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=2oZIEr1ghbE",
-        "start": 262,
-        "end": 272,
-        "source": "Julie Sue - Topic",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《酒干倘賣無》—蘇芮",
-      "acceptable_answers": [
-        "酒干倘賣無",
-        "酒干倘賣無 蘇芮",
-        "蘇芮 酒干倘賣無"
-      ],
-      "hint": "1983 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 1983,
-      "verification_status": "media_verified",
-      "notes": "來源：Julie Sue - Topic。查證：Topic官方音源（電影《搭錯車》歌曲版）；RMS分析最後有聲至272s（總長279含尾空白），end=272、start=end-10；oEmbed 200 結尾題扣片尾空白約7s（影片總長 279 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
       "id": "b2-q09",
       "bank": "bank-2",
       "round": 1,
@@ -327,6 +69,111 @@
       "year": 2004,
       "verification_status": "media_verified",
       "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方『經典印象【意難忘EP2】』；抽幀60/80s為小南國對峙戲、字幕無劇名；oEmbed 200 抽幀未見劇名logo，播放前仍檢查四角台標（影片總長 200 秒）（2026-12-19 依長度上限15秒修剪片段：55-80→55-70，斷在關鍵畫面/台詞段。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q17",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=sbeqKZKxQXw",
+        "start": 172,
+        "end": 187,
+        "source": "Vidol TV（三立影音平台）",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《天下第一味》",
+      "acceptable_answers": [
+        "天下第一味"
+      ],
+      "hint": "2006 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2006,
+      "verification_status": "media_verified",
+      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方精華（阿萬師招牌段）；抽幀180s廚師群戲；0s有天下第一味大標題故避開；oEmbed 200 左上小劇名logo與右上Vidol字樣須遮蔽（影片總長 583 秒）（2026-12-19 依長度上限15秒修剪片段：170-200→172-187，斷在關鍵畫面/台詞段。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q25",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=jQGkIfWy_ZE",
+        "start": 38,
+        "end": 53,
+        "source": "民視新聞網 Formosa TV News network",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《娘家》",
+      "acceptable_answers": [
+        "娘家"
+      ],
+      "hint": "2008 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2008,
+      "verification_status": "media_verified",
+      "notes": "來源：民視新聞網 Formosa TV News network。查證：民視官方預告（2008）；抽幀40/60s對手戲，0s左上娘家logo避開；oEmbed 200 右側下集預告直式字、左側小字與右上民視台標須遮蔽（影片總長 210 秒）（2026-12-19 依長度上限15秒修剪片段：35-60→38-53，斷在關鍵畫面/台詞段。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q02",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": "https://www.youtube.com/watch?v=w-4xtNVXEL0",
+        "start": 270,
+        "end": null,
+        "source": "民視戲劇館 Formosa TV Dramas",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《春天後母心》",
+      "acceptable_answers": [
+        "春天後母心"
+      ],
+      "hint": "1998 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1998,
+      "verification_status": "media_verified",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方EP1全集；抽幀240-320s段，270s為迎娶場面（新郎與長輩）截圖點；oEmbed 200 media_kind=image、url為官方影片、start=截圖秒數；左上劇名logo須遮蔽（影片總長 2839 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -371,44 +218,79 @@
       }
     },
     {
-      "id": "b2-q11",
+      "id": "b2-q18",
       "bank": "bank-2",
       "round": 1,
       "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜動畫作品名。",
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
       "clue_text": null,
       "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=OmTJQVnNq5Y",
-        "start": 2,
-        "end": 14,
-        "source": "【公式】ちびまる子ちゃんねる",
-        "verified": true
+        "kind": "image",
+        "url": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2022/10/19/0/27926720.png&s=Y&x=0&y=0&sw=1280&sh=800&sl=W&fw=800&exp=3600",
+        "start": null,
+        "end": null,
+        "source": "聯合報系資料照（報時光）",
+        "verified": false
       },
-      "media_status": "verified",
-      "answer": "櫻桃小丸子",
+      "media_status": "needs_manual_check",
+      "answer": "《台灣阿誠》",
       "acceptable_answers": [
-        "櫻桃小丸子"
+        "台灣阿誠"
       ],
-      "hint": "1990 年前後的經典動漫歌。",
-      "points": 300,
-      "difficulty": "hard",
-      "year": 1990,
-      "verification_status": "media_verified",
-      "notes": "經典動漫歌：《おどるポンポコリン》—B.B.クィーンズ（櫻桃小丸子）。來源：【公式】ちびまる子ちゃんねる。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：0–2 秒靜音，2 秒起前奏進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 【公式】ちびまる子ちゃんねる 初代 ED 映像（86 秒）；避開開頭 2 秒靜音；只播聲音，勿顯示畫面標題/字幕（影片總長 86 秒）只播聲音。",
+      "hint": "2001 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2001,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：聯合報系資料照（報時光）。查證：三立官方YouTube無台灣阿誠片段/劇照；聯合報報時光開鏡照（楊慶煌、林秀玲、狄鶯、陳昭榮，2001/01/03）圖片直連curl驗證200且Content-Type image/png 開鏡照非劇照；圖片連結含exp參數可能失效、授權需主持人確認；圖本身無劇名文字",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "動畫作品名"
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q04",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "送你一桶汽油、一枝番仔火",
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=3xRRomuKTzo",
+        "start": 520,
+        "end": 535,
+        "source": "娛樂星聞（三立）",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《台灣霹靂火》",
+      "acceptable_answers": [
+        "台灣霹靂火"
+      ],
+      "hint": "2002 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2002,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：娛樂星聞（三立）。查證：三立娛樂星聞合集標題明載『一支番仔火跟一桶汽油』；抽幀380-720s見文聰對速蘭衝突段（520-550s）但未抽到汽油台詞字幕，需人工試聽全片定位確切秒數；oEmbed 200 左上霹靂火logo、右上娛樂星聞字樣須遮蔽；確切台詞秒數未定位前勿標verified（影片總長 1653 秒）（2026-12-19 依長度上限15秒修剪片段：520-550→520-535，斷在關鍵畫面/台詞段。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
         ]
       }
     },
     {
       "id": "b2-q12",
       "bank": "bank-2",
-      "round": 2,
+      "round": 1,
       "reserve": false,
       "type": "drama_meme",
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
@@ -441,184 +323,32 @@
       }
     },
     {
-      "id": "b2-q13",
+      "id": "b2-q20",
       "bank": "bank-2",
-      "round": 2,
+      "round": 1,
       "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=ALo_iaBponQ",
-        "start": 0,
-        "end": 15,
-        "source": "影音娛樂台Fujit Music",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《愛人醉落去》—蔡小虎",
-      "acceptable_answers": [
-        "愛人醉落去",
-        "愛人醉落去 蔡小虎",
-        "蔡小虎 愛人醉落去"
-      ],
-      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 300,
-      "difficulty": "hard",
-      "year": 1994,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：影音娛樂台Fujit Music。查證：RMS起音0s、說明欄附完整歌詞；惟頻道非歌手/唱片公司名義官方頻道、無蔡小虎Topic版，需人工確認Fujit授權身分；oEmbed 200 來源身分待確認，確認前勿標verified（影片總長 253 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q14",
-      "bank": "bank-2",
-      "round": 2,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：打拚、命運、贏",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=Pf3Ecmnonik",
-        "start": 50,
-        "end": 65,
-        "source": "葉啟田 - Topic",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《愛拚才會贏》—葉啟田",
-      "acceptable_answers": [
-        "愛拚才會贏",
-        "愛拚才會贏 葉啟田",
-        "葉啟田 愛拚才會贏"
-      ],
-      "hint": "1988 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 1988,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：葉啟田 - Topic。查證：Topic官方音源；無字幕，50-65s依副歌（打拚/命運/贏關鍵字）位置估算，需人工試聽對準；oEmbed 200 關鍵字段落為估算（影片總長 222 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q15",
-      "bank": "bank-2",
-      "round": 2,
-      "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=JXJjLDm-iVY",
-        "start": 130,
-        "end": 145,
-        "source": "滾石唱片 ROCK RECORDS",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《我是不是你最疼愛的人》—潘越雲",
-      "acceptable_answers": [
-        "我是不是你最疼愛的人",
-        "我是不是你最疼愛的人 潘越雲",
-        "潘越雲 我是不是你最疼愛的人"
-      ],
-      "hint": "1989 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 1989,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；無字幕，RMS 125-145s音量低谷為間奏/bridge轉折，取130-145s需人工試聽確認；oEmbed 200 bridge判定為結構推估（影片總長 247 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q16",
-      "bank": "bank-2",
-      "round": 2,
-      "reserve": false,
-      "type": "music_ending",
-      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=p4YkHQrPt2I",
-        "start": 266,
-        "end": 276,
-        "source": "Timeless Music",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《哭砂》—黃鶯鶯",
-      "acceptable_answers": [
-        "哭砂",
-        "哭砂 黃鶯鶯",
-        "黃鶯鶯 哭砂"
-      ],
-      "hint": "1990 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 300,
-      "difficulty": "hard",
-      "year": 1990,
-      "verification_status": "media_verified",
-      "notes": "來源：Timeless Music。查證：官方完整版MV；RMS分析起音6s（前6s靜默）、最後有聲276.5s，end=276、start=end-10；oEmbed 200 結尾題扣尾空白約7s（影片總長 283 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q17",
-      "bank": "bank-2",
-      "round": 2,
-      "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
-      "clue_text": null,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "嘉明的味道",
       "media": {
         "kind": "video",
-        "url": "https://www.youtube.com/watch?v=sbeqKZKxQXw",
-        "start": 172,
-        "end": 187,
+        "url": "https://www.youtube.com/watch?v=-VMZWLjH7Pw",
+        "start": 140,
+        "end": 155,
         "source": "Vidol TV（三立影音平台）",
-        "verified": true
+        "verified": false
       },
-      "media_status": "verified",
-      "answer": "《天下第一味》",
+      "media_status": "needs_manual_check",
+      "answer": "《牽手》",
       "acceptable_answers": [
-        "天下第一味"
+        "牽手"
       ],
-      "hint": "2006 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2006,
-      "verification_status": "media_verified",
-      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方精華（阿萬師招牌段）；抽幀180s廚師群戲；0s有天下第一味大標題故避開；oEmbed 200 左上小劇名logo與右上Vidol字樣須遮蔽（影片總長 583 秒）（2026-12-19 依長度上限15秒修剪片段：170-200→172-187，斷在關鍵畫面/台詞段。）",
+      "hint": "2011 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2011,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方牽手精華（嘉明婚禮段）；抽幀140-170s婚禮場面，但『嘉明的味道』台詞未在抽幀字幕確認，需人工試聽定位；非官方梗圖還原片未採用；oEmbed 200 左上牽手logo、右上Vidol字樣須遮蔽（影片總長 596 秒）（2026-12-19 依長度上限15秒修剪片段：140-170→140-155，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -628,32 +358,102 @@
       }
     },
     {
-      "id": "b2-q18",
+      "id": "b2-q28",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "明星花露水回春橋段（待確認呈現方式）",
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=um0rHXJoSVE",
+        "start": 42,
+        "end": 56,
+        "source": "三立娛樂",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《世間情》",
+      "acceptable_answers": [
+        "世間情"
+      ],
+      "hint": "2013 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2013,
+      "verification_status": "media_verified",
+      "notes": "來源：三立娛樂。查證：三立官方年度票選回春片段；抽幀35s『我來試試看』、40-45s明星花露水瓶身、50-55s發光回春特效；oEmbed 200 左上世間情logo全程須遮蔽（影片總長 56 秒）（2026-12-19 依長度上限15秒修剪片段：35-56→42-56，斷在關鍵畫面/台詞段。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q35",
       "bank": "bank-2",
       "round": 2,
       "reserve": false,
-      "type": "drama_still",
-      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
       "clue_text": null,
       "media": {
-        "kind": "image",
-        "url": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2022/10/19/0/27926720.png&s=Y&x=0&y=0&sw=1280&sh=800&sl=W&fw=800&exp=3600",
-        "start": null,
-        "end": null,
-        "source": "聯合報系資料照（報時光）",
-        "verified": false
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=fE_06AY6e40",
+        "start": 68,
+        "end": 82,
+        "source": "華視戲劇頻道",
+        "verified": true
       },
-      "media_status": "needs_manual_check",
-      "answer": "《台灣阿誠》",
+      "media_status": "verified",
+      "answer": "《我的婆婆怎麼那麼可愛》",
       "acceptable_answers": [
-        "台灣阿誠"
+        "我的婆婆怎麼那麼可愛"
       ],
-      "hint": "2001 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2020 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2001,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：聯合報系資料照（報時光）。查證：三立官方YouTube無台灣阿誠片段/劇照；聯合報報時光開鏡照（楊慶煌、林秀玲、狄鶯、陳昭榮，2001/01/03）圖片直連curl驗證200且Content-Type image/png 開鏡照非劇照；圖片連結含exp參數可能失效、授權需主持人確認；圖本身無劇名文字",
+      "year": 2020,
+      "verification_status": "media_verified",
+      "notes": "來源：華視戲劇頻道。查證：華視官方EP16精華每5秒抽幀讀燒錄字幕：約75秒彩香口誤塞班島/斑塞笑點，62-82秒涵蓋前後反應 左上劇名logo與右上台標須遮蔽；標題含劇名須遮蔽（影片總長 211 秒）（取代原 b2-q35 《甘味人生》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q04 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：62-82→68-82，斷在關鍵畫面/台詞段。）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q40",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "雷洪捏爆橘子（爆橘拳）",
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=lUaphXKftgA",
+        "start": 118,
+        "end": 132,
+        "source": "民視戲劇館 Formosa TV Dramas",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《夜市人生》",
+      "acceptable_answers": [
+        "夜市人生"
+      ],
+      "hint": "2009 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2009,
+      "verification_status": "media_verified",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方北斗爆橘拳片段，說明欄明載捏爆橘子；抽幀113-117s喊恰恰、117-121s捶桌、125-130s捏爆橘子特寫；章節標記輔助；oEmbed 200 右上民視台標須遮蔽（影片總長 155 秒）（2026-12-19 依長度上限15秒修剪片段：110-132→118-132，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -698,267 +498,9 @@
       }
     },
     {
-      "id": "b2-q20",
-      "bank": "bank-2",
-      "round": 2,
-      "reserve": false,
-      "type": "drama_meme",
-      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
-      "clue_text": "嘉明的味道",
-      "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=-VMZWLjH7Pw",
-        "start": 140,
-        "end": 155,
-        "source": "Vidol TV（三立影音平台）",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《牽手》",
-      "acceptable_answers": [
-        "牽手"
-      ],
-      "hint": "2011 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2011,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方牽手精華（嘉明婚禮段）；抽幀140-170s婚禮場面，但『嘉明的味道』台詞未在抽幀字幕確認，需人工試聽定位；非官方梗圖還原片未採用；oEmbed 200 左上牽手logo、右上Vidol字樣須遮蔽（影片總長 596 秒）（2026-12-19 依長度上限15秒修剪片段：140-170→140-155，斷在關鍵畫面/台詞段。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b2-q21",
-      "bank": "bank-2",
-      "round": 2,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=RYRYGxF3lvY",
-        "start": 66,
-        "end": 81,
-        "source": "阿爾發音樂",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《人生的歌》—黃乙玲",
-      "acceptable_answers": [
-        "人生的歌",
-        "人生的歌 黃乙玲",
-        "黃乙玲 人生的歌"
-      ],
-      "hint": "1992 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 1992,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：阿爾發音樂。查證：阿爾發官方MV；RMS分析0-65s低音量對白、66s起音量躍升、81s短暫停頓，研判66s為歌曲前奏起點，取66-81s需人工試聽確認非對白；oEmbed 200 MV含長對白前段，勿從0s播（影片總長 392 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q22",
-      "bank": "bank-2",
-      "round": 2,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：青春、夢、江湖",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=hYimZmtGEQY",
-        "start": 25,
-        "end": 40,
-        "source": "Feng Fei Fei - Topic（東尼機構官方頻道）",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《追夢人》—鳳飛飛",
-      "acceptable_answers": [
-        "追夢人",
-        "追夢人 鳳飛飛",
-        "鳳飛飛 追夢人"
-      ],
-      "hint": "1991 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 1991,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：Feng Fei Fei - Topic（東尼機構官方頻道）。查證：東尼機構官方頻道上傳、oEmbed作者為Topic；無字幕，25-40s依首段主歌（青春/夢/江湖關鍵字）估算，需人工試聽對準；oEmbed 200 關鍵字段落為估算（影片總長 234 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q23",
-      "bank": "bank-2",
-      "round": 3,
-      "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=LZb8fJZFhlo",
-        "start": 140,
-        "end": 155,
-        "source": "滾石唱片 ROCK RECORDS",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《橄欖樹》—齊豫",
-      "acceptable_answers": [
-        "橄欖樹",
-        "橄欖樹 齊豫",
-        "齊豫 橄欖樹"
-      ],
-      "hint": "1979 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 1979,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方Lyric Video；無字幕軌，RMS 140-143s低谷後旋律再起，取140-155s為中段/bridge推估，需人工試聽確認；oEmbed 200 bridge判定為結構推估；Lyric Video畫面含歌詞，只播聲音（影片總長 222 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q24",
-      "bank": "bank-2",
-      "round": 3,
-      "reserve": false,
-      "type": "music_ending",
-      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=dsGVDCSeErg",
-        "start": 256,
-        "end": 266,
-        "source": "Jeff Chang - Topic",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《愛如潮水》—張信哲",
-      "acceptable_answers": [
-        "愛如潮水",
-        "愛如潮水 張信哲",
-        "張信哲 愛如潮水"
-      ],
-      "hint": "1993 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 1993,
-      "verification_status": "media_verified",
-      "notes": "來源：Jeff Chang - Topic。查證：Topic官方音源；RMS最後有聲266.5s，end=266、start=end-10；oEmbed 200 結尾題扣尾空白約5s（影片總長 271 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q25",
-      "bank": "bank-2",
-      "round": 3,
-      "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
-      "clue_text": null,
-      "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=jQGkIfWy_ZE",
-        "start": 38,
-        "end": 53,
-        "source": "民視新聞網 Formosa TV News network",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《娘家》",
-      "acceptable_answers": [
-        "娘家"
-      ],
-      "hint": "2008 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2008,
-      "verification_status": "media_verified",
-      "notes": "來源：民視新聞網 Formosa TV News network。查證：民視官方預告（2008）；抽幀40/60s對手戲，0s左上娘家logo避開；oEmbed 200 右側下集預告直式字、左側小字與右上民視台標須遮蔽（影片總長 210 秒）（2026-12-19 依長度上限15秒修剪片段：35-60→38-53，斷在關鍵畫面/台詞段。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b2-q26",
-      "bank": "bank-2",
-      "round": 3,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
-        "start": 82,
-        "end": 94,
-        "source": "LuisFonsiVEVO",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《Despacito》—Luis Fonsi ft. Daddy Yankee",
-      "acceptable_answers": [
-        "Despacito"
-      ],
-      "hint": "2017 年西文歌，YouTube 播放破億。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2017,
-      "verification_status": "media_verified",
-      "notes": "播放破億外語歌：官方頻道 LuisFonsiVEVO，2026-12-19 查證觀看數 9,210,342,736（約 92.1 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：字幕 cue：82.7 秒起副歌歌名句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌開頭，含歌名重複句；MV 前 27 秒為海灘空鏡勿用；只播聲音，勿顯示 MV 標題/字幕（影片總長 282 秒）只播聲音。",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
       "id": "b2-q27",
       "bank": "bank-2",
-      "round": 3,
+      "round": 2,
       "reserve": false,
       "type": "drama_quote",
       "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
@@ -991,196 +533,9 @@
       }
     },
     {
-      "id": "b2-q28",
-      "bank": "bank-2",
-      "round": 3,
-      "reserve": false,
-      "type": "drama_meme",
-      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
-      "clue_text": "明星花露水回春橋段（待確認呈現方式）",
-      "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=um0rHXJoSVE",
-        "start": 42,
-        "end": 56,
-        "source": "三立娛樂",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《世間情》",
-      "acceptable_answers": [
-        "世間情"
-      ],
-      "hint": "2013 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2013,
-      "verification_status": "media_verified",
-      "notes": "來源：三立娛樂。查證：三立官方年度票選回春片段；抽幀35s『我來試試看』、40-45s明星花露水瓶身、50-55s發光回春特效；oEmbed 200 左上世間情logo全程須遮蔽（影片總長 56 秒）（2026-12-19 依長度上限15秒修剪片段：35-56→42-56，斷在關鍵畫面/台詞段。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b2-q29",
-      "bank": "bank-2",
-      "round": 3,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=ahVGWxLe-Hw",
-        "start": 1,
-        "end": 16,
-        "source": "陳雷 - Topic",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《歡喜就好》—陳雷",
-      "acceptable_answers": [
-        "歡喜就好",
-        "歡喜就好 陳雷",
-        "陳雷 歡喜就好"
-      ],
-      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 1994,
-      "verification_status": "media_verified",
-      "notes": "來源：陳雷 - Topic。查證：Topic官方音源；RMS起音1s；oEmbed 200 只播聲音（影片總長 208 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q30",
-      "bank": "bank-2",
-      "round": 3,
-      "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：月亮、真心、想一想",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=IgvDMB5fR-8",
-        "start": 42,
-        "end": 57,
-        "source": "Teresa Teng - Topic（Universal Music提供）",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《月亮代表我的心》—鄧麗君",
-      "acceptable_answers": [
-        "月亮代表我的心",
-        "月亮代表我的心 鄧麗君",
-        "鄧麗君 月亮代表我的心"
-      ],
-      "hint": "1977 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 1977,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：Teresa Teng - Topic（Universal Music提供）。查證：說明欄Provided to YouTube by Universal Music Group、oEmbed作者Topic；無字幕，42-57s依副歌（月亮代表我的心關鍵字）估算，需人工試聽對準；oEmbed 200 關鍵字段落為估算（影片總長 208 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q31",
-      "bank": "bank-2",
-      "round": 3,
-      "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=8OTar5SNpYw",
-        "start": 119,
-        "end": 134,
-        "source": "Tayu Lo - Topic（大右音樂）",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《童年》—羅大佑",
-      "acceptable_answers": [
-        "童年",
-        "童年 羅大佑",
-        "羅大佑 童年"
-      ],
-      "hint": "1982 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 1982,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：Tayu Lo - Topic（大右音樂）。查證：大右音樂上傳、oEmbed作者Topic；無字幕，RMS 119s起音量變化，取119-134s為bridge推估，需人工試聽確認；oEmbed 200 bridge判定為結構推估（影片總長 235 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q32",
-      "bank": "bank-2",
-      "round": 3,
-      "reserve": false,
-      "type": "music_ending",
-      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=6lbPgfKK7m4",
-        "start": 263,
-        "end": 273,
-        "source": "滾石唱片 ROCK RECORDS",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《朋友》—周華健",
-      "acceptable_answers": [
-        "朋友",
-        "朋友 周華健",
-        "周華健 朋友"
-      ],
-      "hint": "1997 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 1997,
-      "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞219.3-226.6s、RMS最後有聲273s，end=273、start=end-10；oEmbed 200 結尾為長器樂尾奏；MV前8s靜默勿誤用為前奏（影片總長 279 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
       "id": "b2-q33",
       "bank": "bank-2",
-      "round": 3,
+      "round": 2,
       "reserve": false,
       "type": "drama_theme_song",
       "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
@@ -1189,7 +544,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=3_NVTGLlm5g",
         "start": 1,
-        "end": 16,
+        "end": 26,
         "source": "豪記唱片 HCM Music",
         "verified": true
       },
@@ -1217,7 +572,7 @@
     {
       "id": "b2-q34",
       "bank": "bank-2",
-      "round": 4,
+      "round": 2,
       "reserve": false,
       "type": "drama_theme_song",
       "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
@@ -1226,7 +581,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=NjI2viFFwsg",
         "start": 0,
-        "end": 15,
+        "end": 25,
         "source": "民視戲劇館 Formosa TV Dramas",
         "verified": true
       },
@@ -1252,37 +607,679 @@
       }
     },
     {
-      "id": "b2-q35",
+      "id": "b2-q03",
       "bank": "bank-2",
-      "round": 4,
+      "round": 2,
       "reserve": false,
-      "type": "drama_meme",
-      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "type": "music_intro",
+      "prompt": "播放外語熱門歌前奏片段（只播聲音、不露畫面），請猜歌名與歌手。",
       "clue_text": null,
       "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=fE_06AY6e40",
-        "start": 68,
-        "end": 82,
-        "source": "華視戲劇頻道",
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+        "start": 4,
+        "end": 29,
+        "source": "officialpsy",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《我的婆婆怎麼那麼可愛》",
+      "answer": "《Gangnam Style (강남스타일)》—PSY",
       "acceptable_answers": [
-        "我的婆婆怎麼那麼可愛"
+        "Gangnam Style (강남스타일)"
       ],
-      "hint": "2020 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2020,
+      "hint": "2012 年韓文歌，YouTube 播放破億。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2012,
       "verification_status": "media_verified",
-      "notes": "來源：華視戲劇頻道。查證：華視官方EP16精華每5秒抽幀讀燒錄字幕：約75秒彩香口誤塞班島/斑塞笑點，62-82秒涵蓋前後反應 左上劇名logo與右上台標須遮蔽；標題含劇名須遮蔽（影片總長 211 秒）（取代原 b2-q35 《甘味人生》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q04 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：62-82→68-82，斷在關鍵畫面/台詞段。）",
+      "notes": "播放破億外語歌：官方頻道 officialpsy，2026-12-19 查證觀看數 6,172,753,697（約 61.7 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：0–4 秒靜音，4.0 秒起合成器前奏全音量進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 前奏電子 riff，避開開頭 4 秒靜音；只播聲音，勿顯示 MV 標題/字幕（影片總長 252 秒）只播聲音。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "劇名"
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q05",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=EmqfzVT23gs",
+        "start": 0,
+        "end": 25,
+        "source": "江蕙 - Topic（大信唱片提供）",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《家後》—江蕙",
+      "acceptable_answers": [
+        "家後",
+        "家後 江蕙",
+        "江蕙 家後"
+      ],
+      "hint": "2010 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2010,
+      "verification_status": "media_verified",
+      "notes": "來源：江蕙 - Topic（大信唱片提供）。查證：Topic官方音源，說明欄Provided to YouTube by大信唱片；音訊RMS分析起音0.5s；oEmbed 200 只播聲音；start=0涵蓋起音（影片總長 254 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q11",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜動畫作品名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=OmTJQVnNq5Y",
+        "start": 2,
+        "end": 27,
+        "source": "【公式】ちびまる子ちゃんねる",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "櫻桃小丸子",
+      "acceptable_answers": [
+        "櫻桃小丸子"
+      ],
+      "hint": "1990 年前後的經典動漫歌。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1990,
+      "verification_status": "media_verified",
+      "notes": "經典動漫歌：《おどるポンポコリン》—B.B.クィーンズ（櫻桃小丸子）。來源：【公式】ちびまる子ちゃんねる。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：0–2 秒靜音，2 秒起前奏進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 【公式】ちびまる子ちゃんねる 初代 ED 映像（86 秒）；避開開頭 2 秒靜音；只播聲音，勿顯示畫面標題/字幕（影片總長 86 秒）只播聲音。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "動畫作品名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q13",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ALo_iaBponQ",
+        "start": 0,
+        "end": 25,
+        "source": "影音娛樂台Fujit Music",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《愛人醉落去》—蔡小虎",
+      "acceptable_answers": [
+        "愛人醉落去",
+        "愛人醉落去 蔡小虎",
+        "蔡小虎 愛人醉落去"
+      ],
+      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1994,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：影音娛樂台Fujit Music。查證：RMS起音0s、說明欄附完整歌詞；惟頻道非歌手/唱片公司名義官方頻道、無蔡小虎Topic版，需人工確認Fujit授權身分；oEmbed 200 來源身分待確認，確認前勿標verified（影片總長 253 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q21",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=RYRYGxF3lvY",
+        "start": 66,
+        "end": 91,
+        "source": "阿爾發音樂",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《人生的歌》—黃乙玲",
+      "acceptable_answers": [
+        "人生的歌",
+        "人生的歌 黃乙玲",
+        "黃乙玲 人生的歌"
+      ],
+      "hint": "1992 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1992,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：阿爾發音樂。查證：阿爾發官方MV；RMS分析0-65s低音量對白、66s起音量躍升、81s短暫停頓，研判66s為歌曲前奏起點，取66-81s需人工試聽確認非對白；oEmbed 200 MV含長對白前段，勿從0s播（影片總長 392 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q29",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ahVGWxLe-Hw",
+        "start": 1,
+        "end": 26,
+        "source": "陳雷 - Topic",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《歡喜就好》—陳雷",
+      "acceptable_answers": [
+        "歡喜就好",
+        "歡喜就好 陳雷",
+        "陳雷 歡喜就好"
+      ],
+      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1994,
+      "verification_status": "media_verified",
+      "notes": "來源：陳雷 - Topic。查證：Topic官方音源；RMS起音1s；oEmbed 200 只播聲音（影片總長 208 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q41",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=gPpZJlE0Ca8",
+        "start": 2,
+        "end": 27,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《挪威的森林》—伍佰",
+      "acceptable_answers": [
+        "挪威的森林",
+        "挪威的森林 伍佰",
+        "伍佰 挪威的森林"
+      ],
+      "hint": "1996 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1996,
+      "verification_status": "media_verified",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；RMS起音1.5s、字幕軌首句歌詞35.2s，前奏吉他段取2-17s；oEmbed 200 只播聲音（畫面字幕含歌名）（影片總長 388 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q07",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ASVTqnN_Nu8",
+        "start": 138,
+        "end": 163,
+        "source": "張清芳 Stella（豐華唱片official MV）",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《無人熟識》—張清芳",
+      "acceptable_answers": [
+        "無人熟識",
+        "無人熟識 張清芳",
+        "張清芳 無人熟識"
+      ],
+      "hint": "1993 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1993,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：張清芳 Stella（豐華唱片official MV）。查證：官方MV標題明載豐華唱片official；無字幕，RMS於138s有明顯音量低谷（間奏/bridge轉折），取138-153s，需人工試聽確認為bridge；oEmbed 200 bridge判定為結構推估（影片總長 274 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q15",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=JXJjLDm-iVY",
+        "start": 130,
+        "end": 155,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《我是不是你最疼愛的人》—潘越雲",
+      "acceptable_answers": [
+        "我是不是你最疼愛的人",
+        "我是不是你最疼愛的人 潘越雲",
+        "潘越雲 我是不是你最疼愛的人"
+      ],
+      "hint": "1989 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1989,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；無字幕，RMS 125-145s音量低谷為間奏/bridge轉折，取130-145s需人工試聽確認；oEmbed 200 bridge判定為結構推估（影片總長 247 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q23",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=LZb8fJZFhlo",
+        "start": 140,
+        "end": 165,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《橄欖樹》—齊豫",
+      "acceptable_answers": [
+        "橄欖樹",
+        "橄欖樹 齊豫",
+        "齊豫 橄欖樹"
+      ],
+      "hint": "1979 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1979,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方Lyric Video；無字幕軌，RMS 140-143s低谷後旋律再起，取140-155s為中段/bridge推估，需人工試聽確認；oEmbed 200 bridge判定為結構推估；Lyric Video畫面含歌詞，只播聲音（影片總長 222 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q31",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=8OTar5SNpYw",
+        "start": 119,
+        "end": 144,
+        "source": "Tayu Lo - Topic（大右音樂）",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《童年》—羅大佑",
+      "acceptable_answers": [
+        "童年",
+        "童年 羅大佑",
+        "羅大佑 童年"
+      ],
+      "hint": "1982 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1982,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：Tayu Lo - Topic（大右音樂）。查證：大右音樂上傳、oEmbed作者Topic；無字幕，RMS 119s起音量變化，取119-134s為bridge推估，需人工試聽確認；oEmbed 200 bridge判定為結構推估（影片總長 235 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q38",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=_qNpR1Ew5jA",
+        "start": 150,
+        "end": 175,
+        "source": "相信音樂BinMusic",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《山丘》—李宗盛",
+      "acceptable_answers": [
+        "山丘",
+        "山丘 李宗盛",
+        "李宗盛 山丘"
+      ],
+      "hint": "2013 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2013,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：相信音樂BinMusic。查證：相信音樂官方完整版音檔；無字幕，RMS 150-153s低谷為段落轉折，取150-165s為bridge推估，需人工試聽確認；oEmbed 200 bridge判定為結構推估（影片總長 401 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q43",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=RhfUGpEp9to",
+        "start": 93,
+        "end": 118,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《領悟》—辛曉琪",
+      "acceptable_answers": [
+        "領悟",
+        "領悟 辛曉琪",
+        "辛曉琪 領悟"
+      ],
+      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1994,
+      "verification_status": "media_verified",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌結構：主歌18-92s、93.6-114.8s為副歌前bridge段、115.3s副歌，取93-108s；oEmbed 200 只播聲音（字幕含歌名）（影片總長 314 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q06",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：酒、真心話、掩飾",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Y1H22SMnS5M",
+        "start": 55,
+        "end": 80,
+        "source": "Timeless Music",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《酒後的心聲》—江蕙",
+      "acceptable_answers": [
+        "酒後的心聲",
+        "酒後的心聲 江蕙",
+        "江蕙 酒後的心聲"
+      ],
+      "hint": "1992 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1992,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：Timeless Music。查證：官方完整版MV（標題official）；無字幕軌，55-70s依副歌位置估算（含酒/真心話關鍵字段），需人工試聽對準；RMS起音0s、尾258s；oEmbed 200 關鍵字段落為估算，試聽確認後再標verified（影片總長 260 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q14",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：打拚、命運、贏",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Pf3Ecmnonik",
+        "start": 50,
+        "end": 75,
+        "source": "葉啟田 - Topic",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《愛拚才會贏》—葉啟田",
+      "acceptable_answers": [
+        "愛拚才會贏",
+        "愛拚才會贏 葉啟田",
+        "葉啟田 愛拚才會贏"
+      ],
+      "hint": "1988 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1988,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：葉啟田 - Topic。查證：Topic官方音源；無字幕，50-65s依副歌（打拚/命運/贏關鍵字）位置估算，需人工試聽對準；oEmbed 200 關鍵字段落為估算（影片總長 222 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q22",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：青春、夢、江湖",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=hYimZmtGEQY",
+        "start": 25,
+        "end": 50,
+        "source": "Feng Fei Fei - Topic（東尼機構官方頻道）",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《追夢人》—鳳飛飛",
+      "acceptable_answers": [
+        "追夢人",
+        "追夢人 鳳飛飛",
+        "鳳飛飛 追夢人"
+      ],
+      "hint": "1991 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1991,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：Feng Fei Fei - Topic（東尼機構官方頻道）。查證：東尼機構官方頻道上傳、oEmbed作者為Topic；無字幕，25-40s依首段主歌（青春/夢/江湖關鍵字）估算，需人工試聽對準；oEmbed 200 關鍵字段落為估算（影片總長 234 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q26",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
+        "start": 82,
+        "end": 107,
+        "source": "LuisFonsiVEVO",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《Despacito》—Luis Fonsi ft. Daddy Yankee",
+      "acceptable_answers": [
+        "Despacito"
+      ],
+      "hint": "2017 年西文歌，YouTube 播放破億。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2017,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 LuisFonsiVEVO，2026-12-19 查證觀看數 9,210,342,736（約 92.1 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：字幕 cue：82.7 秒起副歌歌名句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌開頭，含歌名重複句；MV 前 27 秒為海灘空鏡勿用；只播聲音，勿顯示 MV 標題/字幕（影片總長 282 秒）只播聲音。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q30",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：月亮、真心、想一想",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=IgvDMB5fR-8",
+        "start": 42,
+        "end": 67,
+        "source": "Teresa Teng - Topic（Universal Music提供）",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《月亮代表我的心》—鄧麗君",
+      "acceptable_answers": [
+        "月亮代表我的心",
+        "月亮代表我的心 鄧麗君",
+        "鄧麗君 月亮代表我的心"
+      ],
+      "hint": "1977 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1977,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：Teresa Teng - Topic（Universal Music提供）。查證：說明欄Provided to YouTube by Universal Music Group、oEmbed作者Topic；無字幕，42-57s依副歌（月亮代表我的心關鍵字）估算，需人工試聽對準；oEmbed 200 關鍵字段落為估算（影片總長 208 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
         ]
       }
     },
@@ -1298,7 +1295,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=YVVTZgwYwVo",
         "start": 59,
-        "end": 71,
+        "end": 84,
         "source": "DisneyMusicVEVO",
         "verified": true
       },
@@ -1334,7 +1331,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=e9U249EPq_M",
         "start": 55,
-        "end": 70,
+        "end": 80,
         "source": "費玉清 Fei Yu Qing | 東尼機構官方頻道",
         "verified": false
       },
@@ -1361,155 +1358,6 @@
       }
     },
     {
-      "id": "b2-q38",
-      "bank": "bank-2",
-      "round": 4,
-      "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=_qNpR1Ew5jA",
-        "start": 150,
-        "end": 165,
-        "source": "相信音樂BinMusic",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《山丘》—李宗盛",
-      "acceptable_answers": [
-        "山丘",
-        "山丘 李宗盛",
-        "李宗盛 山丘"
-      ],
-      "hint": "2013 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2013,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：相信音樂BinMusic。查證：相信音樂官方完整版音檔；無字幕，RMS 150-153s低谷為段落轉折，取150-165s為bridge推估，需人工試聽確認；oEmbed 200 bridge判定為結構推估（影片總長 401 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q39",
-      "bank": "bank-2",
-      "round": 4,
-      "reserve": false,
-      "type": "music_ending",
-      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=ZSWeurc1yMw",
-        "start": 339,
-        "end": 349,
-        "source": "滾石唱片 ROCK RECORDS",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《心太軟》—任賢齊",
-      "acceptable_answers": [
-        "心太軟",
-        "心太軟 任賢齊",
-        "任賢齊 心太軟"
-      ],
-      "hint": "1996 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 1996,
-      "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞333.8-338.8s、RMS最後有聲349.5s，end=349、start=end-10；oEmbed 200 結尾題扣尾空白約4s（影片總長 353 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-q40",
-      "bank": "bank-2",
-      "round": 4,
-      "reserve": false,
-      "type": "drama_meme",
-      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
-      "clue_text": "雷洪捏爆橘子（爆橘拳）",
-      "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=lUaphXKftgA",
-        "start": 118,
-        "end": 132,
-        "source": "民視戲劇館 Formosa TV Dramas",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《夜市人生》",
-      "acceptable_answers": [
-        "夜市人生"
-      ],
-      "hint": "2009 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 2009,
-      "verification_status": "media_verified",
-      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方北斗爆橘拳片段，說明欄明載捏爆橘子；抽幀113-117s喊恰恰、117-121s捶桌、125-130s捏爆橘子特寫；章節標記輔助；oEmbed 200 右上民視台標須遮蔽（影片總長 155 秒）（2026-12-19 依長度上限15秒修剪片段：110-132→118-132，斷在關鍵畫面/台詞段。）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名"
-        ]
-      }
-    },
-    {
-      "id": "b2-q41",
-      "bank": "bank-2",
-      "round": 4,
-      "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=gPpZJlE0Ca8",
-        "start": 2,
-        "end": 17,
-        "source": "滾石唱片 ROCK RECORDS",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《挪威的森林》—伍佰",
-      "acceptable_answers": [
-        "挪威的森林",
-        "挪威的森林 伍佰",
-        "伍佰 挪威的森林"
-      ],
-      "hint": "1996 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 1996,
-      "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；RMS起音1.5s、字幕軌首句歌詞35.2s，前奏吉他段取2-17s；oEmbed 200 只播聲音（畫面字幕含歌名）（影片總長 388 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
       "id": "b2-q42",
       "bank": "bank-2",
       "round": 4,
@@ -1521,7 +1369,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=0OhHf7FfdC0",
         "start": 21,
-        "end": 36,
+        "end": 46,
         "source": "Timeless Music",
         "verified": false
       },
@@ -1548,34 +1396,186 @@
       }
     },
     {
-      "id": "b2-q43",
+      "id": "b2-q08",
       "bank": "bank-2",
       "round": 4,
       "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=RhfUGpEp9to",
-        "start": 93,
-        "end": 108,
+        "url": "https://www.youtube.com/watch?v=2oZIEr1ghbE",
+        "start": 262,
+        "end": 287,
+        "source": "Julie Sue - Topic",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《酒干倘賣無》—蘇芮",
+      "acceptable_answers": [
+        "酒干倘賣無",
+        "酒干倘賣無 蘇芮",
+        "蘇芮 酒干倘賣無"
+      ],
+      "hint": "1983 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1983,
+      "verification_status": "media_verified",
+      "notes": "來源：Julie Sue - Topic。查證：Topic官方音源（電影《搭錯車》歌曲版）；RMS分析最後有聲至272s（總長279含尾空白），end=272、start=end-10；oEmbed 200 結尾題扣片尾空白約7s（影片總長 279 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q16",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=p4YkHQrPt2I",
+        "start": 266,
+        "end": 291,
+        "source": "Timeless Music",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《哭砂》—黃鶯鶯",
+      "acceptable_answers": [
+        "哭砂",
+        "哭砂 黃鶯鶯",
+        "黃鶯鶯 哭砂"
+      ],
+      "hint": "1990 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1990,
+      "verification_status": "media_verified",
+      "notes": "來源：Timeless Music。查證：官方完整版MV；RMS分析起音6s（前6s靜默）、最後有聲276.5s，end=276、start=end-10；oEmbed 200 結尾題扣尾空白約7s（影片總長 283 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q24",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=dsGVDCSeErg",
+        "start": 256,
+        "end": 281,
+        "source": "Jeff Chang - Topic",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《愛如潮水》—張信哲",
+      "acceptable_answers": [
+        "愛如潮水",
+        "愛如潮水 張信哲",
+        "張信哲 愛如潮水"
+      ],
+      "hint": "1993 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1993,
+      "verification_status": "media_verified",
+      "notes": "來源：Jeff Chang - Topic。查證：Topic官方音源；RMS最後有聲266.5s，end=266、start=end-10；oEmbed 200 結尾題扣尾空白約5s（影片總長 271 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q32",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=6lbPgfKK7m4",
+        "start": 263,
+        "end": 288,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《領悟》—辛曉琪",
+      "answer": "《朋友》—周華健",
       "acceptable_answers": [
-        "領悟",
-        "領悟 辛曉琪",
-        "辛曉琪 領悟"
+        "朋友",
+        "朋友 周華健",
+        "周華健 朋友"
       ],
-      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 1994,
+      "hint": "1997 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1997,
       "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌結構：主歌18-92s、93.6-114.8s為副歌前bridge段、115.3s副歌，取93-108s；oEmbed 200 只播聲音（字幕含歌名）（影片總長 314 秒）",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞219.3-226.6s、RMS最後有聲273s，end=273、start=end-10；oEmbed 200 結尾為長器樂尾奏；MV前8s靜默勿誤用為前奏（影片總長 279 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q39",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ZSWeurc1yMw",
+        "start": 339,
+        "end": 364,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《心太軟》—任賢齊",
+      "acceptable_answers": [
+        "心太軟",
+        "心太軟 任賢齊",
+        "任賢齊 心太軟"
+      ],
+      "hint": "1996 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1996,
+      "verification_status": "media_verified",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞333.8-338.8s、RMS最後有聲349.5s，end=349、start=end-10；oEmbed 200 結尾題扣尾空白約4s（影片總長 353 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1597,7 +1597,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=Q3rBOoZyI1Q",
         "start": 191,
-        "end": 201,
+        "end": 216,
         "source": "Life Records Chinese",
         "verified": true
       },
@@ -1614,81 +1614,6 @@
       "year": 1970,
       "verification_status": "media_verified",
       "notes": "來源：Life Records Chinese。查證：Life Records官方音檔（Official Audio）；RMS最後有聲201s，end=201、start=end-10；oEmbed 200 結尾題扣尾空白約4s（影片總長 205 秒）",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
-      "id": "b2-r01",
-      "bank": "bank-2",
-      "round": 5,
-      "reserve": true,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=cyhvz638Ve8",
-        "start": 0,
-        "end": 15,
-        "source": "阿爾發音樂",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《炮仔聲》",
-      "acceptable_answers": [
-        "炮仔聲",
-        "炮仔聲"
-      ],
-      "hint": "2019 年前後的台劇主題曲。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 2019,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《炮仔聲》—江蕙（主題曲）。來源：阿爾發音樂。查證：官方MV；RMS起音0s；歌名即劇名、辨識度最高；oEmbed 200 只播聲音猜劇名（影片總長 296 秒）只播聲音、勿顯示 MV 畫面與標題。",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
-        ]
-      }
-    },
-    {
-      "id": "b2-r02",
-      "bank": "bank-2",
-      "round": 5,
-      "reserve": true,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：雨中、兩個人、相依偎",
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=5_eXogZgr48",
-        "start": 26,
-        "end": 41,
-        "source": "滾石唱片 ROCK RECORDS",
-        "verified": true
-      },
-      "media_status": "verified",
-      "answer": "《一支小雨傘》—洪榮宏",
-      "acceptable_answers": [
-        "一支小雨傘",
-        "一支小雨傘 洪榮宏",
-        "洪榮宏 一支小雨傘"
-      ],
-      "hint": "1982 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 100,
-      "difficulty": "easy",
-      "year": 1982,
-      "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方Audio Video；字幕軌26.7-34.3s咱二人做陣攑著一支小雨傘、35.9-43.4s雨越大，含雨中/兩個人關鍵字，取26-41s；oEmbed 200 只播聲音（影片總長 217 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1734,42 +1659,6 @@
       }
     },
     {
-      "id": "b2-r04",
-      "bank": "bank-2",
-      "round": 5,
-      "reserve": true,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
-      "clue_text": null,
-      "media": {
-        "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=Zg3SEaYLq5Y",
-        "start": 0,
-        "end": 15,
-        "source": "阿爾發音樂",
-        "verified": false
-      },
-      "media_status": "needs_manual_check",
-      "answer": "《夢中的情話》—江蕙、阿杜",
-      "acceptable_answers": [
-        "夢中的情話"
-      ],
-      "hint": "1990 年前後的作品；先猜歌名，再補歌手可加分。",
-      "points": 200,
-      "difficulty": "medium",
-      "year": 1990,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：阿爾發音樂。查證：阿爾發官方MV、RMS起音0.5s；惟說明欄明載對唱者為阿杜（傳奇新人阿杜V.S江蕙），與題庫答案『江蕙、余天』不符，需協調者修正答案後再標verified；oEmbed 200 答案歌手疑誤：應為江蕙、阿杜，請修正題庫（影片總長 286 秒） 答案修正：官方 MV 說明欄載對唱者為阿杜（非余天）。",
-      "realtime": {
-        "buzz_enabled": true,
-        "lockout_seconds": 10,
-        "answer_parts": [
-          "歌名",
-          "歌手"
-        ]
-      }
-    },
-    {
       "id": "b2-r05",
       "bank": "bank-2",
       "round": 5,
@@ -1805,6 +1694,117 @@
       }
     },
     {
+      "id": "b2-r01",
+      "bank": "bank-2",
+      "round": 5,
+      "reserve": true,
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=cyhvz638Ve8",
+        "start": 0,
+        "end": 25,
+        "source": "阿爾發音樂",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《炮仔聲》",
+      "acceptable_answers": [
+        "炮仔聲",
+        "炮仔聲"
+      ],
+      "hint": "2019 年前後的台劇主題曲。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《炮仔聲》—江蕙（主題曲）。來源：阿爾發音樂。查證：官方MV；RMS起音0s；歌名即劇名、辨識度最高；oEmbed 200 只播聲音猜劇名（影片總長 296 秒）只播聲音、勿顯示 MV 畫面與標題。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名",
+          "歌名/歌手（加分）"
+        ]
+      }
+    },
+    {
+      "id": "b2-r04",
+      "bank": "bank-2",
+      "round": 5,
+      "reserve": true,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Zg3SEaYLq5Y",
+        "start": 0,
+        "end": 25,
+        "source": "阿爾發音樂",
+        "verified": false
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《夢中的情話》—江蕙、阿杜",
+      "acceptable_answers": [
+        "夢中的情話"
+      ],
+      "hint": "1990 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1990,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：阿爾發音樂。查證：阿爾發官方MV、RMS起音0.5s；惟說明欄明載對唱者為阿杜（傳奇新人阿杜V.S江蕙），與題庫答案『江蕙、余天』不符，需協調者修正答案後再標verified；oEmbed 200 答案歌手疑誤：應為江蕙、阿杜，請修正題庫（影片總長 286 秒） 答案修正：官方 MV 說明欄載對唱者為阿杜（非余天）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-r02",
+      "bank": "bank-2",
+      "round": 5,
+      "reserve": true,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：雨中、兩個人、相依偎",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=5_eXogZgr48",
+        "start": 26,
+        "end": 51,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true
+      },
+      "media_status": "verified",
+      "answer": "《一支小雨傘》—洪榮宏",
+      "acceptable_answers": [
+        "一支小雨傘",
+        "一支小雨傘 洪榮宏",
+        "洪榮宏 一支小雨傘"
+      ],
+      "hint": "1982 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1982,
+      "verification_status": "media_verified",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方Audio Video；字幕軌26.7-34.3s咱二人做陣攑著一支小雨傘、35.9-43.4s雨越大，含雨中/兩個人關鍵字，取26-41s；oEmbed 200 只播聲音（影片總長 217 秒）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
       "id": "b2-r06",
       "bank": "bank-2",
       "round": 5,
@@ -1816,7 +1816,7 @@
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=Leonmui319Y",
         "start": 234,
-        "end": 244,
+        "end": 259,
         "source": "陳小雲 - Topic",
         "verified": true
       },

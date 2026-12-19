@@ -2027,6 +2027,8 @@ body.display[data-phase="round_end"] #mediacard,body.display[data-phase="finishe
 body.display #mediabox .tvscreen,body.projector #mediabox .tvscreen{
 position:absolute;left:6.2%;top:7.8%;width:74.6%!important;height:84%!important;
 max-height:none!important;object-fit:cover;border:0!important;outline:0!important}
+.answer-reveal{color:#14532d!important;background:#dcfce7;border:3px solid #16a34a;
+border-radius:1rem;padding:.6rem 1rem;font-weight:950}
 #fsbtn{display:none}
 body.display #fsbtn{display:block!important;position:fixed;right:.9rem;bottom:.7rem;z-index:80;
 font-size:1.35rem;padding:.25rem .45rem;background:none;border:0;box-shadow:none;
@@ -2630,11 +2632,11 @@ function renderStage() {
           (S.phase === 'revealed'
             ? (o === S.revealed_answer ? ' correct' : ' dim') : '') +
           '"><span class="shape">' + 'ABCD'[i] + '</span>' + esc(o) +
-          (S.phase === 'revealed' && o === S.revealed_answer ? ' ✅' : '') +
+          '' +
           '</div>').join('') + '</div>'
       : '');
   if (S.phase === 'revealed') {
-    h += '<div class="clue">✅ ' + esc(S.revealed_answer) + '</div>' +
+    h += '<div class="clue answer-reveal">' + esc(S.revealed_answer) + '</div>' +
       '<p style="text-align:center">' + esc(S.message) + '</p>' +
 
       '<div class="row" style="justify-content:center">' +
