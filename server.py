@@ -1,0 +1,1616 @@
+#!/usr/bin/env python3
+"""跨年同樂活動：本機 Wi-Fi 手機搶答伺服器（Python 標準函式庫、零第三方依賴）。
+
+啟動：python3 server.py [--port 8765]
+主持人筆電與玩家手機連同一個 Wi-Fi；主持人開投影頁，玩家掃 QR code 加入搶答。
+即時同步用 Server-Sent Events 廣播，玩家以 POST 搶答，伺服器以收到時間判定第一名。
+答案只存在伺服器端與主持人 payload，玩家 payload 以白名單組裝（見 data/schema.md）。
+"""
+import argparse
+import json
+import pathlib
+import queue
+import re
+import secrets
+import socket
+import string
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
+
+ROOT = pathlib.Path(__file__).resolve().parent
+BANKS_DIR = ROOT / "data" / "banks"
+
+TYPE_LABELS = {
+    "drama_clip": "台劇片段", "drama_still": "台劇畫面", "drama_quote": "經典台詞",
+    "drama_meme": "八點檔迷因", "music_intro": "音樂前奏", "music_lyrics": "歌詞關鍵字",
+    "music_bridge": "Bridge 段落", "music_ending": "結尾前 10 秒",
+}
+HOST_TIPS = {
+    "drama_clip": "主持人提示：播放片段（遮劇名與台標）後開放搶答。",
+    "drama_still": "主持人提示：顯示劇照／場景畫面後開放搶答。",
+    "drama_quote": "主持人提示：唸出或播放經典台詞後開放搶答。",
+    "drama_meme": "主持人提示：顯示迷因圖／名場面後開放搶答。",
+    "music_intro": "主持人提示：播放前奏 5–10 秒後開放搶答。",
+    "music_lyrics": "主持人提示：顯示歌詞關鍵字後開放搶答。",
+    "music_bridge": "主持人提示：播放 bridge 段落後開放搶答。",
+    "music_ending": "主持人提示：播放結尾前 10 秒後開放搶答。",
+}
+
+# 預設紅藍兩隊（配色固定，隊名可改；呈現同時帶隊名文字，色盲友善）
+DEFAULT_TEAMS = [
+    {"id": "team-1", "name": "紅隊", "color": "red", "color_hex": "#e53935", "color_label": "紅色"},
+    {"id": "team-2", "name": "藍隊", "color": "blue", "color_hex": "#1e88e5", "color_label": "藍色"},
+]
+
+# ---------------------------------------------------------------- QR code ---
+# 離線 QR 產生器（byte mode、錯誤修正等級 M、版本 1–10），依 QR Code 規格
+# （ISO/IEC 18004）以標準函式庫實作，輸出 SVG，不依賴 CDN／外部 API。
+# 遮罩固定用 pattern 0（規格允許任一遮罩，解碼端讀 format information 還原）。
+
+_QR_EC_M = {  # version: (每區塊 EC codewords, [(區塊數, 每區塊 data codewords), ...])
+    1: (10, [(1, 16)]), 2: (16, [(1, 28)]), 3: (26, [(1, 44)]),
+    4: (18, [(2, 32)]), 5: (24, [(2, 43)]), 6: (16, [(4, 27)]),
+    7: (18, [(4, 31)]), 8: (22, [(2, 38), (2, 39)]),
+    9: (22, [(3, 36), (2, 37)]), 10: (26, [(4, 43), (1, 44)]),
+}
+_QR_ALIGN = {
+    1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34],
+    7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50],
+}
+_QR_REMAINDER = {1: 0, 2: 7, 3: 7, 4: 7, 5: 7, 6: 7, 7: 0, 8: 0, 9: 0, 10: 0}
+
+_GF_EXP = [0] * 512
+_GF_LOG = [0] * 256
+_x = 1
+for _i in range(255):
+    _GF_EXP[_i] = _x
+    _GF_LOG[_x] = _i
+    _x <<= 1
+    if _x & 0x100:
+        _x ^= 0x11D
+for _i in range(255, 512):
+    _GF_EXP[_i] = _GF_EXP[_i - 255]
+
+
+def _gf_mul(a, b):
+    return 0 if a == 0 or b == 0 else _GF_EXP[_GF_LOG[a] + _GF_LOG[b]]
+
+
+def _rs_generator(degree):
+    poly = [1]
+    for i in range(degree):
+        poly = _poly_mul(poly, [1, _GF_EXP[i]])
+    return poly
+
+
+def _poly_mul(p, q):
+    out = [0] * (len(p) + len(q) - 1)
+    for i, a in enumerate(p):
+        for j, b in enumerate(q):
+            out[i + j] ^= _gf_mul(a, b)
+    return out
+
+
+def _rs_ec(data, ec_len):
+    gen = _rs_generator(ec_len)
+    rem = [0] * ec_len
+    for byte in data:
+        factor = byte ^ rem.pop(0)
+        rem.append(0)
+        for i in range(ec_len):
+            rem[i] ^= _gf_mul(gen[i + 1], factor)
+    return rem
+
+
+def _qr_data_codewords(data: bytes, version: int):
+    ec_len, groups = _QR_EC_M[version]
+    total_data = sum(n * d for n, d in groups)
+    bits = []
+
+    def put(value, length):
+        for i in range(length - 1, -1, -1):
+            bits.append((value >> i) & 1)
+
+    put(0b0100, 4)                                # byte mode
+    put(len(data), 16 if version >= 10 else 8)    # 字元數
+    for byte in data:
+        put(byte, 8)
+    capacity = total_data * 8
+    put(0, min(4, capacity - len(bits)))          # terminator
+    while len(bits) % 8:
+        bits.append(0)
+    codewords = []
+    for i in range(0, len(bits), 8):
+        byte = 0
+        for bit in bits[i:i + 8]:
+            byte = (byte << 1) | bit
+        codewords.append(byte)
+    pad = [0xEC, 0x11]
+    k = 0
+    while len(codewords) < total_data:
+        codewords.append(pad[k % 2])
+        k += 1
+    # 切區塊、算 EC、交錯
+    blocks, pos = [], 0
+    for count, size in groups:
+        for _ in range(count):
+            block = codewords[pos:pos + size]
+            pos += size
+            blocks.append((block, _rs_ec(block, ec_len)))
+    out = []
+    for i in range(max(len(b[0]) for b in blocks)):
+        for block, _ in blocks:
+            if i < len(block):
+                out.append(block[i])
+    for i in range(ec_len):
+        for _, ec in blocks:
+            out.append(ec[i])
+    return out
+
+
+def _qr_format_bits(mask: int) -> int:
+    data = (0b00 << 3) | mask  # EC level M indicator = 00
+    rem = data
+    for _ in range(10):
+        rem = (rem << 1) ^ ((rem >> 9) * 0x537)
+    return ((data << 10) | rem) ^ 0x5412
+
+
+def _qr_version_bits(version: int) -> int:
+    rem = version
+    for _ in range(12):
+        rem = (rem << 1) ^ ((rem >> 11) * 0x1F25)
+    return (version << 12) | rem
+
+
+def qr_matrix(text: str):
+    """回傳 QR 模組矩陣 list[list[bool]]（True=黑），不含 quiet zone。"""
+    data = text.encode("utf-8")
+    version = None
+    for v in range(1, 11):
+        total_data = sum(n * d for n, d in _QR_EC_M[v][1])
+        header = 4 + (16 if v >= 10 else 8)
+        if header + len(data) * 8 <= total_data * 8:
+            version = v
+            break
+    if version is None:
+        raise ValueError("內容太長，超過 QR 版本 10-M 容量")
+    size = version * 4 + 17
+    modules = [[False] * size for _ in range(size)]
+    is_func = [[False] * size for _ in range(size)]
+
+    def set_func(x, y, dark):
+        if 0 <= x < size and 0 <= y < size:
+            modules[y][x] = dark
+            is_func[y][x] = True
+
+    # timing
+    for i in range(size):
+        set_func(6, i, i % 2 == 0)
+        set_func(i, 6, i % 2 == 0)
+    # finder patterns + separators
+    for cx, cy in ((3, 3), (size - 4, 3), (3, size - 4)):
+        for dy in range(-4, 5):
+            for dx in range(-4, 5):
+                dist = max(abs(dx), abs(dy))
+                set_func(cx + dx, cy + dy, dist != 2 and dist != 4)
+    # alignment patterns
+    centers = _QR_ALIGN[version]
+    for cy in centers:
+        for cx in centers:
+            if is_func[cy][cx]:
+                continue
+            for dy in range(-2, 3):
+                for dx in range(-2, 3):
+                    set_func(cx + dx, cy + dy, max(abs(dx), abs(dy)) != 1)
+    # format information 佔位（先保留，資料放完再填）
+    for i in range(6):
+        set_func(8, i, False)
+    set_func(8, 7, False)
+    set_func(8, 8, False)
+    set_func(7, 8, False)
+    for i in range(9, 15):
+        set_func(14 - i, 8, False)
+    for i in range(8):
+        set_func(size - 1 - i, 8, False)
+    for i in range(8, 15):
+        set_func(8, size - 15 + i, False)
+    set_func(8, size - 8, True)  # dark module
+    # version information
+    if version >= 7:
+        vbits = _qr_version_bits(version)
+        for i in range(18):
+            bit = ((vbits >> i) & 1) == 1
+            set_func(size - 11 + i % 3, i // 3, bit)
+            set_func(i // 3, size - 11 + i % 3, bit)
+    # 資料位元（含 remainder bits）
+    codewords = _qr_data_codewords(data, version)
+    bits = []
+    for byte in codewords:
+        for i in range(7, -1, -1):
+            bits.append((byte >> i) & 1)
+    bits.extend([0] * _QR_REMAINDER[version])
+    # zigzag 放置 + mask 0
+    idx = 0
+    upward = True
+    col = size - 1
+    while col >= 1:
+        if col == 6:
+            col = 5
+        rows = range(size - 1, -1, -1) if upward else range(size)
+        for row in rows:
+            for c in (col, col - 1):
+                if not is_func[row][c]:
+                    bit = bits[idx] if idx < len(bits) else 0
+                    idx += 1
+                    if (row + c) % 2 == 0:  # mask pattern 0
+                        bit ^= 1
+                    modules[row][c] = bit == 1
+        upward = not upward
+        col -= 2
+    # format information（mask 0）
+    fbits = _qr_format_bits(0)
+
+    def fbit(i):
+        return ((fbits >> i) & 1) == 1
+
+    for i in range(6):
+        set_func(8, i, fbit(i))
+    set_func(8, 7, fbit(6))
+    set_func(8, 8, fbit(7))
+    set_func(7, 8, fbit(8))
+    for i in range(9, 15):
+        set_func(14 - i, 8, fbit(i))
+    for i in range(8):
+        set_func(size - 1 - i, 8, fbit(i))
+    for i in range(8, 15):
+        set_func(8, size - 15 + i, fbit(i))
+    set_func(8, size - 8, True)
+    return modules
+
+
+def qr_svg(text: str, scale: int = 12, border: int = 4) -> str:
+    modules = qr_matrix(text)
+    size = len(modules)
+    dim = (size + border * 2) * scale
+    rects = []
+    for y, row in enumerate(modules):
+        for x, dark in enumerate(row):
+            if dark:
+                rects.append(
+                    f'<rect x="{(x + border) * scale}" y="{(y + border) * scale}" '
+                    f'width="{scale}" height="{scale}"/>'
+                )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{dim}" height="{dim}" '
+        f'viewBox="0 0 {dim} {dim}" role="img" aria-label="加入 QR code">'
+        f'<rect width="{dim}" height="{dim}" fill="#ffffff"/>'
+        f'<g fill="#000000">{"".join(rects)}</g></svg>'
+    )
+
+
+# ------------------------------------------------------------- 遊戲狀態 ---
+
+def load_banks():
+    banks = {}
+    for path in sorted(BANKS_DIR.glob("bank-*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        banks[doc["bank_id"]] = doc
+    return banks
+
+
+def lan_ip_candidates():
+    candidates = []
+
+    def add(ip):
+        if ip and not ip.startswith("127.") and ip not in candidates:
+            candidates.append(ip)
+
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.connect(("8.8.8.8", 80))  # 只查路由，不真的送資料
+        add(sock.getsockname()[0])
+        sock.close()
+    except OSError:
+        pass
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            add(info[4][0])
+    except OSError:
+        pass
+
+    def rank(ip):
+        private = ip.startswith(("192.168.", "10.")) or bool(
+            re.match(r"172\.(1[6-9]|2\d|3[01])\.", ip))
+        return (0 if private else 1, ip)
+
+    return sorted(candidates, key=rank)
+
+
+class GameError(Exception):
+    def __init__(self, message, status=400):
+        super().__init__(message)
+        self.status = status
+
+
+class Game:
+    """伺服器權威狀態機。所有變更在 lock 內完成，搶答以伺服器收到時間判定。"""
+
+    def __init__(self, banks, room_code=None, port=8765):
+        self.banks = banks
+        self.port = port
+        self.room_code = room_code or "".join(
+            secrets.choice(string.ascii_uppercase + string.digits) for _ in range(4))
+        self.lock = threading.RLock()
+        self.subscribers = []  # [(queue, role, player_token)]
+        ips = lan_ip_candidates()
+        self.join_ip = ips[0] if ips else "127.0.0.1"
+        self.reset_all()
+
+    def reset_all(self):
+        self.phase = "lobby"  # lobby | playing | revealed | finished
+        self.mode = "team"    # team | solo
+        self.bank_id = sorted(self.banks)[0] if self.banks else None
+        self.teams = [dict(t) for t in DEFAULT_TEAMS]
+        self.team_seq = 2
+        self.players = {}     # player_id -> dict（含 token，不外送）
+        self.player_seq = 0
+        self.scores = {}      # entity_id（team id 或 solo 的 player id）-> 分數
+        self.wrong_penalty = "half"  # none | half | full
+        self.reserve_enabled = False  # 備用加賽題預設不計入核心流程
+        self.q_index = 0
+        self.buzz_state = "closed"   # closed | open | locked
+        self.winner = None
+        self.locked_entities = set()
+        self.attempts = []
+        self.hint_shown = False
+        self.open_at = None
+        self.message = "等待主持人開始"
+        self.last_result = None
+
+    # -- 基本查詢 ---------------------------------------------------------
+    @property
+    def bank(self):
+        return self.banks.get(self.bank_id)
+
+    def core_questions(self):
+        if not self.bank:
+            return []
+        return [q for q in self.bank["questions"] if not q.get("reserve")]
+
+    def reserve_questions(self):
+        if not self.bank:
+            return []
+        return [q for q in self.bank["questions"] if q.get("reserve")]
+
+    def active_questions(self):
+        """預設只出核心題；主持人啟用備用加賽後接續備用題。"""
+        questions = self.core_questions()
+        if self.reserve_enabled:
+            questions = questions + self.reserve_questions()
+        return questions
+
+    @property
+    def question(self):
+        if not self.bank or self.phase in ("lobby", "finished"):
+            return None
+        questions = self.active_questions()
+        return questions[self.q_index] if self.q_index < len(questions) else None
+
+    def join_url(self):
+        return f"http://{self.join_ip}:{self.port}/join?room={self.room_code}"
+
+    def entity_of(self, player):
+        return player["team_id"] if self.mode == "team" else player["id"]
+
+    def entity_name(self, entity_id):
+        if self.mode == "team":
+            for team in self.teams:
+                if team["id"] == entity_id:
+                    return team["name"]
+            return entity_id
+        player = self.players.get(entity_id)
+        return player["nickname"] if player else entity_id
+
+    def entity_color(self, entity_id):
+        """回傳隊伍配色欄位（紅/藍）；個人模式為 None。"""
+        if self.mode == "team":
+            for team in self.teams:
+                if team["id"] == entity_id:
+                    return {k: team.get(k) for k in
+                            ("color", "color_hex", "color_label")}
+        return {"color": None, "color_hex": None, "color_label": None}
+
+    def leaderboard(self):
+        if self.mode == "team":
+            rows = [{"entity_id": t["id"], "name": t["name"],
+                     "color": t.get("color"), "color_hex": t.get("color_hex"),
+                     "color_label": t.get("color_label"),
+                     "score": self.scores.get(t["id"], 0)} for t in self.teams]
+        else:
+            rows = [{"entity_id": p["id"], "name": p["nickname"],
+                     "color": None, "color_hex": None, "color_label": None,
+                     "score": self.scores.get(p["id"], 0)}
+                    for p in self.players.values()]
+        return sorted(rows, key=lambda r: -r["score"])
+
+    def award_value(self, question):
+        value = question["points"]
+        if question["round"] == 4:
+            value *= 2  # 回合 4 雙倍（見 docs/question-bank-plan.md）
+        if self.hint_shown:
+            value //= 2
+        return value
+
+    # -- 玩家 -------------------------------------------------------------
+    def join_player(self, room_code, nickname, team_id):
+        with self.lock:
+            if (room_code or "").upper() != self.room_code:
+                raise GameError("房間碼不正確", 403)
+            nickname = (nickname or "").strip()[:20]
+            if not nickname:
+                raise GameError("請輸入暱稱")
+            if self.mode == "team":
+                if team_id not in {t["id"] for t in self.teams}:
+                    raise GameError("請選擇隊伍")
+            else:
+                team_id = None
+            self.player_seq += 1
+            player = {
+                "id": f"player-{self.player_seq}",
+                "token": secrets.token_urlsafe(24),
+                "nickname": nickname,
+                "team_id": team_id,
+                "joined_at": time.time(),
+            }
+            self.players[player["id"]] = player
+            self.broadcast()
+            return player
+
+    def player_by_token(self, token):
+        for player in self.players.values():
+            if token and secrets.compare_digest(player["token"], token):
+                return player
+        return None
+
+    def buzz(self, token):
+        """搶答：伺服器收到 POST 的時間為準，第一名鎖定，其餘拒絕。"""
+        with self.lock:
+            player = self.player_by_token(token)
+            if not player:
+                raise GameError("玩家身分無效，請重新加入", 401)
+            now = time.monotonic()
+            entity = self.entity_of(player)
+            attempt = {"player_id": player["id"], "nickname": player["nickname"],
+                       "entity_id": entity, "at": now}
+            if self.phase != "playing" or self.buzz_state != "open":
+                attempt["result"] = "rejected_not_open"
+                self.attempts.append(attempt)
+                raise GameError("目前未開放搶答", 409)
+            if entity in self.locked_entities:
+                attempt["result"] = "rejected_locked"
+                self.attempts.append(attempt)
+                raise GameError("你的隊伍本題已被鎖定", 409)
+            if self.winner is not None:
+                attempt["result"] = "rejected_too_late"
+                self.attempts.append(attempt)
+                raise GameError("已被搶先一步", 409)
+            attempt["result"] = "winner"
+            self.attempts.append(attempt)
+            self.winner = {
+                "player_id": player["id"], "nickname": player["nickname"],
+                "entity_id": entity, "entity_name": self.entity_name(entity),
+                **{f"entity_{k}": v for k, v in self.entity_color(entity).items()},
+                "reaction_ms": int((now - self.open_at) * 1000) if self.open_at else None,
+            }
+            self.buzz_state = "locked"
+            self.message = f"{player['nickname']}（{self.winner['entity_name']}）搶到了！"
+            self.broadcast()
+            return self.winner
+
+    # -- 主持人操作 ---------------------------------------------------------
+    def host_action(self, action, payload):
+        with self.lock:
+            handler = getattr(self, f"act_{action}", None)
+            if handler is None:
+                raise GameError(f"未知操作 {action}")
+            result = handler(payload or {})
+            self.broadcast()
+            return result or {}
+
+    def act_select_bank(self, p):
+        if p.get("bank_id") not in self.banks:
+            raise GameError("題庫不存在")
+        if self.phase != "lobby":
+            raise GameError("遊戲進行中不能換題庫，請先重置", 409)
+        self.bank_id = p["bank_id"]
+        self.reserve_enabled = False
+
+    def act_set_mode(self, p):
+        if self.phase != "lobby":
+            raise GameError("遊戲進行中不能改模式", 409)
+        if p.get("mode") not in ("team", "solo"):
+            raise GameError("模式錯誤")
+        self.mode = p["mode"]
+
+    def act_set_penalty(self, p):
+        if p.get("wrong_penalty") not in ("none", "half", "full"):
+            raise GameError("扣分選項錯誤")
+        self.wrong_penalty = p["wrong_penalty"]
+
+    def act_add_team(self, p):
+        raise GameError("本活動固定紅藍兩隊，不能新增隊伍（可改隊名）", 409)
+
+    def act_remove_team(self, p):
+        raise GameError("本活動固定紅藍兩隊，不能移除隊伍（可改隊名）", 409)
+
+    def act_rename_team(self, p):
+        for team in self.teams:
+            if team["id"] == p.get("team_id"):
+                team["name"] = (p.get("name") or team["name"]).strip()[:20] or team["name"]
+
+    def act_set_join_ip(self, p):
+        ip = (p.get("ip") or "").strip()
+        if not re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", ip):
+            raise GameError("IP 格式錯誤")
+        self.join_ip = ip
+        return {"join_url": self.join_url()}
+
+    def act_enable_reserve(self, p):
+        """一鍵啟用備用加賽題：進行中接在核心題後，已結束則直接接續。"""
+        if self.reserve_enabled:
+            self.message = "備用加賽題已啟用"
+            return
+        if not self.reserve_questions():
+            raise GameError("本題庫沒有備用加賽題", 409)
+        self.reserve_enabled = True
+        if self.phase == "finished":
+            self.q_index = len(self.core_questions())
+            self._load_question()
+            self.message = "備用加賽開始！"
+        elif self.phase == "lobby":
+            self.message = "已啟用備用加賽題（核心題後接續）"
+        else:
+            self.message = "已啟用備用加賽題，將於核心題後接續"
+
+    def act_start_game(self, p):
+        if not self.bank:
+            raise GameError("尚未選題庫")
+        self.scores = {}
+        self.q_index = 0
+        self._load_question()
+        self.message = "遊戲開始！播放線索後開放搶答"
+
+    def _load_question(self):
+        self.phase = "playing"
+        self.buzz_state = "closed"
+        self.winner = None
+        self.locked_entities = set()
+        self.attempts = []
+        self.hint_shown = False
+        self.open_at = None
+        self.last_result = None
+
+    def act_open_buzz(self, p):
+        if self.phase != "playing" or not self.question:
+            raise GameError("目前沒有進行中的題目", 409)
+        if self.winner:
+            raise GameError("已有人搶到，請先判定", 409)
+        self.buzz_state = "open"
+        self.open_at = time.monotonic()
+        self.message = "開放搶答！"
+
+    def act_close_buzz(self, p):
+        if self.buzz_state == "open":
+            self.buzz_state = "closed"
+            self.message = "搶答已關閉"
+
+    def act_show_hint(self, p):
+        self.hint_shown = True
+        self.message = "已顯示提示（本題得分減半）"
+
+    def act_judge_correct(self, p):
+        question = self._require_winner()
+        award = self.award_value(question)
+        if p.get("fraction") == "half":
+            award //= 2
+        entity = self.winner["entity_id"]
+        self.scores[entity] = self.scores.get(entity, 0) + award
+        self.last_result = {"type": "correct", "entity_name": self.winner["entity_name"],
+                            "entity_color": self.winner.get("entity_color"),
+                            "entity_color_hex": self.winner.get("entity_color_hex"),
+                            "points_delta": award}
+        self.message = f"答對！{self.winner['entity_name']} +{award} 分"
+        self.phase = "revealed"
+        self.buzz_state = "closed"
+        self.winner = None
+
+    def act_judge_wrong(self, p):
+        question = self._require_winner()
+        entity = self.winner["entity_id"]
+        penalty = {"none": 0, "half": self.award_value(question) // 2,
+                   "full": self.award_value(question)}[self.wrong_penalty]
+        if penalty:
+            self.scores[entity] = self.scores.get(entity, 0) - penalty
+        self.locked_entities.add(entity)
+        self.last_result = {"type": "wrong", "entity_name": self.winner["entity_name"],
+                            "entity_color": self.winner.get("entity_color"),
+                            "entity_color_hex": self.winner.get("entity_color_hex"),
+                            "points_delta": -penalty}
+        self.message = (f"答錯！{self.winner['entity_name']}"
+                        + (f" -{penalty} 分，" if penalty else "，")
+                        + "本題鎖定，其餘重新開放搶答")
+        self.winner = None
+        # 還有未鎖定的參賽單位才重新開放
+        entities = ({t["id"] for t in self.teams} if self.mode == "team"
+                    else {pl["id"] for pl in self.players.values()})
+        if entities - self.locked_entities:
+            self.buzz_state = "open"
+            self.open_at = time.monotonic()
+        else:
+            self.buzz_state = "closed"
+            self.message += "（全員已鎖定，請揭曉答案）"
+
+    def _require_winner(self):
+        if self.phase != "playing" or not self.winner or not self.question:
+            raise GameError("目前沒有等待判定的搶答者", 409)
+        return self.question
+
+    def act_reveal(self, p):
+        if self.phase != "playing" or not self.question:
+            raise GameError("目前沒有可揭曉的題目", 409)
+        self.phase = "revealed"
+        self.buzz_state = "closed"
+        self.winner = None
+        self.message = "答案揭曉"
+
+    def act_next_question(self, p):
+        if self.phase not in ("playing", "revealed"):
+            raise GameError("遊戲尚未開始", 409)
+        self.q_index += 1
+        if self.q_index >= len(self.active_questions()):
+            self.phase = "finished"
+            self.buzz_state = "closed"
+            self.message = "遊戲結束！"
+        else:
+            self._load_question()
+            self.message = f"第 {self.q_index + 1} 題"
+
+    def act_adjust_score(self, p):
+        entity = p.get("entity_id")
+        delta = p.get("delta")
+        if not isinstance(delta, int) or abs(delta) > 10000:
+            raise GameError("分數調整值錯誤")
+        valid = ({t["id"] for t in self.teams} if self.mode == "team"
+                 else {pl["id"] for pl in self.players.values()})
+        if entity not in valid:
+            raise GameError("找不到該隊伍／玩家")
+        self.scores[entity] = self.scores.get(entity, 0) + delta
+        self.message = f"主持人修正分數：{self.entity_name(entity)} {delta:+d}"
+
+    def act_kick_player(self, p):
+        self.players.pop(p.get("player_id"), None)
+
+    def act_finish(self, p):
+        self.phase = "finished"
+        self.buzz_state = "closed"
+        self.message = "遊戲結束！"
+
+    def act_reset(self, p):
+        players, bank_id, mode = self.players, self.bank_id, self.mode
+        teams, team_seq = self.teams, self.team_seq
+        join_ip = self.join_ip
+        self.reset_all()
+        self.players, self.bank_id, self.mode = players, bank_id, mode
+        self.teams, self.team_seq, self.join_ip = teams, team_seq, join_ip
+        self.player_seq = max(
+            [int(pid.split("-")[1]) for pid in players] or [0])
+        self.message = "已重置，回到大廳"
+
+    # -- payload 組裝（玩家白名單，見 data/schema.md） ------------------------
+    def _public_question(self):
+        q = self.question
+        if not q:
+            return None
+        return {
+            "question_id": q["id"], "round": q["round"],
+            "reserve": bool(q.get("reserve")), "type": q["type"],
+            "type_label": TYPE_LABELS.get(q["type"], q["type"]),
+            "prompt": q["prompt"], "points": self.award_value(q),
+            "difficulty": q["difficulty"],
+            "answer_parts": q["realtime"]["answer_parts"],
+            "buzz_enabled": q["realtime"]["buzz_enabled"],
+        }
+
+    def _common_state(self):
+        state = {
+            "room_code": self.room_code,
+            "phase": self.phase,
+            "mode": self.mode,
+            "bank_id": self.bank_id,
+            "bank_title": self.bank["title"] if self.bank else None,
+            "question_index": self.q_index,
+            "question_total": len(self.active_questions()),
+            "core_question_total": len(self.core_questions()),
+            "reserve_question_total": len(self.reserve_questions()),
+            "reserve_enabled": self.reserve_enabled,
+            "reserve_available": bool(self.reserve_questions())
+                and not self.reserve_enabled,
+            "buzz_state": self.buzz_state,
+            "winner": self.winner,
+            "locked_entities": sorted(self.locked_entities),
+            "teams": self.teams,
+            "players": [{"id": p["id"], "nickname": p["nickname"],
+                         "team_id": p["team_id"]} for p in self.players.values()],
+            "player_count": len(self.players),
+            "leaderboard": self.leaderboard(),
+            "message": self.message,
+            "last_result": self.last_result,
+            "question": self._public_question(),
+            "revealed_answer": None,
+        }
+        if self.phase == "revealed" and self.bank:
+            questions = self.active_questions()
+            idx = min(self.q_index, len(questions) - 1)
+            state["revealed_answer"] = questions[idx]["answer"]
+        return state
+
+    def player_state(self, token):
+        with self.lock:
+            state = self._common_state()
+            player = self.player_by_token(token)
+            if player:
+                entity = self.entity_of(player)
+                state["me"] = {
+                    "player_id": player["id"], "nickname": player["nickname"],
+                    "team_id": player["team_id"], "entity_id": entity,
+                    "entity_name": self.entity_name(entity),
+                    **{f"entity_{k}": v
+                       for k, v in self.entity_color(entity).items()},
+                    "score": self.scores.get(entity, 0),
+                    "locked": entity in self.locked_entities,
+                    "is_winner": bool(self.winner and
+                                      self.winner["player_id"] == player["id"]),
+                }
+            else:
+                state["me"] = None
+            return state
+
+    def host_state(self):
+        with self.lock:
+            state = self._common_state()
+            q = self.question
+            state.update({
+                "banks": [{"bank_id": b["bank_id"], "title": b["title"],
+                           "question_count": b["question_count"],
+                           "core_question_count": b.get("core_question_count"),
+                           "reserve_question_count":
+                               b.get("reserve_question_count", 0)}
+                          for b in self.banks.values()],
+                "wrong_penalty": self.wrong_penalty,
+                "join_url": self.join_url(),
+                "join_ip": self.join_ip,
+                "ip_candidates": lan_ip_candidates(),
+                "hint_shown": self.hint_shown,
+                "attempts": [
+                    {k: a[k] for k in ("nickname", "entity_id", "result")}
+                    for a in self.attempts],
+                "host_question": None,
+            })
+            if q:
+                state["host_question"] = {
+                    "id": q["id"], "round": q["round"],
+                    "reserve": bool(q.get("reserve")), "type": q["type"],
+                    "type_label": TYPE_LABELS.get(q["type"], q["type"]),
+                    "prompt": q["prompt"], "clue_text": q["clue_text"],
+                    "media": q["media"], "media_status": q["media_status"],
+                    "answer": q["answer"],
+                    "acceptable_answers": q["acceptable_answers"],
+                    "hint": q["hint"], "points": q["points"],
+                    "award_value": self.award_value(q),
+                    "difficulty": q["difficulty"], "year": q["year"],
+                    "host_tip": HOST_TIPS.get(q["type"], ""),
+                    "answer_parts": q["realtime"]["answer_parts"],
+                }
+            return state
+
+    # -- SSE 廣播 -----------------------------------------------------------
+    def subscribe(self, role, token):
+        q = queue.Queue(maxsize=50)
+        with self.lock:
+            self.subscribers.append((q, role, token))
+        return q
+
+    def unsubscribe(self, q):
+        with self.lock:
+            self.subscribers = [s for s in self.subscribers if s[0] is not q]
+
+    def broadcast(self):
+        # 呼叫端已持有 lock（RLock）；逐一組裝個人化 payload
+        dead = []
+        for q, role, token in list(self.subscribers):
+            try:
+                payload = (self.host_state() if role == "host"
+                           else self.player_state(token))
+                q.put_nowait(payload)
+            except queue.Full:
+                dead.append(q)
+        for q in dead:
+            self.unsubscribe(q)
+
+
+# ----------------------------------------------------------------- HTTP ---
+
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    @property
+    def game(self):
+        return self.server.game
+
+    def log_message(self, fmt, *args):  # 保持主控台乾淨
+        pass
+
+    def _send(self, status, body, content_type="application/json; charset=utf-8"):
+        if isinstance(body, (dict, list)):
+            body = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        elif isinstance(body, str):
+            body = body.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _error(self, exc):
+        status = exc.status if isinstance(exc, GameError) else 500
+        self._send(status, {"ok": False, "error": str(exc)})
+
+    def _host_authorized(self, params, body=None):
+        token = (params.get("token", [None])[0]
+                 or self.headers.get("X-Host-Token")
+                 or (body or {}).get("token"))
+        return bool(token) and secrets.compare_digest(token, self.server.host_token)
+
+    def _read_json(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(length) if length else b"{}"
+        return json.loads(raw.decode("utf-8") or "{}")
+
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        params = parse_qs(parsed.query)
+        path = parsed.path
+        try:
+            if path == "/":
+                self._send(200, LANDING_HTML, "text/html; charset=utf-8")
+            elif path == "/host":
+                self._send(200, HOST_HTML, "text/html; charset=utf-8")
+            elif path == "/join":
+                self._send(200, PLAYER_HTML, "text/html; charset=utf-8")
+            elif path == "/api/lobby":
+                room = params.get("room", [""])[0].upper()
+                if room != self.game.room_code:
+                    raise GameError("房間碼不正確", 403)
+                with self.game.lock:
+                    self._send(200, {"ok": True, "room_code": room,
+                                     "mode": self.game.mode,
+                                     "teams": self.game.teams,
+                                     "bank_title": self.game.bank["title"]
+                                     if self.game.bank else None,
+                                     "phase": self.game.phase})
+            elif path == "/api/state":
+                role = params.get("role", ["player"])[0]
+                if role == "host":
+                    if not self._host_authorized(params):
+                        raise GameError("主持人權限不足", 401)
+                    self._send(200, {"ok": True, "state": self.game.host_state()})
+                else:
+                    token = params.get("token", [None])[0]
+                    self._send(200, {"ok": True,
+                                     "state": self.game.player_state(token)})
+            elif path == "/api/join-url":
+                if not self._host_authorized(params):
+                    raise GameError("主持人權限不足", 401)
+                self._send(200, {"ok": True, "join_url": self.game.join_url(),
+                                 "room_code": self.game.room_code,
+                                 "join_ip": self.game.join_ip,
+                                 "ip_candidates": lan_ip_candidates()})
+            elif path == "/api/qr.svg":
+                if not self._host_authorized(params):
+                    raise GameError("主持人權限不足", 401)
+                self._send(200, qr_svg(self.game.join_url()),
+                           "image/svg+xml; charset=utf-8")
+            elif path == "/api/events":
+                self._events(params)
+            else:
+                self._send(404, {"ok": False, "error": "not found"})
+        except (GameError, ValueError) as exc:
+            self._error(exc)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    def _events(self, params):
+        role = params.get("role", ["player"])[0]
+        token = params.get("token", [None])[0]
+        if role == "host" and not self._host_authorized(params):
+            raise GameError("主持人權限不足", 401)
+        q = self.game.subscribe(role, token)
+        try:
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Connection", "keep-alive")
+            self.end_headers()
+            initial = (self.game.host_state() if role == "host"
+                       else self.game.player_state(token))
+            self._sse_send(initial)
+            while True:
+                try:
+                    payload = q.get(timeout=15)
+                    self._sse_send(payload)
+                except queue.Empty:
+                    self.wfile.write(b": heartbeat\n\n")
+                    self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        finally:
+            self.game.unsubscribe(q)
+
+    def _sse_send(self, payload):
+        data = json.dumps(payload, ensure_ascii=False)
+        self.wfile.write(f"data: {data}\n\n".encode("utf-8"))
+        self.wfile.flush()
+
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        params = parse_qs(parsed.query)
+        try:
+            body = self._read_json()
+            if parsed.path == "/api/player/join":
+                player = self.game.join_player(
+                    body.get("room_code"), body.get("nickname"),
+                    body.get("team_id"))
+                self._send(200, {"ok": True, "player_id": player["id"],
+                                 "player_token": player["token"],
+                                 "state": self.game.player_state(player["token"])})
+            elif parsed.path == "/api/player/buzz":
+                winner = self.game.buzz(body.get("player_token"))
+                self._send(200, {"ok": True, "winner": winner})
+            elif parsed.path == "/api/host/action":
+                if not self._host_authorized(params, body):
+                    raise GameError("主持人權限不足", 401)
+                result = self.game.host_action(body.get("action"), body)
+                self._send(200, {"ok": True, "result": result,
+                                 "state": self.game.host_state()})
+            else:
+                self._send(404, {"ok": False, "error": "not found"})
+        except (GameError, ValueError, json.JSONDecodeError) as exc:
+            self._error(exc if isinstance(exc, GameError)
+                        else GameError(str(exc)))
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+
+def make_server(bind="0.0.0.0", port=8765, host_token=None, room_code=None):
+    game = Game(load_banks(), room_code=room_code, port=port)
+    httpd = ThreadingHTTPServer((bind, port), Handler)
+    httpd.daemon_threads = True
+    httpd.game = game
+    httpd.host_token = host_token or secrets.token_urlsafe(18)
+    game.port = httpd.server_address[1]
+    return httpd
+
+
+def main():
+    import sys
+    sys.stdout.reconfigure(line_buffering=True)
+    parser = argparse.ArgumentParser(description="跨年同樂活動本機 Wi-Fi 搶答伺服器")
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--bind", default="0.0.0.0")
+    args = parser.parse_args()
+    httpd = make_server(bind=args.bind, port=args.port)
+    game = httpd.game
+    print("🎉 跨年同樂活動伺服器已啟動（主持人與玩家請連同一個 Wi-Fi）", flush=True)
+    print(f"   房間碼：{game.room_code}")
+    print(f"   主持人頁（投影用，勿分享此連結）："
+          f"http://127.0.0.1:{game.port}/host?token={httpd.host_token}")
+    for ip in lan_ip_candidates() or ["127.0.0.1"]:
+        print(f"   玩家加入（區網）：http://{ip}:{game.port}/join?room={game.room_code}")
+    print("   主持人頁大廳會顯示 QR code，玩家掃描即可加入。Ctrl+C 結束。")
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\n伺服器已結束。")
+
+
+# ----------------------------------------------------------------- 頁面 ---
+
+_CSS = """
+:root{--bg:#060b26;--card:#101a42;--ink:#fff8e7;--muted:#c3cdf5;--accent:#ffb020;
+--gold:#ffd166;--gold2:#ff9e2c;--good:#2ecc71;--bad:#ff5a5a;--line:#46539c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,"Noto Sans TC",sans-serif;color:var(--ink);
+background:
+ radial-gradient(560px 380px at 8% -6%,rgba(255,70,70,.34),transparent 62%),
+ radial-gradient(620px 420px at 96% -8%,rgba(30,136,229,.40),transparent 62%),
+ radial-gradient(760px 460px at 50% -18%,rgba(255,209,102,.30),transparent 60%),
+ linear-gradient(180deg,#050a24 0%,#0a1440 46%,#131b52 78%,#1a1450 100%);
+background-attachment:fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9;
+background-image:
+ radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 28% 8%,#ffe9a8 50%,transparent 51%),
+ radial-gradient(2px 2px at 44% 22%,#fff 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 63% 12%,#ffd166 50%,transparent 51%),
+ radial-gradient(2.2px 2.2px at 78% 26%,#fff 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 90% 14%,#ffe9a8 50%,transparent 51%),
+ radial-gradient(1.4px 1.4px at 20% 42%,#fff 50%,transparent 51%),
+ radial-gradient(1.4px 1.4px at 86% 48%,#fff 50%,transparent 51%),
+ radial-gradient(1.8px 1.8px at 55% 36%,#ffd166 50%,transparent 51%);
+animation:twinkle 3.2s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:96px;z-index:0;
+pointer-events:none;background:#03061a;opacity:.62;
+clip-path:polygon(0 100%,0 62%,4% 62%,4% 40%,8% 40%,8% 66%,12% 66%,12% 30%,15% 30%,15% 58%,
+19% 58%,19% 44%,24% 44%,24% 70%,28% 70%,28% 24%,31% 24%,31% 52%,36% 52%,36% 38%,41% 38%,
+41% 64%,46% 64%,46% 34%,50% 34%,50% 56%,55% 56%,55% 42%,60% 42%,60% 68%,65% 68%,65% 28%,
+68% 28%,68% 54%,73% 54%,73% 40%,78% 40%,78% 62%,83% 62%,83% 32%,87% 32%,87% 58%,92% 58%,
+92% 46%,96% 46%,96% 66%,100% 66%,100% 100%)}
+body>*{position:relative;z-index:1}
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.86);opacity:0}60%{transform:scale(1.045)}100%{transform:scale(1);opacity:1}}
+@keyframes buzzpulse{0%{box-shadow:0 0 0 0 rgba(255,209,102,.75),0 14px 34px rgba(0,0,0,.45)}
+100%{box-shadow:0 0 0 26px rgba(255,209,102,0),0 14px 34px rgba(0,0,0,.45)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.party-title{font-size:clamp(1.9rem,5vw,3.4rem);font-weight:950;letter-spacing:.04em;line-height:1.15;
+background:linear-gradient(92deg,#fff3c4 0%,var(--gold) 34%,#fff 52%,var(--gold2) 72%,#ffe9a8 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 3px 10px rgba(255,158,44,.45))}
+.party-sub{color:var(--muted);font-weight:700;margin-top:.25rem}
+.ny-badge{display:inline-block;margin-top:.45rem;padding:.22em .9em;border:1.5px solid var(--gold);
+border-radius:999px;color:var(--gold);font-weight:900;letter-spacing:.14em;
+background:rgba(255,176,32,.12);animation:floaty 3.4s ease-in-out infinite}
+button{font:inherit;cursor:pointer;border:0;border-radius:.7rem;padding:.72rem 1.25rem;font-weight:850;
+background:linear-gradient(180deg,#ffd166,#ff9e2c);color:#2a1800;
+box-shadow:0 6px 18px rgba(255,158,44,.35),inset 0 1px 0 #fff8}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.secondary{background:rgba(16,26,66,.88);color:var(--ink);border:1.5px solid var(--line);
+box-shadow:none}
+button.good{background:linear-gradient(180deg,#4be38a,#17a34a);color:#04250f;
+box-shadow:0 6px 18px rgba(46,204,113,.35)}
+button.bad{background:linear-gradient(180deg,#ff7a6b,#e53935);color:#fff;
+box-shadow:0 6px 18px rgba(229,57,53,.4)}
+button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+input,select{font:inherit;padding:.62rem;border-radius:.55rem;border:1.5px solid var(--line);
+background:rgba(5,10,36,.85);color:var(--ink)}
+.card{background:linear-gradient(165deg,rgba(27,38,96,.92),rgba(10,17,52,.94));
+border:1.5px solid rgba(255,209,102,.42);border-radius:1.15rem;padding:1.25rem;
+box-shadow:0 16px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14)}
+.card h2,.card h3{color:var(--gold);letter-spacing:.03em}
+.muted{color:var(--muted)} .big{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900}
+.team-red{--tc:#e53935;--tc2:#ff6b5e}.team-blue{--tc:#1e88e5;--tc2:#42a5f5}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--tc,#888);
+margin-right:.35em;vertical-align:-.05em;border:2px solid #fffc;box-shadow:0 0 10px var(--tc,#888)}
+.chip{display:inline-block;padding:.15em .7em;border-radius:999px;font-weight:900;color:#fff;
+background:linear-gradient(180deg,var(--tc2,#777),var(--tc,#555))}
+.versus{display:grid;grid-template-columns:1fr auto 1fr;gap:.65rem;align-items:stretch}
+.teamcard{border:3px solid var(--tc,#555);border-radius:1.1rem;padding:.85rem;text-align:center;
+background:linear-gradient(170deg,color-mix(in srgb,var(--tc,#555) 46%,transparent),
+color-mix(in srgb,var(--tc,#555) 14%,rgba(5,10,36,.9)));
+box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 22px color-mix(in srgb,var(--tc,#555) 45%,transparent)}
+.teamcard .tname{font-weight:950;font-size:1.2rem;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.teamcard .tscore{font-weight:950;font-size:2.7rem;line-height:1.08;color:#fff;
+text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 24px rgba(255,209,102,.55)}
+.teamcard.leading{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),
+0 0 34px rgba(255,209,102,.65)}
+.leadbadge{display:inline-block;background:linear-gradient(180deg,#ffd166,#ff9e2c);color:#2a1800;
+font-weight:950;border-radius:999px;padding:.08em .75em;font-size:.85rem}
+.vs{align-self:center;font-weight:950;color:#2a1800;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 58%,var(--gold2));
+border-radius:50%;width:2.7rem;height:2.7rem;display:grid;place-items:center;
+box-shadow:0 0 24px rgba(255,209,102,.75)}
+.winnerbanner{border-radius:1.1rem;padding:1.1rem;color:#fff;border:3px solid var(--gold);
+animation:pop .45s ease-out;box-shadow:0 0 36px rgba(255,209,102,.6)}
+.clue{text-shadow:0 4px 22px rgba(0,0,0,.65)}
+.champion{animation:pop .6s ease-out;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;
+ transition:none!important}}
+"""
+
+_FX = """<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+// 跨年煙火/彩帶（本機 canvas 產生，離線可用；不阻擋操作）
+(function(){
+  document.querySelectorAll('.ny-year').forEach(el=>{
+    const now=new Date(), y=now.getMonth()===11?now.getFullYear()+1:now.getFullYear();
+    el.textContent='🎆 迎接 '+y+'・新年快樂';});
+  const cv=document.getElementById('fx'), ctx=cv.getContext('2d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let parts=[], raf=null;
+  function size(){cv.width=innerWidth;cv.height=innerHeight;}
+  size(); addEventListener('resize',size);
+  const COLORS=['#ffd166','#fff3c4','#ff6b5e','#42a5f5','#ffffff','#ffb020'];
+  function burst(x,y,count,power){
+    for(let i=0;i<count;i++){
+      const a=Math.random()*Math.PI*2, v=(Math.random()*.75+.25)*power;
+      parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.2,g:.055+Math.random()*.04,
+        life:1,decay:.008+Math.random()*.01,size:2+Math.random()*3.4,
+        color:COLORS[(Math.random()*COLORS.length)|0],
+        rect:Math.random()<.45,rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.3});}}
+  function tick(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(p=>p.life>0);
+    for(const p of parts){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;p.life-=p.decay;p.rot+=p.vr;
+      ctx.save();ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.color;
+      ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+      if(p.rect)ctx.fillRect(-p.size,-p.size/2,p.size*2,p.size);
+      else{ctx.beginPath();ctx.arc(0,0,p.size*.62,0,7);ctx.fill();}
+      ctx.restore();}
+    raf=parts.length?requestAnimationFrame(tick):(ctx.clearRect(0,0,cv.width,cv.height),null);}
+  window.celebrate=function(kind){
+    if(reduced)return;
+    const W=cv.width,H=cv.height,small=W<640;
+    if(kind==='champion'){
+      const n=small?70:110;
+      burst(W*.22,H*.3,n,7.5);burst(W*.78,H*.26,n,7.5);
+      setTimeout(()=>burst(W*.5,H*.2,n,8.5),260);
+      setTimeout(()=>{burst(W*.34,H*.36,n*.8,7);burst(W*.66,H*.36,n*.8,7);},560);
+    }else if(kind==='buzz'){
+      burst(W*.5,H*.34,small?55:85,6.8);
+    }else{
+      burst(W*.18,H*.2,small?30:48,5.6);burst(W*.84,H*.18,small?30:48,5.6);}
+    if(!raf)raf=requestAnimationFrame(tick);};
+  addEventListener('load',()=>setTimeout(()=>celebrate('welcome'),350));
+})();
+</script>"""
+
+LANDING_HTML = """<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨年同樂活動</title><style>""" + _CSS + """
+body{display:grid;place-items:center;min-height:100vh;text-align:center;padding:2rem}
+a{color:var(--accent);font-size:1.3rem}</style></head><body><main>
+<div class="party-title">🎆 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><div><span class="ny-badge ny-year"></span></div>
+<p class="muted">玩家請掃主持人投影幕上的 QR code 加入，<br>或點下方連結輸入房間碼。</p>
+<p><a href="/join">玩家加入</a></p>
+<p class="muted">主持人請用伺服器啟動時主控台印出的主持人連結（勿分享給玩家）。</p>
+</main>""" + _FX + """</body></html>"""
+
+HOST_HTML = """<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主持人｜跨年同樂活動</title><style>""" + _CSS + """
+header{display:flex;gap:1rem;align-items:center;justify-content:space-between;
+padding:1rem 1.5rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+main{display:grid;grid-template-columns:1fr 340px;gap:1rem;padding:1rem 1.5rem}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+.qrwrap{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.qrwrap img{width:min(46vh,420px);height:auto;background:#fff;border-radius:1rem;padding:8px}
+.joinurl{font-size:clamp(1.2rem,3vw,2rem);font-weight:800;word-break:break-all}
+.clue{font-size:clamp(2rem,6vw,4.2rem);font-weight:900;text-align:center;
+padding:2rem 1rem;line-height:1.4}
+.winner{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;color:var(--accent);text-align:center}
+table{width:100%;border-collapse:collapse}td,th{padding:.45rem;border-bottom:1px solid var(--line)}
+.score{font-weight:900;font-size:1.3rem;text-align:right}
+.hostonly{border:1px dashed var(--bad);border-radius:.6rem;padding:.6rem;margin-top:.8rem}
+iframe,video,img.media{width:100%;aspect-ratio:16/9;border:0;border-radius:.8rem}
+</style></head><body>
+<header>
+  <div><div class="party-title">🎆 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀 <span class="ny-badge ny-year"></span></div></div>
+  <div id="headinfo" class="muted"></div>
+  <div class="row">
+    <button class="secondary" onclick="act('reset')">重置回大廳</button>
+    <button class="secondary" onclick="act('finish')">結束遊戲</button>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="card" id="lobby"></div>
+    <div class="card" id="stage" style="margin-top:1rem"></div>
+  </section>
+  <aside>
+    <div class="card"><h2>🏆 排行榜</h2><div id="board"></div></div>
+    <div class="card" style="margin-top:1rem"><h2>👥 已加入 <span id="pcount"></span></h2>
+    <div id="players"></div></div>
+  </aside>
+</main>
+<script>
+const token = new URLSearchParams(location.search).get('token') || '';
+let S = null, showAnswer = false, lastJoinUrl = '', lastTeamSig = '', lastFxKey = '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function act(action, extra = {}) {
+  const r = await fetch('/api/host/action', {method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({token, action, ...extra})});
+  const d = await r.json();
+  if (!d.ok) alert(d.error || '操作失敗');
+  return d;
+}
+function mediaHtml(q) {
+  const m = q.media || {};
+  if (!m.url) return '<div class="clue">' + esc(q.clue_text || q.prompt) + '</div>' +
+    '<p class="muted" style="text-align:center">⚠️ 本題媒體尚未查證（media 為空）：' +
+    esc(q.host_tip) + '請主持人以口頭／自備來源呈現線索後開放搶答。</p>';
+  const yt = m.url.match(/(?:youtube\\.com\\/watch\\?v=|youtu\\.be\\/)([\\w-]+)/);
+  if (yt) {
+    let src = 'https://www.youtube.com/embed/' + yt[1] + '?rel=0';
+    if (m.start != null) src += '&start=' + Math.floor(m.start);
+    if (m.end != null) src += '&end=' + Math.floor(m.end);
+    return '<iframe src="' + src + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+  }
+  if (m.kind === 'image' || m.kind === 'image_or_video')
+    return '<img class="media" src="' + esc(m.url) + '" alt="題目畫面">';
+  if (m.kind === 'audio' || m.kind === 'audio_or_text')
+    return '<div class="clue">' + esc(q.clue_text || '🎵') + '</div>' +
+      '<audio controls style="width:100%" src="' + esc(m.url) + '"></audio>';
+  return '<div class="clue">' + esc(q.clue_text || q.prompt) + '</div>';
+}
+function renderLobby() {
+  const el = document.getElementById('lobby');
+  if (S.phase !== 'lobby') {
+    el.innerHTML = '<div class="row"><span class="muted">加入網址（中途加入）</span>' +
+      '<b>' + esc(S.join_url) + '</b><span class="muted">房間碼</span><b>' +
+      esc(S.room_code) + '</b></div>';
+    lastTeamSig = '';
+    return;
+  }
+  const teamSig = S.teams.map(t => t.id + ':' + t.name).join('|') + S.mode;
+  el.innerHTML =
+    '<h2>📱 掃 QR code 加入（房間碼 ' + esc(S.room_code) + '）</h2>' +
+    '<div class="qrwrap"><img id="qrimg" alt="玩家加入 QR code">' +
+    '<div><p class="muted">掃不到時手動輸入網址：</p>' +
+    '<div class="joinurl">' + esc(S.join_url) + '</div>' +
+    '<p>已加入 <b>' + S.player_count + '</b> 人</p>' +
+    '<div class="row"><label>QR 使用的區網 IP</label>' +
+    '<select id="ipsel">' + S.ip_candidates.map(ip =>
+      '<option ' + (ip === S.join_ip ? 'selected' : '') + '>' + esc(ip) + '</option>').join('') +
+    '</select><input id="ipmanual" placeholder="或手動輸入 IP" size="15">' +
+    '<button class="secondary" onclick="setIp()">切換 IP 重新產生 QR</button></div>' +
+    '<p class="muted">手機與主持人筆電要連同一個 Wi-Fi；掃描後只需填暱稱、選隊伍。</p>' +
+    '</div></div>' +
+    '<h2>⚙️ 開場設定</h2><div class="row"><label>題庫</label><select id="banksel">' +
+    S.banks.map(b => '<option value="' + b.bank_id + '"' +
+      (b.bank_id === S.bank_id ? ' selected' : '') + '>' + esc(b.title) +
+      '（核心 ' + (b.core_question_count || b.question_count) + ' 題＋備用 ' +
+      (b.reserve_question_count || 0) + ' 題）</option>').join('') + '</select>' +
+    '<label>模式</label><select id="modesel">' +
+    '<option value="team"' + (S.mode === 'team' ? ' selected' : '') + '>紅藍兩隊</option>' +
+    '<option value="solo"' + (S.mode === 'solo' ? ' selected' : '') + '>個人</option></select>' +
+    '<label>答錯扣分</label><select id="pensel">' +
+    [['none','不扣分'],['half','扣一半'],['full','扣全分']].map(([v,t]) =>
+      '<option value="' + v + '"' + (S.wrong_penalty === v ? ' selected' : '') + '>' + t + '</option>').join('') +
+    '</select></div>' +
+    '<div class="row">' + (S.reserve_enabled
+      ? '<span>✅ 已啟用備用加賽題（核心 ' + S.core_question_total + ' 題後接續 ' +
+        S.reserve_question_total + ' 題）</span>'
+      : '<button class="secondary" onclick="act(\\'enable_reserve\\')">＋ 啟用備用加賽題（+' +
+        S.reserve_question_total + ' 題，節奏快／同分時用）</button>' +
+        '<span class="muted">預設只玩核心 ' + S.core_question_total + ' 題，約 2 小時</span>') +
+    '</div>' +
+    '<div id="teamedit"></div>' +
+    '<div class="row"><button class="good" style="font-size:1.3rem" ' +
+    'onclick="act(\\'start_game\\')">▶️ 開始遊戲</button></div>';
+  if (S.join_url !== lastJoinUrl) {
+    lastJoinUrl = S.join_url;
+    document.getElementById('qrimg').src =
+      '/api/qr.svg?token=' + encodeURIComponent(token) + '&u=' + encodeURIComponent(S.join_url);
+  } else {
+    const img = document.getElementById('qrimg');
+    img.src = '/api/qr.svg?token=' + encodeURIComponent(token) +
+      '&u=' + encodeURIComponent(S.join_url);
+  }
+  document.getElementById('banksel').onchange = e => act('select_bank', {bank_id: e.target.value});
+  document.getElementById('modesel').onchange = e => act('set_mode', {mode: e.target.value});
+  document.getElementById('pensel').onchange = e => act('set_penalty', {wrong_penalty: e.target.value});
+  if (teamSig !== lastTeamSig || !document.getElementById('teamedit').innerHTML) {
+    lastTeamSig = teamSig;
+    document.getElementById('teamedit').innerHTML = S.mode !== 'team' ? '' :
+      '<div class="row"><b>紅藍兩隊</b><span class="muted">（固定兩隊，可改隊名，配色不變）</span>' +
+      S.teams.map(t =>
+        '<span class="team-' + esc(t.color || '') + '"><span class="dot"></span>' +
+        '<span class="chip">' + esc(t.color_label || '') + '</span> ' +
+        '<input value="' + esc(t.name) + '" size="8" aria-label="' + esc(t.color_label || '') + '隊名" ' +
+        'onchange="act(\\'rename_team\\',{team_id:\\'' + t.id + '\\',name:this.value})"></span>'
+      ).join('') + '</div>';
+  }
+}
+function setIp() {
+  const manual = document.getElementById('ipmanual').value.trim();
+  act('set_join_ip', {ip: manual || document.getElementById('ipsel').value});
+}
+function renderStage() {
+  const el = document.getElementById('stage');
+  if (S.phase === 'lobby') {
+    el.innerHTML = '<p class="big" style="text-align:center">' + esc(S.message) + '</p>' +
+      '<p class="muted" style="text-align:center">選好題庫與隊伍後按「開始遊戲」。</p>';
+    return;
+  }
+  if (S.phase === 'finished') {
+    const champ = S.leaderboard[0];
+    el.innerHTML = '<div class="clue champion team-' + esc(champ && champ.color ? champ.color : '') +
+      '">🏆 冠軍：<span class="dot"></span>' + esc(champ ? champ.name : '—') +
+      (champ ? '（' + champ.score + ' 分）' : '') + '</div>' +
+      '<div class="row" style="justify-content:center">' +
+      (S.reserve_available
+        ? '<button class="good" style="font-size:1.2rem" onclick="act(\\'enable_reserve\\')">▶️ 接續備用加賽題（+' +
+          S.reserve_question_total + ' 題）</button>' : '') +
+      '<button onclick="act(\\'reset\\')">再來一場（回大廳）</button></div>';
+    return;
+  }
+  const q = S.host_question;
+  if (!q) { el.innerHTML = ''; return; }
+  let h = '<div class="row" style="justify-content:space-between">' +
+    '<span>' + (q.reserve ? '備用加賽' : '回合 ' + q.round) +
+    '・第 ' + (S.question_index + 1) + ' / ' + S.question_total + ' 題</span>' +
+    '<span>' + esc(q.type_label) + '・' + esc(q.difficulty) + '・本題 ' + q.award_value + ' 分' +
+    (q.round === 4 ? '（回合 4 雙倍）' : '') + (S.hint_shown ? '（提示減半）' : '') + '</span></div>' +
+    '<p class="muted">' + esc(q.prompt) + '（答：' + esc(q.answer_parts.join('＋')) + '）</p>' +
+    mediaHtml(q);
+  if (S.phase === 'revealed') {
+    h += '<div class="clue">✅ ' + esc(S.revealed_answer) + '</div>' +
+      '<p style="text-align:center">' + esc(S.message) + '</p>' +
+      '<div class="row" style="justify-content:center">' +
+      '<button class="good" style="font-size:1.2rem" onclick="showAnswer=false;act(\\'next_question\\')">下一題 ▶️</button>' +
+      (S.reserve_available
+        ? '<button class="secondary" onclick="act(\\'enable_reserve\\')">＋ 啟用備用加賽題</button>' : '') +
+      '</div>';
+  } else {
+    if (S.winner) {
+      h += '<div class="winner winnerbanner team-' + esc(S.winner.entity_color || '') +
+        '" style="background:var(--tc,#555)">🔔 ' + esc(S.winner.nickname) + '（' +
+        esc(S.winner.entity_name) + (S.winner.entity_color_label ? '・' + esc(S.winner.entity_color_label) : '') + '）搶到了！' +
+        (S.winner.reaction_ms != null ? '<div class="muted" style="font-size:1rem">反應 ' +
+          (S.winner.reaction_ms / 1000).toFixed(2) + ' 秒</div>' : '') + '</div>' +
+        '<div class="row" style="justify-content:center">' +
+        '<button class="good" onclick="act(\\'judge_correct\\',{fraction:\\'full\\'})">✅ 答對（全分）</button>' +
+        '<button class="good" onclick="act(\\'judge_correct\\',{fraction:\\'half\\'})">◐ 答對（半分）</button>' +
+        '<button class="bad" onclick="act(\\'judge_wrong\\')">❌ 答錯（鎖定並重新開放）</button></div>';
+    } else if (S.buzz_state === 'open') {
+      h += '<div class="winner">🔔 開放搶答中…</div>' +
+        '<div class="row" style="justify-content:center">' +
+        '<button class="secondary" onclick="act(\\'close_buzz\\')">關閉搶答</button></div>';
+    } else {
+      h += '<p style="text-align:center" class="muted">' + esc(S.message) + '</p>' +
+        '<div class="row" style="justify-content:center">' +
+        '<button class="good" style="font-size:1.2rem" onclick="act(\\'open_buzz\\')">🔔 開放搶答</button></div>';
+    }
+    h += '<div class="row" style="justify-content:center">' +
+      (S.hint_shown ? '<span>💡 提示：' + esc(q.hint) + '</span>'
+        : '<button class="secondary" onclick="act(\\'show_hint\\')">💡 顯示提示（得分減半）</button>') +
+      '<button class="secondary" onclick="act(\\'reveal\\')">公布答案（本題結束）</button>' +
+      '<button class="secondary" onclick="showAnswer=false;act(\\'next_question\\')">跳過本題</button>' +
+      (S.reserve_available
+        ? '<button class="secondary" onclick="act(\\'enable_reserve\\')">＋ 啟用備用加賽題</button>' : '') +
+      '</div>';
+    if (S.locked_entities.length)
+      h += '<p class="muted" style="text-align:center">本題已鎖定：' +
+        S.locked_entities.map(id => esc((S.leaderboard.find(r => r.entity_id === id) || {}).name || id)).join('、') + '</p>';
+  }
+  h += '<div class="hostonly"><b>主持人專用（勿投影給玩家看）：</b>' +
+    (showAnswer ? '答案 ' + esc(q.answer) + '｜可接受：' + esc(q.acceptable_answers.join('、')) +
+      '｜提示：' + esc(q.hint) + '｜年份 ' + q.year
+      : '<button class="secondary" onclick="showAnswer=true;render()">點我顯示答案</button>') +
+    '</div>';
+  el.innerHTML = h;
+}
+function render() {
+  if (!S) return;
+  document.getElementById('headinfo').textContent =
+    (S.bank_title || '') + '｜房間碼 ' + S.room_code + '｜' +
+    (S.mode === 'team' ? '紅藍兩隊' : '個人模式');
+  renderLobby();
+  renderStage();
+  const fxKey = S.phase + '|' + (S.winner ? S.winner.player_id + '@' + S.question_index : '');
+  if (fxKey !== lastFxKey) {
+    if (S.phase === 'finished' && lastFxKey) celebrate('champion');
+    else if (S.winner && lastFxKey) celebrate('buzz');
+    lastFxKey = fxKey;
+  }
+  document.getElementById('board').innerHTML = versusHtml(S, true);
+  document.getElementById('pcount').textContent = '（' + S.player_count + ' 人）';
+  document.getElementById('players').innerHTML = S.players.map(p =>
+    '<div class="row" style="justify-content:space-between"><span>' + esc(p.nickname) +
+    (S.mode === 'team' ? ' <span class="team-' + esc((S.teams.find(t => t.id === p.team_id) || {}).color || '') +
+      '"><span class="dot"></span>' + esc((S.teams.find(t => t.id === p.team_id) || {}).name || '') + '</span>' : '') +
+    '</span><button class="secondary" onclick="act(\\'kick_player\\',{player_id:\\'' + p.id + '\\'})">移除</button></div>'
+  ).join('') || '<p class="muted">尚無玩家加入</p>';
+}
+function versusHtml(S, withAdjust) {
+  if (S.mode !== 'team' || S.leaderboard.length !== 2) {
+    return '<table>' + S.leaderboard.map(r =>
+      '<tr><td>' + esc(r.name) + '</td><td class="score">' + r.score + '</td></tr>').join('') + '</table>';
+  }
+  const rows = S.teams.map(t => S.leaderboard.find(r => r.entity_id === t.id));
+  const top = Math.max(rows[0].score, rows[1].score);
+  const card = r => '<div class="teamcard team-' + esc(r.color || '') +
+    (r.score === top && rows[0].score !== rows[1].score ? ' leading' : '') + '">' +
+    '<div class="tname"><span class="dot"></span>' + esc(r.name) +
+    '（' + esc(r.color_label || '') + '）</div>' +
+    '<div class="tscore">' + r.score + '</div>' +
+    (r.score === top && rows[0].score !== rows[1].score ? '<span class="leadbadge">領先</span>' : '') +
+    (withAdjust ? '<div class="row" style="justify-content:center">' +
+      '<button class="secondary" onclick="act(\\'adjust_score\\',{entity_id:\\'' + r.entity_id + '\\',delta:100})">+100</button>' +
+      '<button class="secondary" onclick="act(\\'adjust_score\\',{entity_id:\\'' + r.entity_id + '\\',delta:-100})">-100</button></div>' : '') +
+    '</div>';
+  return '<div class="versus">' + card(rows[0]) + '<div class="vs">VS</div>' + card(rows[1]) + '</div>' +
+    (rows[0].score === rows[1].score ? '<p class="muted" style="text-align:center">目前平手</p>' : '');
+}
+const es = new EventSource('/api/events?role=host&token=' + encodeURIComponent(token));
+es.onmessage = e => { S = JSON.parse(e.data); render(); };
+es.onerror = () => { document.getElementById('headinfo').textContent = '連線中斷，自動重連中…'; };
+</script>""" + _FX + """</body></html>"""
+
+PLAYER_HTML = """<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玩家加入｜跨年同樂活動</title><style>""" + _CSS + """
+body{padding:1rem;max-width:560px;margin:0 auto}
+#buzz{width:100%;height:38vh;font-size:2.7rem;border-radius:1.6rem;color:#fff;font-weight:950;
+background:radial-gradient(circle at 50% 32%,#ff8a75,#e53935 62%,#b71c1c);
+border:3px solid rgba(255,209,102,.85);text-shadow:0 3px 10px rgba(0,0,0,.45)}
+#buzz.open{animation:buzzpulse .85s ease-out infinite}
+#buzz:disabled{background:linear-gradient(180deg,#26306e,#141d4d);color:var(--muted);
+border-color:var(--line);text-shadow:none}
+#buzz.mine{background:radial-gradient(circle at 50% 32%,#7dffb0,#17a34a 65%,#0b6e31);
+color:#fff;border-color:var(--gold);animation:pop .45s ease-out}
+table{width:100%;border-collapse:collapse}td{padding:.4rem;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
+</style></head><body>
+<div style="text-align:center"><div class="party-title">🎆 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><span class="ny-badge ny-year"></span></div>
+<div class="card" id="joinbox">
+  <label>房間碼</label><input id="room" autocomplete="off">
+  <label>暱稱</label><input id="nick" maxlength="20" placeholder="大家怎麼叫你">
+  <div id="teamwrap"><label>選擇隊伍（紅隊或藍隊）</label>
+  <div class="row" id="teambtns" style="display:grid;grid-template-columns:1fr 1fr"></div></div>
+  <button id="joinbtn" style="width:100%;font-size:1.2rem">加入遊戲</button>
+  <p class="muted" id="joinmsg"></p>
+</div>
+<div id="gamebox" style="display:none">
+  <div class="card" style="text-align:center">
+    <div id="who" class="muted"></div>
+    <div id="qinfo" class="big"></div>
+    <p id="qprompt" class="muted"></p>
+    <p id="status"></p>
+  </div>
+  <p><button id="buzz" disabled>等待開放</button></p>
+  <div class="card"><h3>🏆 排行榜</h3><div id="board"></div></div>
+</div>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const params = new URLSearchParams(location.search);
+let room = (params.get('room') || localStorage.getItem('nyq_room') || '').toUpperCase();
+let token = localStorage.getItem('nyq_token') || '';
+let selectedTeam = '';
+document.getElementById('room').value = room;
+async function loadLobby() {
+  room = document.getElementById('room').value.trim().toUpperCase();
+  if (!room) return;
+  const r = await fetch('/api/lobby?room=' + encodeURIComponent(room));
+  const d = await r.json();
+  const msg = document.getElementById('joinmsg');
+  if (!d.ok) { msg.textContent = d.error; return; }
+  msg.textContent = d.bank_title || '';
+  document.getElementById('teamwrap').style.display = d.mode === 'team' ? '' : 'none';
+  if (!d.teams.some(t => t.id === selectedTeam)) selectedTeam = d.teams.length ? d.teams[0].id : '';
+  document.getElementById('teambtns').innerHTML = d.teams.map(t =>
+    '<button type="button" class="team-' + esc(t.color || '') + '" data-team="' + t.id + '"' +
+    ' style="background:var(--tc,#555);color:#fff;font-size:1.3rem;padding:1rem;' +
+    (t.id === selectedTeam ? 'outline:4px solid var(--accent)' : 'opacity:.55') + '"' +
+    ' onclick="selectedTeam=\\'' + t.id + '\\';loadLobby()">' +
+    (t.color === 'red' ? '🔴 ' : t.color === 'blue' ? '🔵 ' : '') +
+    esc(t.name) + '（' + esc(t.color_label || '') + '）</button>').join('');
+}
+document.getElementById('room').addEventListener('change', loadLobby);
+loadLobby();
+document.getElementById('joinbtn').onclick = async () => {
+  room = document.getElementById('room').value.trim().toUpperCase();
+  const r = await fetch('/api/player/join', {method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({room_code: room,
+      nickname: document.getElementById('nick').value,
+      team_id: selectedTeam})});
+  const d = await r.json();
+  if (!d.ok) { document.getElementById('joinmsg').textContent = d.error; return; }
+  token = d.player_token;
+  localStorage.setItem('nyq_token', token);
+  localStorage.setItem('nyq_room', room);
+  startEvents();
+};
+let es = null, lastFxKey = '';
+function startEvents() {
+  if (es) es.close();
+  es = new EventSource('/api/events?role=player&token=' + encodeURIComponent(token));
+  es.onmessage = e => render(JSON.parse(e.data));
+}
+function render(S) {
+  if (!S.me) {  // token 失效（伺服器重啟等），回到加入畫面
+    document.getElementById('joinbox').style.display = '';
+    document.getElementById('gamebox').style.display = 'none';
+    loadLobby();
+    return;
+  }
+  document.getElementById('joinbox').style.display = 'none';
+  document.getElementById('gamebox').style.display = '';
+  document.getElementById('who').innerHTML =
+    esc(S.me.nickname) + ' <span class="chip team-' + esc(S.me.entity_color || '') + '">' +
+    esc(S.me.entity_name) + (S.me.entity_color_label ? '・' + esc(S.me.entity_color_label) : '') +
+    '</span>・' + S.me.score + ' 分';
+  const q = S.question;
+  document.getElementById('qinfo').textContent =
+    S.phase === 'lobby' ? '等待主持人開始…'
+    : S.phase === 'finished' ? '🏆 遊戲結束'
+    : q ? (q.reserve ? '備用加賽' : '回合 ' + q.round) + '・' + q.type_label + '・' + q.points + ' 分' : '';
+  document.getElementById('qprompt').textContent =
+    S.phase === 'revealed' && S.revealed_answer ? '✅ 答案：' + S.revealed_answer
+    : q ? q.prompt + '（答：' + q.answer_parts.join('＋') + '）看投影幕線索！' : '';
+  const btn = document.getElementById('buzz');
+  const status = document.getElementById('status');
+  btn.className = ''; btn.style.background = '';
+  if (S.phase !== 'playing') {
+    btn.disabled = true; btn.textContent = S.phase === 'revealed' ? '本題結束' : '等待中';
+    status.textContent = S.message;
+  } else if (S.me.is_winner) {
+    btn.disabled = true; btn.className = 'mine'; btn.textContent = '🎉 你搶到了！';
+    status.textContent = '請口頭作答，等主持人判定';
+  } else if (S.me.locked) {
+    btn.disabled = true; btn.textContent = '🚫 本題已鎖定';
+    status.textContent = '答錯鎖定中，看其他隊搶答';
+  } else if (S.buzz_state === 'open') {
+    btn.disabled = false; btn.className = 'open'; btn.textContent = '🔔 搶答！';
+    if (S.me.entity_color_hex) btn.style.background = S.me.entity_color_hex;
+    status.textContent = '開放搶答中，快按！';
+  } else if (S.buzz_state === 'locked' && S.winner) {
+    btn.disabled = true; btn.textContent = '已被搶答';
+    status.textContent = S.winner.nickname + '（' + S.winner.entity_name + '）搶到了';
+  } else {
+    btn.disabled = true; btn.textContent = '等待開放';
+    status.textContent = S.message;
+  }
+  document.getElementById('board').innerHTML = versusHtml(S);
+  const fxKey = S.phase + '|' + (S.me.is_winner ? 'mine@' + (q ? q.id : '') : '');
+  if (fxKey !== lastFxKey) {
+    if (S.phase === 'finished' && lastFxKey) celebrate('champion');
+    else if (S.me.is_winner && lastFxKey) celebrate('buzz');
+    lastFxKey = fxKey;
+  }
+}
+function versusHtml(S) {
+  if (S.mode !== 'team' || S.leaderboard.length !== 2) {
+    return '<table>' + S.leaderboard.map(r =>
+      '<tr><td>' + esc(r.name) + '</td><td style="text-align:right;font-weight:900">' +
+      r.score + '</td></tr>').join('') + '</table>';
+  }
+  const rows = S.teams.map(t => S.leaderboard.find(r => r.entity_id === t.id));
+  const top = Math.max(rows[0].score, rows[1].score);
+  const card = r => '<div class="teamcard team-' + esc(r.color || '') +
+    (r.score === top && rows[0].score !== rows[1].score ? ' leading' : '') + '">' +
+    '<div class="tname"><span class="dot"></span>' + esc(r.name) +
+    '（' + esc(r.color_label || '') + '）</div>' +
+    '<div class="tscore">' + r.score + '</div>' +
+    (r.score === top && rows[0].score !== rows[1].score ? '<span class="leadbadge">領先</span>' : '') +
+    '</div>';
+  return '<div class="versus">' + card(rows[0]) + '<div class="vs">VS</div>' + card(rows[1]) + '</div>' +
+    (rows[0].score === rows[1].score ? '<p class="muted" style="text-align:center">目前平手</p>' : '');
+}
+document.getElementById('buzz').onclick = async () => {
+  const btn = document.getElementById('buzz');
+  btn.disabled = true;
+  const r = await fetch('/api/player/buzz', {method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({player_token: token})});
+  const d = await r.json();
+  if (!d.ok) document.getElementById('status').textContent = d.error;
+};
+if (token) startEvents();  // 斷線重連：以 localStorage 的 token 恢復身分
+</script>""" + _FX + """</body></html>"""
+
+
+if __name__ == "__main__":
+    main()

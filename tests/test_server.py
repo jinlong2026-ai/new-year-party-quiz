@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+"""本機 Wi-Fi 搶答伺服器自動化測試（標準函式庫 unittest，零依賴）。
+
+執行：python3 -m unittest discover -s tests -v
+模擬主持人 + 多名玩家完整流程，並驗證 QR code 內容與玩家 payload 不含答案。
+"""
+import json
+import pathlib
+import sys
+import threading
+import unittest
+import urllib.error
+import urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import server  # noqa: E402
+
+HOST_TOKEN = "test-host-token"
+ROOM = "TEST"
+
+
+def qr_decode_text(modules):
+    """反解碼本專案產生的 QR 矩陣（byte mode、EC M、mask 0），驗證內容與 RS。"""
+    size = len(modules)
+    version = (size - 17) // 4
+    # 讀 format information 驗證 mask 與 EC level
+    fbits = 0
+    positions = ([(8, i) for i in range(6)] + [(8, 7), (8, 8), (7, 8)]
+                 + [(14 - i, 8) for i in range(9, 15)])
+    for i, (x, y) in enumerate(positions):
+        if modules[y][x]:
+            fbits |= 1 << i
+    assert fbits == server._qr_format_bits(0), "format bits 不符"
+    # 重建 function module 遮罩
+    is_func = [[False] * size for _ in range(size)]
+
+    def mark(x, y):
+        if 0 <= x < size and 0 <= y < size:
+            is_func[y][x] = True
+
+    for i in range(size):
+        mark(6, i)
+        mark(i, 6)
+    for cx, cy in ((3, 3), (size - 4, 3), (3, size - 4)):
+        for dy in range(-4, 5):
+            for dx in range(-4, 5):
+                mark(cx + dx, cy + dy)
+    for cy in server._QR_ALIGN[version]:
+        for cx in server._QR_ALIGN[version]:
+            if is_func[cy][cx]:
+                continue
+            for dy in range(-2, 3):
+                for dx in range(-2, 3):
+                    mark(cx + dx, cy + dy)
+    for x, y in positions:
+        mark(x, y)
+    for i in range(8):
+        mark(size - 1 - i, 8)
+    for i in range(8, 15):
+        mark(8, size - 15 + i)
+    mark(8, size - 8)
+    if version >= 7:
+        for i in range(18):
+            mark(size - 11 + i % 3, i // 3)
+            mark(i // 3, size - 11 + i % 3)
+    # zigzag 取位元並解除 mask 0
+    bits = []
+    upward, col = True, size - 1
+    while col >= 1:
+        if col == 6:
+            col = 5
+        rows = range(size - 1, -1, -1) if upward else range(size)
+        for row in rows:
+            for c in (col, col - 1):
+                if not is_func[row][c]:
+                    bit = 1 if modules[row][c] else 0
+                    if (row + c) % 2 == 0:
+                        bit ^= 1
+                    bits.append(bit)
+        upward = not upward
+        col -= 2
+    ec_len, groups = server._QR_EC_M[version]
+    total_cw = sum(n * (d + ec_len) for n, d in groups)
+    codewords = []
+    for i in range(total_cw):
+        byte = 0
+        for bit in bits[i * 8:(i + 1) * 8]:
+            byte = (byte << 1) | bit
+        codewords.append(byte)
+    # 反交錯還原區塊，逐塊驗證 RS 校驗碼
+    blocks = []
+    sizes = [d for count, d in groups for _ in range(count)]
+    data_part, ec_part = codewords[:sum(sizes)], codewords[sum(sizes):]
+    idx = 0
+    block_data = [[] for _ in sizes]
+    for i in range(max(sizes)):
+        for b, size_b in enumerate(sizes):
+            if i < size_b:
+                block_data[b].append(data_part[idx])
+                idx += 1
+    block_ec = [[] for _ in sizes]
+    idx = 0
+    for _ in range(ec_len):
+        for b in range(len(sizes)):
+            block_ec[b].append(ec_part[idx])
+            idx += 1
+    for data_b, ec_b in zip(block_data, block_ec):
+        assert server._rs_ec(data_b, ec_len) == ec_b, "RS 校驗碼不符"
+        blocks.extend(data_b)
+    # 解析 bitstream
+    stream = []
+    for byte in blocks:
+        for i in range(7, -1, -1):
+            stream.append((byte >> i) & 1)
+
+    def take(n):
+        nonlocal stream
+        value = 0
+        for bit in stream[:n]:
+            value = (value << 1) | bit
+        stream = stream[n:]
+        return value
+
+    assert take(4) == 0b0100, "不是 byte mode"
+    length = take(16 if version >= 10 else 8)
+    return bytes(take(8) for _ in range(length)).decode("utf-8")
+
+
+class QrTest(unittest.TestCase):
+    def test_format_and_version_bits_known_values(self):
+        self.assertEqual(server._qr_format_bits(0), 0x5412)   # EC M, mask 0
+        self.assertEqual(server._qr_version_bits(7), 0x07C94)
+
+    def test_join_url_roundtrip(self):
+        for url in ("http://192.168.1.10:8765/join?room=AB12",
+                    "http://10.0.0.5:8765/join?room=XYZ9",
+                    "http://172.20.10.1:8765/join?room=Q7Q7",
+                    "http://192.168.100.200:8765/join?room=TEST"):
+            self.assertEqual(qr_decode_text(server.qr_matrix(url)), url)
+
+    def test_long_url_higher_version(self):
+        url = "http://192.168.1.10:8765/join?room=AB12&extra=" + "x" * 120
+        self.assertEqual(qr_decode_text(server.qr_matrix(url)), url)
+
+
+class ServerFlowTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.httpd = server.make_server(bind="127.0.0.1", port=0,
+                                       host_token=HOST_TOKEN, room_code=ROOM)
+        cls.port = cls.httpd.server_address[1]
+        cls.base = f"http://127.0.0.1:{cls.port}"
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+
+    def call(self, method, path, body=None, expect_error=False):
+        req = urllib.request.Request(
+            self.base + path, method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                return resp.status, json.loads(resp.read().decode())
+        except urllib.error.HTTPError as exc:
+            payload = json.loads(exc.read().decode())
+            if expect_error:
+                return exc.code, payload
+            raise AssertionError(f"{method} {path} -> {exc.code}: {payload}")
+
+    def host(self, action, **extra):
+        status, data = self.call("POST", "/api/host/action",
+                                 {"token": HOST_TOKEN, "action": action, **extra})
+        self.assertTrue(data["ok"], data)
+        return data
+
+    def join(self, nickname, team_id):
+        status, data = self.call("POST", "/api/player/join",
+                                 {"room_code": ROOM, "nickname": nickname,
+                                  "team_id": team_id})
+        self.assertTrue(data["ok"], data)
+        return data["player_token"]
+
+    def test_full_flow(self):
+        # 大廳：QR 內容網址與房間碼一致、IP 可切換
+        status, data = self.call("GET", f"/api/join-url?token={HOST_TOKEN}")
+        self.assertIn(f"room={ROOM}", data["join_url"])
+        self.assertIn("/join?", data["join_url"])
+        self.host("set_join_ip", ip="192.168.1.10")
+        status, data = self.call("GET", f"/api/join-url?token={HOST_TOKEN}")
+        self.assertEqual(data["join_url"],
+                         f"http://192.168.1.10:{self.port}/join?room={ROOM}")
+        self.assertEqual(qr_decode_text(server.qr_matrix(data["join_url"])),
+                         data["join_url"])
+        with urllib.request.urlopen(
+                f"{self.base}/api/qr.svg?token={HOST_TOKEN}", timeout=5) as resp:
+            svg = resp.read().decode()
+        self.assertIn("<svg", svg)
+        # 無 host token 不能拿 QR / 操作
+        status, _ = self.call("GET", "/api/qr.svg", expect_error=True)
+        self.assertEqual(status, 401)
+        status, _ = self.call("POST", "/api/host/action",
+                              {"action": "start_game"}, expect_error=True)
+        self.assertEqual(status, 401)
+
+        # 玩家加入（掃 QR 後只需暱稱選隊）與錯誤房間碼拒絕
+        status, _ = self.call("POST", "/api/player/join",
+                              {"room_code": "NOPE", "nickname": "x",
+                               "team_id": "team-1"}, expect_error=True)
+        self.assertEqual(status, 403)
+        alice = self.join("小明", "team-1")
+        bob = self.join("小華", "team-2")
+        carol = self.join("小美", "team-2")
+
+        # 選題庫、開始
+        self.host("select_bank", bank_id="bank-1")
+        state = self.host("start_game")["state"]
+        question = state["host_question"]
+        self.assertEqual(state["phase"], "playing")
+        self.assertEqual(state["buzz_state"], "closed")
+
+        # 玩家 payload 不含答案／提示／媒體 URL
+        status, data = self.call("GET", f"/api/state?role=player&token={alice}")
+        raw = json.dumps(data, ensure_ascii=False)
+        self.assertNotIn(question["answer"], raw)
+        for accepted in question["acceptable_answers"]:
+            self.assertNotIn(accepted, raw)
+        self.assertNotIn(question["hint"], raw)
+        self.assertIsNone(data["state"]["revealed_answer"])
+        self.assertEqual(data["state"]["me"]["nickname"], "小明")
+
+        # 未開放搶答要拒絕
+        status, _ = self.call("POST", "/api/player/buzz",
+                              {"player_token": alice}, expect_error=True)
+        self.assertEqual(status, 409)
+
+        # 開放後兩人同時搶，只有一個成功
+        self.host("open_buzz")
+        results = {}
+        barrier = threading.Barrier(2)
+
+        def buzz(name, token):
+            barrier.wait()
+            results[name] = self.call("POST", "/api/player/buzz",
+                                      {"player_token": token},
+                                      expect_error=True)
+
+        threads = [threading.Thread(target=buzz, args=("alice", alice)),
+                   threading.Thread(target=buzz, args=("bob", bob))]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        codes = sorted(code for code, _ in results.values())
+        self.assertEqual(codes, [200, 409], results)
+        winner_name = "alice" if results["alice"][0] == 200 else "bob"
+        loser_token = bob if winner_name == "alice" else alice
+        winner_team = "team-1" if winner_name == "alice" else "team-2"
+
+        # 玩家不能判定／改分
+        status, _ = self.call("POST", "/api/host/action",
+                              {"token": alice, "action": "judge_correct"},
+                              expect_error=True)
+        self.assertEqual(status, 401)
+
+        # 答錯：扣一半、該隊鎖定、其餘重新開放
+        points = question["award_value"]
+        state = self.host("judge_wrong")["state"]
+        self.assertEqual(state["buzz_state"], "open")
+        self.assertIn(winner_team, state["locked_entities"])
+        board = {r["entity_id"]: r["score"] for r in state["leaderboard"]}
+        self.assertEqual(board[winner_team], -(points // 2))
+        # 被鎖定隊伍（含同隊另一人）不能再搶
+        locked_token = alice if winner_name == "alice" else carol
+        status, _ = self.call("POST", "/api/player/buzz",
+                              {"player_token": locked_token}, expect_error=True)
+        self.assertEqual(status, 409)
+
+        # 另一隊搶到並答對加分、揭曉後玩家才看到答案
+        status, data = self.call("POST", "/api/player/buzz",
+                                 {"player_token": loser_token})
+        self.assertTrue(data["ok"])
+        state = self.host("judge_correct", fraction="full")["state"]
+        self.assertEqual(state["phase"], "revealed")
+        self.assertEqual(state["revealed_answer"], question["answer"])
+        board = {r["entity_id"]: r["score"] for r in state["leaderboard"]}
+        loser_team = "team-2" if winner_name == "alice" else "team-1"
+        self.assertEqual(board[loser_team], points)
+        status, data = self.call("GET", f"/api/state?role=player&token={alice}")
+        self.assertEqual(data["state"]["revealed_answer"], question["answer"])
+
+        # 下一題：狀態重置、答案再次保密
+        state = self.host("next_question")["state"]
+        self.assertEqual(state["question_index"], 1)
+        self.assertEqual(state["buzz_state"], "closed")
+        self.assertEqual(state["locked_entities"], [])
+        status, data = self.call("GET", f"/api/state?role=player&token={bob}")
+        self.assertNotIn(state["host_question"]["answer"],
+                         json.dumps(data, ensure_ascii=False))
+
+        # 手動修正分數與斷線重連（同 token 恢復身分）
+        state = self.host("adjust_score", entity_id="team-1", delta=50)["state"]
+        board = {r["entity_id"]: r["score"] for r in state["leaderboard"]}
+        status, data = self.call("GET", f"/api/state?role=player&token={alice}")
+        self.assertEqual(data["state"]["me"]["nickname"], "小明")
+        self.assertEqual(data["state"]["me"]["score"], board["team-1"])
+
+        # 結束與重置回大廳（玩家保留）
+        state = self.host("finish")["state"]
+        self.assertEqual(state["phase"], "finished")
+        state = self.host("reset")["state"]
+        self.assertEqual(state["phase"], "lobby")
+        self.assertEqual(state["player_count"], 3)
+
+
+
+class RedBlueTest(unittest.TestCase):
+    """紅藍兩隊預設配色與對戰流程。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.httpd = server.make_server(bind="127.0.0.1", port=0,
+                                       host_token=HOST_TOKEN, room_code="REDB")
+        cls.port = cls.httpd.server_address[1]
+        cls.base = f"http://127.0.0.1:{cls.port}"
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+
+    def call(self, method, path, body=None, expect_error=False):
+        req = urllib.request.Request(
+            self.base + path, method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                return resp.status, json.loads(resp.read().decode())
+        except urllib.error.HTTPError as exc:
+            payload = json.loads(exc.read().decode())
+            if expect_error:
+                return exc.code, payload
+            raise AssertionError(f"{method} {path} -> {exc.code}: {payload}")
+
+    def host(self, action, **extra):
+        status, data = self.call("POST", "/api/host/action",
+                                 {"token": HOST_TOKEN, "action": action, **extra})
+        self.assertTrue(data["ok"], data)
+        return data
+
+    def test_red_blue_teams(self):
+        # 預設紅藍兩隊與配色欄位（大廳 payload）
+        status, data = self.call("GET", "/api/lobby?room=REDB")
+        self.assertEqual(data["mode"], "team")
+        self.assertEqual(
+            [(t["name"], t["color"], t["color_label"]) for t in data["teams"]],
+            [("紅隊", "red", "紅色"), ("藍隊", "blue", "藍色")])
+        self.assertTrue(all(t["color_hex"] for t in data["teams"]))
+
+        # 固定兩隊：不能新增/移除；改名保留配色
+        for action in ("add_team", "remove_team"):
+            status, _ = self.call("POST", "/api/host/action",
+                                  {"token": HOST_TOKEN, "action": action,
+                                   "team_id": "team-1"}, expect_error=True)
+            self.assertEqual(status, 409)
+        state = self.host("rename_team", team_id="team-1", name="紅色閃電")["state"]
+        self.assertEqual(state["teams"][0]["name"], "紅色閃電")
+        self.assertEqual(state["teams"][0]["color"], "red")
+        self.host("rename_team", team_id="team-1", name="紅隊")
+
+        # 預設只玩核心 44 題，備用 6 題不計入
+        status, data = self.call("GET", f"/api/state?role=host&token={HOST_TOKEN}")
+        self.assertEqual(data["state"]["question_total"], 44)
+        self.assertEqual(data["state"]["core_question_total"], 44)
+        self.assertEqual(data["state"]["reserve_question_total"], 6)
+        self.assertFalse(data["state"]["reserve_enabled"])
+        self.assertTrue(data["state"]["reserve_available"])
+
+        # 玩家選紅/藍隊加入，排行榜帶配色
+        tokens = {}
+        for nick, team in (("阿紅", "team-1"), ("阿藍", "team-2")):
+            status, data = self.call("POST", "/api/player/join",
+                                     {"room_code": "REDB", "nickname": nick,
+                                      "team_id": team})
+            tokens[nick] = data["player_token"]
+        state = self.host("start_game")["state"]
+        board = {r["entity_id"]: r for r in state["leaderboard"]}
+        self.assertEqual(board["team-1"]["color"], "red")
+        self.assertEqual(board["team-2"]["color"], "blue")
+
+        # 跳到最後一題（第 44 題），答案不下發玩家
+        for _ in range(43):
+            state = self.host("next_question")["state"]
+        self.assertEqual(state["question_index"], 43)
+        self.assertEqual(state["host_question"]["round"], 4)
+        status, data = self.call(
+            "GET", f"/api/state?role=player&token={tokens['阿紅']}")
+        raw = json.dumps(data, ensure_ascii=False)
+        self.assertNotIn(state["host_question"]["answer"], raw)
+        if state["host_question"]["clue_text"]:
+            self.assertNotIn(state["host_question"]["clue_text"], raw)
+        self.assertEqual(data["state"]["me"]["entity_color"], "red")
+        self.assertEqual(data["state"]["question"]["round"], 4)
+
+        # 藍隊搶答成功帶藍色標示，答對後排行榜藍隊得分
+        self.host("open_buzz")
+        status, data = self.call("POST", "/api/player/buzz",
+                                 {"player_token": tokens["阿藍"]})
+        self.assertTrue(data["ok"])
+        self.assertEqual(data["winner"]["entity_color"], "blue")
+        self.assertEqual(data["winner"]["entity_name"], "藍隊")
+        state = self.host("judge_correct", fraction="full")["state"]
+        board = {r["entity_id"]: r for r in state["leaderboard"]}
+        self.assertGreater(board["team-2"]["score"], 0)
+        self.assertEqual(state["last_result"]["entity_color"], "blue")
+
+        # 核心 44 題玩完先結束；一鍵接續備用加賽題
+        state = self.host("next_question")["state"]
+        self.assertEqual(state["phase"], "finished")
+        state = self.host("enable_reserve")["state"]
+        self.assertEqual(state["phase"], "playing")
+        self.assertEqual(state["question_index"], 44)
+        self.assertEqual(state["question_total"], 50)
+        self.assertTrue(state["reserve_enabled"])
+        self.assertTrue(state["host_question"]["reserve"])
+        self.assertEqual(state["host_question"]["round"], 5)
+        status, data = self.call(
+            "GET", f"/api/state?role=player&token={tokens['阿紅']}")
+        raw = json.dumps(data, ensure_ascii=False)
+        self.assertNotIn(state["host_question"]["answer"], raw)
+        self.assertTrue(data["state"]["question"]["reserve"])
+        self.host("open_buzz")
+        status, data = self.call("POST", "/api/player/buzz",
+                                 {"player_token": tokens["阿紅"]})
+        self.assertTrue(data["ok"])
+        state = self.host("judge_correct", fraction="full")["state"]
+        board = {r["entity_id"]: r for r in state["leaderboard"]}
+        self.assertGreater(board["team-1"]["score"], 0)
+
+        # 重置後備用回到預設停用；大廳也可先啟用，開始即 50 題
+        state = self.host("reset")["state"]
+        self.assertFalse(state["reserve_enabled"])
+        self.assertEqual(state["question_total"], 44)
+        state = self.host("enable_reserve")["state"]
+        self.assertEqual(state["question_total"], 50)
+        state = self.host("start_game")["state"]
+        self.assertEqual(state["question_total"], 50)
+        self.assertFalse(state["host_question"]["reserve"])
+
+        # 主持人/玩家頁含紅藍對戰呈現
+        for path in ("/host", "/join"):
+            with urllib.request.urlopen(self.base + path, timeout=5) as resp:
+                html = resp.read().decode()
+            self.assertIn("versus", html)
+            self.assertIn("team-red", html)
+            self.assertIn("team-blue", html)
+        with urllib.request.urlopen(self.base + "/host", timeout=5) as resp:
+            host_html = resp.read().decode()
+        self.assertIn("enable_reserve", host_html)
+        self.assertIn("備用加賽", host_html)
+
+if __name__ == "__main__":
+    unittest.main()

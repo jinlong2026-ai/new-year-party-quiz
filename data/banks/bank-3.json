@@ -1,0 +1,1842 @@
+{
+  "bank_id": "bank-3",
+  "title": "跨世代挑戰：新台劇 × 近年熱門歌（進階）",
+  "target_duration_minutes": 120,
+  "question_count": 50,
+  "core_question_count": 44,
+  "reserve_question_count": 6,
+  "status": "candidate_skeleton_media_to_verify",
+  "questions": [
+    {
+      "id": "b3-q01",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《我們與惡的距離》",
+      "acceptable_answers": [
+        "我們與惡的距離"
+      ],
+      "hint": "2019 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q02",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《一把青》",
+      "acceptable_answers": [
+        "一把青"
+      ],
+      "hint": "2015 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q03",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_quote",
+      "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio_or_text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《麻醉風暴》",
+      "acceptable_answers": [
+        "麻醉風暴"
+      ],
+      "hint": "2015 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q04",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《我的婆婆怎麼那麼可愛》",
+      "acceptable_answers": [
+        "我的婆婆怎麼那麼可愛"
+      ],
+      "hint": "2020 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q05",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《怪美的》—蔡依林",
+      "acceptable_answers": [
+        "怪美的",
+        "怪美的 蔡依林",
+        "蔡依林 怪美的"
+      ],
+      "hint": "2018 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2018,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q06",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：青春、錯過、幸運",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《小幸運》—田馥甄",
+      "acceptable_answers": [
+        "小幸運",
+        "小幸運 田馥甄",
+        "田馥甄 小幸運"
+      ],
+      "hint": "2015 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q07",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《說好不哭》—周杰倫",
+      "acceptable_answers": [
+        "說好不哭",
+        "說好不哭 周杰倫",
+        "周杰倫 說好不哭"
+      ],
+      "hint": "2019 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q08",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《刻在我心底的名字》—盧廣仲",
+      "acceptable_answers": [
+        "刻在我心底的名字",
+        "刻在我心底的名字 盧廣仲",
+        "盧廣仲 刻在我心底的名字"
+      ],
+      "hint": "2020 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q09",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《想見你》",
+      "acceptable_answers": [
+        "想見你"
+      ],
+      "hint": "2019 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q10",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《聰明鎮》",
+      "acceptable_answers": [
+        "聰明鎮"
+      ],
+      "hint": "2026 年台劇；改編伊藤潤二作品，梁詠琪、陳姸霏主演，升學競爭的神秘小鎮。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 經典台劇：Yahoo 2026 十大台劇第 5 名。來源：https://news.videoland.com.tw/article/67397330-e56c-485e-8a12-791bed85e33e.html；媒體待找官方來源實測。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q11",
+      "bank": "bank-3",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_quote",
+      "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio_or_text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《你的孩子不是你的孩子》",
+      "acceptable_answers": [
+        "你的孩子不是你的孩子"
+      ],
+      "hint": "2018 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2018,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q12",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "洗勒哈囉？",
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《天之驕女》",
+      "acceptable_answers": [
+        "天之驕女"
+      ],
+      "hint": "2020 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2020,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q13",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《以後別做朋友》—周興哲",
+      "acceptable_answers": [
+        "以後別做朋友",
+        "以後別做朋友 周興哲",
+        "周興哲 以後別做朋友"
+      ],
+      "hint": "2014 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2014,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q14",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：平凡、飛翔、明天",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《麻雀》—李榮浩",
+      "acceptable_answers": [
+        "麻雀",
+        "麻雀 李榮浩",
+        "李榮浩 麻雀"
+      ],
+      "hint": "2019 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q15",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《玫瑰少年》—蔡依林",
+      "acceptable_answers": [
+        "玫瑰少年",
+        "玫瑰少年 蔡依林",
+        "蔡依林 玫瑰少年"
+      ],
+      "hint": "2018 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2018,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q16",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《彼個所在》—魏如萱",
+      "acceptable_answers": [
+        "彼個所在",
+        "彼個所在 魏如萱",
+        "魏如萱 彼個所在"
+      ],
+      "hint": "2019 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q17",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《華燈初上》",
+      "acceptable_answers": [
+        "華燈初上"
+      ],
+      "hint": "2021 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q18",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《凶宅專賣店》",
+      "acceptable_answers": [
+        "凶宅專賣店"
+      ],
+      "hint": "2026 年台劇；李銘順、范少勳、陳姸霏主演，專門買賣特殊房屋的靈異驚悚劇。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 經典台劇：Yahoo 十大台劇第 7 名、遠見 2026 最紅台劇第 8 名。來源：https://news.videoland.com.tw/article/67397330-e56c-485e-8a12-791bed85e33e.html、https://www.gvm.com.tw/article/135298；媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q19",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_quote",
+      "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio_or_text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《茶金》",
+      "acceptable_answers": [
+        "茶金"
+      ],
+      "hint": "2021 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q20",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "巴巴女巫在網路上預言網紅死亡",
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《百萬人推理》",
+      "acceptable_answers": [
+        "百萬人推理"
+      ],
+      "hint": "2026 年台劇；鄭伊健、婁峻碩主演，網路預言連續殺人事件。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 經典台劇：Yahoo 十大台劇第 8 名；巴巴女巫預言網紅命案為劇情主線。來源：https://news.videoland.com.tw/article/67397330-e56c-485e-8a12-791bed85e33e.html；媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q21",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《光年之外》—鄧紫棋",
+      "acceptable_answers": [
+        "光年之外",
+        "光年之外 鄧紫棋",
+        "鄧紫棋 光年之外"
+      ],
+      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q22",
+      "bank": "bank-3",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：茫茫人海、相遇、如果",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《如果可以》—韋禮安",
+      "acceptable_answers": [
+        "如果可以",
+        "如果可以 韋禮安",
+        "韋禮安 如果可以"
+      ],
+      "hint": "2021 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q23",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《年輪說》—楊丞琳",
+      "acceptable_answers": [
+        "年輪說",
+        "年輪說 楊丞琳",
+        "楊丞琳 年輪說"
+      ],
+      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q24",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《孤勇者》—陳奕迅",
+      "acceptable_answers": [
+        "孤勇者",
+        "孤勇者 陳奕迅",
+        "陳奕迅 孤勇者"
+      ],
+      "hint": "2021 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q25",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《欠妳的那場婚禮》",
+      "acceptable_answers": [
+        "欠妳的那場婚禮"
+      ],
+      "hint": "2026 年台劇；嚴藝文執導，張孝全、蘇慧倫主演，穿越時空回望中年婚姻與遺憾。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 經典台劇：Yahoo 十大台劇第 1 名、遠見第 3 名。來源：https://news.videoland.com.tw/article/67397330-e56c-485e-8a12-791bed85e33e.html、https://www.gvm.com.tw/article/135298；媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q26",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《動物園》",
+      "acceptable_answers": [
+        "動物園"
+      ],
+      "hint": "2026 年台劇；邵雨薇、王柏傑主演，深入高雄壽山實地取景的保育職人劇。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 經典台劇：遠見 2026 最紅台劇第 9 名（Disney+）。來源：https://www.gvm.com.tw/article/135298；媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q27",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "drama_quote",
+      "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio_or_text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《村裡來了個暴走女外科》",
+      "acceptable_answers": [
+        "村裡來了個暴走女外科"
+      ],
+      "hint": "2022 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2022,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q28",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "我的棒棒糖呢？",
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《幸福來了》",
+      "acceptable_answers": [
+        "幸福來了"
+      ],
+      "hint": "2018 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2018,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q29",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《修煉愛情》—林俊傑",
+      "acceptable_answers": [
+        "修煉愛情",
+        "修煉愛情 林俊傑",
+        "林俊傑 修煉愛情"
+      ],
+      "hint": "2013 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2013,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q30",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：沙洲、失落、等候",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《失落沙洲》—徐佳瑩",
+      "acceptable_answers": [
+        "失落沙洲",
+        "失落沙洲 徐佳瑩",
+        "徐佳瑩 失落沙洲"
+      ],
+      "hint": "2009 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2009,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q31",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《兜圈》—林宥嘉",
+      "acceptable_answers": [
+        "兜圈",
+        "兜圈 林宥嘉",
+        "林宥嘉 兜圈"
+      ],
+      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q32",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《你，好不好？》—周興哲",
+      "acceptable_answers": [
+        "你，好不好？",
+        "你，好不好？ 周興哲",
+        "周興哲 你，好不好？"
+      ],
+      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q33",
+      "bank": "bank-3",
+      "round": 3,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《乩身》",
+      "acceptable_answers": [
+        "乩身"
+      ],
+      "hint": "2026 年台劇；柯震東、王柏傑主演，融合三太子信仰與宮廟文化的奇幻動作劇。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 經典台劇：Yahoo 十大台劇第 2 名、遠見第 6 名。來源：https://news.videoland.com.tw/article/67397330-e56c-485e-8a12-791bed85e33e.html、https://www.gvm.com.tw/article/135298；媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q34",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《急診室的奇蹟》",
+      "acceptable_answers": [
+        "急診室的奇蹟"
+      ],
+      "hint": "2026 年台劇；霍建華、楊謹華主演，描繪第一線醫護的醫療職人劇。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 經典台劇：Yahoo 十大台劇第 3 名、遠見第 4 名。來源：https://news.videoland.com.tw/article/67397330-e56c-485e-8a12-791bed85e33e.html、https://www.gvm.com.tw/article/135298；媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q35",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《派對動物》—五月天",
+      "acceptable_answers": [
+        "派對動物",
+        "派對動物 五月天",
+        "五月天 派對動物"
+      ],
+      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q36",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：青春、永遠、年輕",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《Forever Young》—艾怡良",
+      "acceptable_answers": [
+        "Forever Young",
+        "Forever Young 艾怡良",
+        "艾怡良 Forever Young"
+      ],
+      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q37",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《王妃》—蕭敬騰",
+      "acceptable_answers": [
+        "王妃",
+        "王妃 蕭敬騰",
+        "蕭敬騰 王妃"
+      ],
+      "hint": "2009 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2009,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q38",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《句號》—鄧紫棋",
+      "acceptable_answers": [
+        "句號",
+        "句號 鄧紫棋",
+        "鄧紫棋 句號"
+      ],
+      "hint": "2019 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q39",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《影后》",
+      "acceptable_answers": [
+        "影后"
+      ],
+      "hint": "2024 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2024,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q40",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《都市開基祖》",
+      "acceptable_answers": [
+        "都市開基祖"
+      ],
+      "hint": "2026 年客家電視台劇；莊凱勛、鍾瑶主演，1990 年代台北捷運工程與潛水夫病。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 經典台劇：遠見 2026 最紅台劇第 5 名；莊凱勛以本劇獲第 61 屆金鐘視帝。來源：https://www.gvm.com.tw/article/135298；媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-q41",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《沒有人像我一樣》—宇宙人",
+      "acceptable_answers": [
+        "沒有人像我一樣",
+        "沒有人像我一樣 宇宙人",
+        "宇宙人 沒有人像我一樣"
+      ],
+      "hint": "2026 年影集主題曲；金曲樂團為嚴藝文執導的愛情輕喜劇量身打造。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 台劇主題曲：《欠妳的那場婚禮》主題曲，宇宙人演唱。來源：https://www.ydn.com.tw/tw/News/ugC_News_Detail.aspx?ID=638525；官方 MV 已存在但標題會露答案，媒體片段待實測遮蔽後再填。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q42",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：菸、酒、回頭",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《浪子回頭》—茄子蛋",
+      "acceptable_answers": [
+        "浪子回頭",
+        "浪子回頭 茄子蛋",
+        "茄子蛋 浪子回頭"
+      ],
+      "hint": "2017 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q43",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《摯友》—A-Lin",
+      "acceptable_answers": [
+        "摯友",
+        "摯友 A-Lin",
+        "A-Lin 摯友"
+      ],
+      "hint": "2022 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2022,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-q44",
+      "bank": "bank-3",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《魚》—怕胖團",
+      "acceptable_answers": [
+        "魚",
+        "魚 怕胖團",
+        "怕胖團 魚"
+      ],
+      "hint": "2017 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-r01",
+      "bank": "bank-3",
+      "round": 5,
+      "reserve": true,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《新手上路》",
+      "acceptable_answers": [
+        "新手上路"
+      ],
+      "hint": "2026 年台劇；陳意涵、劉冠廷主演，以奇幻設定探討育兒與家庭。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "備用加賽題。2026 經典台劇：Yahoo 十大台劇第 4 名。來源：https://news.videoland.com.tw/article/67397330-e56c-485e-8a12-791bed85e33e.html；媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-r02",
+      "bank": "bank-3",
+      "round": 5,
+      "reserve": true,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：穿越、想念、未來",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《想見你想見你想見你》—八三夭",
+      "acceptable_answers": [
+        "想見你想見你想見你",
+        "想見你想見你想見你 八三夭",
+        "八三夭 想見你想見你想見你"
+      ],
+      "hint": "2019 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-r03",
+      "bank": "bank-3",
+      "round": 5,
+      "reserve": true,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《我們的藍調時光》",
+      "acceptable_answers": [
+        "我們的藍調時光"
+      ],
+      "hint": "2026 年台劇；翻拍經典韓劇，背景移至澎湖，周渝民、張鈞甯主演。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "備用加賽題。2026 經典台劇：Yahoo 十大台劇第 10 名、遠見第 2 名。來源：https://news.videoland.com.tw/article/67397330-e56c-485e-8a12-791bed85e33e.html、https://www.gvm.com.tw/article/135298；媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-r04",
+      "bank": "bank-3",
+      "round": 5,
+      "reserve": true,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《怎麼了》—周興哲",
+      "acceptable_answers": [
+        "怎麼了",
+        "怎麼了 周興哲",
+        "周興哲 怎麼了"
+      ],
+      "hint": "2019 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b3-r05",
+      "bank": "bank-3",
+      "round": 5,
+      "reserve": true,
+      "type": "drama_quote",
+      "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio_or_text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《黑白清道夫》",
+      "acceptable_answers": [
+        "黑白清道夫"
+      ],
+      "hint": "2026 年 Netflix 台劇；李銘順、婁峻碩主演。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "備用加賽題。2026 經典台劇：遠見 2026 最紅台劇第 7 名。來源：https://www.gvm.com.tw/article/135298；台詞原句待查證後才填 clue_text，媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b3-r06",
+      "bank": "bank-3",
+      "round": 5,
+      "reserve": true,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《花見》—A-Lin",
+      "acceptable_answers": [
+        "花見",
+        "花見 A-Lin",
+        "A-Lin 花見"
+      ],
+      "hint": "2026 年台劇片頭曲；天后為澎湖背景的韓劇翻拍版獻唱。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2026,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "備用加賽題。2026 台劇主題曲：《我們的藍調時光》片頭曲，A-Lin 演唱。來源：https://www.gvm.com.tw/article/135298；媒體片段待實測後再填。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    }
+  ]
+}

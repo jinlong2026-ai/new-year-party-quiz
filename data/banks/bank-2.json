@@ -1,0 +1,1842 @@
+{
+  "bank_id": "bank-2",
+  "title": "全民八點檔：本土台劇 × 台語與經典老歌",
+  "target_duration_minutes": 120,
+  "question_count": 50,
+  "core_question_count": 44,
+  "reserve_question_count": 6,
+  "status": "candidate_skeleton_media_to_verify",
+  "questions": [
+    {
+      "id": "b2-q01",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《飛龍在天》",
+      "acceptable_answers": [
+        "飛龍在天"
+      ],
+      "hint": "2000 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2000,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q02",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《春天後母心》",
+      "acceptable_answers": [
+        "春天後母心"
+      ],
+      "hint": "1998 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1998,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q03",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_quote",
+      "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio_or_text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《金色摩天輪》",
+      "acceptable_answers": [
+        "金色摩天輪"
+      ],
+      "hint": "2005 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2005,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q04",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "送你一桶汽油、一枝番仔火",
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《台灣霹靂火》",
+      "acceptable_answers": [
+        "台灣霹靂火"
+      ],
+      "hint": "2002 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2002,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q05",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《家後》—江蕙",
+      "acceptable_answers": [
+        "家後",
+        "家後 江蕙",
+        "江蕙 家後"
+      ],
+      "hint": "2010 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2010,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q06",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：酒、真心話、掩飾",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《酒後的心聲》—江蕙",
+      "acceptable_answers": [
+        "酒後的心聲",
+        "酒後的心聲 江蕙",
+        "江蕙 酒後的心聲"
+      ],
+      "hint": "1992 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1992,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q07",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《無人熟識》—張清芳",
+      "acceptable_answers": [
+        "無人熟識",
+        "無人熟識 張清芳",
+        "張清芳 無人熟識"
+      ],
+      "hint": "1993 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1993,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q08",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《酒干倘賣無》—蘇芮",
+      "acceptable_answers": [
+        "酒干倘賣無",
+        "酒干倘賣無 蘇芮",
+        "蘇芮 酒干倘賣無"
+      ],
+      "hint": "1983 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1983,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q09",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《意難忘》",
+      "acceptable_answers": [
+        "意難忘"
+      ],
+      "hint": "2004 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2004,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q10",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《親戚不計較》",
+      "acceptable_answers": [
+        "親戚不計較"
+      ],
+      "hint": "1999 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1999,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q11",
+      "bank": "bank-2",
+      "round": 1,
+      "reserve": false,
+      "type": "drama_quote",
+      "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio_or_text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《愛》",
+      "acceptable_answers": [
+        "愛"
+      ],
+      "hint": "2006 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2006,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q12",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "甘安捏？",
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《台灣龍捲風》",
+      "acceptable_answers": [
+        "台灣龍捲風"
+      ],
+      "hint": "2004 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2004,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q13",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《愛人醉落去》—蔡小虎",
+      "acceptable_answers": [
+        "愛人醉落去",
+        "愛人醉落去 蔡小虎",
+        "蔡小虎 愛人醉落去"
+      ],
+      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1994,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q14",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：打拚、命運、贏",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《愛拚才會贏》—葉啟田",
+      "acceptable_answers": [
+        "愛拚才會贏",
+        "愛拚才會贏 葉啟田",
+        "葉啟田 愛拚才會贏"
+      ],
+      "hint": "1988 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1988,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q15",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《我是不是你最疼愛的人》—潘越雲",
+      "acceptable_answers": [
+        "我是不是你最疼愛的人",
+        "我是不是你最疼愛的人 潘越雲",
+        "潘越雲 我是不是你最疼愛的人"
+      ],
+      "hint": "1989 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1989,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q16",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《哭砂》—黃鶯鶯",
+      "acceptable_answers": [
+        "哭砂",
+        "哭砂 黃鶯鶯",
+        "黃鶯鶯 哭砂"
+      ],
+      "hint": "1990 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1990,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q17",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《天下第一味》",
+      "acceptable_answers": [
+        "天下第一味"
+      ],
+      "hint": "2006 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2006,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q18",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《台灣阿誠》",
+      "acceptable_answers": [
+        "台灣阿誠"
+      ],
+      "hint": "2001 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2001,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q19",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_quote",
+      "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio_or_text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《真情滿天下》",
+      "acceptable_answers": [
+        "真情滿天下"
+      ],
+      "hint": "2008 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2008,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q20",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "嘉明的味道",
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《牽手》",
+      "acceptable_answers": [
+        "牽手"
+      ],
+      "hint": "2011 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2011,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q21",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《人生的歌》—黃乙玲",
+      "acceptable_answers": [
+        "人生的歌",
+        "人生的歌 黃乙玲",
+        "黃乙玲 人生的歌"
+      ],
+      "hint": "1992 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1992,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q22",
+      "bank": "bank-2",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：青春、夢、江湖",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《追夢人》—鳳飛飛",
+      "acceptable_answers": [
+        "追夢人",
+        "追夢人 鳳飛飛",
+        "鳳飛飛 追夢人"
+      ],
+      "hint": "1991 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1991,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q23",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《橄欖樹》—齊豫",
+      "acceptable_answers": [
+        "橄欖樹",
+        "橄欖樹 齊豫",
+        "齊豫 橄欖樹"
+      ],
+      "hint": "1979 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1979,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q24",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《愛如潮水》—張信哲",
+      "acceptable_answers": [
+        "愛如潮水",
+        "愛如潮水 張信哲",
+        "張信哲 愛如潮水"
+      ],
+      "hint": "1993 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1993,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q25",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《娘家》",
+      "acceptable_answers": [
+        "娘家"
+      ],
+      "hint": "2008 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2008,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q26",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《豆腐媽媽》",
+      "acceptable_answers": [
+        "豆腐媽媽"
+      ],
+      "hint": "民視八點檔；謝瓊煖、洪都拉斯主演，百年傳統老店與萬家家族故事。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2025,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 經典八點檔：2025-12-23 首播、2026 熱播，遠見 2026 最紅台劇第 1 名。來源：https://www.gvm.com.tw/article/135298、https://www.storm.mg/article/11184337；媒體待查證。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q27",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "drama_quote",
+      "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio_or_text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《家和萬事興》",
+      "acceptable_answers": [
+        "家和萬事興"
+      ],
+      "hint": "2010 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2010,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q28",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "明星花露水回春橋段（待確認呈現方式）",
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《世間情》",
+      "acceptable_answers": [
+        "世間情"
+      ],
+      "hint": "2013 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2013,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q29",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《歡喜就好》—陳雷",
+      "acceptable_answers": [
+        "歡喜就好",
+        "歡喜就好 陳雷",
+        "陳雷 歡喜就好"
+      ],
+      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1994,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q30",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：月亮、真心、想一想",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《月亮代表我的心》—鄧麗君",
+      "acceptable_answers": [
+        "月亮代表我的心",
+        "月亮代表我的心 鄧麗君",
+        "鄧麗君 月亮代表我的心"
+      ],
+      "hint": "1977 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1977,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q31",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《童年》—羅大佑",
+      "acceptable_answers": [
+        "童年",
+        "童年 羅大佑",
+        "羅大佑 童年"
+      ],
+      "hint": "1982 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1982,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q32",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《朋友》—周華健",
+      "acceptable_answers": [
+        "朋友",
+        "朋友 周華健",
+        "周華健 朋友"
+      ],
+      "hint": "1997 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1997,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q33",
+      "bank": "bank-2",
+      "round": 3,
+      "reserve": false,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《嫁妝》",
+      "acceptable_answers": [
+        "嫁妝"
+      ],
+      "hint": "2014 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2014,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q34",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《黃金歲月》",
+      "acceptable_answers": [
+        "黃金歲月"
+      ],
+      "hint": "2021 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q35",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "羊角毛巾講電話",
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《甘味人生》",
+      "acceptable_answers": [
+        "甘味人生"
+      ],
+      "hint": "2015 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2015,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q36",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《welcome to 萬家》—宮美樂",
+      "acceptable_answers": [
+        "welcome to 萬家",
+        "welcome to 萬家 宮美樂",
+        "宮美樂 welcome to 萬家"
+      ],
+      "hint": "民視八點檔角色歌曲；飾演萬珍珍的演員唱跳洗腦神曲。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2025,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "2026 經典八點檔角色歌：《豆腐媽媽》萬珍珍角色主題曲，宮美樂演唱。來源：https://ent.ltn.com.tw/news/breakingnews/5271971；媒體片段待實測遮蔽後再填。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q37",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：雪花、梅花、寒冬",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《一剪梅》—費玉清",
+      "acceptable_answers": [
+        "一剪梅",
+        "一剪梅 費玉清",
+        "費玉清 一剪梅"
+      ],
+      "hint": "1983 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1983,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q38",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《山丘》—李宗盛",
+      "acceptable_answers": [
+        "山丘",
+        "山丘 李宗盛",
+        "李宗盛 山丘"
+      ],
+      "hint": "2013 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2013,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q39",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《心太軟》—任賢齊",
+      "acceptable_answers": [
+        "心太軟",
+        "心太軟 任賢齊",
+        "任賢齊 心太軟"
+      ],
+      "hint": "1996 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1996,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q40",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": "雷洪捏爆橘子（爆橘拳）",
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《夜市人生》",
+      "acceptable_answers": [
+        "夜市人生"
+      ],
+      "hint": "2009 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2009,
+      "verification_status": "clue_source_checked_needs_media",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-q41",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《挪威的森林》—伍佰",
+      "acceptable_answers": [
+        "挪威的森林",
+        "挪威的森林 伍佰",
+        "伍佰 挪威的森林"
+      ],
+      "hint": "1996 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1996,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q42",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：舊時光、回憶、歌聲",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《被遺忘的時光》—蔡琴",
+      "acceptable_answers": [
+        "被遺忘的時光",
+        "被遺忘的時光 蔡琴",
+        "蔡琴 被遺忘的時光"
+      ],
+      "hint": "1979 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1979,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q43",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《領悟》—辛曉琪",
+      "acceptable_answers": [
+        "領悟",
+        "領悟 辛曉琪",
+        "辛曉琪 領悟"
+      ],
+      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1994,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-q44",
+      "bank": "bank-2",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《往事只能回味》—尤雅",
+      "acceptable_answers": [
+        "往事只能回味",
+        "往事只能回味 尤雅",
+        "尤雅 往事只能回味"
+      ],
+      "hint": "1970 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 1970,
+      "verification_status": "candidate_needs_verification",
+      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-r01",
+      "bank": "bank-2",
+      "round": 5,
+      "reserve": true,
+      "type": "drama_clip",
+      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《炮仔聲》",
+      "acceptable_answers": [
+        "炮仔聲"
+      ],
+      "hint": "2018 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2018,
+      "verification_status": "candidate_needs_verification",
+      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-r02",
+      "bank": "bank-2",
+      "round": 5,
+      "reserve": true,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：雨中、兩個人、相依偎",
+      "media": {
+        "kind": "text",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《一支小雨傘》—洪榮宏",
+      "acceptable_answers": [
+        "一支小雨傘",
+        "一支小雨傘 洪榮宏",
+        "洪榮宏 一支小雨傘"
+      ],
+      "hint": "1982 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1982,
+      "verification_status": "candidate_needs_verification",
+      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-r03",
+      "bank": "bank-2",
+      "round": 5,
+      "reserve": true,
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《金家好媳婦》",
+      "acceptable_answers": [
+        "金家好媳婦"
+      ],
+      "hint": "2018 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2018,
+      "verification_status": "candidate_needs_verification",
+      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-r04",
+      "bank": "bank-2",
+      "round": 5,
+      "reserve": true,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《夢中的情話》—江蕙、余天",
+      "acceptable_answers": [
+        "夢中的情話",
+        "夢中的情話 江蕙 余天",
+        "江蕙 余天 夢中的情話"
+      ],
+      "hint": "1990 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1990,
+      "verification_status": "candidate_needs_verification",
+      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b2-r05",
+      "bank": "bank-2",
+      "round": 5,
+      "reserve": true,
+      "type": "drama_meme",
+      "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
+      "clue_text": null,
+      "media": {
+        "kind": "image_or_video",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《市井豪門》",
+      "acceptable_answers": [
+        "市井豪門"
+      ],
+      "hint": "2022 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2022,
+      "verification_status": "candidate_needs_verification",
+      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "劇名"
+        ]
+      }
+    },
+    {
+      "id": "b2-r06",
+      "bank": "bank-2",
+      "round": 5,
+      "reserve": true,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": null,
+        "start": null,
+        "end": null,
+        "source": null,
+        "verified": false
+      },
+      "media_status": "to_verify",
+      "answer": "《愛情恰恰》—陳小雲",
+      "acceptable_answers": [
+        "愛情恰恰",
+        "愛情恰恰 陳小雲",
+        "陳小雲 愛情恰恰"
+      ],
+      "hint": "1992 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1992,
+      "verification_status": "candidate_needs_verification",
+      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    }
+  ]
+}

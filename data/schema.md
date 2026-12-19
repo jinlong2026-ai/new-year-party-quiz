@@ -1,0 +1,101 @@
+# 題庫資料格式（schema）
+
+每套題庫一個 JSON 檔：`data/banks/bank-{1,2,3}.json`。
+
+## 檔案層級
+
+| 欄位 | 型別 | 說明 |
+|---|---|---|
+| `bank_id` | string | `bank-1`／`bank-2`／`bank-3` |
+| `title` | string | 題庫名稱（主持人選庫畫面顯示） |
+| `target_duration_minutes` | number | 目標遊玩時間（120） |
+| `question_count` | number | 總題數（50），須等於 `questions` 長度 |
+| `core_question_count` | number | 核心題數（44，單獨約 2 小時） |
+| `reserve_question_count` | number | 備用加賽題數（6，預設不啟用） |
+| `status` | string | 整體狀態，如 `candidate_skeleton_media_to_verify` |
+| `questions` | array | 題目陣列，依遊玩順序排列 |
+
+## 每題欄位
+
+| 欄位 | 型別 | 必填 | 說明 |
+|---|---|---|---|
+| `id` | string | ✓ | 全域唯一，核心 `b{庫}-q{兩位數}`（如 `b1-q01`）、備用 `b{庫}-r{兩位數}`（如 `b1-r01`） |
+| `bank` | string | ✓ | 所屬 `bank_id` |
+| `round` | number | ✓ | 核心回合 1–4（每回合 11 題）；5 為備用加賽 |
+| `reserve` | boolean | ✓ | `false` 核心題（預設出題）；`true` 備用加賽題（主持人啟用後接續，須與 `round: 5` 一致） |
+| `type` | string | ✓ | 題型，見下表 |
+| `prompt` | string | ✓ | 給玩家看的題目說明（不含答案） |
+| `clue_text` | string \| null | ✓ | 台詞／迷因關鍵句／歌詞關鍵字提示；未查證前為 `null` |
+| `media` | object | ✓ | 見下 |
+| `media_status` | string | ✓ | `to_verify`（未查證）／`verified`（已實測） |
+| `answer` | string | ✓ | 標準答案（劇名，或《歌名》—歌手） |
+| `acceptable_answers` | string[] | ✓ | 可接受的其他答法（簡稱、英文名等） |
+| `hint` | string | ✓ | 主持人可選的提示，不得含答案字詞 |
+| `points` | number | ✓ | 基本分：easy 100／medium 200／hard 300 |
+| `difficulty` | string | ✓ | `easy`／`medium`／`hard` |
+| `year` | number | ✓ | 劇首播年／歌發行年（候選階段為合理確認值，正式出題前複核） |
+| `verification_status` | string | ✓ | `candidate_needs_verification`／`clue_source_checked_needs_media`／`verified` |
+| `notes` | string | ✓ | 查證備註、來源、呈現注意事項 |
+| `realtime` | object | ✓ | 手機搶答預留設定，見下 |
+
+### `media` 物件
+
+| 欄位 | 型別 | 說明 |
+|---|---|---|
+| `kind` | string | `video`／`image`／`audio`／`text`／`audio_or_text`／`image_or_video` |
+| `url` | string \| null | 合法播放／圖片來源連結；未查證一律 `null`，禁止捏造 |
+| `start` | number \| null | 播放起點秒數（實測後填） |
+| `end` | number \| null | 播放終點秒數（實測後填） |
+| `source` | string \| null | 來源說明（如官方頻道名稱） |
+| `verified` | boolean | 是否已實際播放實測 |
+
+## 題型（`type`）
+
+| 值 | 說明 | 媒體 |
+|---|---|---|
+| `drama_clip` | 台劇片段猜劇名 | video（遮劇名／台標） |
+| `drama_still` | 台劇畫面／劇照猜劇名 | image |
+| `drama_quote` | 經典台詞猜劇名 | audio_or_text |
+| `drama_meme` | 八點檔迷因猜出處 | image_or_video |
+| `music_intro` | 音樂前奏猜歌名＋歌手 | audio |
+| `music_lyrics` | 歌詞關鍵字提示猜歌 | text |
+| `music_bridge` | bridge 段落猜歌 | audio |
+| `music_ending` | 結尾前 10 秒猜歌 | audio |
+
+## 答案保密規則
+
+- `answer`、`acceptable_answers`、`clue_text`（台詞題除外，台詞本身即線索）**在主持人按揭曉前不得顯示**於畫面、檔名、alt 文字或頁面標題。
+- `prompt` 與 `hint` 不得包含答案字詞。
+- 公開部署（GitHub Pages）時 JSON 本身可被讀取，保密靠「活動前不公開連結」或改 private／本機版，見 README。
+
+## 手機搶答：公開／私有欄位拆分
+
+即時後端（見 `docs/realtime-architecture.md`）下發題目給玩家手機時，**只能送公開欄位**；答案欄位只留在主持人／伺服器端，揭曉時才廣播答案文字。實作時以白名單組裝玩家 payload，不得把整題物件直接序列化送出。
+
+| 分類 | 欄位 | 說明 |
+|---|---|---|
+| 公開（可下發玩家手機） | `id`、`bank`、`round`、`reserve`、`type`、`prompt`、`points`、`difficulty`、`realtime.buzz_enabled`、`realtime.answer_parts` | 玩家只需知道題型、分數與搶答狀態 |
+| 主持人投影專用 | `clue_text`、`media`（含 `url`／`start`／`end`） | 線索在投影畫面呈現；媒體 URL 可能含劇名／歌名，**不下發手機** |
+| 私有（主持人／伺服器端） | `answer`、`acceptable_answers`、`hint`、`year`、`verification_status`、`notes`、`media_status` | 揭曉前絕不送到玩家裝置；`hint` 由主持人決定是否口頭給出 |
+
+玩家 payload 範例（伺服器組裝）：
+
+```json
+{
+  "question_id": "b1-q01",
+  "round": 1,
+  "type": "music_intro",
+  "prompt": "播放音樂前奏，請猜歌名與歌手。",
+  "points": 100,
+  "answer_parts": ["歌名", "歌手"],
+  "buzz_state": "open"
+}
+```
+
+### `realtime` 物件
+
+| 欄位 | 型別 | 說明 |
+|---|---|---|
+| `buzz_enabled` | boolean | 本題是否開放手機搶答 |
+| `lockout_seconds` | number | 答錯後該玩家／該隊鎖定秒數（或至本題結束，取先到者） |
+| `answer_parts` | string[] | 答案組成：台劇題 `["劇名"]`，音樂題 `["歌名", "歌手"]`（半分判定用） |

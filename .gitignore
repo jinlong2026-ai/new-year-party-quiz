@@ -1,0 +1,18 @@
+# OS / 編輯器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Node（若之後導入建置工具）
+node_modules/
+dist/
+
+# 本機暫存與私密檔（答案保密版、token 等不要進 repo）
+*.local.json
+.env
+.env.*
