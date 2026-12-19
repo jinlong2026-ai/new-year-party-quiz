@@ -1,142 +1,415 @@
 #!/usr/bin/env python3
-"""把題庫已驗證的媒體片段下載到本機 media/ 快取（主持人自己電腦執行）。
+"""下載題庫 YouTube 片段並依題型處理遮蔽，存到本機 media/ 分類資料夾。
 
-用途：活動現場網路不穩時，server.py 會優先播放 media/ 內的本機片段，
-沒有快取才用 YouTube 連結。下載的版權影音/截圖只供活動現場使用，
+為什麼要下載：許多官方影片停用嵌入（主持人頁會顯示「無法播放這部影片」），
+且 YouTube 標題／畫面 logo 會露劇名答案。因此改為事前下載、處理後本機播放。
+
+資料夾結構（檔名一律用題目 id，不露答案）：
+    media/audio-only/     猜歌／主題曲猜劇：只抽音訊（.m4a），主持人頁遮罩播放
+    media/video-masked/   台劇片段／迷因／台詞：裁切片段＋遮蔽 logo/標題/字幕帶（.mp4）
+    media/stills-masked/  截圖題：抽幀＋遮蔽（.jpg）
+    media/reveal/         揭曉用未遮蔽版影片／截圖（.mp4/.jpg），揭曉後才顯示
+    media/raw/            原始下載片段（--keep-raw 才保留，預設處理後刪除）
+    media/manifest.json   每題狀態／檔案／失敗原因（可續跑）
+
+遮蔽預設（可用 --mask 與 --mask-region 覆寫，題目 notes 的提示會自動加區）：
+    左上與右上 logo 角（各 30% 寬 × 18% 高）＋上方標題帶（10% 高）
+    ＋下方字幕／標題帶（14% 高），以不透明深色塊遮蔽。
+    notes 出現「左下」「左右邊欄」「遮中右」「下三分之一」等提示時自動加遮該區；
+    notes 出現「字幕為台詞可保留」時不遮下方字幕帶。
+
+需求：yt-dlp（pip install -r requirements.txt）與 ffmpeg（系統套件管理安裝）。
+
+用法範例：
+    python3 scripts/download_media.py --bank bank-4        # 先下載測試組
+    python3 scripts/download_media.py --bank all           # 五套全下
+    python3 scripts/download_media.py --bank bank-1 --type drama_clip,drama_meme
+    python3 scripts/download_media.py --only b4-q01,b4-q02,b4-q14
+    python3 scripts/download_media.py --bank bank-4 --dry-run
+    python3 scripts/download_media.py --bank bank-4 --force        # 已完成也重做
+    python3 scripts/download_media.py --bank bank-4 --keep-raw     # 保留原始片段
+    python3 scripts/download_media.py --only b4-q01 --mask corners # 只遮四角
+    python3 scripts/download_media.py --only b4-q01 --mask-region b4-q01:0.55,0.3,0.45,0.4
+
+已完成的題目預設跳過（可中斷續跑）。下載的版權影音只供活動現場使用，
 media/ 已列入 .gitignore，**不要 commit 進公開 repo**。
-
-需求：yt-dlp 與 ffmpeg（pip install yt-dlp；ffmpeg 請用系統套件管理安裝）。
-
-用法：
-    python3 scripts/download_media.py              # 下載全部題庫已驗證片段
-    python3 scripts/download_media.py --bank bank-1
-    python3 scripts/download_media.py --only b1-q05,b1-q07
-    python3 scripts/download_media.py --dry-run    # 只列出將下載什麼
-    python3 scripts/download_media.py --force      # 已存在也重下
-
-快取檔名 {question_id}.mp4/.m4a/.jpg，內容為依 media.start/end 剪好的片段
-（猜歌只下音訊、台劇片段下影片、畫面題下截圖幀或圖片），播放從 0 秒起算。
 """
 import argparse
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BANKS_DIR = ROOT / "data" / "banks"
 MEDIA_DIR = ROOT / "media"
+DIRS = {
+    "audio": MEDIA_DIR / "audio-only",
+    "video": MEDIA_DIR / "video-masked",
+    "still": MEDIA_DIR / "stills-masked",
+    "reveal": MEDIA_DIR / "reveal",
+    "raw": MEDIA_DIR / "raw",
+}
 MUSIC_TYPES = {"music_intro", "music_lyrics", "music_bridge",
                "music_ending", "drama_theme_song"}
+VIDEO_TYPES = {"drama_clip", "drama_meme", "drama_quote"}
+ALL_TYPES = MUSIC_TYPES | VIDEO_TYPES | {"drama_still"}
+
+# 遮蔽區以畫面比例表示 (x, y, w, h)，0~1。
+MASK_PRESETS = {
+    # 預設：左右上 logo 角＋上下標題/字幕帶
+    "default": [(0.0, 0.0, 0.32, 0.24), (0.68, 0.0, 0.32, 0.24),
+                (0.0, 0.0, 1.0, 0.12), (0.0, 0.86, 1.0, 0.14)],
+    # 只遮四角（字幕/台詞線索保留時用）
+    "corners": [(0.0, 0.0, 0.30, 0.18), (0.70, 0.0, 0.30, 0.18),
+                (0.0, 0.84, 0.26, 0.16), (0.74, 0.84, 0.26, 0.16)],
+    "full": [(0.0, 0.0, 0.34, 0.22), (0.66, 0.0, 0.34, 0.22),
+             (0.0, 0.0, 1.0, 0.14), (0.0, 0.80, 1.0, 0.20)],
+    "none": [],
+}
+BOTTOM_BAND = (0.0, 0.86, 1.0, 0.14)
+
+
+def category(qtype):
+    if qtype in MUSIC_TYPES:
+        return "audio"
+    if qtype == "drama_still":
+        return "still"
+    return "video"
+
+
+def target_path(q):
+    cat = category(q["type"])
+    ext = {"audio": ".m4a", "video": ".mp4", "still": ".jpg"}[cat]
+    return DIRS[cat] / f"{q['id']}{ext}"
+
+
+def reveal_path(q):
+    cat = category(q["type"])
+    if cat == "audio":
+        return None
+    return DIRS["reveal"] / f"{q['id']}{'.jpg' if cat == 'still' else '.mp4'}"
 
 
 def is_youtube(url):
     return bool(url) and ("youtube.com/" in url or "youtu.be/" in url)
 
 
-def cache_path(question):
-    ext = ".m4a" if question["type"] in MUSIC_TYPES else \
-        ".jpg" if question["type"] == "drama_still" else ".mp4"
-    return MEDIA_DIR / f"{question['id']}{ext}"
+def ytdlp_cmd():
+    exe = shutil.which("yt-dlp")
+    if exe:
+        return [exe]
+    # pip install 後不在 PATH 時退回模組方式
+    probe = subprocess.run([sys.executable, "-m", "yt_dlp", "--version"],
+                           capture_output=True)
+    if probe.returncode == 0:
+        return [sys.executable, "-m", "yt_dlp"]
+    return None
 
 
-def run(cmd, dry_run):
-    print("  $", " ".join(cmd))
+def mask_regions(q, preset, overrides):
+    """依 preset + notes 提示 + CLI 覆寫，算出遮蔽區清單（比例座標）。"""
+    regions = list(MASK_PRESETS[preset])
+    notes = q.get("notes") or ""
+    # 題庫 JSON 未來可直接指定 media.mask: [[x,y,w,h],...]，優先於 preset
+    custom = (q.get("media") or {}).get("mask")
+    if custom:
+        regions = [tuple(r) for r in custom]
+    if "字幕為台詞可保留" in notes or "字幕可保留" in notes:
+        regions = [r for r in regions if r != BOTTOM_BAND]
+    if "左下" in notes:
+        regions.append((0.0, 0.78, 0.34, 0.22))
+    if "右下" in notes:
+        regions.append((0.66, 0.78, 0.34, 0.22))
+    if "下三分之一" in notes:
+        regions.append((0.0, 0.67, 1.0, 0.33))
+    if "左右邊欄" in notes or "裁左右" in notes:
+        regions += [(0.0, 0.0, 0.12, 1.0), (0.88, 0.0, 0.12, 1.0)]
+    if "遮中右" in notes:
+        regions.append((0.48, 0.16, 0.52, 0.54))
+    if "上方" in notes and ("大字" in notes or "劇名" in notes):
+        regions.append((0.0, 0.0, 1.0, 0.20))
+    regions += overrides.get(q["id"], [])
+    # 去重、夾在 0~1
+    seen, out = set(), []
+    for x, y, w, h in regions:
+        r = (round(max(0, min(x, 1)), 4), round(max(0, min(y, 1)), 4),
+             round(max(0, min(w, 1)), 4), round(max(0, min(h, 1)), 4))
+        if r[2] > 0 and r[3] > 0 and r not in seen:
+            seen.add(r)
+            out.append(r)
+    return out
+
+
+def mask_filter(regions):
+    """產生 ffmpeg drawbox 遮蔽濾鏡（深色不透明塊＋金邊，投影清楚）。"""
+    parts = []
+    for x, y, w, h in regions:
+        parts.append(
+            f"drawbox=x=iw*{x}:y=ih*{y}:w=iw*{w}:h=ih*{h}"
+            ":color=0x0a1030@1:t=fill")
+    return ",".join(parts) if parts else "null"
+
+
+def run(cmd, dry_run=False):
+    print("  $", " ".join(str(c) for c in cmd))
     if dry_run:
-        return True
-    return subprocess.run(cmd).returncode == 0
+        return True, ""
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        tail = (proc.stderr or proc.stdout or "").strip().splitlines()[-3:]
+        return False, " | ".join(tail)
+    return True, ""
 
 
-def download_question(q, dry_run, force):
+def download_raw(q, ytdlp, dry_run):
+    """下載起訖片段到 media/raw/{id}.mp4（音訊題下 bestaudio 原始檔）。
+
+    用 --download-sections 只下需要的秒數（長片不整支下載），
+    --force-keyframes-at-cuts 確保切點準確。截圖題下該秒起 3 秒。
+    """
     media = q["media"]
-    url = media.get("url")
-    if not url:
-        print(f"{q['id']}: 無媒體連結，跳過")
-        return "skipped"
-    target = cache_path(q)
-    if target.exists() and not force:
-        print(f"{q['id']}: 快取已存在 {target.name}，跳過（--force 重下）")
-        return "skipped"
-    start, end = media.get("start"), media.get("end")
-    print(f"{q['id']} {q['type']} {q['answer']} -> {target.name}")
-    if q["type"] == "drama_still" and not is_youtube(url):
-        # 圖片直連：直接下載圖片檔
-        if dry_run:
-            print(f"  下載圖片 {url}")
-            return "ok"
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            target.write_bytes(urllib.request.urlopen(req, timeout=30).read())
-            return "ok"
-        except Exception as exc:  # noqa: BLE001
-            print(f"  圖片下載失敗：{exc}")
-            return "failed"
-    if not shutil.which("yt-dlp"):
-        print("  找不到 yt-dlp，請先 pip install yt-dlp")
-        return "failed"
-    section = []
-    if start is not None and end is not None:
-        section = ["--download-sections", f"*{start}-{end}",
-                   "--force-keyframes-at-cuts"]
+    url, start, end = media.get("url"), media.get("start"), media.get("end")
+    cat = category(q["type"])
+    if cat == "still":
+        sec_start = start or 0
+        section = f"*{sec_start}-{sec_start + 3}"
+    elif start is not None and end is not None:
+        section = f"*{start}-{end}"
     elif start is not None:
-        section = ["--download-sections", f"*{start}-inf",
-                   "--force-keyframes-at-cuts"]
-    if q["type"] in MUSIC_TYPES:
-        # 猜歌只下音訊（主持人頁遮罩播放，不露畫面）
-        cmd = ["yt-dlp", "-x", "--audio-format", "m4a", *section,
-               "-o", str(target.with_suffix(".%(ext)s")), url]
-        ok = run(cmd, dry_run)
-        # yt-dlp 可能產出 .m4a 以外副檔名，統一改名
-        if ok and not dry_run and not target.exists():
-            for cand in MEDIA_DIR.glob(f"{q['id']}.*"):
-                cand.rename(target)
-                break
-        return "ok" if ok else "failed"
-    if q["type"] == "drama_still":
-        # 官方影片截圖幀：先下該秒附近片段，再用 ffmpeg 抽一幀
-        tmp = MEDIA_DIR / f"{q['id']}-frame.mp4"
-        at = start or 0
-        cmd = ["yt-dlp", "-f", "mp4/best",
-               "--download-sections", f"*{at}-{at + 2}",
-               "--force-keyframes-at-cuts", "-o", str(tmp), url]
-        if not run(cmd, dry_run):
-            return "failed"
-        if dry_run:
-            return "ok"
-        if not shutil.which("ffmpeg"):
-            print("  找不到 ffmpeg，無法抽截圖幀")
-            return "failed"
-        ok = run(["ffmpeg", "-y", "-i", str(tmp), "-frames:v", "1",
-                  str(target)], dry_run)
-        tmp.unlink(missing_ok=True)
-        return "ok" if ok else "failed"
-    cmd = ["yt-dlp", "-f", "mp4/best", *section, "-o", str(target), url]
-    return "ok" if run(cmd, dry_run) else "failed"
+        section = f"*{start}-inf"
+    else:
+        section = None
+    raw = DIRS["raw"] / f"{q['id']}{'.m4a' if cat == 'audio' else '.mp4'}"
+    cmd = [*ytdlp, "--no-playlist", "--no-warnings",
+           "--download-sections", section, "--force-keyframes-at-cuts"] \
+        if section else [*ytdlp, "--no-playlist", "--no-warnings"]
+    if cat == "audio":
+        cmd += ["-f", "ba[ext=m4a]/ba/b"]
+    else:
+        cmd += ["-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]"
+                       "/b[height<=720][ext=mp4]/bv*[height<=720]+ba/b",
+                "--merge-output-format", "mp4"]
+    cmd += ["-o", str(raw), url]
+    ok, err = run(cmd, dry_run)
+    if dry_run:
+        return raw, True, ""
+    if not ok or not raw.exists():
+        # yt-dlp 可能產出不同副檔名，找同 id 檔案改名
+        cands = [p for p in DIRS["raw"].glob(f"{q['id']}.*")
+                 if p.suffix not in (".part", ".ytdl")]
+        if cands:
+            cands[0].rename(raw)
+            return raw, True, ""
+        return raw, False, err or "yt-dlp 下載失敗"
+    return raw, True, ""
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bank", help="只下載某套題庫，如 bank-1")
-    parser.add_argument("--only", help="只下載指定題目 id，逗號分隔")
-    parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--force", action="store_true")
-    args = parser.parse_args()
+def process_question(q, args, ytdlp, overrides):
+    """回傳 (status, detail_dict)。status: ok/skipped/failed/no_url"""
+    media = q.get("media") or {}
+    url = media.get("url")
+    target = target_path(q)
+    reveal = reveal_path(q)
+    rel = lambda p: str(p.relative_to(ROOT)) if p else None  # noqa: E731
+    if not url:
+        return "no_url", {"file": None, "error": "題目無媒體連結"}
+    done = target.exists() and (reveal is None or args.no_reveal
+                                or reveal.exists())
+    if done and not args.force:
+        print(f"{q['id']}: 已完成 {rel(target)}，跳過（--force 重做）")
+        return "skipped", {"file": rel(target),
+                           "reveal_file": rel(reveal) if reveal
+                           and reveal.exists() else None}
+    cat = category(q["type"])
+    regions = mask_regions(q, args.mask, overrides) if cat != "audio" else []
+    print(f"{q['id']} {q['type']} -> {rel(target)}"
+          + (f"（遮蔽 {len(regions)} 區）" if regions else ""))
+    if args.dry_run:
+        print(f"  [dry-run] 下載 {url} start={media.get('start')} "
+              f"end={media.get('end')}，處理方式={cat}"
+              + (f"，遮蔽區={regions}" if regions else ""))
+        return "ok", {"file": rel(target), "dry_run": True}
 
-    MEDIA_DIR.mkdir(exist_ok=True)
-    only = set(args.only.split(",")) if args.only else None
-    counts = {"ok": 0, "skipped": 0, "failed": 0}
+    # 截圖題若為圖片直連：下載圖片後遮蔽
+    if cat == "still" and not is_youtube(url):
+        raw_img = DIRS["raw"] / f"{q['id']}-src"
+        try:
+            req = urllib.request.Request(
+                url, headers={"User-Agent": "Mozilla/5.0"})
+            raw_img.write_bytes(
+                urllib.request.urlopen(req, timeout=30).read())
+        except Exception as exc:  # noqa: BLE001
+            return "failed", {"file": None, "error": f"圖片下載失敗：{exc}"}
+        ok, err = run(["ffmpeg", "-y", "-i", str(raw_img),
+                       "-vf", mask_filter(regions), "-frames:v", "1",
+                       str(target)])
+        if ok and reveal and not args.no_reveal:
+            run(["ffmpeg", "-y", "-i", str(raw_img), "-frames:v", "1",
+                 str(reveal)])
+        if not args.keep_raw:
+            raw_img.unlink(missing_ok=True)
+        return ("ok" if ok else "failed"), \
+            {"file": rel(target) if ok else None, "error": err or None,
+             "mask_regions": regions}
+
+    raw, ok, err = download_raw(q, ytdlp, dry_run=False)
+    if not ok:
+        return "failed", {"file": None, "error": err}
+    start, end = media.get("start"), media.get("end")
+    dur = (end - start) if (start is not None and end is not None) else None
+    try:
+        if cat == "audio":
+            cmd = ["ffmpeg", "-y", "-i", str(raw), "-vn"]
+            if dur:
+                cmd += ["-t", str(dur)]
+            cmd += ["-c:a", "aac", "-b:a", "160k", str(target)]
+            ok, err = run(cmd)
+        elif cat == "still":
+            # raw 為截圖秒起 3 秒片段，取第 0.5 秒幀（避開切點黑幀）
+            ok, err = run(["ffmpeg", "-y", "-ss", "0.5", "-i", str(raw),
+                           "-vf", mask_filter(regions), "-frames:v", "1",
+                           "-q:v", "3", str(target)])
+            if ok and reveal and not args.no_reveal:
+                run(["ffmpeg", "-y", "-ss", "0.5", "-i", str(raw),
+                     "-frames:v", "1", "-q:v", "3", str(reveal)])
+        else:
+            cmd = ["ffmpeg", "-y", "-i", str(raw),
+                   "-vf", mask_filter(regions)]
+            if dur:
+                cmd += ["-t", str(dur)]
+            cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                    "-c:a", "aac", "-b:a", "128k",
+                    "-movflags", "+faststart", str(target)]
+            ok, err = run(cmd)
+            if ok and reveal and not args.no_reveal:
+                cmd2 = ["ffmpeg", "-y", "-i", str(raw)]
+                if dur:
+                    cmd2 += ["-t", str(dur)]
+                cmd2 += ["-c:v", "libx264", "-preset", "veryfast",
+                         "-crf", "20", "-c:a", "aac", "-b:a", "128k",
+                         "-movflags", "+faststart", str(reveal)]
+                run(cmd2)
+    finally:
+        if not args.keep_raw:
+            raw.unlink(missing_ok=True)
+    if not ok or not target.exists():
+        return "failed", {"file": None, "error": err or "ffmpeg 處理失敗"}
+    return "ok", {"file": rel(target),
+                  "reveal_file": rel(reveal) if reveal
+                  and reveal.exists() else None,
+                  "mask_regions": regions or None,
+                  "duration_sec": dur}
+
+
+def load_questions(args):
+    banks = []
     for path in sorted(BANKS_DIR.glob("bank-*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
-        if args.bank and doc["bank_id"] != args.bank:
+        if args.bank and args.bank != "all" and doc["bank_id"] != args.bank:
             continue
+        banks.append(doc)
+    if args.bank and args.bank != "all" and not banks:
+        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-5 或 all）")
+    only = set(args.only.split(",")) if args.only else None
+    types = set(args.type.split(",")) if args.type else None
+    if types and not types <= ALL_TYPES:
+        sys.exit(f"--type 不合法：{sorted(types - ALL_TYPES)}，"
+                 f"可用 {sorted(ALL_TYPES)}")
+    out = []
+    for doc in banks:
         for q in doc["questions"]:
             if only and q["id"] not in only:
                 continue
-            counts[download_question(q, args.dry_run, args.force)] += 1
-    print(f"\n完成：成功 {counts['ok']}、跳過 {counts['skipped']}、"
-          f"失敗 {counts['failed']}（快取在 {MEDIA_DIR}，勿 commit）")
+            if types and q["type"] not in types:
+                continue
+            out.append((doc["bank_id"], q))
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="下載 YouTube 片段並依題型遮蔽處理到 media/ 分類資料夾")
+    parser.add_argument("--bank", default=None,
+                        help="bank-1..bank-5 或 all（預設 all）")
+    parser.add_argument("--type", help="只處理指定題型，逗號分隔，"
+                        "如 drama_clip,drama_meme")
+    parser.add_argument("--only", help="只處理指定題目 id，逗號分隔")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="只列出將下載與處理什麼，不實際執行")
+    parser.add_argument("--force", action="store_true",
+                        help="已完成也重做")
+    parser.add_argument("--keep-raw", action="store_true",
+                        help="保留 media/raw/ 原始下載片段")
+    parser.add_argument("--no-reveal", action="store_true",
+                        help="不產生揭曉用未遮蔽版")
+    parser.add_argument("--mask", choices=sorted(MASK_PRESETS),
+                        default="default",
+                        help="遮蔽預設：default（角+上下帶）/corners/full/none")
+    parser.add_argument("--mask-region", action="append", default=[],
+                        metavar="ID:X,Y,W,H",
+                        help="為指定題目追加遮蔽區（比例 0~1），可重複")
+    args = parser.parse_args()
+
+    overrides = {}
+    for spec in args.mask_region:
+        m = re.fullmatch(r"([\w-]+):([\d.]+),([\d.]+),([\d.]+),([\d.]+)", spec)
+        if not m:
+            sys.exit(f"--mask-region 格式錯誤：{spec}（應為 ID:X,Y,W,H）")
+        overrides.setdefault(m.group(1), []).append(
+            tuple(float(m.group(i)) for i in range(2, 6)))
+
+    for d in DIRS.values():
+        d.mkdir(parents=True, exist_ok=True)
+    ytdlp = ytdlp_cmd()
+    if not args.dry_run:
+        if not ytdlp:
+            sys.exit("找不到 yt-dlp，請先：python3 -m pip install "
+                     "-r requirements.txt")
+        if not shutil.which("ffmpeg"):
+            sys.exit("找不到 ffmpeg，請安裝：macOS `brew install ffmpeg`、"
+                     "Windows `winget install Gyan.FFmpeg`、"
+                     "Ubuntu `sudo apt install ffmpeg`")
+
+    questions = load_questions(args)
+    manifest_path = MEDIA_DIR / "manifest.json"
+    manifest = {}
+    if manifest_path.exists():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            manifest = {}
+    counts = {"ok": 0, "skipped": 0, "failed": 0, "no_url": 0}
+    failures = []
+    for bank_id, q in questions:
+        status, detail = process_question(q, args, ytdlp, overrides)
+        counts[status] += 1
+        if status == "failed":
+            failures.append((q["id"], detail.get("error")))
+        if not args.dry_run:
+            manifest[q["id"]] = {
+                "bank": bank_id, "type": q["type"], "status": status,
+                "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                **detail}
+            manifest_path.write_text(
+                json.dumps(manifest, ensure_ascii=False, indent=2),
+                encoding="utf-8")
+    print(f"\n完成：成功 {counts['ok']}、已存在跳過 {counts['skipped']}、"
+          f"失敗 {counts['failed']}、無連結 {counts['no_url']}"
+          f"（共 {len(questions)} 題）")
+    print("分類資料夾：media/audio-only（猜歌音訊）、"
+          "media/video-masked（片段遮蔽）、media/stills-masked（截圖遮蔽）、"
+          "media/reveal（揭曉未遮蔽）"
+          + ("、media/raw（原始片段，已保留）" if args.keep_raw else ""))
+    if failures:
+        print("失敗清單：")
+        for qid, err in failures:
+            print(f"  {qid}: {err}")
+        print("修好網路/連結後重跑同一指令即可續跑（已完成自動跳過）。")
     return 1 if counts["failed"] else 0
 
 

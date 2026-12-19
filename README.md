@@ -35,19 +35,33 @@ python3 server.py            # 或 ./start.sh；預設 port 8765，可加 --port
 
 **媒體狀態說明**：`verified`＝官方連結與起訖秒數已查證（字幕時間／音訊段落分析／抽幀確認，依據寫在每題 `notes`）；`needs_manual_check`＝已找到官方來源與候選片段，但確切秒數或來源身分需主持人事先試聽／試看確認（清單見 `docs/question-bank-plan.md`），不要當作已驗證可播；`not_found` 目前五套皆 0 題。查證研究檔在 `docs/media-research-*.json`。
 
-## 媒體播放
+## 媒體播放（先下載處理，再本機播放）
 
-- **猜歌只播聲音**：音樂題與主題曲猜劇在主持人頁以新年主題遮罩播放（🎵＋等化器動畫＋進度條），不顯示 MV 畫面、縮圖與標題，避免露歌名；揭曉後才顯示畫面。主持人有播放／暫停／重播，片段到 `end` 自動停。用 YouTube IFrame API 精準控制起訖（需外網）。
-- **台劇片段／迷因／台詞**：嵌入官方預告／精華片段並跳到查證秒數；含劇名 logo／字幕的題目在 `notes` 註記遮蔽方式（例如遮左上角）。
-- **經典截圖（畫面題）**：以官方影片指定幀呈現（載入後停在該秒、不自動播放），或官方／新聞劇照連結；含劇名文字者 `notes` 註記裁切／遮蔽。
-- **下載快取（選配備援）**：現場有網路時以 YouTube 串流為主即可。若想事先備援，主持人在自己電腦執行：
+> ⚠️ **不要直接嵌入 YouTube**：實測多數官方影片停用嵌入（顯示「無法播放這部影片」），且點進去標題／畫面 logo 會露劇名答案。主持人頁因此**只播本機下載處理後的檔案**，未下載的題目會顯示「尚未下載」與下載指令，揭曉後才顯示來源連結。
 
-  ```bash
-  python3 -m pip install -r requirements.txt   # yt-dlp（鎖版本）；另需系統 ffmpeg
-  python3 scripts/download_media.py --bank bank-4   # 只下載測試組；不加 --bank 下載全部
-  ```
+活動前先在主持人電腦跑下載腳本（需外網；玩家手機不需外網）：
 
-  片段會下載到本機 `media/`（已 `.gitignore` 排除，**不要提交進 repo**），伺服器優先播本機檔、沒有才用 YouTube 連結。下載的版權影音僅供活動現場使用。
+```bash
+python3 -m pip install -r requirements.txt        # yt-dlp（鎖版本）
+# 另需系統 ffmpeg：macOS `brew install ffmpeg`、Windows `winget install Gyan.FFmpeg`、Ubuntu `sudo apt install ffmpeg`
+python3 scripts/download_media.py --bank bank-4   # 建議先下載測試組驗證
+python3 scripts/download_media.py --bank all      # 確認沒問題再下五套
+```
+
+腳本依題型分流處理（檔名一律題目 id，不露答案；已完成自動跳過、可中斷續跑，狀態記錄在 `media/manifest.json`）：
+
+| 資料夾 | 題型 | 處理方式 |
+|---|---|---|
+| `media/audio-only/` | 猜歌／主題曲猜劇 | 只抽音訊，主持人頁遮罩播放、只出聲音 |
+| `media/video-masked/` | 台劇片段／迷因／台詞 | 裁切查證片段＋遮蔽左上/右上 logo 與上下標題/字幕帶 |
+| `media/stills-masked/` | 經典截圖 | 抽指定秒幀＋遮蔽 |
+| `media/reveal/` | 片段／截圖 | 未遮蔽版，揭曉後才顯示 |
+| `media/raw/` | 全部 | 原始下載片段（`--keep-raw` 才保留，預設處理後刪除） |
+
+常用參數：`--type drama_clip,drama_meme` 只下某題型、`--only b4-q01` 只下單題、`--dry-run` 先看清單、`--force` 重做、`--mask corners` 只遮四角、`--mask-region b4-q01:0.1,0.2,0.3,0.2` 為單題追加遮蔽區（比例座標）。題目 `notes` 的遮蔽提示（如左下 logo、左右邊欄）會自動加遮。下載的版權影音僅供活動現場使用，`media/` 已 `.gitignore` 排除，**不要提交進 repo**。
+
+- **猜歌只播聲音**：新年主題遮罩（🎵＋等化器＋進度條），不顯示 MV 畫面與歌名；播放／暫停／重播，片段到秒數自動停。
+- **台劇片段／截圖**：播遮蔽版，劇名 logo 與標題字幕帶已被深色塊遮住；揭曉後切未遮蔽版並顯示來源連結。
 
 ## 事先測試清單（建議活動前一天）
 
@@ -59,7 +73,7 @@ python3 server.py            # 或 ./start.sh；預設 port 8765，可加 --port
 6. 打完一回合（或跳題到回合末）：確認結算畫面隊總分＋成員個人分＋排名，手機同步，主持人按繼續才進下一回合。
 7. 打到最終（可用手動加分加速）：確認冠軍＋MVP／搶答王／菜逼八頒獎與頭像顯示。
 8. 斷線重連：手機重新整理頁面，確認暱稱、頭像、隊伍與分數恢復。
-9. 若要用下載快取：先跑 `scripts/download_media.py --bank bank-4 --dry-run` 看清單，再正式下載並重測播放。
+9. 媒體：先跑 `scripts/download_media.py --bank bank-4` 下載測試組（或 `--dry-run` 先看清單），確認每種題型都播得出、遮蔽沒露劇名，再下載正式要玩的那套。
 
 ## 計分與獎項規則
 
@@ -74,7 +88,7 @@ python3 server.py            # 或 ./start.sh；預設 port 8765，可加 --port
 .
 ├── server.py                    # 本機 Wi-Fi 搶答伺服器（主持人頁/玩家頁/QR/API）
 ├── start.sh                     # 一鍵啟動（macOS/Linux）
-├── requirements.txt             # 選配：下載快取用的 yt-dlp（鎖版本）
+├── requirements.txt             # 下載腳本用的 yt-dlp（鎖版本）
 ├── index.html                   # 最小佔位頁（正式遊玩走 server.py）
 ├── AGENTS.md                    # 維護與查證規範
 ├── docs/
@@ -86,7 +100,7 @@ python3 server.py            # 或 ./start.sh；預設 port 8765，可加 --port
 │   └── banks/bank-1.json … bank-5.json
 ├── scripts/
 │   ├── validate_banks.py        # 題庫驗證
-│   └── download_media.py        # 選配：下載已查證片段到本機 media/ 快取
+│   └── download_media.py        # 下載 YT 片段並依題型遮蔽處理到 media/ 分類資料夾
 └── tests/test_server.py         # 自動化測試
 ```
 

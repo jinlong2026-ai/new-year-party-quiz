@@ -620,5 +620,35 @@ class SettlementTest(unittest.TestCase):
         self.assertEqual(winner["avatar_emoji"], "🦥")
 
 
+
+class LocalMediaTest(unittest.TestCase):
+    def test_local_media_subfolders_and_no_youtube_embed(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            old = server.MEDIA_DIR
+            server.MEDIA_DIR = pathlib.Path(tmp)
+            try:
+                (server.MEDIA_DIR / "video-masked").mkdir()
+                (server.MEDIA_DIR / "video-masked" / "b4-q01.mp4").write_bytes(b"x")
+                (server.MEDIA_DIR / "reveal").mkdir()
+                (server.MEDIA_DIR / "reveal" / "b4-q01.mp4").write_bytes(b"y")
+                self.assertEqual(server.local_media_name("b4-q01"),
+                                 "video-masked/b4-q01.mp4")
+                self.assertEqual(
+                    server.local_media_name("b4-q01", reveal=True),
+                    "reveal/b4-q01.mp4")
+                self.assertIsNone(server.local_media_name("b4-q99"))
+            finally:
+                server.MEDIA_DIR = old
+        # 主持人頁不再嵌入 YouTube（嵌入被停用且標題露答案）
+        self.assertNotIn("youtube.com/embed", server.HOST_HTML)
+        self.assertNotIn("iframe_api", server.HOST_HTML)
+        self.assertIn("尚未下載", server.HOST_HTML)
+        # 頭像名稱深色字（淺底卡上可讀）
+        self.assertIn(".avatar-grid button small{display:block;"
+                      "font-size:.78rem;font-weight:900;color:#1c2340",
+                      server.PLAYER_HTML)
+
+
 if __name__ == "__main__":
     unittest.main()

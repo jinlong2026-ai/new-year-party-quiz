@@ -22,17 +22,26 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent
 BANKS_DIR = ROOT / "data" / "banks"
-# 本機媒體快取（scripts/download_media.py 下載的已剪片段，.gitignore 排除，
-# 不進公開 repo）：檔名 {question_id}.mp4/.m4a/.mp3/.jpg/.png/.webp，
-# 內容為已依 start/end 剪好的片段，播放時從 0 秒起算。
+# 本機媒體（scripts/download_media.py 下載處理，.gitignore 排除，不進公開 repo）。
+# 依題型分資料夾，檔名一律 {question_id}，內容為已剪好/遮蔽片段，播放從 0 秒起算：
+#   media/audio-only/ 猜歌音訊、media/video-masked/ 片段遮蔽版、
+#   media/stills-masked/ 截圖遮蔽版、media/reveal/ 揭曉未遮蔽版。
+# YouTube 嵌入常被停用且標題露答案，主持人頁只播本機檔，不再嵌入 YouTube。
 MEDIA_DIR = ROOT / "media"
 MEDIA_EXTS = (".mp4", ".m4a", ".mp3", ".webm", ".jpg", ".jpeg", ".png", ".webp")
+MEDIA_SUBDIRS = ("audio-only", "video-masked", "stills-masked", "reveal")
 
 
-def local_media_name(question_id):
-    for ext in MEDIA_EXTS:
-        if (MEDIA_DIR / f"{question_id}{ext}").is_file():
-            return f"{question_id}{ext}"
+def local_media_name(question_id, reveal=False):
+    subdirs = ("reveal",) if reveal else MEDIA_SUBDIRS[:3]
+    for sub in subdirs:
+        for ext in MEDIA_EXTS:
+            if (MEDIA_DIR / sub / f"{question_id}{ext}").is_file():
+                return f"{sub}/{question_id}{ext}"
+    if not reveal:  # 相容舊版扁平 media/{id}.ext
+        for ext in MEDIA_EXTS:
+            if (MEDIA_DIR / f"{question_id}{ext}").is_file():
+                return f"{question_id}{ext}"
     return None
 
 TYPE_LABELS = {
@@ -1059,7 +1068,9 @@ class Game:
                     "type_label": TYPE_LABELS.get(q["type"], q["type"]),
                     "prompt": q["prompt"], "clue_text": q["clue_text"],
                     "media": {**q["media"],
-                              "local_name": local_media_name(q["id"])},
+                              "local_name": local_media_name(q["id"]),
+                              "local_reveal_name":
+                                  local_media_name(q["id"], reveal=True)},
                     "media_status": q["media_status"],
                     "answer": q["answer"],
                     "acceptable_answers": q["acceptable_answers"],
@@ -1138,7 +1149,9 @@ class Handler(BaseHTTPRequestHandler):
     def _send_media_cache(self, name):
         # 只允許 media/ 下的單一檔名，防路徑穿越；僅主持人 token 可讀，
         # 玩家裝置拿不到媒體檔（答案保密）。
-        if not re.fullmatch(r"[\w.-]+", name) or ".." in name:
+        if ".." in name or not re.fullmatch(
+                r"(?:(?:audio-only|video-masked|stills-masked|reveal)/)?"
+                r"[\w-]+\.[\w]+", name):
             raise GameError("not found", 404)
         target = MEDIA_DIR / name
         if target.suffix.lower() not in MEDIA_EXTS or not target.is_file():
@@ -1363,7 +1376,8 @@ body>*{position:relative;z-index:1}
 background:linear-gradient(92deg,#fff3c4 0%,var(--gold) 34%,#fff 52%,var(--gold2) 72%,#ffe9a8 100%);
 -webkit-background-clip:text;background-clip:text;color:transparent;
 filter:drop-shadow(0 3px 10px rgba(255,158,44,.45))}
-.party-sub{color:var(--muted);font-weight:700;margin-top:.25rem}
+.party-sub{color:#dbe4ff;font-weight:700;margin-top:.25rem}
+.party-title .title-emoji{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;-webkit-text-fill-color:initial;filter:none}
 .ny-badge{display:inline-block;margin-top:.45rem;padding:.22em .9em;border:1.5px solid var(--gold);
 border-radius:999px;color:var(--gold);font-weight:900;letter-spacing:.14em;
 background:rgba(255,176,32,.12);animation:floaty 3.4s ease-in-out infinite}
@@ -1421,7 +1435,7 @@ _FX = """<canvas id="fx" aria-hidden="true"></canvas>
 (function(){
   document.querySelectorAll('.ny-year').forEach(el=>{
     const now=new Date(), y=now.getMonth()===11?now.getFullYear()+1:now.getFullYear();
-    el.textContent='🎆 迎接 '+y+'・新年快樂';});
+    el.textContent='迎接 '+y+'・新年快樂';});
   const cv=document.getElementById('fx'), ctx=cv.getContext('2d');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let parts=[], raf=null;
@@ -1468,7 +1482,7 @@ LANDING_HTML = """<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8
 <title>跨年同樂活動</title><style>""" + _CSS + """
 body{display:grid;place-items:center;min-height:100vh;text-align:center;padding:2rem}
 a{color:var(--accent);font-size:1.3rem}</style></head><body><main>
-<div class="party-title">🎆 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><div><span class="ny-badge ny-year"></span></div>
+<div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><div><span class="ny-badge ny-year"></span></div>
 <p class="muted">玩家請掃主持人投影幕上的 QR code 加入，<br>或點下方連結輸入房間碼。</p>
 <p><a href="/join">玩家加入</a></p>
 <p class="muted">主持人請用伺服器啟動時主控台印出的主持人連結（勿分享給玩家）。</p>
@@ -1505,14 +1519,11 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
 @media (prefers-reduced-motion:reduce){.audiomask.playing .eq i{animation:none;height:55%}}
 .progress{height:.6rem;border-radius:.3rem;background:#ffffff2b;overflow:hidden;margin:1rem auto;max-width:560px}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd54d,#ff8a3d)}
-.yt-hidden{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none;overflow:hidden}
-.yt-shown{position:static;width:100%;aspect-ratio:16/9;opacity:1;pointer-events:auto}
-.yt-shown iframe{width:100%;height:100%}
 .avatar{display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;font-size:1.35rem;vertical-align:middle;position:relative;flex:none}
 .avatar .acc{position:absolute;right:-.35rem;bottom:-.35rem;font-size:.8rem}
 .avatar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:.4rem 0 .9rem}
-.avatar-grid button{padding:.45rem .1rem;border-radius:.9rem;font-size:1.9rem;line-height:1.15;background:#ffffff14;border:2px solid transparent;color:var(--ink)}
-.avatar-grid button small{display:block;font-size:.72rem;color:var(--muted)}
+.avatar-grid button{padding:.45rem .1rem;border-radius:.9rem;font-size:1.9rem;line-height:1.15;background:#ffffff14;border:2px solid transparent;color:#1c2340}
+.avatar-grid button small{display:block;font-size:.78rem;font-weight:900;color:#1c2340;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .avatar-grid button.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 16px #f5b30166;transform:scale(1.06)}
 .scorebar{height:.7rem;border-radius:.35rem;background:#ffffff26;overflow:hidden;margin:.5rem auto;max-width:320px}
 .scorebar i{display:block;height:100%;width:0;border-radius:.35rem;transition:width .9s ease}
@@ -1528,7 +1539,7 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
 
 </style></head><body>
 <header>
-  <div><div class="party-title">🎆 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀 <span class="ny-badge ny-year"></span></div></div>
+  <div><div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀 <span class="ny-badge ny-year"></span></div></div>
   <div id="headinfo" class="muted"></div>
   <div class="row">
     <button class="secondary" onclick="act('reset')">重置回大廳</button>
@@ -1567,33 +1578,13 @@ async function act(action, extra = {}) {
   if (!d.ok) alert(d.error || '操作失敗');
   return d;
 }
-// ---- 媒體播放（猜歌只出聲、台劇顯示片段/截圖；本機快取優先）----
-let mediaKey = '', ytPlayer = null, ytReady = false, mediaTimer = null;
+// ---- 媒體播放（只播本機下載處理後檔案；YouTube 嵌入常被停用且標題露答案）----
+let mediaKey = '', mediaTimer = null;
 let playState = {playing:false, offset:0, startedAt:0, dur:0};
 const MUSIC_TYPES = ['music_intro','music_lyrics','music_bridge','music_ending','drama_theme_song'];
-function ytId(url) {
-  const m = (url || '').match(/(?:v=|shorts\\/|embed\\/|youtu\\.be\\/)([\\w-]+)/);
-  return m ? m[1] : null;
-}
-function loadYtApi(cb) {
-  if (window.YT && YT.Player) return cb();
-  window.__ytCb = (window.__ytCb || []).concat(cb);
-  if (!document.getElementById('ytapi')) {
-    const sc = document.createElement('script');
-    sc.id = 'ytapi'; sc.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(sc);
-    window.onYouTubeIframeAPIReady = () => (window.__ytCb || []).forEach(f => f());
-  }
-}
-function segRange(q) {
+function segDur(q) {
   const m = q.media || {};
-  if (m.local_name) {  // 本機快取為已剪片段，從 0 起算
-    const d = (m.start != null && m.end != null) ? (m.end - m.start) : null;
-    return {start: 0, end: d, dur: d};
-  }
-  const start = m.start || 0;
-  const end = (m.end != null) ? m.end : null;
-  return {start, end, dur: (end != null ? end - start : null)};
+  return (m.start != null && m.end != null) ? (m.end - m.start) : null;
 }
 function setPlayingUI(on) {
   const mask = document.getElementById('audiomask');
@@ -1614,23 +1605,18 @@ function tickProgress() {
   if (pos >= playState.dur && playState.playing) mediaPause(true);
 }
 function mediaPlay() {
-  const q = S && S.host_question; if (!q) return;
-  const r = segRange(q);
-  playState.dur = r.dur;
   const audio = document.getElementById('localaudio');
-  if (audio) {
-    if (audio.ended || (r.dur && audio.currentTime >= r.dur - .05)) audio.currentTime = 0;
-    audio.play();
-  } else if (ytPlayer && ytReady) {
-    ytPlayer.playVideo();
-  } else { alert('播放器載入中，請稍候再按播放'); return; }
+  if (!audio) return;
+  const dur = segDur(S.host_question);
+  playState.dur = dur;
+  if (audio.ended || (dur && audio.currentTime >= dur - .05)) audio.currentTime = 0;
+  audio.play();
   playState.playing = true; playState.startedAt = Date.now();
   setPlayingUI(true); stopProgress(); mediaTimer = setInterval(tickProgress, 100);
 }
 function mediaPause(ended) {
   const audio = document.getElementById('localaudio');
   if (audio) audio.pause();
-  if (ytPlayer && ytReady) ytPlayer.pauseVideo();
   if (playState.playing)
     playState.offset += (Date.now() - playState.startedAt) / 1000;
   if (playState.dur) playState.offset = Math.min(playState.offset, playState.dur);
@@ -1639,28 +1625,33 @@ function mediaPause(ended) {
     if (l) l.textContent += '（片段結束）'; }
 }
 function mediaReplay() {
-  const q = S && S.host_question; if (!q) return;
-  const r = segRange(q);
-  playState.offset = 0;
   const audio = document.getElementById('localaudio');
-  if (audio) audio.currentTime = 0;
-  if (ytPlayer && ytReady) ytPlayer.seekTo(r.start, true);
-  mediaPlay();
+  if (!audio) return;
+  playState.offset = 0; audio.currentTime = 0; mediaPlay();
 }
 function mediaToggle() { playState.playing ? mediaPause(false) : mediaPlay(); }
 function audioMaskHtml(q, inner) {
-  const r = segRange(q);
+  const dur = segDur(q);
   return '<div class="audiomask" id="audiomask"><div class="note">🎵</div>' +
     '<div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
     '<p class="muted">猜歌題只播放聲音，不顯示畫面與歌名</p>' +
     (q.clue_text ? '<p style="font-size:1.3rem">' + esc(q.clue_text) + '</p>' : '') +
     '<div class="progress"><i id="progressbar"></i></div>' +
     '<p class="muted" id="playtime">0.0' +
-    (r.dur ? ' / ' + r.dur.toFixed(1) : '') + ' 秒</p>' +
+    (dur ? ' / ' + dur.toFixed(1) : '') + ' 秒</p>' +
     '<div class="row" style="justify-content:center">' +
     '<button class="good" id="playbtn" onclick="mediaToggle()">▶️ 播放片段</button>' +
     '<button class="secondary" onclick="mediaReplay()">🔁 重播</button></div>' +
     inner + '</div>';
+}
+function notDownloadedHtml(q) {
+  // 主持人專用提示：不嵌入 YouTube（會被停用／露劇名），請先跑下載腳本
+  return '<div class="clue">' + esc(q.clue_text || q.prompt) + '</div>' +
+    '<p style="text-align:center;font-size:1.15rem">⚠️ 本題媒體尚未下載（題目 ' +
+    esc(q.id) + '）<br>請先在專案資料夾執行：<br>' +
+    '<code>python3 scripts/download_media.py --only ' + esc(q.id) + '</code><br>' +
+    '<span class="muted">下載處理完成後重新整理主持人頁即可播放；' +
+    '或先跳過本題。</span></p>';
 }
 function renderMedia(q) {
   const card = document.getElementById('mediacard');
@@ -1668,97 +1659,50 @@ function renderMedia(q) {
   const head = document.getElementById('mediahead');
   if (!q) { card.style.display = 'none'; mediaKey = ''; return; }
   const m = q.media || {};
-  const key = q.id + '|' + (m.local_name || m.url || '') + '|' +
-    (S.phase === 'revealed' ? 'revealed' : 'live');
+  const revealed = S.phase === 'revealed';
+  const key = q.id + '|' + (m.local_name || '') + '|' +
+    (m.local_reveal_name || '') + '|' + (revealed ? 'revealed' : 'live');
   card.style.display = '';
   head.textContent = q.type_label + '・第 ' + (S.question_index + 1) + ' / ' +
-    S.question_total + ' 題' + (m.local_name ? '・本機快取' :
-    (m.url ? '・線上來源' : '・媒體未查證'));
+    S.question_total + ' 題' + (m.local_name ? '・本機遮蔽版' : '・尚未下載');
   if (key === mediaKey) return;  // 同一題不重建播放器，SSE 重繪不中斷播放
   mediaKey = key; stopProgress();
-  playState = {playing:false, offset:0, startedAt:0, dur:segRange(q).dur};
-  ytPlayer = null; ytReady = false;
+  playState = {playing:false, offset:0, startedAt:0, dur:segDur(q)};
   const isMusic = MUSIC_TYPES.includes(q.type);
-  const localUrl = m.local_name
-    ? '/media-cache/' + encodeURIComponent(m.local_name) +
+  const toUrl = name => name
+    ? '/media-cache/' + name.split('/').map(encodeURIComponent).join('/') +
       '?token=' + encodeURIComponent(token) : null;
-  if (!m.url && !localUrl) {
-    box.innerHTML = '<div class="clue">' + esc(q.clue_text || q.prompt) + '</div>' +
-      '<p class="muted" style="text-align:center">⚠️ 本題媒體尚未查證：' +
-      esc(q.host_tip) + '請主持人以口頭／自備來源呈現線索後開放搶答。</p>';
-    return;
-  }
-  const r = segRange(q);
+  const localUrl = toUrl(m.local_name);
+  const revealUrl = toUrl(m.local_reveal_name);
+  const sourceLink = revealed && m.url
+    ? '<p class="muted" style="text-align:center">來源：<a href="' + esc(m.url) +
+      '" target="_blank" rel="noopener">' + esc(m.source || m.url) + '</a></p>' : '';
   if (isMusic) {
-    if (localUrl) {
-      box.innerHTML = audioMaskHtml(q,
-        '<audio id="localaudio" preload="auto" src="' + esc(localUrl) + '"></audio>');
-      const audio = document.getElementById('localaudio');
-      audio.addEventListener('timeupdate', () => {
-        playState.offset = audio.currentTime;
-        if (r.dur && audio.currentTime >= r.dur) mediaPause(true);
-        else tickProgress();
-      });
-      audio.addEventListener('ended', () => mediaPause(true));
-    } else if (ytId(m.url)) {
-      const revealed = S.phase === 'revealed';
-      box.innerHTML = audioMaskHtml(q,
-        '<div id="ytwrap" class="' + (revealed ? 'yt-shown' : 'yt-hidden') +
-        '"><div id="ytplayer"></div></div>' +
-        (revealed ? '<p class="muted">已揭曉，可播放 MV 畫面</p>' : ''));
-      loadYtApi(() => {
-        if (mediaKey !== key) return;
-        ytPlayer = new YT.Player('ytplayer', {
-          videoId: ytId(m.url),
-          playerVars: {rel: 0, controls: revealed ? 1 : 0, disablekb: 1,
-                       start: Math.floor(r.start),
-                       ...(r.end != null ? {end: Math.ceil(r.end)} : {})},
-          events: {onReady: () => { ytReady = true; },
-                   onStateChange: e => {
-                     if (e.data === YT.PlayerState.ENDED) mediaPause(true);
-                   }}});
-      });
-    } else {
-      box.innerHTML = audioMaskHtml(q,
-        '<audio id="localaudio" preload="auto" src="' + esc(m.url) + '"></audio>');
-    }
+    if (!localUrl) { box.innerHTML = notDownloadedHtml(q); return; }
+    box.innerHTML = audioMaskHtml(q,
+      '<audio id="localaudio" preload="auto" src="' + esc(localUrl) + '"></audio>') +
+      sourceLink;
+    const audio = document.getElementById('localaudio');
+    audio.addEventListener('timeupdate', () => {
+      playState.offset = audio.currentTime;
+      const dur = segDur(q);
+      if (dur && audio.currentTime >= dur) mediaPause(true);
+      else tickProgress();
+    });
+    audio.addEventListener('ended', () => mediaPause(true));
     return;
   }
-  // 台劇題：片段/台詞/迷因顯示影片，畫面題顯示截圖
-  if (localUrl && /\\.(jpe?g|png|webp)$/i.test(m.local_name)) {
-    box.innerHTML = '<img class="media" src="' + esc(localUrl) + '" alt="題目畫面">';
-  } else if (localUrl) {
-    box.innerHTML = '<video controls preload="auto" src="' + esc(localUrl) + '"></video>' +
-      (q.clue_text ? '<p style="text-align:center;font-size:1.4rem">' +
-        esc(q.clue_text) + '</p>' : '');
-  } else if (ytId(m.url)) {
-    if (q.type === 'drama_still') {
-      // 畫面題以官方影片指定幀為截圖：載入後停在該秒，不自動播放
-      box.innerHTML = '<div id="ytwrap" class="yt-shown"><div id="ytplayer"></div></div>' +
-        '<p class="muted" style="text-align:center">經典畫面（截圖幀）</p>';
-      loadYtApi(() => {
-        if (mediaKey !== key) return;
-        ytPlayer = new YT.Player('ytplayer', {
-          videoId: ytId(m.url),
-          playerVars: {rel: 0, controls: 0, disablekb: 1, start: Math.floor(r.start)},
-          events: {onReady: e => { ytReady = true; e.target.cueVideoById(
-            {videoId: ytId(m.url), startSeconds: r.start}); }}});
-      });
-    } else {
-      let src = 'https://www.youtube.com/embed/' + ytId(m.url) + '?rel=0';
-      if (m.start != null) src += '&start=' + Math.floor(m.start);
-      if (m.end != null) src += '&end=' + Math.ceil(m.end);
-      box.innerHTML = '<iframe src="' + src +
-        '" allow="autoplay; encrypted-media" allowfullscreen></iframe>' +
-        (q.clue_text ? '<p style="text-align:center;font-size:1.4rem">' +
-          esc(q.clue_text) + '</p>' : '');
-    }
-  } else if (m.kind === 'image' || m.kind === 'image_or_video') {
-    box.innerHTML = '<img class="media" src="' + esc(m.url) + '" alt="題目畫面">' +
-      (q.clue_text ? '<p style="text-align:center;font-size:1.4rem">' +
-        esc(q.clue_text) + '</p>' : '');
+  // 台劇題：揭曉後優先未遮蔽版，否則遮蔽版；未下載顯示提示
+  const showUrl = revealed && revealUrl ? revealUrl : localUrl;
+  if (!showUrl) { box.innerHTML = notDownloadedHtml(q); return; }
+  const clue = q.clue_text
+    ? '<p style="text-align:center;font-size:1.4rem">' + esc(q.clue_text) + '</p>' : '';
+  if (/\\.(jpe?g|png|webp)$/i.test(showUrl.split('?')[0])) {
+    box.innerHTML = '<img class="media" src="' + esc(showUrl) +
+      '" alt="題目畫面">' + clue + sourceLink;
   } else {
-    box.innerHTML = '<div class="clue">' + esc(q.clue_text || q.prompt) + '</div>';
+    box.innerHTML = '<video controls preload="auto" src="' + esc(showUrl) +
+      '"></video>' + clue + sourceLink;
   }
 }
 function renderLobby() {
@@ -2107,8 +2051,8 @@ input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
 .avatar{display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;font-size:1.35rem;vertical-align:middle;position:relative;flex:none}
 .avatar .acc{position:absolute;right:-.35rem;bottom:-.35rem;font-size:.8rem}
 .avatar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:.4rem 0 .9rem}
-.avatar-grid button{padding:.45rem .1rem;border-radius:.9rem;font-size:1.9rem;line-height:1.15;background:#ffffff14;border:2px solid transparent;color:var(--ink)}
-.avatar-grid button small{display:block;font-size:.72rem;color:var(--muted)}
+.avatar-grid button{padding:.45rem .1rem;border-radius:.9rem;font-size:1.9rem;line-height:1.15;background:#ffffff14;border:2px solid transparent;color:#1c2340}
+.avatar-grid button small{display:block;font-size:.78rem;font-weight:900;color:#1c2340;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .avatar-grid button.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 16px #f5b30166;transform:scale(1.06)}
 .scorebar{height:.7rem;border-radius:.35rem;background:#ffffff26;overflow:hidden;margin:.5rem auto;max-width:320px}
 .scorebar i{display:block;height:100%;width:0;border-radius:.35rem;transition:width .9s ease}
@@ -2122,7 +2066,7 @@ input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
 .overtake-banner{text-align:center;font-size:clamp(1.8rem,5vw,3rem);font-weight:950;color:var(--gold);animation:pop .5s ease-out;margin:.6rem 0}
 @media (prefers-reduced-motion:reduce){.teamcard.overtaking,.floatpoints,.overtake-banner{animation:none}.scorebar i{transition:none}}
 </style></head><body>
-<div style="text-align:center"><div class="party-title">🎆 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><span class="ny-badge ny-year"></span></div>
+<div style="text-align:center"><div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><span class="ny-badge ny-year"></span></div>
 <div class="card" id="joinbox">
   <label>房間碼</label><input id="room" autocomplete="off">
   <label>暱稱</label><input id="nick" maxlength="20" placeholder="大家怎麼叫你">
@@ -2177,8 +2121,8 @@ async function loadLobby() {
   if (!d.teams.some(t => t.id === selectedTeam)) selectedTeam = d.teams.length ? d.teams[0].id : '';
   document.getElementById('teambtns').innerHTML = d.teams.map(t =>
     '<button type="button" class="team-' + esc(t.color || '') + '" data-team="' + t.id + '"' +
-    ' style="background:var(--tc,#555);color:#fff;font-size:1.3rem;padding:1rem;' +
-    (t.id === selectedTeam ? 'outline:4px solid var(--accent)' : 'opacity:.55') + '"' +
+    ' style="background:var(--tc,#555);color:#fff;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.55);font-size:1.3rem;padding:1rem;' +
+    (t.id === selectedTeam ? 'outline:4px solid var(--accent)' : 'filter:saturate(.72) brightness(.82)') + '"' +
     ' onclick="selectedTeam=\\'' + t.id + '\\';loadLobby()">' +
     (t.color === 'red' ? '🔴 ' : t.color === 'blue' ? '🔵 ' : '') +
     esc(t.name) + '（' + esc(t.color_label || '') + '）</button>').join('');

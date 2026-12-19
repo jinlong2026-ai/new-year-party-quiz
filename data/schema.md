@@ -105,8 +105,8 @@
 ## 媒體與本機快取
 
 - `media.kind`：`video`／`image`／`audio`。音樂題與 `drama_theme_song` 一律 `audio`，主持人頁只播聲音、不顯示 MV 畫面與標題；揭曉後才顯示。
-- `drama_still` 若 `media.url` 為 YouTube 連結，`media.start` 為截圖幀秒數，主持人頁載入後停在該幀、不自動播放。
+- `drama_still` 若 `media.url` 為 YouTube 連結，`media.start` 為截圖幀秒數，下載腳本抽該幀並遮蔽。
 - `media.start`／`end` 為已查證片段起訖秒數；查證依據（字幕時間、音訊段落分析、抽幀、觀看數等）與遮蔽方式寫在 `notes`，來源頻道寫在 `media.source`。
-- 本機快取：`scripts/download_media.py` 把已查證片段下載到 `media/{question_id}.{ext}`（`.gitignore` 排除，不得提交）；伺服器優先播本機檔（已剪片段、從 0 起算），沒有才用 `media.url` 串流。快取檔需主持人 token 存取。
+- 本機媒體：`scripts/download_media.py` 依題型下載處理到 `media/audio-only|video-masked|stills-masked|reveal/{question_id}.{ext}`（`.gitignore` 排除，不得提交）；伺服器只播本機檔（已剪片段、從 0 起算），未下載顯示「尚未下載」提示、不嵌入 YouTube，揭曉後才顯示來源連結。媒體檔需主持人 token 存取。
 - 外語破億歌在 `notes` 記錄查證日期與觀看數；動漫歌 `answer_parts` 可為「歌名＋歌手」或「動畫作品名」。
 - 五套題庫 `bank-1`～`bank-5`（bank-4 為測試組，9 種題型全齊、難度易到中）；套間可重複、套內答案不重複。
