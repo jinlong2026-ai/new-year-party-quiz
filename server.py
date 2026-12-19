@@ -2063,7 +2063,7 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
 </style></head><body>
 <header>
   <div><div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀 <span class="ny-badge ny-year"></span></div></div>
-  <div id="headinfo" class="muted"></div>
+  <div id="headinfo" class="muted">連線中…（若一直停在這裡，請確認伺服器已用最新版重新啟動）</div>
   <div class="row">
     <button class="good" onclick="toggleProjector()">📽️ 投影模式</button>
     <button class="secondary" onclick="act('reset')">重置回大廳</button>
@@ -2516,18 +2516,18 @@ function renderStage() {
         ' / ' + S.player_count + ' 人</span></div>' +
         '<div class="row" style="justify-content:center">' +
         (S.submitted_count >= S.player_count && S.player_count > 0
-          ? '<button class="good" style="font-size:1.2rem" onclick="act(\'show_submissions\')">👀 秀出全員回答</button>' : '') +
-        '<button class="good" style="font-size:1.2rem" onclick="act(\'close_answering\')">⏹️ 結束作答並結算</button></div>';
+          ? '<button class="good" style="font-size:1.2rem" onclick="act(\\'show_submissions\\')">👀 秀出全員回答</button>' : '') +
+        '<button class="good" style="font-size:1.2rem" onclick="act(\\'close_answering\\')">⏹️ 結束作答並結算</button></div>';
     } else if (S.submissions_visible && S.submissions && S.submissions.length) {
       h += '<div class="winner">👀 全員回答（右邊）</div>' +
         '<div class="row" style="justify-content:center">' +
-        '<button class="good" style="font-size:1.2rem" onclick="act(\'close_answering\')">⏹️ 結算計分</button></div>';
+        '<button class="good" style="font-size:1.2rem" onclick="act(\\'close_answering\\')">⏹️ 結算計分</button></div>';
     } else {
       h += '<p style="text-align:center" class="muted">' + esc(S.message) + '</p>' +
         '<div class="row" style="justify-content:center">' +
         ((S.countdown_seconds > 0)
           ? '<span class="muted">倒數後自動開放作答</span>'
-          : '<button class="good" style="font-size:1.2rem" onclick="act(\'open_answering\')">📱 開放全員作答</button>') + '</div>';
+          : '<button class="good" style="font-size:1.2rem" onclick="act(\\'open_answering\\')">📱 開放全員作答</button>') + '</div>';
     }
     h += '<div class="row" style="justify-content:center">' +
       (S.hint_shown ? '<span>💡 提示：' + esc(q.hint) + '</span>'
@@ -2710,6 +2710,10 @@ document.addEventListener('keydown', e => {
 });
 if (new URLSearchParams(location.search).get('project') === '1')
   document.body.classList.add('projector');
+window.addEventListener('error', e => {
+  const el = document.getElementById('headinfo');
+  if (el) el.textContent = '⚠️ 畫面錯誤：' + e.message + '（請重新啟動伺服器後重新整理）';
+});
 const es = new EventSource('/api/events?role=host&token=' + encodeURIComponent(token));
 let autoTestStarted = false;
 es.onmessage = e => {
@@ -2728,39 +2732,28 @@ PLAYER_HTML = """<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>玩家加入｜跨年同樂活動</title><style>""" + _CSS + """
 body{padding:1rem;max-width:560px;margin:0 auto}
-#buzz{width:100%;height:62vh;min-height:62vh;font-size:2.7rem;border-radius:1.6rem;color:#fff;font-weight:950;
-background:radial-gradient(circle at 50% 32%,#ff8a75,#e53935 62%,#b71c1c);
-border:3px solid rgba(255,209,102,.85);text-shadow:0 3px 10px rgba(0,0,0,.45);touch-action:manipulation}
-#buzz.open{animation:buzzpulse .85s ease-out infinite}
-/* 手機幾乎只有搶答鈕：播放全在電視，玩家眼睛盯電視、手按大鈕。
-   buzz-focus＝大廳/答題/揭曉（隱藏派對標題與大排行榜，只留一行資訊＋大鈕＋迷你比分）；
-   settlement-view＝回合結算/最終頒獎（恢復完整結算，隱藏搶答鈕與迷你比分）。 */
+/* 手機極簡版面：播放與分數全在電視，手機只作答。
+   加入後全階段（大廳/答題/揭曉/結算/頒獎）隱藏派對標題與題目提示，
+   頂部只留一行資訊（頭像暱稱、隊伍、題型、狀態）；
+   未開放作答時大面積「看電視」等待區，開放作答時作答區撐滿剩餘空間。 */
 #gamebox{display:flex;flex-direction:column;gap:.55rem}
-#buzzwrap{margin:0}
-#miniscore{text-align:center;font-weight:950;font-size:1.05rem;padding:.45rem .5rem;
-border-radius:999px;background:rgba(5,10,36,.72);border:1.5px solid var(--line)}
-body.buzz-focus{padding:.55rem .65rem}
-body.buzz-focus #gamebox{height:calc(100dvh - 1.1rem)}
-body.buzz-focus #partyhead,body.buzz-focus #boardcard,
-body.buzz-focus #qprompt{display:none}
-body.buzz-focus #topcard{display:flex;align-items:center;gap:.45rem;flex-wrap:nowrap;
+body.phone-focus{padding:.55rem .65rem}
+body.phone-focus #gamebox{height:calc(100dvh - 1.1rem)}
+body.phone-focus #partyhead,body.phone-focus #qprompt{display:none}
+body.phone-focus #topcard{display:flex;align-items:center;gap:.45rem;flex-wrap:nowrap;
 overflow:hidden;padding:.45rem .6rem;border-radius:.9rem;text-align:left;
 font-size:.88rem;line-height:1.25}
-body.buzz-focus #who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-body.buzz-focus #who .avatar{width:1.6rem;height:1.6rem;font-size:1rem}
-body.buzz-focus #qinfo{white-space:nowrap;font-size:.92rem;font-weight:900}
-body.buzz-focus #status{white-space:nowrap;margin:0;font-weight:900;color:var(--gold)}
-body.buzz-focus #buzzwrap{flex:1;display:flex;min-height:62vh}
-body.buzz-focus #buzz{height:auto;flex:1;font-size:clamp(2.6rem,12vw,4rem)}
-/* 搶到的人要在手機作答（四選一/輸入）：大鈕縮小讓作答區完整露出 */
-body.buzz-focus.answering #gamebox{height:auto;min-height:calc(100dvh - 1.1rem)}
-body.buzz-focus.answering #buzzwrap{flex:none;min-height:0}
-body.buzz-focus.answering #buzz{min-height:16vh;height:16vh;font-size:1.8rem}
-body.settlement-view #buzzwrap,body.settlement-view #miniscore{display:none}
-#buzz:disabled{background:linear-gradient(180deg,#26306e,#141d4d);color:var(--muted);
-border-color:var(--line);text-shadow:none}
-#buzz.mine{background:radial-gradient(circle at 50% 32%,#7dffb0,#17a34a 65%,#0b6e31);
-color:#fff;border-color:var(--gold);animation:pop .45s ease-out}
+body.phone-focus #who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.phone-focus #who .avatar{width:1.6rem;height:1.6rem;font-size:1rem}
+body.phone-focus #qinfo{white-space:nowrap;font-size:.92rem;font-weight:900}
+body.phone-focus #status{white-space:nowrap;margin:0;font-weight:900;color:var(--gold)}
+#waitbox{flex:1;min-height:62vh;display:grid;place-items:center;text-align:center;
+border-radius:1.6rem;border:3px solid rgba(255,209,102,.55);
+background:linear-gradient(170deg,rgba(27,38,96,.72),rgba(10,17,52,.82));
+font-size:clamp(2rem,9vw,3.2rem);font-weight:950;line-height:1.35;padding:1rem}
+body.answering #waitbox{display:none}
+#answerbox{flex:1;min-height:62vh;display:flex;flex-direction:column;justify-content:center}
+#options button{min-height:13vh}
 table{width:100%;border-collapse:collapse}td{padding:.4rem;border-bottom:1px solid var(--line)}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
 input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
@@ -2771,17 +2764,6 @@ input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
 .avatar-grid button{padding:.45rem .1rem;border-radius:.9rem;font-size:1.9rem;line-height:1.15;background:#ffffff14;border:2px solid transparent;color:#1c2340}
 .avatar-grid button small{display:block;font-size:.78rem;font-weight:900;color:#1c2340;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .avatar-grid button.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 16px #f5b30166;transform:scale(1.06)}
-.scorebar{height:.7rem;border-radius:.35rem;background:#ffffff26;overflow:hidden;margin:.5rem auto;max-width:320px}
-.scorebar i{display:block;height:100%;width:0;border-radius:.35rem;transition:width .9s ease}
-.team-red .scorebar i{background:linear-gradient(90deg,#ff8a75,#e53935)}
-.team-blue .scorebar i{background:linear-gradient(90deg,#7cc4ff,#1e88e5)}
-.teamcard{position:relative}
-.teamcard.overtaking{animation:overtakeglow 1.2s ease-in-out 2}
-@keyframes overtakeglow{0%,100%{transform:scale(1)}50%{transform:scale(1.06);box-shadow:0 0 34px var(--gold)}}
-.floatpoints{position:absolute;right:.8rem;top:.4rem;font-weight:950;font-size:1.5rem;color:var(--gold);animation:floatup 1.6s ease-out forwards;pointer-events:none}
-@keyframes floatup{from{opacity:0;transform:translateY(10px)}25%{opacity:1}to{opacity:0;transform:translateY(-34px)}}
-.overtake-banner{text-align:center;font-size:clamp(1.8rem,5vw,3rem);font-weight:950;color:var(--gold);animation:pop .5s ease-out;margin:.6rem 0}
-@media (prefers-reduced-motion:reduce){.teamcard.overtaking,.floatpoints,.overtake-banner{animation:none}.scorebar i{transition:none}}
 </style></head><body>
 <div id="partyhead" style="text-align:center"><div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><span class="ny-badge ny-year"></span></div>
 <div class="card" id="joinbox">
@@ -2801,6 +2783,7 @@ input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
     <p id="qprompt" class="muted"></p>
     <p id="status"></p>
   </div>
+  <div id="waitbox">👀<br>看電視</div>
   <div class="card" id="answerbox" style="display:none;text-align:center">
     <h3 id="answertitle">📱 請作答</h3>
     <div id="options" style="display:grid;gap:.6rem"></div>
@@ -2915,42 +2898,20 @@ function renderAnswerBox(S) {
     input.onkeydown = e => { if (e.key === 'Enter') submitAnswer(input.value); };
   }
 }
-// 底部一行紅藍迷你比分（答題時取代大排行榜，眼睛盯電視）。
-// data-anim-score 用獨立的 mini: key，與結算 teamcard 的 team: key 分開，
-// 兩邊各自滾動數字、互不吃掉對方的 prevScores；迷你比分不在 .teamcard 內，
-// animateScores 的 closest('.teamcard') 為 null 時本來就安全跳過飄字/分數條。
-function miniScoreHtml(S) {
-  const anim = (key, score) => '<span data-anim-score="mini:' + key +
-    '" data-score="' + score + '">' + score + '</span>';
-  if (S.mode === 'team' && S.leaderboard.length === 2) {
-    const rows = S.teams.map(t =>
-      S.leaderboard.find(r => r.entity_id === t.id));
-    if (rows[0] && rows[1]) {
-      const dot = r => r.color === 'red' ? '🔴' : r.color === 'blue' ? '🔵' : '⚪';
-      return dot(rows[0]) + ' ' + esc(rows[0].name) + ' ' +
-        anim(rows[0].entity_id, rows[0].score) + ' ・ ' +
-        anim(rows[1].entity_id, rows[1].score) + ' ' +
-        esc(rows[1].name) + ' ' + dot(rows[1]);
-    }
-  }
-  return '🏆 你的分數 ' + anim(S.me.entity_id, S.me.score);
-}
 function render(S) {
   if (!S.me) {  // token 失效（伺服器重啟等），回到加入畫面
-    document.body.classList.remove('buzz-focus', 'settlement-view', 'answering');
+    document.body.classList.remove('phone-focus', 'answering');
     document.body.dataset.phase = '';
     document.getElementById('joinbox').style.display = '';
     document.getElementById('gamebox').style.display = 'none';
     loadLobby();
     return;
   }
-  // 手機幾乎只有搶答鈕：大廳/答題/揭曉進 buzz-focus（大鈕＋一行資訊＋迷你比分），
-  // 回合結算/最終頒獎進 settlement-view（恢復完整結算/排行榜/獎項，隱藏大鈕）。
-  const focus = ['lobby', 'playing', 'revealed'].includes(S.phase);
-  const settlement = ['round_end', 'finished'].includes(S.phase);
+  // 手機極簡版面：加入後全階段 phone-focus（隱藏標題、一行資訊）；
+  // 播放/分數/結算/頒獎全在電視，未開放作答時大面積「看電視」等待區，
+  // 開放作答（answering）時等待區隱藏、作答區撐滿。
   document.body.dataset.phase = S.phase;
-  document.body.classList.toggle('buzz-focus', focus);
-  document.body.classList.toggle('settlement-view', settlement);
+  document.body.classList.add('phone-focus');
   document.body.classList.toggle('answering',
     S.phase === 'playing' && !!S.answering_open);
   document.getElementById('joinbox').style.display = 'none';
@@ -2964,148 +2925,32 @@ function render(S) {
     S.phase === 'lobby' ? '等待主持人開始…'
     : S.phase === 'finished' ? '🏆 遊戲結束'
     : S.phase === 'round_end' ? '📊 回合 ' + S.settlement_round + ' 結算'
-    : q && focus ? (q.reserve ? '備用・' : '') + q.type_label
-    : q ? (q.reserve ? '備用加賽' : '回合 ' + q.round) + '・' + q.type_label : '';
+    : q ? (q.reserve ? '備用・' : '') + q.type_label : '';
   document.getElementById('qprompt').textContent =
     S.phase === 'revealed' && S.revealed_answer ? '✅ 答案：' + S.revealed_answer
     : q ? q.prompt + '（答：' + q.answer_parts.join('＋') + '）看投影幕線索！' : '';
   const status = document.getElementById('status');
-  status.textContent = S.phase !== 'playing'
-    ? (focus ? (S.phase === 'lobby' ? '看電視大廳' : '看電視揭曉') : S.message)
+  status.textContent = S.phase === 'lobby' ? '看電視大廳'
+    : S.phase === 'revealed' ? '看電視揭曉'
+    : S.phase === 'round_end' ? '看電視結算'
+    : S.phase === 'finished' ? '看電視頒獎'
     : S.me.submitted ? '✅ 已作答'
     : S.answering_open ? '📱 作答開放中！'
     : S.countdown_seconds > 0 ? '⏳ 倒數中，看電視…'
     : '看電視線索';
+  document.getElementById('waitbox').innerHTML =
+    S.phase === 'lobby' ? '⏳<br>等待主持人開始'
+    : S.phase === 'revealed' ? '✅<br>看電視揭曉'
+    : S.phase === 'round_end' ? '📊<br>看電視結算'
+    : S.phase === 'finished' ? '🏆<br>看電視頒獎'
+    : S.countdown_seconds > 0 ? '👀<br>看電視線索'
+    : '👀<br>看電視';
   renderAnswerBox(S);
   const fxKey = S.phase;
   if (fxKey !== lastFxKey) {
     if (S.phase === 'finished' && lastFxKey) celebrate('champion');
     lastFxKey = fxKey;
   }
-}
-// ---- 計分動畫：數字滾動、飄字、反超提示（伺服器分數為準）----
-const prevScores = {}; let lastOvertakeSeq = 0;
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function animateScores(root) {
-  (root || document).querySelectorAll('[data-anim-score]').forEach(el => {
-    const key = el.dataset.animScore, to = +el.dataset.score;
-    const from = prevScores[key];
-    const bar = el.closest('.teamcard') &&
-      el.closest('.teamcard').querySelector('.scorebar i');
-    if (bar) bar.style.width = el.dataset.bar + '%';
-    if (from === undefined || from === to || reducedMotion) {
-      el.textContent = to;
-    } else {
-      const t0 = performance.now(), dur = 900;
-      const step = now => {
-        const k = Math.min(1, (now - t0) / dur);
-        el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-      const card = el.closest('.teamcard');
-      if (card && to !== from) {
-        const f = document.createElement('span');
-        f.className = 'floatpoints';
-        f.textContent = (to > from ? '+' : '') + (to - from);
-        card.appendChild(f); setTimeout(() => f.remove(), 1700);
-      }
-    }
-    prevScores[key] = to;
-  });
-}
-function overtakeBanner(S) {
-  const o = S.last_overtake;
-  if (!o || o.seq === lastOvertakeSeq) return '';
-  lastOvertakeSeq = o.seq;
-  let text = '';
-  if (o.team && o.team.type === 'overtake')
-    text = '🔥 反超！' + esc(o.team_name || '') + ' 領先！';
-  else if (o.team && o.team.type === 'tie')
-    text = '🤝 追平了！兩隊同分！';
-  else if (o.team && o.team.type === 'lead')
-    text = '🚀 ' + esc(o.team_name || '') + ' 取得領先！';
-  else if (o.player && o.player.type === 'overtake')
-    text = '👤 個人排名反超：' + esc(o.player_name || '') + '！';
-  if (text && typeof celebrate === 'function') celebrate('buzz');
-  return text ? '<div class="overtake-banner">' + text + '</div>' : '';
-}
-function awardsHtml(S, final) {
-  const a = (S.settlement && S.settlement.awards) || S.awards;
-  if (!a) return '';
-  const names = list => list.map(m => avatarHtml(m.avatar_emoji, m.avatar_bg) + ' ' + esc(m.nickname) +
-    '（' + esc(m.team_name || '') + '）').join('、') || '—';
-  const fastest = a.fastest.length
-    ? names(a.fastest) + '・最快 ' +
-      (a.fastest[0].best_reaction_ms / 1000).toFixed(2) + ' 秒' +
-      (a.fastest[0].best_question_answer
-        ? '（題目：' + esc(a.fastest[0].best_question_answer) + '）' : '')
-    : '尚無答對紀錄';
-  return '<h3>' + ('🏅 正式頒獎') + '</h3>' +
-    '<table>' +
-    '<tr><td>🏆 MVP</td><td>' + names(a.mvp) + '</td>' +
-    '<td style="text-align:right;font-weight:900">' +
-    (a.mvp.length ? a.mvp[0].score + ' 分' : '') + '</td></tr>' +
-    '<tr><td>⚡ 搶答王</td><td colspan="2">' + fastest + '</td></tr>' +
-    '<tr><td>🥬 菜逼八</td><td>' + names(a.lowest) +
-    '，頒發新鮮菜一顆，補充元氣明年再戰！</td>' +
-    '<td style="text-align:right;font-weight:900">' +
-    (a.lowest.length ? a.lowest[0].score + ' 分' : '') + '</td></tr>' +
-    '</table>';
-}
-function settlementHtml(S) {
-  const st = S.settlement; if (!st) return versusHtml(S);
-  const teamCard = t => '<div class="teamcard team-' + esc(t.color || '') + '">' +
-    '<div class="tname"><span class="dot"></span>' + esc(t.name) + '（' +
-    esc(t.color_label || '') + '）</div>' +
-    '<div class="tscore" data-anim-score="team:' + t.entity_id +
-    '" data-score="' + t.score + '" data-bar="' +
-    (Math.max(...st.teams.map(x => x.score), 1) > 0
-      ? Math.round(t.score / Math.max(...st.teams.map(x => x.score), 1) * 100)
-      : 0) + '">' + t.score + '</div><div class="scorebar"><i></i></div>' +
-    '<p class="muted">本回合 ' + (t.round_score >= 0 ? '+' : '') +
-    t.round_score + ' 分</p><table>' +
-    (t.members.length ? t.members.map((m, i) =>
-      '<tr><td>' + (i + 1) + '. ' + avatarHtml(m.avatar_emoji, m.avatar_bg) + ' ' + esc(m.nickname) + '</td>' +
-      '<td style="text-align:right">本回合 ' +
-      (m.round_score >= 0 ? '+' : '') + m.round_score + '</td>' +
-      '<td style="text-align:right;font-weight:900">' +
-      '<span data-anim-score="member:' + m.player_id + '" data-score="' + m.score +
-      '">' + m.score + '</span> 分</td></tr>').join('')
-      : '<tr><td class="muted">尚無成員</td></tr>') +
-    '</table></div>';
-  return '<h3 style="text-align:center">📊 ' +
-    (S.phase === 'finished' ? '最終結算' : '回合 ' + st.round + ' 結算') +
-    '</h3><div class="versus">' +
-    st.teams.map(teamCard).join('<div class="vs">VS</div>') +
-    '</div><h3>👤 個人排名</h3><table>' +
-    st.players.map((m, i) => '<tr><td>' + (i + 1) + '</td><td>' +
-      avatarHtml(m.avatar_emoji, m.avatar_bg) + ' ' + esc(m.nickname) + '（' + esc(m.team_name || '') +
-      '）</td><td style="text-align:right;font-weight:900">' +
-      '<span data-anim-score="rank:' + m.player_id + '" data-score="' + m.score +
-      '">' + m.score + '</span> 分</td></tr>').join('') + '</table>' +
-    (S.phase === 'finished' ? awardsHtml(S, true) : '');
-}
-function versusHtml(S) {
-  if (S.mode !== 'team' || S.leaderboard.length !== 2) {
-    return '<table>' + S.leaderboard.map(r =>
-      '<tr><td>' + esc(r.name) + '</td><td style="text-align:right;font-weight:900">' +
-      r.score + '</td></tr>').join('') + '</table>';
-  }
-  const rows = S.teams.map(t => S.leaderboard.find(r => r.entity_id === t.id));
-  const top = Math.max(rows[0].score, rows[1].score);
-  const card = r => '<div class="teamcard team-' + esc(r.color || '') +
-    (r.score === top && rows[0].score !== rows[1].score ? ' leading' : '') + '">' +
-    '<div class="tname"><span class="dot"></span>' + esc(r.name) +
-    '（' + esc(r.color_label || '') + '）</div>' +
-    '<div class="tscore" data-anim-score="team:' + r.entity_id +
-    '" data-score="' + r.score + '" data-bar="' +
-    (top > 0 ? Math.round(r.score / top * 100) : 0) + '">' + r.score +
-    '</div><div class="scorebar"><i></i></div>' +
-    (r.score === top && rows[0].score !== rows[1].score ? '<span class="leadbadge">領先</span>' : '') +
-    '</div>';
-  return '<div class="versus">' + card(rows[0]) + '<div class="vs">VS</div>' + card(rows[1]) + '</div>' +
-    (rows[0].score === rows[1].score ? '<p class="muted" style="text-align:center">目前平手</p>' : '');
 }
 if (token) startEvents();  // 斷線重連：以 localStorage 的 token 恢復身分
 </script>""" + _FX + """</body></html>"""

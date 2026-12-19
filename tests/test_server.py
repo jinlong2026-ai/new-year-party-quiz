@@ -787,6 +787,37 @@ class PhoneNoScoreTest(unittest.TestCase):
         self.assertIn('id="answerbox"', html)
 
 
+class PhoneFocusTest(unittest.TestCase):
+    """手機極簡版面：加入後隱藏標題、一行資訊、大面積看電視/作答區。"""
+
+    def test_player_page_phone_focus_layout(self):
+        html = server.PLAYER_HTML
+        # 加入後全階段 phone-focus，隱藏派對標題與題目提示
+        self.assertIn("classList.add('phone-focus')", html)
+        self.assertIn("body.phone-focus #partyhead,"
+                      "body.phone-focus #qprompt{display:none}", html)
+        self.assertIn('id="partyhead"', html)
+        self.assertIn('id="topcard"', html)
+        # 未開放作答：大面積看電視等待區（至少約 60vh）；開放作答時隱藏
+        self.assertIn('id="waitbox"', html)
+        self.assertIn("#waitbox{flex:1;min-height:62vh", html)
+        self.assertIn("body.answering #waitbox{display:none}", html)
+        self.assertIn("classList.toggle('answering',", html)
+        # 作答區撐滿剩餘空間，選項是大按鈕
+        self.assertIn("#answerbox{flex:1;min-height:62vh;display:flex", html)
+        self.assertIn("#options button{min-height:13vh}", html)
+        # 結算/頒獎手機只提示看電視（分數與獎項只在電視）
+        self.assertIn("看電視結算", html)
+        self.assertIn("看電視頒獎", html)
+        # 加入畫面不變；主持人頁不受影響
+        self.assertIn('id="avatargrid"', html)
+        self.assertIn('id="teambtns"', html)
+        self.assertNotIn('id="waitbox"', server.HOST_HTML)
+        # 作答函式須在玩家頁（非主持人頁）
+        self.assertIn("function renderAnswerBox(S)", html)
+        self.assertNotIn("function renderAnswerBox", server.HOST_HTML)
+
+
 class PhoneAnswerTest(unittest.TestCase):
     def test_everyone_answers_no_buzz_no_phone_scores(self):
         srv = server
