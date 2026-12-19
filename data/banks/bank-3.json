@@ -19,7 +19,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=x6eM__LObx0",
         "start": 20,
-        "end": 40,
+        "end": 35,
         "source": "公視戲劇 PTS Drama",
         "verified": true
       },
@@ -33,7 +33,7 @@
       "difficulty": "easy",
       "year": 2019,
       "verification_status": "media_verified",
-      "notes": "來源：公視戲劇 PTS Drama。查證：ytsearch官方一分鐘預告；下載360p抽幀(每10秒)確認20-40秒為靈堂/人物片段，10秒文字卡與片尾避開 片段含燒錄字幕但未露劇名；播放器標題會露答案，須遮蔽標題列（影片總長 60 秒）",
+      "notes": "來源：公視戲劇 PTS Drama。查證：ytsearch官方一分鐘預告；下載360p抽幀(每10秒)確認20-40秒為靈堂/人物片段，10秒文字卡與片尾避開 片段含燒錄字幕但未露劇名；播放器標題會露答案，須遮蔽標題列（影片總長 60 秒）（2026-12-19 依長度上限15秒修剪片段：20-40→20-35，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -89,7 +89,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=39Bq5lHFa3U",
         "start": 120,
-        "end": 140,
+        "end": 135,
         "source": "公視戲劇 PTS Drama",
         "verified": false
       },
@@ -103,7 +103,7 @@
       "difficulty": "hard",
       "year": 2015,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：公視戲劇 PTS Drama。查證：官方經典回顧抽幀確認120-140秒為醫院對話片段，20秒劇名卡避開；確切經典台詞句未逐字轉錄 主持人須先聽選定台詞句再出題；標題含劇名須遮蔽（影片總長 393 秒）",
+      "notes": "來源：公視戲劇 PTS Drama。查證：官方經典回顧抽幀確認120-140秒為醫院對話片段，20秒劇名卡避開；確切經典台詞句未逐字轉錄 主持人須先聽選定台詞句再出題；標題含劇名須遮蔽（影片總長 393 秒）（2026-12-19 依長度上限15秒修剪片段：120-140→120-135，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -123,7 +123,7 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=fE_06AY6e40",
-        "start": 62,
+        "start": 68,
         "end": 82,
         "source": "華視戲劇頻道",
         "verified": true
@@ -138,7 +138,7 @@
       "difficulty": "easy",
       "year": 2020,
       "verification_status": "media_verified",
-      "notes": "來源：華視戲劇頻道。查證：華視官方EP16精華每5秒抽幀讀燒錄字幕：約75秒彩香口誤塞班島/斑塞笑點，62-82秒涵蓋前後反應 左上劇名logo與右上台標須遮蔽；標題含劇名須遮蔽（影片總長 211 秒）",
+      "notes": "來源：華視戲劇頻道。查證：華視官方EP16精華每5秒抽幀讀燒錄字幕：約75秒彩香口誤塞班島/斑塞笑點，62-82秒涵蓋前後反應 左上劇名logo與右上台標須遮蔽；標題含劇名須遮蔽（影片總長 211 秒）（2026-12-19 依長度上限15秒修剪片段：62-82→68-82，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -417,7 +417,7 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=zv6I6jpyxKA",
-        "start": 175,
+        "start": 180,
         "end": 195,
         "source": "SETN News Network",
         "verified": true
@@ -432,7 +432,7 @@
       "difficulty": "medium",
       "year": 2020,
       "verification_status": "media_verified",
-      "notes": "來源：SETN News Network。查證：三立新聞網官方影片每5秒抽幀讀燒錄字幕：約190秒字幕『是在哈囉』，175-195秒涵蓋淋水後怒吼 左上劇名logo、右上娛樂星聞/Vidol標誌須遮蔽；標題含劇名須遮蔽（影片總長 203 秒）",
+      "notes": "來源：SETN News Network。查證：三立新聞網官方影片每5秒抽幀讀燒錄字幕：約190秒字幕『是在哈囉』，175-195秒涵蓋淋水後怒吼 左上劇名logo、右上娛樂星聞/Vidol標誌須遮蔽；標題含劇名須遮蔽（影片總長 203 秒）（2026-12-19 依長度上限15秒修剪片段：175-195→175-190，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -679,7 +679,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=I_nbWwyt0o4",
         "start": 2,
-        "end": 22,
+        "end": 17,
         "source": "公視戲劇 PTS Drama",
         "verified": true
       },
@@ -693,7 +693,7 @@
       "difficulty": "medium",
       "year": 2021,
       "verification_status": "media_verified",
-      "notes": "來源：公視戲劇 PTS Drama。查證：公視官方金句連發短片抽幀確認2-22秒為金句對話場景，30秒後客語金句文字卡 文字卡含金句本身屬線索；標題含劇名須遮蔽（影片總長 47 秒）",
+      "notes": "來源：公視戲劇 PTS Drama。查證：公視官方金句連發短片抽幀確認2-22秒為金句對話場景，30秒後客語金句文字卡 文字卡含金句本身屬線索；標題含劇名須遮蔽（影片總長 47 秒）（2026-12-19 依長度上限15秒修剪片段：2-22→2-17，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -902,7 +902,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=T2kmtCwfBCM",
         "start": 38,
-        "end": 58,
+        "end": 53,
         "source": "Netflix Taiwan",
         "verified": true
       },
@@ -916,7 +916,7 @@
       "difficulty": "easy",
       "year": 2026,
       "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認38-58秒張孝全/蘇慧倫片段，100秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 118 秒）",
+      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認38-58秒張孝全/蘇慧倫片段，100秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 118 秒）（2026-12-19 依長度上限15秒修剪片段：38-58→38-53，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -973,7 +973,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=nwFN4jUNUec",
         "start": 32,
-        "end": 52,
+        "end": 47,
         "source": "公視戲劇 PTS Drama",
         "verified": false
       },
@@ -987,7 +987,7 @@
       "difficulty": "medium",
       "year": 2022,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：公視戲劇 PTS Drama。查證：公視官方正式預告抽幀確認32-52秒醫院喜劇片段，20秒宣傳卡與80秒劇名卡避開；確切台詞句未逐字轉錄 主持人須先聽選定台詞句；標題含劇名須遮蔽（影片總長 90 秒）",
+      "notes": "來源：公視戲劇 PTS Drama。查證：公視官方正式預告抽幀確認32-52秒醫院喜劇片段，20秒宣傳卡與80秒劇名卡避開；確切台詞句未逐字轉錄 主持人須先聽選定台詞句；標題含劇名須遮蔽（影片總長 90 秒）（2026-12-19 依長度上限15秒修剪片段：32-52→32-47，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1007,7 +1007,7 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=um0rHXJoSVE",
-        "start": 35,
+        "start": 42,
         "end": 56,
         "source": "三立娛樂",
         "verified": true
@@ -1022,7 +1022,7 @@
       "difficulty": "hard",
       "year": 2013,
       "verification_status": "media_verified",
-      "notes": "來源：三立娛樂。查證：三立官方年度票選回春片段；抽幀35s『我來試試看』、40-45s明星花露水瓶身、50-55s發光回春特效；oEmbed 200 左上世間情logo全程須遮蔽（影片總長 56 秒）（取代原 b3-q28 《幸福來了》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q28 已查證媒體。）",
+      "notes": "來源：三立娛樂。查證：三立官方年度票選回春片段；抽幀35s『我來試試看』、40-45s明星花露水瓶身、50-55s發光回春特效；oEmbed 200 左上世間情logo全程須遮蔽（影片總長 56 秒）（取代原 b3-q28 《幸福來了》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q28 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：35-56→42-56，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1195,7 +1195,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=sUNJ2TEkoHo",
         "start": 58,
-        "end": 78,
+        "end": 73,
         "source": "Netflix Taiwan",
         "verified": true
       },
@@ -1209,7 +1209,7 @@
       "difficulty": "medium",
       "year": 2026,
       "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認58-78秒柯震東/宮廟奇幻片段，120秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 137 秒）",
+      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認58-78秒柯震東/宮廟奇幻片段，120秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 137 秒）（2026-12-19 依長度上限15秒修剪片段：58-78→58-73，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1639,7 +1639,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=E5lRW_B6zSU",
         "start": 58,
-        "end": 78,
+        "end": 73,
         "source": "Netflix Taiwan",
         "verified": true
       },
@@ -1653,7 +1653,7 @@
       "difficulty": "easy",
       "year": 2026,
       "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認58-78秒主演片段，100秒演員名卡與片尾避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 128 秒）",
+      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認58-78秒主演片段，100秒演員名卡與片尾避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 128 秒）（2026-12-19 依長度上限15秒修剪片段：58-78→58-73，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,

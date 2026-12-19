@@ -116,6 +116,10 @@ def main() -> int:
             if q.get("media_status") == "not_found" and media.get("url"):
                 errors.append(f"{path.name} {qid}: media_status=not_found 但 url 非空")
             start, end = media.get("start"), media.get("end")
+            if (start is not None and end is not None
+                    and q.get("type") != "drama_still" and end - start > 15):
+                errors.append(f"{path.name} {qid}: 片段長度 {end-start} 秒超過上限 15 秒，"
+                              "須修剪斷在關鍵畫面/台詞")
             if start is not None and end is not None and not start < end:
                 errors.append(f"{path.name} {qid}: media start 須小於 end")
             if q.get("type") == "drama_theme_song" and \

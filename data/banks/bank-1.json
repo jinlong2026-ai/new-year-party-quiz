@@ -91,7 +91,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=NPyJUcU-oRs",
         "start": 55,
-        "end": 85,
+        "end": 70,
         "source": "三立戲劇",
         "verified": false
       },
@@ -105,7 +105,7 @@
       "difficulty": "medium",
       "year": 2005,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：三立戲劇。查證：三立戲劇官方精華#1（霸總出場）；抽幀確認55-85秒為單均昊墨鏡出場段，但經典台詞確切句未以字幕對準，需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 上下黑邊含劇名與劇情字，播放須裁切中央畫面或遮黑邊（影片總長 733 秒）",
+      "notes": "來源：三立戲劇。查證：三立戲劇官方精華#1（霸總出場）；抽幀確認55-85秒為單均昊墨鏡出場段，但經典台詞確切句未以字幕對準，需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 上下黑邊含劇名與劇情字，播放須裁切中央畫面或遮黑邊（影片總長 733 秒）（2026-12-19 依長度上限15秒修剪片段：55-85→55-70，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -125,8 +125,8 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=9EIOt9HiJys",
-        "start": 330,
-        "end": 360,
+        "start": 338,
+        "end": 352,
         "source": "終極系列",
         "verified": true
       },
@@ -140,7 +140,7 @@
       "difficulty": "medium",
       "year": 2005,
       "verification_status": "media_verified",
-      "notes": "來源：終極系列。查證：終極系列官方頻道片段，標題明示荷包蛋爆炸；抽幀確認約345秒爆炸畫面，取330-360；YouTube oEmbed驗證連結存在與頻道名 右上八大台標遮蔽；畫面無劇名大字（影片總長 461 秒）",
+      "notes": "來源：終極系列。查證：終極系列官方頻道片段，標題明示荷包蛋爆炸；抽幀確認約345秒爆炸畫面，取330-360；YouTube oEmbed驗證連結存在與頻道名 右上八大台標遮蔽；畫面無劇名大字（影片總長 461 秒）（2026-12-19 依長度上限15秒修剪片段：330-360→338-352，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -313,7 +313,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=mNUrzFeADdg",
         "start": 360,
-        "end": 390,
+        "end": 375,
         "source": "GTV DRAMA 八大劇樂部",
         "verified": true
       },
@@ -327,7 +327,7 @@
       "difficulty": "easy",
       "year": 2005,
       "verification_status": "media_verified",
-      "notes": "來源：GTV DRAMA 八大劇樂部。查證：八大官方經典片段（直樹偷看湘琴情書）；抽幀確認約367秒直樹讀情書畫面，取360-390；YouTube oEmbed驗證連結存在與頻道名 左上劇名logo須遮蔽（影片總長 882 秒）",
+      "notes": "來源：GTV DRAMA 八大劇樂部。查證：八大官方經典片段（直樹偷看湘琴情書）；抽幀確認約367秒直樹讀情書畫面，取360-390；YouTube oEmbed驗證連結存在與頻道名 左上劇名logo須遮蔽（影片總長 882 秒）（2026-12-19 依長度上限15秒修剪片段：360-390→360-375，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -383,7 +383,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=BblS5nkILp0",
         "start": 140,
-        "end": 170,
+        "end": 155,
         "source": "三立戲劇",
         "verified": false
       },
@@ -397,7 +397,7 @@
       "difficulty": "hard",
       "year": 2006,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：三立戲劇。查證：三立戲劇官方精華；抽幀確認140-170秒為女主角特寫對白段，經典台詞確切句未對準，需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 左右邊欄為EP20字樣無劇名；上方小logo遮蔽（影片總長 442 秒）",
+      "notes": "來源：三立戲劇。查證：三立戲劇官方精華；抽幀確認140-170秒為女主角特寫對白段，經典台詞確切句未對準，需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 左右邊欄為EP20字樣無劇名；上方小logo遮蔽（影片總長 442 秒）（2026-12-19 依長度上限15秒修剪片段：140-170→140-155，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -417,7 +417,7 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=zv6I6jpyxKA",
-        "start": 175,
+        "start": 180,
         "end": 195,
         "source": "SETN News Network",
         "verified": true
@@ -432,7 +432,7 @@
       "difficulty": "medium",
       "year": 2020,
       "verification_status": "media_verified",
-      "notes": "來源：SETN News Network。查證：三立新聞網官方影片每5秒抽幀讀燒錄字幕：約190秒字幕『是在哈囉』，175-195秒涵蓋淋水後怒吼 左上劇名logo、右上娛樂星聞/Vidol標誌須遮蔽；標題含劇名須遮蔽（影片總長 203 秒）（取代原 b1-q12 《花樣少年少女》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q12 已查證媒體。）",
+      "notes": "來源：SETN News Network。查證：三立新聞網官方影片每5秒抽幀讀燒錄字幕：約190秒字幕『是在哈囉』，175-195秒涵蓋淋水後怒吼 左上劇名logo、右上娛樂星聞/Vidol標誌須遮蔽；標題含劇名須遮蔽（影片總長 203 秒）（取代原 b1-q12 《花樣少年少女》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q12 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：175-195→175-190，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -605,7 +605,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=gkbC1bgwaG4",
         "start": 3,
-        "end": 28,
+        "end": 18,
         "source": "三立娛樂",
         "verified": true
       },
@@ -619,7 +619,7 @@
       "difficulty": "easy",
       "year": 2008,
       "verification_status": "media_verified",
-      "notes": "來源：三立娛樂。查證：三立娛樂官方預告；抽幀確認3-28秒為薑母島劇情畫面，約31秒起劇名卡故end=28；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名大字（end前）；字幕為台詞可保留或遮（影片總長 37 秒）",
+      "notes": "來源：三立娛樂。查證：三立娛樂官方預告；抽幀確認3-28秒為薑母島劇情畫面，約31秒起劇名卡故end=28；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名大字（end前）；字幕為台詞可保留或遮（影片總長 37 秒）（2026-12-19 依長度上限15秒修剪片段：3-28→3-18，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -677,7 +677,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=9fkFKPYUPKg",
         "start": 72,
-        "end": 102,
+        "end": 87,
         "source": "Studio886 - Taiwanese & Chinese | Dramas and Shows",
         "verified": false
       },
@@ -691,7 +691,7 @@
       "difficulty": "medium",
       "year": 2007,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：Studio886 - Taiwanese & Chinese | Dramas and Shows。查證：未找到華視/三立官方精華，採Studio886授權台劇頻道EP04；下載60秒起段抽幀確認72-102秒為男女主角對話特寫，經典台詞確切句與頻道授權需人工確認；YouTube oEmbed驗證連結存在與頻道名 畫面燒錄中英字幕、無劇名；非電視台官方頻道（影片總長 2522 秒）",
+      "notes": "來源：Studio886 - Taiwanese & Chinese | Dramas and Shows。查證：未找到華視/三立官方精華，採Studio886授權台劇頻道EP04；下載60秒起段抽幀確認72-102秒為男女主角對話特寫，經典台詞確切句與頻道授權需人工確認；YouTube oEmbed驗證連結存在與頻道名 畫面燒錄中英字幕、無劇名；非電視台官方頻道（影片總長 2522 秒）（2026-12-19 依長度上限15秒修剪片段：72-102→72-87，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -711,8 +711,8 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=YtPQGjjNkxI",
-        "start": 150,
-        "end": 180,
+        "start": 155,
+        "end": 170,
         "source": "NewShowBiz完全娛樂",
         "verified": true
       },
@@ -726,7 +726,7 @@
       "difficulty": "hard",
       "year": 2007,
       "verification_status": "media_verified",
-      "notes": "來源：NewShowBiz完全娛樂。查證：三立娛樂NewShowBiz片段，標題明示超持久滑壘擁抱；抽幀確認150-180秒為慢動作滑壘/擁抱段；YouTube oEmbed驗證連結存在與頻道名 右上劇名字卡須遮蔽（影片總長 229 秒）",
+      "notes": "來源：NewShowBiz完全娛樂。查證：三立娛樂NewShowBiz片段，標題明示超持久滑壘擁抱；抽幀確認150-180秒為慢動作滑壘/擁抱段；YouTube oEmbed驗證連結存在與頻道名 右上劇名字卡須遮蔽（影片總長 229 秒）（2026-12-19 依長度上限15秒修剪片段：150-180→155-170，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1008,7 +1008,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=7TVA-mpJ1K8",
         "start": 205,
-        "end": 235,
+        "end": 220,
         "source": "Studio886 - Taiwanese & Chinese | Dramas and Shows",
         "verified": false
       },
@@ -1022,7 +1022,7 @@
       "difficulty": "hard",
       "year": 2008,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：Studio886 - Taiwanese & Chinese | Dramas and Shows。查證：未找到華視官方精華，採Studio886授權台劇頻道EP01；下載60-360秒段抽幀確認205-235秒為蔣小花誇張機車造型段，迷因時刻與頻道授權需人工確認；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名；非電視台官方頻道（影片總長 2700 秒）",
+      "notes": "來源：Studio886 - Taiwanese & Chinese | Dramas and Shows。查證：未找到華視官方精華，採Studio886授權台劇頻道EP01；下載60-360秒段抽幀確認205-235秒為蔣小花誇張機車造型段，迷因時刻與頻道授權需人工確認；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名；非電視台官方頻道（影片總長 2700 秒）（2026-12-19 依長度上限15秒修剪片段：205-235→205-220，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1267,7 +1267,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=cJHRSj5xquA",
         "start": 6,
-        "end": 36,
+        "end": 21,
         "source": "公視戲劇 PTS Drama",
         "verified": true
       },
@@ -1281,7 +1281,7 @@
       "difficulty": "medium",
       "year": 2009,
       "verification_status": "media_verified",
-      "notes": "來源：公視戲劇 PTS Drama。查證：公視戲劇官方EP6精華；抽幀確認6-36秒為周渝民/趙又廷停車場對峙段，片尾約64秒起劇名卡；YouTube oEmbed驗證連結存在與頻道名 左上公視logo遮蔽；畫面無劇名（影片總長 70 秒）",
+      "notes": "來源：公視戲劇 PTS Drama。查證：公視戲劇官方EP6精華；抽幀確認6-36秒為周渝民/趙又廷停車場對峙段，片尾約64秒起劇名卡；YouTube oEmbed驗證連結存在與頻道名 左上公視logo遮蔽；畫面無劇名（影片總長 70 秒）（2026-12-19 依長度上限15秒修剪片段：6-36→6-21，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1782,7 +1782,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=FEf6joFIyfM",
         "start": 600,
-        "end": 630,
+        "end": 615,
         "source": "三立新聞網SETN",
         "verified": false
       },
@@ -1796,7 +1796,7 @@
       "difficulty": "medium",
       "year": 2010,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：三立新聞網SETN。查證：三立新聞網經典名場面整理；抽幀確認600-630秒為瑞凡哭戲段，經典台詞確切句未以字幕對準，需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 左上紅色劇名字與右上娛樂星聞字須遮蔽（影片總長 726 秒）",
+      "notes": "來源：三立新聞網SETN。查證：三立新聞網經典名場面整理；抽幀確認600-630秒為瑞凡哭戲段，經典台詞確切句未以字幕對準，需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 左上紅色劇名字與右上娛樂星聞字須遮蔽（影片總長 726 秒）（2026-12-19 依長度上限15秒修剪片段：600-630→600-615，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,

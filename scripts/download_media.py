@@ -263,13 +263,15 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
                                 or reveal.exists())
     # 舊版遮蔽（manifest 無版本或版本較舊）自動重做，不用記得加 --force
     stale_mask = (done and category(q["type"]) != "audio"
-                  and (manifest_entry or {}).get("mask_version") != MASK_VERSION)
+                  and ((manifest_entry or {}).get("mask_version") != MASK_VERSION
+                       or (manifest_entry or {}).get("segment")
+                       != [media.get("start"), media.get("end")]))
     if stale_mask and not args.force:
         print(f"{q['id']}: 舊版遮蔽，自動刪除重做（新版上限 20%）")
         args = type(args)(**{**vars(args), "force": True})
     if done and not args.force:
         print(f"{q['id']}: 已完成 {rel(target)}，跳過（--force 重做）")
-        return "skipped", {"mask_version": MASK_VERSION, "file": rel(target),
+        return "skipped", {"mask_version": MASK_VERSION, "segment": [media.get("start"), media.get("end")], "file": rel(target),
                            "reveal_file": rel(reveal) if reveal
                            and reveal.exists() else None}
     if args.force and not args.dry_run:
@@ -284,7 +286,7 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
         print(f"  [dry-run] 下載 {url} start={media.get('start')} "
               f"end={media.get('end')}，處理方式={cat}"
               + (f"，遮蔽區={regions}" if regions else ""))
-        return "ok", {"mask_version": MASK_VERSION, "file": rel(target), "dry_run": True}
+        return "ok", {"mask_version": MASK_VERSION, "segment": [media.get("start"), media.get("end")], "file": rel(target), "dry_run": True}
 
     # 截圖題若為圖片直連：下載圖片後遮蔽
     if cat == "still" and not is_youtube(url):
@@ -350,7 +352,7 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
             raw.unlink(missing_ok=True)
     if not ok or not target.exists():
         return "failed", {"file": None, "error": err or "ffmpeg 處理失敗"}
-    return "ok", {"mask_version": MASK_VERSION, "file": rel(target),
+    return "ok", {"mask_version": MASK_VERSION, "segment": [media.get("start"), media.get("end")], "file": rel(target),
                   "reveal_file": rel(reveal) if reveal
                   and reveal.exists() else None,
                   "mask_regions": regions or None,

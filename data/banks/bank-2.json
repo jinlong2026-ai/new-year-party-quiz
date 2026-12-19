@@ -125,7 +125,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=3xRRomuKTzo",
         "start": 520,
-        "end": 550,
+        "end": 535,
         "source": "娛樂星聞（三立）",
         "verified": false
       },
@@ -139,7 +139,7 @@
       "difficulty": "easy",
       "year": 2002,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：娛樂星聞（三立）。查證：三立娛樂星聞合集標題明載『一支番仔火跟一桶汽油』；抽幀380-720s見文聰對速蘭衝突段（520-550s）但未抽到汽油台詞字幕，需人工試聽全片定位確切秒數；oEmbed 200 左上霹靂火logo、右上娛樂星聞字樣須遮蔽；確切台詞秒數未定位前勿標verified（影片總長 1653 秒）",
+      "notes": "來源：娛樂星聞（三立）。查證：三立娛樂星聞合集標題明載『一支番仔火跟一桶汽油』；抽幀380-720s見文聰對速蘭衝突段（520-550s）但未抽到汽油台詞字幕，需人工試聽全片定位確切秒數；oEmbed 200 左上霹靂火logo、右上娛樂星聞字樣須遮蔽；確切台詞秒數未定位前勿標verified（影片總長 1653 秒）（2026-12-19 依長度上限15秒修剪片段：520-550→520-535，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -312,7 +312,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=i2QCyvUiyWc",
         "start": 55,
-        "end": 80,
+        "end": 70,
         "source": "民視戲劇館 Formosa TV Dramas",
         "verified": true
       },
@@ -326,7 +326,7 @@
       "difficulty": "medium",
       "year": 2004,
       "verification_status": "media_verified",
-      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方『經典印象【意難忘EP2】』；抽幀60/80s為小南國對峙戲、字幕無劇名；oEmbed 200 抽幀未見劇名logo，播放前仍檢查四角台標（影片總長 200 秒）",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方『經典印象【意難忘EP2】』；抽幀60/80s為小南國對峙戲、字幕無劇名；oEmbed 200 抽幀未見劇名logo，播放前仍檢查四角台標（影片總長 200 秒）（2026-12-19 依長度上限15秒修剪片段：55-80→55-70，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -417,7 +417,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=JcFT1ITcLkQ",
         "start": 660,
-        "end": 690,
+        "end": 675,
         "source": "三立台劇 SET Drama",
         "verified": true
       },
@@ -431,7 +431,7 @@
       "difficulty": "easy",
       "year": 2004,
       "verification_status": "media_verified",
-      "notes": "來源：三立台劇 SET Drama。查證：三立官方特輯標題明載甘安捏；抽幀660/720s畫面標籤『哩ㄎㄧˋ系PK甘安捏』段；oEmbed 200 左上龍捲風logo須遮蔽；右上標籤含甘安捏（即線索本身，可留或遮）（影片總長 777 秒）",
+      "notes": "來源：三立台劇 SET Drama。查證：三立官方特輯標題明載甘安捏；抽幀660/720s畫面標籤『哩ㄎㄧˋ系PK甘安捏』段；oEmbed 200 左上龍捲風logo須遮蔽；右上標籤含甘安捏（即線索本身，可留或遮）（影片總長 777 秒）（2026-12-19 依長度上限15秒修剪片段：660-690→660-675，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -603,8 +603,8 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=sbeqKZKxQXw",
-        "start": 170,
-        "end": 200,
+        "start": 172,
+        "end": 187,
         "source": "Vidol TV（三立影音平台）",
         "verified": true
       },
@@ -618,7 +618,7 @@
       "difficulty": "medium",
       "year": 2006,
       "verification_status": "media_verified",
-      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方精華（阿萬師招牌段）；抽幀180s廚師群戲；0s有天下第一味大標題故避開；oEmbed 200 左上小劇名logo與右上Vidol字樣須遮蔽（影片總長 583 秒）",
+      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方精華（阿萬師招牌段）；抽幀180s廚師群戲；0s有天下第一味大標題故避開；oEmbed 200 左上小劇名logo與右上Vidol字樣須遮蔽（影片總長 583 秒）（2026-12-19 依長度上限15秒修剪片段：170-200→172-187，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -674,7 +674,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=w3YaJPIcxzQ",
         "start": 5,
-        "end": 25,
+        "end": 20,
         "source": "三立娛樂",
         "verified": false
       },
@@ -688,7 +688,7 @@
       "difficulty": "medium",
       "year": 2008,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：三立娛樂。查證：三立官方精彩預告；抽幀5-25s對白字幕段（世昌才是親生的等），30s劇名卡避開；題目clue_text為null、經典台詞未定，需主持人選定台詞；oEmbed 200 左上精彩預告字樣可遮；勿播30s後劇名卡（影片總長 37 秒）",
+      "notes": "來源：三立娛樂。查證：三立官方精彩預告；抽幀5-25s對白字幕段（世昌才是親生的等），30s劇名卡避開；題目clue_text為null、經典台詞未定，需主持人選定台詞；oEmbed 200 左上精彩預告字樣可遮；勿播30s後劇名卡（影片總長 37 秒）（2026-12-19 依長度上限15秒修剪片段：5-25→5-20，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -709,7 +709,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=-VMZWLjH7Pw",
         "start": 140,
-        "end": 170,
+        "end": 155,
         "source": "Vidol TV（三立影音平台）",
         "verified": false
       },
@@ -723,7 +723,7 @@
       "difficulty": "easy",
       "year": 2011,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方牽手精華（嘉明婚禮段）；抽幀140-170s婚禮場面，但『嘉明的味道』台詞未在抽幀字幕確認，需人工試聽定位；非官方梗圖還原片未採用；oEmbed 200 左上牽手logo、右上Vidol字樣須遮蔽（影片總長 596 秒）",
+      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方牽手精華（嘉明婚禮段）；抽幀140-170s婚禮場面，但『嘉明的味道』台詞未在抽幀字幕確認，需人工試聽定位；非官方梗圖還原片未採用；oEmbed 200 左上牽手logo、右上Vidol字樣須遮蔽（影片總長 596 秒）（2026-12-19 依長度上限15秒修剪片段：140-170→140-155，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -895,8 +895,8 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=jQGkIfWy_ZE",
-        "start": 35,
-        "end": 60,
+        "start": 38,
+        "end": 53,
         "source": "民視新聞網 Formosa TV News network",
         "verified": true
       },
@@ -910,7 +910,7 @@
       "difficulty": "medium",
       "year": 2008,
       "verification_status": "media_verified",
-      "notes": "來源：民視新聞網 Formosa TV News network。查證：民視官方預告（2008）；抽幀40/60s對手戲，0s左上娘家logo避開；oEmbed 200 右側下集預告直式字、左側小字與右上民視台標須遮蔽（影片總長 210 秒）",
+      "notes": "來源：民視新聞網 Formosa TV News network。查證：民視官方預告（2008）；抽幀40/60s對手戲，0s左上娘家logo避開；oEmbed 200 右側下集預告直式字、左側小字與右上民視台標須遮蔽（影片總長 210 秒）（2026-12-19 依長度上限15秒修剪片段：35-60→38-53，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -967,7 +967,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=N0_56f7lolY",
         "start": 20,
-        "end": 50,
+        "end": 35,
         "source": "Vidol TV（三立影音平台）",
         "verified": false
       },
@@ -981,7 +981,7 @@
       "difficulty": "medium",
       "year": 2010,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方家和萬事興精華（苗可麗PK丁國琳）；抽幀25/50s快嘴對罵段；題目clue_text為null、經典台詞未定，需主持人選定；oEmbed 200 左上劇名logo、右上Vidol字樣須遮蔽（影片總長 282 秒）",
+      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方家和萬事興精華（苗可麗PK丁國琳）；抽幀25/50s快嘴對罵段；題目clue_text為null、經典台詞未定，需主持人選定；oEmbed 200 左上劇名logo、右上Vidol字樣須遮蔽（影片總長 282 秒）（2026-12-19 依長度上限15秒修剪片段：20-50→20-35，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1001,7 +1001,7 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=um0rHXJoSVE",
-        "start": 35,
+        "start": 42,
         "end": 56,
         "source": "三立娛樂",
         "verified": true
@@ -1016,7 +1016,7 @@
       "difficulty": "medium",
       "year": 2013,
       "verification_status": "media_verified",
-      "notes": "來源：三立娛樂。查證：三立官方年度票選回春片段；抽幀35s『我來試試看』、40-45s明星花露水瓶身、50-55s發光回春特效；oEmbed 200 左上世間情logo全程須遮蔽（影片總長 56 秒）",
+      "notes": "來源：三立娛樂。查證：三立官方年度票選回春片段；抽幀35s『我來試試看』、40-45s明星花露水瓶身、50-55s發光回春特效；oEmbed 200 左上世間情logo全程須遮蔽（影片總長 56 秒）（2026-12-19 依長度上限15秒修剪片段：35-56→42-56，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1262,7 +1262,7 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=fE_06AY6e40",
-        "start": 62,
+        "start": 68,
         "end": 82,
         "source": "華視戲劇頻道",
         "verified": true
@@ -1277,7 +1277,7 @@
       "difficulty": "medium",
       "year": 2020,
       "verification_status": "media_verified",
-      "notes": "來源：華視戲劇頻道。查證：華視官方EP16精華每5秒抽幀讀燒錄字幕：約75秒彩香口誤塞班島/斑塞笑點，62-82秒涵蓋前後反應 左上劇名logo與右上台標須遮蔽；標題含劇名須遮蔽（影片總長 211 秒）（取代原 b2-q35 《甘味人生》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q04 已查證媒體。）",
+      "notes": "來源：華視戲劇頻道。查證：華視官方EP16精華每5秒抽幀讀燒錄字幕：約75秒彩香口誤塞班島/斑塞笑點，62-82秒涵蓋前後反應 左上劇名logo與右上台標須遮蔽；標題含劇名須遮蔽（影片總長 211 秒）（取代原 b2-q35 《甘味人生》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q04 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：62-82→68-82，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1447,7 +1447,7 @@
       "media": {
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=lUaphXKftgA",
-        "start": 110,
+        "start": 118,
         "end": 132,
         "source": "民視戲劇館 Formosa TV Dramas",
         "verified": true
@@ -1462,7 +1462,7 @@
       "difficulty": "easy",
       "year": 2009,
       "verification_status": "media_verified",
-      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方北斗爆橘拳片段，說明欄明載捏爆橘子；抽幀113-117s喊恰恰、117-121s捶桌、125-130s捏爆橘子特寫；章節標記輔助；oEmbed 200 右上民視台標須遮蔽（影片總長 155 秒）",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方北斗爆橘拳片段，說明欄明載捏爆橘子；抽幀113-117s喊恰恰、117-121s捶桌、125-130s捏爆橘子特寫；章節標記輔助；oEmbed 200 右上民視台標須遮蔽（影片總長 155 秒）（2026-12-19 依長度上限15秒修剪片段：110-132→118-132，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1781,7 +1781,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=zTojT_mKcdQ",
         "start": 55,
-        "end": 85,
+        "end": 70,
         "source": "民視戲劇館 Formosa TV Dramas",
         "verified": false
       },
@@ -1795,7 +1795,7 @@
       "difficulty": "hard",
       "year": 2022,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方經典迷因週末特輯；抽幀55-85s戶外拉扯段，惟各段標籤（北斗爆橘拳/顏射珍奶/水之呼吸等）未確認含市井豪門段落，需人工看全片確認；題目clue_text為null；oEmbed 200 未確認前勿用；畫面有經典迷因邊框字樣須遮蔽（影片總長 192 秒）",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方經典迷因週末特輯；抽幀55-85s戶外拉扯段，惟各段標籤（北斗爆橘拳/顏射珍奶/水之呼吸等）未確認含市井豪門段落，需人工看全片確認；題目clue_text為null；oEmbed 200 未確認前勿用；畫面有經典迷因邊框字樣須遮蔽（影片總長 192 秒）（2026-12-19 依長度上限15秒修剪片段：55-85→55-70，斷在關鍵畫面/台詞段。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
