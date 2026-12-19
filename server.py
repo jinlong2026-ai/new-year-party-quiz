@@ -1979,7 +1979,7 @@ color:#c3cdf5;font-size:.85rem;opacity:.25;transition:opacity .2s;z-index:50}
 body.projector .projectorbar:hover{opacity:1}
 body.display button,body.display .projectorbar,body.display .hostonly,
 body.display #stage .row{display:none!important}
-body.display{cursor:none}
+body.display{cursor:auto}
 body.display main{display:flex;flex-direction:column;justify-content:center;
 height:auto;min-height:100dvh;padding:2vh 2vw;gap:.4rem}
 body.display #mediabox{height:auto;flex:none}
