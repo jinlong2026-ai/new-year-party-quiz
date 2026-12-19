@@ -1982,9 +1982,12 @@ body.display button,body.display .projectorbar,body.display .hostonly,
 body.display #stage .row{display:none!important}
 body.display{cursor:auto}
 body.display main{display:block;height:100dvh;padding:2vh 2vw}
-body.display main>section{display:grid;grid-template-columns:7fr 3fr;align-items:center;
-height:100%;gap:1.2rem}
-body.display #lobby{grid-column:1/-1}
+body.display main>section{display:grid;grid-template-columns:7fr 3fr;grid-template-rows:1fr;
+align-items:center;height:100%;gap:1.2rem}
+body.display #lobby{grid-column:1/-1;grid-row:1}
+body.display #mediacard{grid-column:1;grid-row:1}
+body.display #stage{grid-column:2;grid-row:1}
+body.display #testpanel{display:none!important}
 body.display .kq-options{grid-template-columns:1fr}
 body.display #mediabox video,body.display #mediabox img{
 border:14px solid #3b2f2f;border-radius:1.6rem;box-shadow:0 18px 44px rgba(59,47,47,.35),
