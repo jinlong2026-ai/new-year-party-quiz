@@ -2001,7 +2001,7 @@ LANDING_HTML = """<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8
 <title>跨年同樂活動</title><style>""" + _CSS + """
 body{display:grid;place-items:center;min-height:100vh;text-align:center;padding:2rem}
 a{color:var(--accent);font-size:1.3rem}</style></head><body><main>
-<div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><div><span class="ny-badge ny-year"></span></div>
+<div class="party-title"><span class="title-emoji">🎆</span> 跨年影歌擂台</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><div><span class="ny-badge ny-year"></span></div>
 <p class="muted">玩家請掃主持人投影幕上的 QR code 加入，<br>或點下方連結輸入房間碼。</p>
 <p><a href="/join">玩家加入</a></p>
 <p class="muted">主持人請用伺服器啟動時主控台印出的主持人連結（勿分享給玩家）。</p>
@@ -2062,7 +2062,7 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
 
 </style></head><body>
 <header>
-  <div><div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀 <span class="ny-badge ny-year"></span></div></div>
+  <div><div class="party-title"><span class="title-emoji">🎆</span> 跨年影歌擂台</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀 <span class="ny-badge ny-year"></span></div></div>
   <div id="headinfo" class="muted">連線中…（若一直停在這裡，請確認伺服器已用最新版重新啟動）</div>
   <div class="row">
     <button class="good" onclick="toggleProjector()">📽️ 投影模式</button>
@@ -2765,7 +2765,7 @@ input,select{width:100%;margin:.3rem 0 .8rem;font-size:1.1rem}
 .avatar-grid button small{display:block;font-size:.78rem;font-weight:900;color:#1c2340;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .avatar-grid button.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 16px #f5b30166;transform:scale(1.06)}
 </style></head><body>
-<div id="partyhead" style="text-align:center"><div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><span class="ny-badge ny-year"></span></div>
+<div id="partyhead" style="text-align:center"><div class="party-title"><span class="title-emoji">🎆</span> 跨年影歌擂台</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀</div><span class="ny-badge ny-year"></span></div>
 <div class="card" id="joinbox">
   <label>房間碼</label><input id="room" autocomplete="off">
   <label>暱稱</label><input id="nick" maxlength="20" placeholder="大家怎麼叫你">
