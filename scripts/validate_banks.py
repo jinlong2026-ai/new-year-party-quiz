@@ -118,7 +118,9 @@ def main() -> int:
                 errors.append(f"{path.name} {qid}: media_status=not_found 但 url 非空")
             start, end = media.get("start"), media.get("end")
             limit = (45 if str(q.get("type", "")).startswith("music")
-                     or q.get("type") == "drama_theme_song" else 15)
+                     or q.get("type") == "drama_theme_song"
+                     else 20 if q.get("type") in ("drama_meme", "drama_clip")
+                     else 15)  # meme/clip 20秒確保笑點演完
             if (start is not None and end is not None
                     and q.get("type") != "drama_still"
                     and end - start > limit):

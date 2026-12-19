@@ -54,7 +54,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=i2QCyvUiyWc",
         "start": 55,
-        "end": 70,
+        "end": 75,
         "source": "民視戲劇館 Formosa TV Dramas",
         "verified": true
       },
@@ -68,7 +68,7 @@
       "difficulty": "medium",
       "year": 2004,
       "verification_status": "media_verified",
-      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方『經典印象【意難忘EP2】』；抽幀60/80s為小南國對峙戲、字幕無劇名；oEmbed 200 抽幀未見劇名logo，播放前仍檢查四角台標（影片總長 200 秒）（2026-12-19 依長度上限15秒修剪片段：55-80→55-70，斷在關鍵畫面/台詞段。）",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方『經典印象【意難忘EP2】』；抽幀60/80s為小南國對峙戲、字幕無劇名；oEmbed 200 抽幀未見劇名logo，播放前仍檢查四角台標（影片總長 200 秒）（2026-12-19 依長度上限15秒修剪片段：55-80→55-70，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 70→75，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -89,7 +89,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=sbeqKZKxQXw",
         "start": 172,
-        "end": 187,
+        "end": 192,
         "source": "Vidol TV（三立影音平台）",
         "verified": true
       },
@@ -103,7 +103,7 @@
       "difficulty": "medium",
       "year": 2006,
       "verification_status": "media_verified",
-      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方精華（阿萬師招牌段）；抽幀180s廚師群戲；0s有天下第一味大標題故避開；oEmbed 200 左上小劇名logo與右上Vidol字樣須遮蔽（影片總長 583 秒）（2026-12-19 依長度上限15秒修剪片段：170-200→172-187，斷在關鍵畫面/台詞段。）",
+      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方精華（阿萬師招牌段）；抽幀180s廚師群戲；0s有天下第一味大標題故避開；oEmbed 200 左上小劇名logo與右上Vidol字樣須遮蔽（影片總長 583 秒）（2026-12-19 依長度上限15秒修剪片段：170-200→172-187，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 187→192，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -124,7 +124,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=jQGkIfWy_ZE",
         "start": 38,
-        "end": 53,
+        "end": 58,
         "source": "民視新聞網 Formosa TV News network",
         "verified": true
       },
@@ -138,7 +138,7 @@
       "difficulty": "medium",
       "year": 2008,
       "verification_status": "media_verified",
-      "notes": "來源：民視新聞網 Formosa TV News network。查證：民視官方預告（2008）；抽幀40/60s對手戲，0s左上娘家logo避開；oEmbed 200 右側下集預告直式字、左側小字與右上民視台標須遮蔽（影片總長 210 秒）（2026-12-19 依長度上限15秒修剪片段：35-60→38-53，斷在關鍵畫面/台詞段。）",
+      "notes": "來源：民視新聞網 Formosa TV News network。查證：民視官方預告（2008）；抽幀40/60s對手戲，0s左上娘家logo避開；oEmbed 200 右側下集預告直式字、左側小字與右上民視台標須遮蔽（影片總長 210 秒）（2026-12-19 依長度上限15秒修剪片段：35-60→38-53，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 53→58，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -159,7 +159,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=mNUrzFeADdg",
         "start": 360,
-        "end": 375,
+        "end": 380,
         "source": "GTV DRAMA 八大劇樂部",
         "verified": true
       },
@@ -173,7 +173,7 @@
       "difficulty": "easy",
       "year": 2005,
       "verification_status": "media_verified",
-      "notes": "來源：GTV DRAMA 八大劇樂部。查證：八大官方經典片段（直樹偷看湘琴情書）；抽幀確認約367秒直樹讀情書畫面，取360-390；YouTube oEmbed驗證連結存在與頻道名 左上劇名logo須遮蔽（影片總長 882 秒）（2026-12-19 依長度上限15秒修剪片段：360-390→360-375，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q09 已查證媒體與時間軸，跨套重複）",
+      "notes": "來源：GTV DRAMA 八大劇樂部。查證：八大官方經典片段（直樹偷看湘琴情書）；抽幀確認約367秒直樹讀情書畫面，取360-390；YouTube oEmbed驗證連結存在與頻道名 左上劇名logo須遮蔽（影片總長 882 秒）（2026-12-19 依長度上限15秒修剪片段：360-390→360-375，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q09 已查證媒體與時間軸，跨套重複）（2026-12-20 迷因/片段收尾放寬：end 375→380，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -194,7 +194,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=gkbC1bgwaG4",
         "start": 3,
-        "end": 18,
+        "end": 23,
         "source": "三立娛樂",
         "verified": true
       },
@@ -208,7 +208,7 @@
       "difficulty": "easy",
       "year": 2008,
       "verification_status": "media_verified",
-      "notes": "來源：三立娛樂。查證：三立娛樂官方預告；抽幀確認3-28秒為薑母島劇情畫面，約31秒起劇名卡故end=28；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名大字（end前）；字幕為台詞可保留或遮（影片總長 37 秒）（2026-12-19 依長度上限15秒修剪片段：3-28→3-18，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q17 已查證媒體與時間軸，跨套重複）",
+      "notes": "來源：三立娛樂。查證：三立娛樂官方預告；抽幀確認3-28秒為薑母島劇情畫面，約31秒起劇名卡故end=28；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名大字（end前）；字幕為台詞可保留或遮（影片總長 37 秒）（2026-12-19 依長度上限15秒修剪片段：3-28→3-18，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q17 已查證媒體與時間軸，跨套重複）（2026-12-20 迷因/片段收尾放寬：end 18→23，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -229,7 +229,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=x6eM__LObx0",
         "start": 20,
-        "end": 35,
+        "end": 40,
         "source": "公視戲劇 PTS Drama",
         "verified": true
       },
@@ -243,7 +243,7 @@
       "difficulty": "easy",
       "year": 2019,
       "verification_status": "media_verified",
-      "notes": "來源：公視戲劇 PTS Drama。查證：ytsearch官方一分鐘預告；下載360p抽幀(每10秒)確認20-40秒為靈堂/人物片段，10秒文字卡與片尾避開 片段含燒錄字幕但未露劇名；播放器標題會露答案，須遮蔽標題列（影片總長 60 秒）（2026-12-19 依長度上限15秒修剪片段：20-40→20-35，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b3-q01 已查證媒體與時間軸，跨套重複）",
+      "notes": "來源：公視戲劇 PTS Drama。查證：ytsearch官方一分鐘預告；下載360p抽幀(每10秒)確認20-40秒為靈堂/人物片段，10秒文字卡與片尾避開 片段含燒錄字幕但未露劇名；播放器標題會露答案，須遮蔽標題列（影片總長 60 秒）（2026-12-19 依長度上限15秒修剪片段：20-40→20-35，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b3-q01 已查證媒體與時間軸，跨套重複）（2026-12-20 迷因/片段收尾放寬：end 35→40，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -264,7 +264,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=T2kmtCwfBCM",
         "start": 38,
-        "end": 53,
+        "end": 58,
         "source": "Netflix Taiwan",
         "verified": true
       },
@@ -278,7 +278,7 @@
       "difficulty": "easy",
       "year": 2026,
       "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認38-58秒張孝全/蘇慧倫片段，100秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 118 秒）（2026-12-19 依長度上限15秒修剪片段：38-58→38-53，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b3-q25 已查證媒體與時間軸，跨套重複）",
+      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認38-58秒張孝全/蘇慧倫片段，100秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 118 秒）（2026-12-19 依長度上限15秒修剪片段：38-58→38-53，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b3-q25 已查證媒體與時間軸，跨套重複）（2026-12-20 迷因/片段收尾放寬：end 53→58，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -299,7 +299,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=sUNJ2TEkoHo",
         "start": 58,
-        "end": 73,
+        "end": 78,
         "source": "Netflix Taiwan",
         "verified": true
       },
@@ -313,7 +313,7 @@
       "difficulty": "medium",
       "year": 2026,
       "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認58-78秒柯震東/宮廟奇幻片段，120秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 137 秒）（2026-12-19 依長度上限15秒修剪片段：58-78→58-73，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b3-q33 已查證媒體與時間軸，跨套重複）",
+      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認58-78秒柯震東/宮廟奇幻片段，120秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 137 秒）（2026-12-19 依長度上限15秒修剪片段：58-78→58-73，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b3-q33 已查證媒體與時間軸，跨套重複）（2026-12-20 迷因/片段收尾放寬：end 73→78，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -614,7 +614,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=3xRRomuKTzo",
         "start": 520,
-        "end": 535,
+        "end": 540,
         "source": "娛樂星聞（三立）",
         "verified": false
       },
@@ -628,7 +628,7 @@
       "difficulty": "easy",
       "year": 2002,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：娛樂星聞（三立）。查證：三立娛樂星聞合集標題明載『一支番仔火跟一桶汽油』；抽幀380-720s見文聰對速蘭衝突段（520-550s）但未抽到汽油台詞字幕，需人工試聽全片定位確切秒數；oEmbed 200 左上霹靂火logo、右上娛樂星聞字樣須遮蔽；確切台詞秒數未定位前勿標verified（影片總長 1653 秒）（2026-12-19 依長度上限15秒修剪片段：520-550→520-535，斷在關鍵畫面/台詞段。）",
+      "notes": "來源：娛樂星聞（三立）。查證：三立娛樂星聞合集標題明載『一支番仔火跟一桶汽油』；抽幀380-720s見文聰對速蘭衝突段（520-550s）但未抽到汽油台詞字幕，需人工試聽全片定位確切秒數；oEmbed 200 左上霹靂火logo、右上娛樂星聞字樣須遮蔽；確切台詞秒數未定位前勿標verified（影片總長 1653 秒）（2026-12-19 依長度上限15秒修剪片段：520-550→520-535，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 535→540，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -649,7 +649,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=JcFT1ITcLkQ",
         "start": 660,
-        "end": 675,
+        "end": 680,
         "source": "三立台劇 SET Drama",
         "verified": true
       },
@@ -663,7 +663,7 @@
       "difficulty": "easy",
       "year": 2004,
       "verification_status": "media_verified",
-      "notes": "來源：三立台劇 SET Drama。查證：三立官方特輯標題明載甘安捏；抽幀660/720s畫面標籤『哩ㄎㄧˋ系PK甘安捏』段；oEmbed 200 左上龍捲風logo須遮蔽；右上標籤含甘安捏（即線索本身，可留或遮）（影片總長 777 秒）（2026-12-19 依長度上限15秒修剪片段：660-690→660-675，斷在關鍵畫面/台詞段。）",
+      "notes": "來源：三立台劇 SET Drama。查證：三立官方特輯標題明載甘安捏；抽幀660/720s畫面標籤『哩ㄎㄧˋ系PK甘安捏』段；oEmbed 200 左上龍捲風logo須遮蔽；右上標籤含甘安捏（即線索本身，可留或遮）（影片總長 777 秒）（2026-12-19 依長度上限15秒修剪片段：660-690→660-675，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 675→680，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -684,7 +684,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=-VMZWLjH7Pw",
         "start": 140,
-        "end": 155,
+        "end": 160,
         "source": "Vidol TV（三立影音平台）",
         "verified": false
       },
@@ -698,7 +698,7 @@
       "difficulty": "easy",
       "year": 2011,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方牽手精華（嘉明婚禮段）；抽幀140-170s婚禮場面，但『嘉明的味道』台詞未在抽幀字幕確認，需人工試聽定位；非官方梗圖還原片未採用；oEmbed 200 左上牽手logo、右上Vidol字樣須遮蔽（影片總長 596 秒）（2026-12-19 依長度上限15秒修剪片段：140-170→140-155，斷在關鍵畫面/台詞段。）",
+      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方牽手精華（嘉明婚禮段）；抽幀140-170s婚禮場面，但『嘉明的味道』台詞未在抽幀字幕確認，需人工試聽定位；非官方梗圖還原片未採用；oEmbed 200 左上牽手logo、右上Vidol字樣須遮蔽（影片總長 596 秒）（2026-12-19 依長度上限15秒修剪片段：140-170→140-155，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 155→160，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -754,7 +754,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=fE_06AY6e40",
         "start": 68,
-        "end": 82,
+        "end": 87,
         "source": "華視戲劇頻道",
         "verified": true
       },
@@ -768,7 +768,7 @@
       "difficulty": "medium",
       "year": 2020,
       "verification_status": "media_verified",
-      "notes": "來源：華視戲劇頻道。查證：華視官方EP16精華每5秒抽幀讀燒錄字幕：約75秒彩香口誤塞班島/斑塞笑點，62-82秒涵蓋前後反應 左上劇名logo與右上台標須遮蔽；標題含劇名須遮蔽（影片總長 211 秒）（取代原 b2-q35 《甘味人生》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q04 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：62-82→68-82，斷在關鍵畫面/台詞段。）",
+      "notes": "來源：華視戲劇頻道。查證：華視官方EP16精華每5秒抽幀讀燒錄字幕：約75秒彩香口誤塞班島/斑塞笑點，62-82秒涵蓋前後反應 左上劇名logo與右上台標須遮蔽；標題含劇名須遮蔽（影片總長 211 秒）（取代原 b2-q35 《甘味人生》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q04 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：62-82→68-82，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 82→87，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -789,7 +789,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=lUaphXKftgA",
         "start": 118,
-        "end": 132,
+        "end": 137,
         "source": "民視戲劇館 Formosa TV Dramas",
         "verified": true
       },
@@ -803,7 +803,7 @@
       "difficulty": "easy",
       "year": 2009,
       "verification_status": "media_verified",
-      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方北斗爆橘拳片段，說明欄明載捏爆橘子；抽幀113-117s喊恰恰、117-121s捶桌、125-130s捏爆橘子特寫；章節標記輔助；oEmbed 200 右上民視台標須遮蔽（影片總長 155 秒）（2026-12-19 依長度上限15秒修剪片段：110-132→118-132，斷在關鍵畫面/台詞段。）",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方北斗爆橘拳片段，說明欄明載捏爆橘子；抽幀113-117s喊恰恰、117-121s捶桌、125-130s捏爆橘子特寫；章節標記輔助；oEmbed 200 右上民視台標須遮蔽（影片總長 155 秒）（2026-12-19 依長度上限15秒修剪片段：110-132→118-132，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 132→137，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -824,7 +824,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=9EIOt9HiJys",
         "start": 338,
-        "end": 352,
+        "end": 357,
         "source": "終極系列",
         "verified": true
       },
@@ -838,7 +838,7 @@
       "difficulty": "medium",
       "year": 2005,
       "verification_status": "media_verified",
-      "notes": "來源：終極系列。查證：終極系列官方頻道片段，標題明示荷包蛋爆炸；抽幀確認約345秒爆炸畫面，取330-360；YouTube oEmbed驗證連結存在與頻道名 右上八大台標遮蔽；畫面無劇名大字（影片總長 461 秒）（2026-12-19 依長度上限15秒修剪片段：330-360→338-352，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q04 已查證媒體與時間軸，跨套重複）",
+      "notes": "來源：終極系列。查證：終極系列官方頻道片段，標題明示荷包蛋爆炸；抽幀確認約345秒爆炸畫面，取330-360；YouTube oEmbed驗證連結存在與頻道名 右上八大台標遮蔽；畫面無劇名大字（影片總長 461 秒）（2026-12-19 依長度上限15秒修剪片段：330-360→338-352，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q04 已查證媒體與時間軸，跨套重複）（2026-12-20 迷因/片段收尾放寬：end 352→357，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -859,7 +859,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=zv6I6jpyxKA",
         "start": 180,
-        "end": 195,
+        "end": 200,
         "source": "SETN News Network",
         "verified": true
       },
@@ -873,7 +873,7 @@
       "difficulty": "medium",
       "year": 2020,
       "verification_status": "media_verified",
-      "notes": "來源：SETN News Network。查證：三立新聞網官方影片每5秒抽幀讀燒錄字幕：約190秒字幕『是在哈囉』，175-195秒涵蓋淋水後怒吼 左上劇名logo、右上娛樂星聞/Vidol標誌須遮蔽；標題含劇名須遮蔽（影片總長 203 秒）（取代原 b1-q12 《花樣少年少女》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q12 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：175-195→175-190，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q12 已查證媒體與時間軸，跨套重複）",
+      "notes": "來源：SETN News Network。查證：三立新聞網官方影片每5秒抽幀讀燒錄字幕：約190秒字幕『是在哈囉』，175-195秒涵蓋淋水後怒吼 左上劇名logo、右上娛樂星聞/Vidol標誌須遮蔽；標題含劇名須遮蔽（影片總長 203 秒）（取代原 b1-q12 《花樣少年少女》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q12 已查證媒體。）（2026-12-19 依長度上限15秒修剪片段：175-195→175-190，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q12 已查證媒體與時間軸，跨套重複）（2026-12-20 迷因/片段收尾放寬：end 195→200，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -894,7 +894,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=YtPQGjjNkxI",
         "start": 155,
-        "end": 170,
+        "end": 175,
         "source": "NewShowBiz完全娛樂",
         "verified": true
       },
@@ -908,7 +908,7 @@
       "difficulty": "hard",
       "year": 2007,
       "verification_status": "media_verified",
-      "notes": "來源：NewShowBiz完全娛樂。查證：三立娛樂NewShowBiz片段，標題明示超持久滑壘擁抱；抽幀確認150-180秒為慢動作滑壘/擁抱段；YouTube oEmbed驗證連結存在與頻道名 右上劇名字卡須遮蔽（影片總長 229 秒）（2026-12-19 依長度上限15秒修剪片段：150-180→155-170，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q20 已查證媒體與時間軸，跨套重複）",
+      "notes": "來源：NewShowBiz完全娛樂。查證：三立娛樂NewShowBiz片段，標題明示超持久滑壘擁抱；抽幀確認150-180秒為慢動作滑壘/擁抱段；YouTube oEmbed驗證連結存在與頻道名 右上劇名字卡須遮蔽（影片總長 229 秒）（2026-12-19 依長度上限15秒修剪片段：150-180→155-170，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q20 已查證媒體與時間軸，跨套重複）（2026-12-20 迷因/片段收尾放寬：end 170→175，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -929,7 +929,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=7TVA-mpJ1K8",
         "start": 205,
-        "end": 220,
+        "end": 225,
         "source": "Studio886 - Taiwanese & Chinese | Dramas and Shows",
         "verified": false
       },
@@ -943,7 +943,7 @@
       "difficulty": "hard",
       "year": 2008,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：Studio886 - Taiwanese & Chinese | Dramas and Shows。查證：未找到華視官方精華，採Studio886授權台劇頻道EP01；下載60-360秒段抽幀確認205-235秒為蔣小花誇張機車造型段，迷因時刻與頻道授權需人工確認；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名；非電視台官方頻道（影片總長 2700 秒）（2026-12-19 依長度上限15秒修剪片段：205-235→205-220，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q28 已查證媒體與時間軸，跨套重複）",
+      "notes": "來源：Studio886 - Taiwanese & Chinese | Dramas and Shows。查證：未找到華視官方精華，採Studio886授權台劇頻道EP01；下載60-360秒段抽幀確認205-235秒為蔣小花誇張機車造型段，迷因時刻與頻道授權需人工確認；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名；非電視台官方頻道（影片總長 2700 秒）（2026-12-19 依長度上限15秒修剪片段：205-235→205-220，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b1-q28 已查證媒體與時間軸，跨套重複）（2026-12-20 迷因/片段收尾放寬：end 220→225，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -3160,7 +3160,7 @@
         "kind": "video",
         "url": "https://www.youtube.com/watch?v=zTojT_mKcdQ",
         "start": 55,
-        "end": 70,
+        "end": 75,
         "source": "民視戲劇館 Formosa TV Dramas",
         "verified": false
       },
@@ -3174,7 +3174,7 @@
       "difficulty": "hard",
       "year": 2022,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方經典迷因週末特輯；抽幀55-85s戶外拉扯段，惟各段標籤（北斗爆橘拳/顏射珍奶/水之呼吸等）未確認含市井豪門段落，需人工看全片確認；題目clue_text為null；oEmbed 200 未確認前勿用；畫面有經典迷因邊框字樣須遮蔽（影片總長 192 秒）（2026-12-19 依長度上限15秒修剪片段：55-85→55-70，斷在關鍵畫面/台詞段。）",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方經典迷因週末特輯；抽幀55-85s戶外拉扯段，惟各段標籤（北斗爆橘拳/顏射珍奶/水之呼吸等）未確認含市井豪門段落，需人工看全片確認；題目clue_text為null；oEmbed 200 未確認前勿用；畫面有經典迷因邊框字樣須遮蔽（影片總長 192 秒）（2026-12-19 依長度上限15秒修剪片段：55-85→55-70，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 70→75，確保笑點演完多留收尾。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
