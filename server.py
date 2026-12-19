@@ -1980,8 +1980,10 @@ body.projector .projectorbar:hover{opacity:1}
 body.display button,body.display .projectorbar,body.display .hostonly,
 body.display #stage .row{display:none!important}
 body.display{cursor:auto}
-body.display main{display:flex;flex-direction:column;justify-content:center;
-height:auto;min-height:100dvh;padding:2vh 2vw;gap:.4rem}
+body.display main{display:block;height:100dvh;padding:2vh 2vw}
+body.display main>section{display:flex;flex-direction:column;justify-content:center;
+height:100%;gap:.4rem}
+body.display #mediacard,body.display #stage{width:100%;margin:0!important}
 body.display #mediabox{height:auto;flex:none}
 body.display #stage{flex:none}
 body.display #mediabox video,body.display #mediabox img{max-height:46dvh}
