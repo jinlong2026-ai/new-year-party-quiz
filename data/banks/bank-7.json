@@ -1,0 +1,3558 @@
+{
+  "bank_id": "bank-7",
+  "title": "年代金曲 2000–2026",
+  "target_duration_minutes": 120,
+  "question_count": 90,
+  "core_question_count": 84,
+  "reserve_question_count": 6,
+  "status": "media_researched",
+  "questions": [
+    {
+      "id": "b7-q01",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=gr5fNKK2FaA",
+        "start": 0,
+        "end": 30,
+        "source": "華研國際",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《Super Star》—S.H.E",
+      "acceptable_answers": [
+        "Super Star",
+        "Super Star S.H.E",
+        "S.H.E Super Star"
+      ],
+      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2003,
+      "verification_status": "media_verified",
+      "notes": "來源：華研國際。查證：華研官方MV；RMS起音約0.5秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 190 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q02",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=R2s-H_crYkc",
+        "start": 1,
+        "end": 31,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《倔強》—五月天",
+      "acceptable_answers": [
+        "倔強",
+        "倔強 五月天",
+        "五月天 倔強"
+      ],
+      "hint": "2004 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2004,
+      "verification_status": "media_verified",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；RMS起音約1.5秒，取1-13；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 263 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q03",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=G97_rOdHcnY",
+        "start": 0,
+        "end": 30,
+        "source": "太合音樂 Taihe Music-精選",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《江南》—林俊傑",
+      "acceptable_answers": [
+        "江南",
+        "江南 林俊傑",
+        "林俊傑 江南"
+      ],
+      "hint": "2004 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2004,
+      "verification_status": "media_verified",
+      "notes": "來源：太合音樂 Taihe Music-精選。查證：太合音樂官方完整版MV；RMS分析0-3秒雨聲/笛聲漸入、3秒起主旋律，取0-13；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 264 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q04",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=OSCuOsaOE48",
+        "start": 0,
+        "end": 30,
+        "source": "Michael Wong - Topic",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《童話》—光良",
+      "acceptable_answers": [
+        "童話",
+        "童話 光良",
+        "光良 童話"
+      ],
+      "hint": "2005 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2005,
+      "verification_status": "media_verified",
+      "notes": "來源：Michael Wong - Topic。查證：光良Topic官方音源（避開滾石MV長劇情前段）；RMS起音約0.25秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 245 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q05",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Bbp9ZaJD_eA",
+        "start": 0,
+        "end": 30,
+        "source": "周杰倫 Jay Chou",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《七里香》—周杰倫",
+      "acceptable_answers": [
+        "七里香",
+        "《七里香》—周杰倫"
+      ],
+      "hint": "2004年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2004,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（周杰倫 Jay Chou）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q06",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=0EN3MnGEBXk",
+        "start": 0,
+        "end": 30,
+        "source": "JOLIN 蔡依林",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《舞孃》—蔡依林",
+      "acceptable_answers": [
+        "舞孃",
+        "《舞孃》—蔡依林"
+      ],
+      "hint": "2006年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2006,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（JOLIN 蔡依林）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q07",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=_o0oeyCtoFA",
+        "start": 0,
+        "end": 30,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《知足》—五月天",
+      "acceptable_answers": [
+        "知足",
+        "《知足》—五月天"
+      ],
+      "hint": "2005年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2005,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（滾石唱片 ROCK RECORDS）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q08",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=3J_bkgexrE8",
+        "start": 0,
+        "end": 30,
+        "source": "太合音樂 Taihe Music-精選",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《曹操》—林俊傑",
+      "acceptable_answers": [
+        "曹操",
+        "《曹操》—林俊傑"
+      ],
+      "hint": "2006年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2006,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（太合音樂 Taihe Music-精選）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q09",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=DYptgVvkVLQ",
+        "start": 140,
+        "end": 170,
+        "source": "周杰倫 Jay Chou",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《晴天》—周杰倫",
+      "acceptable_answers": [
+        "晴天",
+        "晴天 周杰倫",
+        "周杰倫 晴天"
+      ],
+      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2003,
+      "verification_status": "media_verified",
+      "notes": "來源：周杰倫 Jay Chou。查證：官方MV；LRCLIB同步歌詞（MV版319秒）顯示副歌133秒結束、155秒主歌重入，中間140-155為吉他solo bridge；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 318 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q10",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=cB7DIIG0ykk",
+        "start": 160,
+        "end": 190,
+        "source": "jolintsaiVEVO",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《倒帶》—蔡依林",
+      "acceptable_answers": [
+        "倒帶",
+        "倒帶 蔡依林",
+        "蔡依林 倒帶"
+      ],
+      "hint": "2004 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2004,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：jolintsaiVEVO。查證：蔡依林VEVO官方音源/MV；LRCLIB結構顯示154.7秒起為第二次副歌前堆疊段、176.7秒進最後副歌，本曲無明確獨立bridge，取160-175需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 264 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q11",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=NAODcPQcy9U",
+        "start": 149,
+        "end": 179,
+        "source": "愛貝克思 avex taiwan",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《愛你》—王心凌",
+      "acceptable_answers": [
+        "愛你",
+        "愛你 王心凌",
+        "王心凌 愛你"
+      ],
+      "hint": "2004 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2004,
+      "verification_status": "media_verified",
+      "notes": "來源：愛貝克思 avex taiwan。查證：avex官方MV；LRCLIB結構顯示149.2秒起為第二次副歌後新段落（bridge）、163.7秒進最後副歌，取149-164；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 220 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q12",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：流言、決定、愛下去",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ZGz1kr3Tbwk",
+        "start": 53,
+        "end": 83,
+        "source": "滾石愛情故事 In Love",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《勇氣》—梁靜茹",
+      "acceptable_answers": [
+        "勇氣",
+        "勇氣 梁靜茹",
+        "梁靜茹 勇氣"
+      ],
+      "hint": "2000 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2000,
+      "verification_status": "media_verified",
+      "notes": "來源：滾石愛情故事 In Love。查證：滾石旗下歌詞版MV duration=239；LRCLIB同步歌詞（239秒版）55.6秒為含「流言」句，取53-68；YouTube oEmbed驗證連結存在與頻道名 只播聲音，歌詞畫面勿顯示（影片總長 239 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q13",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：冬天、街角、相遇",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=WObbdwgB41c",
+        "start": 23,
+        "end": 53,
+        "source": "Timeless Music",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《遇見》—孫燕姿",
+      "acceptable_answers": [
+        "遇見",
+        "遇見 孫燕姿",
+        "孫燕姿 遇見"
+      ],
+      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2003,
+      "verification_status": "media_verified",
+      "notes": "來源：Timeless Music。查證：官方4K MV；官方zh-TW字幕25.0秒為含「冬天」句，取23-38；YouTube oEmbed驗證連結存在與頻道名 只播聲音；字幕含歌詞勿顯示（影片總長 207 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q14",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：分手、朋友、時間",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=JM9rx_hN1Ko",
+        "start": 74,
+        "end": 104,
+        "source": "英皇娛樂 eeg music",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《十年》—陳奕迅",
+      "acceptable_answers": [
+        "十年",
+        "十年 陳奕迅",
+        "陳奕迅 十年"
+      ],
+      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2003,
+      "verification_status": "media_verified",
+      "notes": "來源：英皇娛樂 eeg music。查證：英皇官方MV duration=204；LRCLIB同步歌詞（205秒版）76.4秒為含「朋友」句，取74-89；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 204 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q15",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：希望、飛翔、絕望",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=be2wvNFTLMc",
+        "start": 71,
+        "end": 101,
+        "source": "福茂唱片",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《隱形的翅膀》—張韶涵",
+      "acceptable_answers": [
+        "隱形的翅膀",
+        "隱形的翅膀 張韶涵",
+        "張韶涵 隱形的翅膀"
+      ],
+      "hint": "2006 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2006,
+      "verification_status": "media_verified",
+      "notes": "來源：福茂唱片。查證：福茂官方MV；官方zh-TW字幕73.3秒為含「希望」句、80.2秒起夢想句，取71-86；YouTube oEmbed驗證連結存在與頻道名 只播聲音；字幕勿顯示（影片總長 226 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q16",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：簡單、青春、唱給你聽",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=in8NNzwFa-s",
+        "start": 35,
+        "end": 65,
+        "source": "蘇打綠 sodagreen",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《小情歌》—蘇打綠",
+      "acceptable_answers": [
+        "小情歌",
+        "小情歌 蘇打綠",
+        "蘇打綠 小情歌"
+      ],
+      "hint": "2006 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2006,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：蘇打綠 sodagreen。查證：蘇打綠官方MV duration=280、RMS起音約7.25秒（前段靜音/劇情）；LRCLIB專輯版（274秒）首句29.9秒，估計offset約+6秒取35-50，offset未實測需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 280 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q17",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=nWb_X3ZJQjw",
+        "start": 240,
+        "end": 270,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《溫柔》—五月天",
+      "acceptable_answers": [
+        "溫柔",
+        "溫柔 五月天",
+        "五月天 溫柔"
+      ],
+      "hint": "2000 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2000,
+      "verification_status": "media_verified",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV duration=270；RMS分析最後有聲約269.5秒，end=270、start=end-10；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 270 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，260-290→240-270，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q18",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=lngbs_0j8QM",
+        "start": 196,
+        "end": 226,
+        "source": "Yanzi Sun - Topic",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《天黑黑》—孫燕姿",
+      "acceptable_answers": [
+        "天黑黑",
+        "天黑黑 孫燕姿",
+        "孫燕姿 天黑黑"
+      ],
+      "hint": "2000 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2000,
+      "verification_status": "media_verified",
+      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源（2015 Remastered）duration=237；RMS尾段218秒起漸弱、約226秒後近靜音，取216-226為結尾前10秒。原Timeless MV含對白不採用；YouTube oEmbed驗證連結存在與頻道名 只播聲音；Topic音源無MV劇情干擾（影片總長 237 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，216-246→196-226，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q19",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Y4xCVlyCvX4",
+        "start": 223,
+        "end": 253,
+        "source": "周杰倫 Jay Chou",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《簡單愛》—周杰倫",
+      "acceptable_answers": [
+        "簡單愛",
+        "簡單愛 周杰倫",
+        "周杰倫 簡單愛"
+      ],
+      "hint": "2001 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2001,
+      "verification_status": "media_verified",
+      "notes": "來源：周杰倫 Jay Chou。查證：官方MV duration=269；RMS分析253秒後音量驟降為環境尾聲，歌曲實際結束約253，取243-253；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播253後尾聲（影片總長 269 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，243-273→223-253，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q20",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=M5Y9dandexU",
+        "start": 241,
+        "end": 271,
+        "source": "華研國際",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《熱帶雨林》—S.H.E",
+      "acceptable_answers": [
+        "熱帶雨林",
+        "熱帶雨林 S.H.E",
+        "S.H.E 熱帶雨林"
+      ],
+      "hint": "2002 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2002,
+      "verification_status": "media_verified",
+      "notes": "來源：華研國際。查證：華研官方MV duration=278；RMS分析271秒後為靜音片尾，實際歌曲結束約271，取261-271；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到278靜音段（影片總長 278 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，261-291→241-271，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q21",
+      "bank": "bank-7",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=cOBQgUZnceg",
+        "start": 194,
+        "end": 224,
+        "source": "jolintsaiVEVO",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《說愛你》—蔡依林",
+      "acceptable_answers": [
+        "說愛你",
+        "說愛你 蔡依林",
+        "蔡依林 說愛你"
+      ],
+      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2003,
+      "verification_status": "media_verified",
+      "notes": "來源：jolintsaiVEVO。查證：蔡依林VEVO官方音源 duration=228；RMS分析224秒後靜音，實際結束約224，取214-224；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 228 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，214-244→194-224，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q22",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Z8Mqw0b9ADs",
+        "start": 0,
+        "end": 30,
+        "source": "周杰倫 Jay Chou",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《青花瓷》—周杰倫",
+      "acceptable_answers": [
+        "青花瓷",
+        "青花瓷 周杰倫",
+        "周杰倫 青花瓷"
+      ],
+      "hint": "2007 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2007,
+      "verification_status": "media_verified",
+      "notes": "來源：周杰倫 Jay Chou。查證：官方MV；音訊RMS分析起音約0.75秒，前奏自0秒播放12秒；YouTube oEmbed驗證連結存在與頻道名 只播聲音，勿顯示MV標題/字幕（影片總長 243 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q23",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=1GA8z-Wliew",
+        "start": 0,
+        "end": 30,
+        "source": "JOLIN 蔡依林",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《日不落》—蔡依林",
+      "acceptable_answers": [
+        "日不落",
+        "日不落 蔡依林",
+        "蔡依林 日不落"
+      ],
+      "hint": "2007 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2007,
+      "verification_status": "media_verified",
+      "notes": "來源：JOLIN 蔡依林。查證：蔡依林官方頻道華納官方MV；RMS起音約1秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 222 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q24",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=KpsJWFuVTdI",
+        "start": 0,
+        "end": 30,
+        "source": "いきものがかり",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《ブルーバード (Blue Bird)》—いきものがかり",
+      "acceptable_answers": [
+        "ブルーバード (Blue Bird)",
+        "《ブルーバード (Blue Bird)》—いきものがかり"
+      ],
+      "hint": "日文歌曲，2008年前後發行。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2008,
+      "verification_status": "candidate_needs_verification",
+      "notes": "日文歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=45 秒，reveal段45-75秒（副歌秒數為候選，正式玩前試聽確認）；影片總長 216 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q25",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=EmqfzVT23gs",
+        "start": 0,
+        "end": 30,
+        "source": "江蕙 - Topic（大信唱片提供）",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《家後》—江蕙",
+      "acceptable_answers": [
+        "家後",
+        "家後 江蕙",
+        "江蕙 家後"
+      ],
+      "hint": "2010 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2010,
+      "verification_status": "media_verified",
+      "notes": "來源：江蕙 - Topic（大信唱片提供）。查證：Topic官方音源，說明欄Provided to YouTube by大信唱片；音訊RMS分析起音0.5s；oEmbed 200 只播聲音；start=0涵蓋起音（影片總長 254 秒）（擴充至90題：沿用 b2-q05 已查證媒體與時間軸，跨套重複）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q26",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放外語熱門歌前奏片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+        "start": 4,
+        "end": 34,
+        "source": "officialpsy",
+        "verified": true,
+        "reveal_start": 49,
+        "reveal_end": 79
+      },
+      "media_status": "verified",
+      "answer": "《Gangnam Style (강남스타일)》—PSY",
+      "acceptable_answers": [
+        "Gangnam Style (강남스타일)"
+      ],
+      "hint": "2012 年韓文歌，YouTube 播放破億。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2012,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 officialpsy，2026-12-19 查證觀看數 6,172,753,697（約 61.7 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：0–4 秒靜音，4.0 秒起合成器前奏全音量進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 前奏電子 riff，避開開頭 4 秒靜音；只播聲音，勿顯示 MV 標題/字幕（影片總長 252 秒）只播聲音。（擴充至90題：沿用 b2-q03 已查證媒體與時間軸，跨套重複）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=UdnSKw0wI8I",
+        "start": 0,
+        "end": 30,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《癡情的男子漢》—玖壹壹",
+      "acceptable_answers": [
+        "癡情的男子漢",
+        "癡情的男子漢 玖壹壹",
+        "《癡情的男子漢》—玖壹壹"
+      ],
+      "hint": "台灣團體歌曲，2012年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2012,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 YouTube oEmbed 核對標題與頻道（玖壹壹）；播30秒；揭曉副歌 chorus_start=45 秒候選，reveal段45-75秒，正式玩前試聽確認起訖秒數（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "id": "b7-q27",
+      "bank": "bank-7",
+      "reserve": false,
+      "round": 2
+    },
+    {
+      "id": "b7-q28",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=A93WXBxR3Vc",
+        "start": 0,
+        "end": 30,
+        "source": "JJ Lin林俊傑",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《修煉愛情》—林俊傑",
+      "acceptable_answers": [
+        "修煉愛情",
+        "修煉愛情 林俊傑",
+        "林俊傑 修煉愛情"
+      ],
+      "hint": "2013 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2013,
+      "verification_status": "media_verified",
+      "notes": "來源：JJ Lin林俊傑。查證：官方完整音檔(避開MV劇情)RMS 0秒即起音，前奏0-12秒 只播聲音遮標題；292秒後低音量片尾段勿用（影片總長 328 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q29",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=hT_nvWreIhg",
+        "start": 0,
+        "end": 30,
+        "source": "OneRepublicVEVO",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Counting Stars》—OneRepublic",
+      "acceptable_answers": [
+        "Counting Stars",
+        "《Counting Stars》—OneRepublic"
+      ],
+      "hint": "西洋歌曲，2013年前後發行。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2013,
+      "verification_status": "candidate_needs_verification",
+      "notes": "西洋歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=45 秒，reveal段45-75秒（副歌秒數為候選，正式玩前試聽確認）；影片總長 283 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q30",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=AW5_k_Cf4wM",
+        "start": 0,
+        "end": 30,
+        "source": "Attack on Titan Official",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《紅蓮の弓矢》—Linked Horizon",
+      "acceptable_answers": [
+        "紅蓮の弓矢",
+        "《紅蓮の弓矢》—Linked Horizon"
+      ],
+      "hint": "日文歌曲，2013年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2013,
+      "verification_status": "candidate_needs_verification",
+      "notes": "日文歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=45 秒，reveal段45-75秒（副歌秒數為候選，正式玩前試聽確認）；影片總長 92 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q31",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=KqjgLbKZ1h0",
+        "start": 0,
+        "end": 30,
+        "source": "HuXiaVEVO",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《那些年》—胡夏",
+      "acceptable_answers": [
+        "那些年",
+        "《那些年》—胡夏"
+      ],
+      "hint": "2011年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2011,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（HuXiaVEVO）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q32",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=78NED_I0lU0",
+        "start": 0,
+        "end": 30,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《洋蔥》—楊宗緯",
+      "acceptable_answers": [
+        "洋蔥",
+        "《洋蔥》—楊宗緯"
+      ],
+      "hint": "2008年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2008,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（滾石唱片 ROCK RECORDS）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q33",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=h-woMj_Vt0A",
+        "start": 0,
+        "end": 30,
+        "source": "太合音樂 Taihe Music-精選",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《小酒窩》—林俊傑、蔡卓妍",
+      "acceptable_answers": [
+        "小酒窩",
+        "《小酒窩》—林俊傑、蔡卓妍"
+      ],
+      "hint": "2008年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2008,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（太合音樂 Taihe Music-精選）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q34",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=mGeiABBB5f8",
+        "start": 0,
+        "end": 30,
+        "source": "GEM鄧紫棋",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《泡沫》—鄧紫棋",
+      "acceptable_answers": [
+        "泡沫",
+        "《泡沫》—鄧紫棋"
+      ],
+      "hint": "2012年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2012,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（GEM鄧紫棋）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q35",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9dK9Krc4QNo",
+        "start": 0,
+        "end": 30,
+        "source": "韋禮安 WeiBird",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《還是會》—韋禮安",
+      "acceptable_answers": [
+        "還是會",
+        "《還是會》—韋禮安"
+      ],
+      "hint": "2011年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2011,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（韋禮安 WeiBird）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q36",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=qnDlH_S4Fak",
+        "start": 152,
+        "end": 182,
+        "source": "華納音樂 Warner Music Taiwan",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《王妃》—蕭敬騰",
+      "acceptable_answers": [
+        "王妃",
+        "王妃 蕭敬騰",
+        "蕭敬騰 王妃"
+      ],
+      "hint": "2009 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2009,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：華納音樂 Warner Music Taiwan。查證：官方MV無字幕軌；RMS段落推估第二副歌後bridge約152-167秒 須人工聽確認bridge段落起訖；只播聲音遮標題（影片總長 219 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q37",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=_qNpR1Ew5jA",
+        "start": 150,
+        "end": 180,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《山丘》—李宗盛",
+      "acceptable_answers": [
+        "山丘",
+        "山丘 李宗盛",
+        "李宗盛 山丘"
+      ],
+      "hint": "2013 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2013,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：相信音樂BinMusic。查證：相信音樂官方完整版音檔；無字幕，RMS 150-153s低谷為段落轉折，取150-165s為bridge推估，需人工試聽確認；oEmbed 200 bridge判定為結構推估（影片總長 401 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q38",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：沙洲、失落、等候",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Ie1KcGvBN_k",
+        "start": 116,
+        "end": 146,
+        "source": "亞神音樂娛樂",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《失落沙洲》—徐佳瑩",
+      "acceptable_answers": [
+        "失落沙洲",
+        "失落沙洲 徐佳瑩",
+        "徐佳瑩 失落沙洲"
+      ],
+      "hint": "2009 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2009,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：亞神音樂娛樂。查證：官方MV自動中文字幕抓取遇429未取得；RMS能量約100秒後上升、116秒後推估副歌段116-131秒，MV前段含劇情對白 須人工聽確認關鍵字句位置；只播聲音遮標題（影片總長 334 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q39",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放歌詞段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=pRpeEdMmmQ0",
+        "start": 60,
+        "end": 90,
+        "source": "shakiraVEVO",
+        "verified": true,
+        "reveal_start": 60,
+        "reveal_end": 90
+      },
+      "media_status": "verified",
+      "answer": "《Waka Waka (This Time for Africa)》—Shakira",
+      "acceptable_answers": [
+        "Waka Waka (This Time for Africa)",
+        "《Waka Waka (This Time for Africa)》—Shakira"
+      ],
+      "hint": "西洋歌曲，2010年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2010,
+      "verification_status": "verified",
+      "notes": "西洋歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=60 秒，reveal段60-90秒（副歌秒數已查證）；影片總長 211 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q40",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=YVVTZgwYwVo",
+        "start": 59,
+        "end": 89,
+        "source": "DisneyMusicVEVO",
+        "verified": true,
+        "reveal_start": 104,
+        "reveal_end": 134
+      },
+      "media_status": "verified",
+      "answer": "《Let It Go》—Idina Menzel",
+      "acceptable_answers": [
+        "Let It Go"
+      ],
+      "hint": "2013 年英文歌，YouTube 播放破億。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2013,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 DisneyMusicVEVO，2026-12-19 查證觀看數 439,302,057（約 4.4 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：自動字幕 cue：59 秒起副歌歌名句、62 秒接下一句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌開頭；另有 DisneyMusicVEVO Sing-Along 版（L0MK7qz13bU）查證時 37.75 億觀看，可作備選；只播聲音，勿顯示 MV 標題/字幕（影片總長 225 秒）只播聲音。（擴充至90題：沿用 b2-q36 已查證媒體與時間軸，跨套重複）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q41",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=rfjeRtVsQXQ",
+        "start": 253,
+        "end": 283,
+        "source": "Yanzi Sun - Topic",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《我懷念的》—孫燕姿",
+      "acceptable_answers": [
+        "我懷念的",
+        "我懷念的 孫燕姿",
+        "孫燕姿 我懷念的"
+      ],
+      "hint": "2007 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2007,
+      "verification_status": "media_verified",
+      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源 duration=289；RMS分析283秒後近靜音，實際結束約283，取273-283；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 289 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，273-303→253-283，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q42",
+      "bank": "bank-7",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ftfJRzW0MPo",
+        "start": 238,
+        "end": 268,
+        "source": "華研國際",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《說謊》—林宥嘉",
+      "acceptable_answers": [
+        "說謊",
+        "說謊 林宥嘉",
+        "林宥嘉 說謊"
+      ],
+      "hint": "2011 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2011,
+      "verification_status": "media_verified",
+      "notes": "來源：華研國際。查證：華研官方MV duration=284；RMS分析265-269秒歌曲漸弱結束、270-272秒為劇情音效尖峰，取258-268避開音效；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到270秒音效（影片總長 284 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，258-288→238-268，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q43",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Ew4VvF0DPMc",
+        "start": 1,
+        "end": 31,
+        "source": "周興哲 Eric Chou",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《以後別做朋友》—周興哲",
+      "acceptable_answers": [
+        "以後別做朋友",
+        "以後別做朋友 周興哲",
+        "周興哲 以後別做朋友"
+      ],
+      "hint": "2014 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2014,
+      "verification_status": "media_verified",
+      "notes": "來源：周興哲 Eric Chou。查證：官方MV silencedetect起音0.55秒，英文歌詞字幕首句16.9秒，前奏取1-13秒 只播聲音遮標題（影片總長 264 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q44",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+        "start": 0,
+        "end": 30,
+        "source": "MarkRonsonVEVO",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Uptown Funk》—Mark Ronson ft. Bruno Mars",
+      "acceptable_answers": [
+        "Uptown Funk",
+        "《Uptown Funk》—Mark Ronson ft. Bruno Mars"
+      ],
+      "hint": "西洋歌曲，2014年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2014,
+      "verification_status": "candidate_needs_verification",
+      "notes": "西洋歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=45 秒，reveal段45-75秒（副歌秒數為候選，正式玩前試聽確認）；影片總長 270 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=6P8_hBRYxjw",
+        "start": 0,
+        "end": 30,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《9453》—玖壹壹",
+      "acceptable_answers": [
+        "9453",
+        "9453 玖壹壹",
+        "《9453》—玖壹壹"
+      ],
+      "hint": "台灣團體歌曲，2015年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 YouTube oEmbed 核對標題與頻道（玖壹壹）；播30秒；揭曉副歌 chorus_start=45 秒候選，reveal段45-75秒，正式玩前試聽確認起訖秒數（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "id": "b7-q45",
+      "bank": "bank-7",
+      "reserve": false,
+      "round": 3
+    },
+    {
+      "id": "b7-q46",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=T4SimnaiktU",
+        "start": 0,
+        "end": 30,
+        "source": "GEM鄧紫棋",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《光年之外》—鄧紫棋",
+      "acceptable_answers": [
+        "光年之外",
+        "光年之外 鄧紫棋",
+        "鄧紫棋 光年之外"
+      ],
+      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2016,
+      "verification_status": "media_verified",
+      "notes": "來源：GEM鄧紫棋。查證：官方MV silencedetect起音0.41秒，前奏鋼琴0-12秒 只播聲音遮標題（影片總長 236 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q47",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=j2311FZWoFQ",
+        "start": 0,
+        "end": 30,
+        "source": "No Party For Cao Dong 草東沒有派對",
+        "verified": false,
+        "reveal_start": 60,
+        "reveal_end": 90
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《山海》—草東沒有派對",
+      "acceptable_answers": [
+        "山海",
+        "山海 草東沒有派對",
+        "草東沒有派對 山海"
+      ],
+      "hint": "台灣樂團歌曲，2016年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "台灣樂團題（取代原《江南》—林俊傑）；官方頻道「No Party For Cao Dong 草東沒有派對」連結經 oEmbed 查證標題與頻道；播30秒（0-30）；揭曉副歌 chorus_start=60 秒，reveal段60-90秒（副歌秒數為候選，正式玩前試聽確認）；只播聲音遮標題（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q48",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=S4JLJVVjevI",
+        "start": 0,
+        "end": 30,
+        "source": "美秀集團 Amazing Show",
+        "verified": false,
+        "reveal_start": 55,
+        "reveal_end": 85
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《捲菸》—美秀集團",
+      "acceptable_answers": [
+        "捲菸",
+        "捲菸 美秀集團",
+        "美秀集團 捲菸"
+      ],
+      "hint": "台灣樂團歌曲，2017年前後發行。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "台灣樂團題（取代原《倔強》—五月天）；官方頻道「美秀集團 Amazing Show」連結經 oEmbed 查證標題與頻道；播30秒（0-30）；揭曉副歌 chorus_start=55 秒，reveal段55-85秒（副歌秒數為候選，正式玩前試聽確認）；只播聲音遮標題（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q49",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=oCQnAxrkTUc",
+        "start": 0,
+        "end": 30,
+        "source": "老王樂隊",
+        "verified": false,
+        "reveal_start": 70,
+        "reveal_end": 100
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《我還年輕我還年輕》—老王樂隊",
+      "acceptable_answers": [
+        "我還年輕我還年輕",
+        "我還年輕我還年輕 老王樂隊",
+        "老王樂隊 我還年輕我還年輕"
+      ],
+      "hint": "台灣樂團歌曲，2017年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "台灣樂團題（取代原《派對動物》—五月天）；官方頻道「老王樂隊」連結經 oEmbed 查證標題與頻道；播30秒（0-30）；揭曉副歌 chorus_start=70 秒，reveal段70-100秒（副歌秒數為候選，正式玩前試聽確認）；只播聲音遮標題（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q50",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=x1FV6IrjZCY",
+        "start": 1,
+        "end": 31,
+        "source": "LiSA Official YouTube",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《紅蓮華》—LiSA（鬼滅之刃 OP）",
+      "acceptable_answers": [
+        "紅蓮華》"
+      ],
+      "hint": "2019 年前後的經典動漫歌。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2019,
+      "verification_status": "media_verified",
+      "notes": "經典動漫歌：《紅蓮華》—LiSA（鬼滅之刃）。來源：LiSA Official YouTube。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方日文字幕 cue：1.1 秒起開頭句；音訊僅下載至 /tmp 做 RMS 分析後刪除 開頭句即標誌性旋律；猜歌名或動畫皆可；只播聲音，勿顯示畫面標題/字幕（影片總長 235 秒）只播聲音。（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q51",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=bu7nU9Mhpyo",
+        "start": 0,
+        "end": 30,
+        "source": "周杰倫 Jay Chou",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《告白氣球》—周杰倫",
+      "acceptable_answers": [
+        "告白氣球",
+        "《告白氣球》—周杰倫"
+      ],
+      "hint": "2016年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（周杰倫 Jay Chou）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q52",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=VpwAq7hiij0",
+        "start": 0,
+        "end": 30,
+        "source": "告五人Accusefive",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《披星戴月的想你》—告五人",
+      "acceptable_answers": [
+        "披星戴月的想你",
+        "《披星戴月的想你》—告五人"
+      ],
+      "hint": "2018年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2018,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（告五人Accusefive）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q53",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=DyDfgMOUjCI",
+        "start": 0,
+        "end": 30,
+        "source": "BillieEilishVEVO",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《bad guy》—Billie Eilish",
+      "acceptable_answers": [
+        "bad guy",
+        "《bad guy》—Billie Eilish"
+      ],
+      "hint": "2019年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（BillieEilishVEVO）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q54",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放歌詞段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=nfWlot6h_JM",
+        "start": 42,
+        "end": 72,
+        "source": "Taylor Swift",
+        "verified": true,
+        "reveal_start": 42,
+        "reveal_end": 72
+      },
+      "media_status": "verified",
+      "answer": "《Shake It Off》—Taylor Swift",
+      "acceptable_answers": [
+        "Shake It Off",
+        "《Shake It Off》—Taylor Swift"
+      ],
+      "hint": "西洋歌曲，2014年前後發行。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2014,
+      "verification_status": "verified",
+      "notes": "西洋歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=42 秒，reveal段42-72秒（副歌秒數已查證）；影片總長 242 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q55",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：青春、錯過、幸運",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=YD9r_tTtlaA",
+        "start": 78,
+        "end": 108,
+        "source": "Hebe Tien's Official Channel田馥甄官方專屬頻道",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《小幸運》—田馥甄",
+      "acceptable_answers": [
+        "小幸運",
+        "小幸運 田馥甄",
+        "田馥甄 小幸運"
+      ],
+      "hint": "2015 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2015,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：Hebe Tien's Official Channel田馥甄官方專屬頻道。查證：官方頻道音源無字幕軌；silencedetect起音約3秒、RMS能量約78秒後上升推估首段副歌(幸運關鍵句)78-93秒 須人工聽確認關鍵句起點後再標verified；只播聲音遮標題（影片總長 266 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "type": "music_lyrics",
+      "prompt": "播放音樂片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=f2u9F-IT9wY",
+        "start": 0,
+        "end": 30,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《下輩子》—玖壹壹",
+      "acceptable_answers": [
+        "下輩子",
+        "下輩子 玖壹壹",
+        "《下輩子》—玖壹壹"
+      ],
+      "hint": "台灣團體歌曲，2015年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 YouTube oEmbed 核對標題與頻道（玖壹壹）；播30秒；揭曉副歌 chorus_start=45 秒候選，reveal段45-75秒，正式玩前試聽確認起訖秒數（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "id": "b7-q56",
+      "bank": "bank-7",
+      "reserve": false,
+      "round": 3
+    },
+    {
+      "id": "b7-q57",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放歌詞段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=YQHsXMglC9A",
+        "start": 140,
+        "end": 170,
+        "source": "Adele",
+        "verified": true,
+        "reveal_start": 140,
+        "reveal_end": 170
+      },
+      "media_status": "verified",
+      "answer": "《Hello》—Adele",
+      "acceptable_answers": [
+        "Hello",
+        "《Hello》—Adele"
+      ],
+      "hint": "西洋歌曲，2015年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2015,
+      "verification_status": "verified",
+      "notes": "西洋歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=140 秒，reveal段140-170秒（副歌秒數已查證）；影片總長 367 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q58",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放歌詞段落，請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：台灣樂團代表作",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=c9PEYJdwdwI",
+        "start": 0,
+        "end": 30,
+        "source": "滅火器 Fire EX.",
+        "verified": false,
+        "reveal_start": 60,
+        "reveal_end": 90
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《長途夜車》—滅火器",
+      "acceptable_answers": [
+        "長途夜車",
+        "長途夜車 滅火器",
+        "滅火器 長途夜車"
+      ],
+      "hint": "台灣樂團歌曲，2016年前後發行。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "台灣樂團題（取代原《隱形的翅膀》—張韶涵）；官方頻道「滅火器 Fire EX.」連結經 oEmbed 查證標題與頻道；播30秒（0-30）；揭曉副歌 chorus_start=60 秒，reveal段60-90秒（副歌秒數為候選，正式玩前試聽確認）；只播聲音遮標題（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "type": "music_lyrics",
+      "prompt": "播放音樂片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=p_fEh6dBAG0",
+        "start": 0,
+        "end": 30,
+        "source": "美秀集團 Amazing Show",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《細粒的目睭》—美秀集團",
+      "acceptable_answers": [
+        "細粒的目睭",
+        "細粒的目睭 美秀集團",
+        "《細粒的目睭》—美秀集團"
+      ],
+      "hint": "台灣團體歌曲，2016年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 YouTube oEmbed 核對標題與頻道（美秀集團 Amazing Show）；播30秒；揭曉副歌 chorus_start=45 秒候選，reveal段45-75秒，正式玩前試聽確認起訖秒數（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "id": "b7-q59",
+      "bank": "bank-7",
+      "reserve": false,
+      "round": 3
+    },
+    {
+      "id": "b7-q60",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+        "start": 56,
+        "end": 86,
+        "source": "Ed Sheeran",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《Shape of You》—Ed Sheeran",
+      "acceptable_answers": [
+        "Shape of You"
+      ],
+      "hint": "2017 年英文歌，YouTube 播放破億。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2017,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 Ed Sheeran，2026-12-19 查證觀看數 6,866,185,623（約 68.7 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方字幕 cue：57.2 秒起副歌歌名句、64.5 秒起 hook 句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌開頭，含歌名 hook；只播聲音；只播聲音，勿顯示 MV 標題/字幕（影片總長 263 秒）只播聲音。（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q61",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：菸、酒、回頭",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=x3bDhtuC5yk",
+        "start": 24,
+        "end": 54,
+        "source": "茄子蛋EggPlantEgg",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《浪子回頭》—茄子蛋",
+      "acceptable_answers": [
+        "浪子回頭",
+        "浪子回頭 茄子蛋",
+        "茄子蛋 浪子回頭"
+      ],
+      "hint": "2017 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2017,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：茄子蛋EggPlantEgg。查證：官方MV自動中文字幕抓取遇429未取得；silencedetect 0-12秒MV靜默、12秒後吉他與主歌，推估菸/酒關鍵句約24-39秒 須人工聽確認關鍵句起點；只播聲音遮標題，勿播0-12秒靜默（影片總長 291 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q62",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=SX_ViT4Ra7k",
+        "start": 65,
+        "end": 95,
+        "source": "Kenshi Yonezu  米津玄師",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《Lemon》—米津玄師 (Kenshi Yonezu)",
+      "acceptable_answers": [
+        "Lemon"
+      ],
+      "hint": "2018 年日文歌，YouTube 播放破億。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2018,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 Kenshi Yonezu  米津玄師，2026-12-19 查證觀看數 1,008,015,185（約 10.1 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方英譯字幕 cue：65.4 秒副歌句、71.0 秒檸檬意象句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌後段含檸檬意象句；只播聲音，勿顯示 MV 標題/字幕（影片總長 274 秒）只播聲音。（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q63",
+      "bank": "bank-7",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Dnz-BTz9eDU",
+        "start": 254,
+        "end": 284,
+        "source": "怕胖團PAPUN BAND Youtube 官方頻道",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《魚》—怕胖團",
+      "acceptable_answers": [
+        "魚",
+        "魚 怕胖團",
+        "怕胖團 魚"
+      ],
+      "hint": "2017 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2017,
+      "verification_status": "media_verified",
+      "notes": "來源：怕胖團PAPUN BAND Youtube 官方頻道。查證：官方MV英文歌詞字幕末句至265.4秒；silencedetect實際有聲至283.61秒，結尾前10秒274-284秒(尾奏) 只播聲音遮標題（影片總長 286 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，274-304→254-284，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q64",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=dy90tA3TT1c",
+        "start": 0,
+        "end": 30,
+        "source": "YOASOBI",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《怪物》—YOASOBI",
+      "acceptable_answers": [
+        "怪物",
+        "《怪物》—YOASOBI"
+      ],
+      "hint": "日文歌曲，2020年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "日文歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=45 秒，reveal段45-75秒（副歌秒數為候選，正式玩前試聽確認）；影片總長 208 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q65",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ZRtdQ81jPUQ",
+        "start": 0,
+        "end": 30,
+        "source": "YOASOBI",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《アイドル》—YOASOBI",
+      "acceptable_answers": [
+        "アイドル",
+        "《アイドル》—YOASOBI"
+      ],
+      "hint": "2023年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2023,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（YOASOBI）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q66",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=PlCbgZxonJs",
+        "start": 0,
+        "end": 30,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《在這座城市遺失了你》—告五人",
+      "acceptable_answers": [
+        "在這座城市遺失了你",
+        "《在這座城市遺失了你》—告五人"
+      ],
+      "hint": "2020年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（相信音樂BinMusic）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q67",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=caxiOmSWWEM",
+        "start": 0,
+        "end": 30,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《好不容易》—告五人",
+      "acceptable_answers": [
+        "好不容易",
+        "《好不容易》—告五人"
+      ],
+      "hint": "2021年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（相信音樂BinMusic）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q68",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=U-bXx_4Nwx8",
+        "start": 0,
+        "end": 30,
+        "source": "美秀集團 Amazing Show",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《戀人》—美秀集團",
+      "acceptable_answers": [
+        "戀人",
+        "《戀人》—美秀集團"
+      ],
+      "hint": "2023年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2023,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（美秀集團 Amazing Show）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q69",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=PJJhHihvDpo",
+        "start": 0,
+        "end": 30,
+        "source": "茄子蛋EggPlantEgg",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《閣愛妳一擺》—茄子蛋",
+      "acceptable_answers": [
+        "閣愛妳一擺",
+        "《閣愛妳一擺》—茄子蛋"
+      ],
+      "hint": "2021年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（茄子蛋EggPlantEgg）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q70",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=H5v3kku4y6Q",
+        "start": 0,
+        "end": 30,
+        "source": "HarryStylesVEVO",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《As It Was》—Harry Styles",
+      "acceptable_answers": [
+        "As It Was",
+        "《As It Was》—Harry Styles"
+      ],
+      "hint": "2022年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2022,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（HarryStylesVEVO）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q71",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=G7KNmW9a75Y",
+        "start": 0,
+        "end": 30,
+        "source": "MileyCyrusVEVO",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Flowers》—Miley Cyrus",
+      "acceptable_answers": [
+        "Flowers",
+        "《Flowers》—Miley Cyrus"
+      ],
+      "hint": "2023年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2023,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（MileyCyrusVEVO）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q72",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=b1kbLwvqugk",
+        "start": 0,
+        "end": 30,
+        "source": "Taylor Swift",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Anti-Hero》—Taylor Swift",
+      "acceptable_answers": [
+        "Anti-Hero",
+        "《Anti-Hero》—Taylor Swift"
+      ],
+      "hint": "2022年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2022,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（Taylor Swift）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q73",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Hax4oTPZ3sA",
+        "start": 0,
+        "end": 30,
+        "source": "怕胖團PAPUN BAND Youtube 官方頻道",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《後照鏡》—怕胖團",
+      "acceptable_answers": [
+        "後照鏡",
+        "《後照鏡》—怕胖團"
+      ],
+      "hint": "2022年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2022,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（怕胖團PAPUN BAND Youtube 官方頻道）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q74",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=WzedDxXnPCs",
+        "start": 0,
+        "end": 30,
+        "source": "Sorry Youth",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《歹勢中年》—拍謝少年",
+      "acceptable_answers": [
+        "歹勢中年",
+        "《歹勢中年》—拍謝少年"
+      ],
+      "hint": "2021年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（Sorry Youth）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q75",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ltFNlTWDgU8",
+        "start": 0,
+        "end": 30,
+        "source": "Wendy Wander溫蒂漫步",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《我想和你一起》—溫蒂漫步",
+      "acceptable_answers": [
+        "我想和你一起",
+        "《我想和你一起》—溫蒂漫步"
+      ],
+      "hint": "2020年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（Wendy Wander溫蒂漫步）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q76",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=TUVcZfQe-Kw",
+        "start": 0,
+        "end": 30,
+        "source": "Dua Lipa",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Levitating》—Dua Lipa",
+      "acceptable_answers": [
+        "Levitating",
+        "《Levitating》—Dua Lipa"
+      ],
+      "hint": "2020年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（Dua Lipa）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q77",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=gdZLi9oWNZg",
+        "start": 78,
+        "end": 108,
+        "source": "HYBE LABELS",
+        "verified": true,
+        "reveal_start": 123,
+        "reveal_end": 153
+      },
+      "media_status": "verified",
+      "answer": "《Dynamite》—BTS",
+      "acceptable_answers": [
+        "Dynamite"
+      ],
+      "hint": "2020 年英文歌，YouTube 播放破億。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2020,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 HYBE LABELS，2026-12-19 查證觀看數 2,181,251,974（約 21.8 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方英文字幕 cue：78.1 秒起副歌歌名句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌開頭；MV 前約 23 秒為劇情段勿用；只播聲音，勿顯示 MV 標題/字幕（影片總長 223 秒）只播聲音。（擴充至90題：沿用 b3-q20 已查證媒體與時間軸，跨套重複）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q78",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放歌詞段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=1tk1pqwrOys",
+        "start": 48,
+        "end": 78,
+        "source": "Eve",
+        "verified": true,
+        "reveal_start": 48,
+        "reveal_end": 78
+      },
+      "media_status": "verified",
+      "answer": "《廻廻奇譚》—Eve",
+      "acceptable_answers": [
+        "廻廻奇譚",
+        "《廻廻奇譚》—Eve"
+      ],
+      "hint": "日文歌曲，2020年前後發行。",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2020,
+      "verification_status": "verified",
+      "notes": "日文歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=48 秒，reveal段48-78秒（副歌秒數已查證）；影片總長 223 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "type": "music_lyrics",
+      "prompt": "播放音樂片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=TZ5jAb0nlwo",
+        "start": 0,
+        "end": 30,
+        "source": "美秀集團 Amazing Show",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《懲罰》—美秀集團",
+      "acceptable_answers": [
+        "懲罰",
+        "懲罰 美秀集團",
+        "《懲罰》—美秀集團"
+      ],
+      "hint": "台灣團體歌曲，2021年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 YouTube oEmbed 核對標題與頻道（美秀集團 Amazing Show）；播30秒；揭曉副歌 chorus_start=45 秒候選，reveal段45-75秒，正式玩前試聽確認起訖秒數（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "id": "b7-q79",
+      "bank": "bank-7",
+      "reserve": false,
+      "round": 4
+    },
+    {
+      "id": "b7-q80",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放歌詞段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=CbH2F0kXgTY",
+        "start": 65,
+        "end": 95,
+        "source": "Official髭男dism",
+        "verified": true,
+        "reveal_start": 65,
+        "reveal_end": 95
+      },
+      "media_status": "verified",
+      "answer": "《ミックスナッツ (Mixed Nuts)》—Official髭男dism",
+      "acceptable_answers": [
+        "ミックスナッツ (Mixed Nuts)",
+        "《ミックスナッツ (Mixed Nuts)》—Official髭男dism"
+      ],
+      "hint": "日文歌曲，2022年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2022,
+      "verification_status": "verified",
+      "notes": "日文歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=65 秒，reveal段65-95秒（副歌秒數已查證）；影片總長 229 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q81",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放歌詞段落，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=M2cckDmNLMI",
+        "start": 61,
+        "end": 91,
+        "source": "Kenshi Yonezu  米津玄師",
+        "verified": true,
+        "reveal_start": 61,
+        "reveal_end": 91
+      },
+      "media_status": "verified",
+      "answer": "《KICK BACK》—米津玄師",
+      "acceptable_answers": [
+        "KICK BACK",
+        "《KICK BACK》—米津玄師"
+      ],
+      "hint": "日文歌曲，2022年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2022,
+      "verification_status": "verified",
+      "notes": "日文歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=61 秒，reveal段61-91秒（副歌秒數已查證）；影片總長 227 秒（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q82",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ekr2nIex040",
+        "start": 6,
+        "end": 36,
+        "source": "ROSÉ",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《APT.》—ROSÉ & Bruno Mars",
+      "acceptable_answers": [
+        "APT."
+      ],
+      "hint": "2024 年韓文/英文歌，YouTube 播放破億。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2024,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 ROSÉ，2026-12-19 查證觀看數 2,810,120,241（約 28.1 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：字幕 cue：6.7 與 13.2 秒兩輪 아파트 hook；音訊僅下載至 /tmp 做 RMS 分析後刪除 開頭即副歌 hook 兩輪，辨識度最高；只播聲音，勿顯示 MV 標題/字幕（影片總長 173 秒）只播聲音。（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q83",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=m78lJuzftcc",
+        "start": 310,
+        "end": 340,
+        "source": "添翼音樂 TEAM EAR MUSIC",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《刻在我心底的名字》—盧廣仲",
+      "acceptable_answers": [
+        "刻在我心底的名字",
+        "刻在我心底的名字 盧廣仲",
+        "盧廣仲 刻在我心底的名字"
+      ],
+      "hint": "2020 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2020,
+      "verification_status": "media_verified",
+      "notes": "來源：添翼音樂 TEAM EAR MUSIC。查證：官方MV英文歌詞字幕末句至319秒；silencedetect實際有聲至340.14秒，結尾前10秒330-340秒(尾奏)；答案以盧廣仲《刻在我心底的名字》為準 MV前段有電影對白、尾段為尾奏；只播聲音遮標題。題庫答案欄位若有亂碼須修正（影片總長 343 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，330-360→310-340，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-q84",
+      "bank": "bank-7",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Hlp8XD0R5qo",
+        "start": 238,
+        "end": 268,
+        "source": "Eason Chan",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《孤勇者》—陳奕迅",
+      "acceptable_answers": [
+        "孤勇者",
+        "孤勇者 陳奕迅",
+        "陳奕迅 孤勇者"
+      ],
+      "hint": "2021 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "media_verified",
+      "notes": "來源：Eason Chan。查證：官方MV silencedetect/RMS：歌曲淡出至約268.75秒，270秒後為片尾標誌聲，結尾前10秒258-268秒 只播聲音遮標題；勿播270秒後標誌聲（影片總長 273 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，258-288→238-268，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-r01",
+      "bank": "bank-7",
+      "round": 5,
+      "reserve": true,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ZMN9TFioGyg",
+        "start": 0,
+        "end": 30,
+        "source": "芒果醬Mango Jump",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《夏夜晚風》—芒果醬",
+      "acceptable_answers": [
+        "夏夜晚風",
+        "《夏夜晚風》—芒果醬"
+      ],
+      "hint": "2019年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（芒果醬Mango Jump）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-r02",
+      "bank": "bank-7",
+      "round": 5,
+      "reserve": true,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=_zvMspsjNgA",
+        "start": 0,
+        "end": 30,
+        "source": "icyball 冰球樂團",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《在2103公里之間》—冰球樂團",
+      "acceptable_answers": [
+        "在2103公里之間",
+        "《在2103公里之間》—冰球樂團"
+      ],
+      "hint": "2020年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（icyball 冰球樂團）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-r03",
+      "bank": "bank-7",
+      "round": 5,
+      "reserve": true,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=qIF8xvSA0Gw",
+        "start": 0,
+        "end": 30,
+        "source": "Namewee",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《漂向北方》—黃明志、王力宏",
+      "acceptable_answers": [
+        "漂向北方",
+        "《漂向北方》—黃明志、王力宏"
+      ],
+      "hint": "2017年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（Namewee）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-r04",
+      "bank": "bank-7",
+      "round": 5,
+      "reserve": true,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=R2V9sHAlLuQ",
+        "start": 0,
+        "end": 30,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《來個蹦蹦》—玖壹壹、陳嘉樺",
+      "acceptable_answers": [
+        "來個蹦蹦",
+        "《來個蹦蹦》—玖壹壹、陳嘉樺"
+      ],
+      "hint": "2016年前後發行。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 oEmbed/ytsearch 查證（玖壹壹）；播30秒；揭曉副歌 chorus_start=45 秒候選，正式玩前試聽確認（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-r05",
+      "bank": "bank-7",
+      "round": 5,
+      "reserve": true,
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=6D79CYTxvOM",
+        "start": 0,
+        "end": 30,
+        "source": "告五人Accusefive",
+        "verified": false,
+        "reveal_start": 65,
+        "reveal_end": 95
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《愛人錯過》—告五人",
+      "acceptable_answers": [
+        "愛人錯過",
+        "愛人錯過 告五人",
+        "告五人 愛人錯過"
+      ],
+      "hint": "台灣樂團歌曲，2019年前後發行。",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "台灣樂團題（取代原《挪威的森林》—伍佰）；官方頻道「告五人Accusefive」連結經 oEmbed 查證標題與頻道；播30秒（0-30）；揭曉副歌 chorus_start=65 秒，reveal段65-95秒（副歌秒數為候選，正式玩前試聽確認）；只播聲音遮標題（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b7-r06",
+      "bank": "bank-7",
+      "round": 5,
+      "reserve": true,
+      "type": "music_lyrics",
+      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
+      "clue_text": "關鍵字提示：穿越、想念、未來",
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=4iRupuNet3Q",
+        "start": 136,
+        "end": 166,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
+      },
+      "media_status": "verified",
+      "answer": "《想見你想見你想見你》—八三夭",
+      "acceptable_answers": [
+        "想見你想見你想見你",
+        "想見你想見你想見你 八三夭",
+        "八三夭 想見你想見你想見你"
+      ],
+      "hint": "2019 年前後的作品；先猜歌名，再補歌手可加分。",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "media_verified",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：官方MV繁中歌詞字幕135.6-150.4秒副歌含穿越/未來關鍵句，取136-151秒 只播聲音遮標題/MV字幕；歌名與劇名相近勿露畫面（影片總長 256 秒）（bank-7 年代金曲沿用/查證）",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 10,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    }
+  ]
+}

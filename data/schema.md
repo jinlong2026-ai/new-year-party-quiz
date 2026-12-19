@@ -1,12 +1,12 @@
 # 題庫資料格式（schema）
 
-每套題庫一個 JSON 檔：`data/banks/bank-{1..6}.json`。
+每套題庫一個 JSON 檔：`data/banks/bank-{1..7}.json`。
 
 ## 檔案層級
 
 | 欄位 | 型別 | 說明 |
 |---|---|---|
-| `bank_id` | string | `bank-1`～`bank-6` |
+| `bank_id` | string | `bank-1`～`bank-7` |
 | `title` | string | 題庫名稱（主持人選庫畫面顯示） |
 | `target_duration_minutes` | number | 目標遊玩時間（120） |
 | `question_count` | number | 總題數（90），須等於 `questions` 長度 |
@@ -110,4 +110,4 @@
 - `media.start`／`end` 為已查證片段起訖秒數；查證依據（字幕時間、音訊段落分析、抽幀、觀看數等）與遮蔽方式寫在 `notes`，來源頻道寫在 `media.source`。
 - 本機媒體：`scripts/download_media.py` 依題型下載處理到 `media/audio-only|video-masked|stills-masked|reveal/{question_id}.{ext}`（`.gitignore` 排除，不得提交）；伺服器只播本機檔（已剪片段、從 0 起算），未下載顯示「尚未下載」提示、不嵌入 YouTube，揭曉後才顯示來源連結。媒體檔需主持人 token 存取。
 - 外語破億歌在 `notes` 記錄查證日期與觀看數；動漫歌 `answer_parts` 可為「歌名＋歌手」或「動畫作品名」。
-- 六套題庫 `bank-1`～`bank-6`（bank-6 純音樂挑戰，中西日）（bank-4 為測試組，9 種題型全齊、難度易到中）；套間可重複、套內答案不重複。
+- 七套題庫 `bank-1`～`bank-7`（bank-6 純音樂挑戰，中西日；bank-7 年代金曲 2000–2026，回合依年代分組）（bank-4 為測試組，9 種題型全齊、難度易到中）；套間可重複、套內答案不重複。

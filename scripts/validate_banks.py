@@ -29,8 +29,8 @@ def main() -> int:
     errors: list[str] = []
     seen_ids: dict[str, str] = {}
     files = sorted(BANKS_DIR.glob("bank-*.json"))
-    if len(files) != 6:
-        errors.append(f"預期 6 個題庫檔，實際 {len(files)} 個")
+    if len(files) != 7:
+        errors.append(f"預期 7 個題庫檔，實際 {len(files)} 個")
 
     for path in files:
         try:
@@ -161,7 +161,7 @@ def main() -> int:
         for err in errors:
             print(f"  - {err}")
         return 1
-    print("驗證通過：六套題庫 JSON 可解析、id 唯一、必要欄位齊全。")
+    print("驗證通過：七套題庫 JSON 可解析、id 唯一、必要欄位齊全。")
     return 0
 
 
