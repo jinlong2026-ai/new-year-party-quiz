@@ -5,7 +5,7 @@
   "question_count": 50,
   "core_question_count": 44,
   "reserve_question_count": 6,
-  "status": "candidate_skeleton_media_to_verify",
+  "status": "media_researched",
   "questions": [
     {
       "id": "b1-q01",
@@ -17,13 +17,13 @@
       "clue_text": null,
       "media": {
         "kind": "video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=niJ_RN58Ec8",
+        "start": 5,
+        "end": 16,
+        "source": "華視戲劇頻道",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《流星花園》",
       "acceptable_answers": [
         "流星花園"
@@ -32,8 +32,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2001,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：華視戲劇頻道。查證：ytsearch找到華視官方預告「衫菜篇」；下載240p抽幀12格確認杉菜/道明寺畫面，片尾約17秒起為劇名卡故end=16；YouTube oEmbed驗證連結存在與頻道名 左上劇名logo須遮蔽；約8-11秒有「杉菜」大字卡，遮中右或接受為角色線索（影片總長 20 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -52,13 +52,13 @@
       "clue_text": null,
       "media": {
         "kind": "image",
-        "url": null,
-        "start": null,
+        "url": "https://www.youtube.com/watch?v=EK8VpO_rATI",
+        "start": 55,
         "end": null,
-        "source": null,
-        "verified": false
+        "source": "NewShowBiz完全娛樂",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《薰衣草》",
       "acceptable_answers": [
         "薰衣草"
@@ -67,8 +67,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2001,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：NewShowBiz完全娛樂。查證：三立娛樂NewShowBiz精華片段；抽幀確認55秒為女主角特寫，以該幀為截圖；YouTube oEmbed驗證連結存在與頻道名 media_kind=image，url為影片、start為截圖秒數；裁左右模糊邊與右上小字，畫面無劇名大字（影片總長 262 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -86,14 +86,14 @@
       "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
       "clue_text": null,
       "media": {
-        "kind": "audio_or_text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=NPyJUcU-oRs",
+        "start": 55,
+        "end": 85,
+        "source": "三立戲劇",
         "verified": false
       },
-      "media_status": "to_verify",
+      "media_status": "needs_manual_check",
       "answer": "《王子變青蛙》",
       "acceptable_answers": [
         "王子變青蛙"
@@ -102,8 +102,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2005,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：三立戲劇。查證：三立戲劇官方精華#1（霸總出場）；抽幀確認55-85秒為單均昊墨鏡出場段，但經典台詞確切句未以字幕對準，需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 上下黑邊含劇名與劇情字，播放須裁切中央畫面或遮黑邊（影片總長 733 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -121,14 +121,14 @@
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
       "clue_text": null,
       "media": {
-        "kind": "image_or_video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=9EIOt9HiJys",
+        "start": 330,
+        "end": 360,
+        "source": "終極系列",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《終極一班》",
       "acceptable_answers": [
         "終極一班"
@@ -137,8 +137,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2005,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：終極系列。查證：終極系列官方頻道片段，標題明示荷包蛋爆炸；抽幀確認約345秒爆炸畫面，取330-360；YouTube oEmbed驗證連結存在與頻道名 右上八大台標遮蔽；畫面無劇名大字（影片總長 461 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -157,13 +157,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=Z8Mqw0b9ADs",
+        "start": 0,
+        "end": 12,
+        "source": "周杰倫 Jay Chou",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《青花瓷》—周杰倫",
       "acceptable_answers": [
         "青花瓷",
@@ -174,8 +174,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2007,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：周杰倫 Jay Chou。查證：官方MV；音訊RMS分析起音約0.75秒，前奏自0秒播放12秒；YouTube oEmbed驗證連結存在與頻道名 只播聲音，勿顯示MV標題/字幕（影片總長 243 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -194,14 +194,14 @@
       "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
       "clue_text": "關鍵字提示：冬天、街角、相遇",
       "media": {
-        "kind": "text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=WObbdwgB41c",
+        "start": 23,
+        "end": 38,
+        "source": "Timeless Music",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《遇見》—孫燕姿",
       "acceptable_answers": [
         "遇見",
@@ -212,8 +212,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2003,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：Timeless Music。查證：官方4K MV；官方zh-TW字幕25.0秒為含「冬天」句，取23-38；YouTube oEmbed驗證連結存在與頻道名 只播聲音；字幕含歌詞勿顯示（影片總長 207 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -233,13 +233,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=DYptgVvkVLQ",
+        "start": 140,
+        "end": 155,
+        "source": "周杰倫 Jay Chou",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《晴天》—周杰倫",
       "acceptable_answers": [
         "晴天",
@@ -250,8 +250,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2003,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：周杰倫 Jay Chou。查證：官方MV；LRCLIB同步歌詞（MV版319秒）顯示副歌133秒結束、155秒主歌重入，中間140-155為吉他solo bridge；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 318 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -271,13 +271,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=nWb_X3ZJQjw",
+        "start": 260,
+        "end": 270,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《溫柔》—五月天",
       "acceptable_answers": [
         "溫柔",
@@ -288,8 +288,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2000,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV duration=270；RMS分析最後有聲約269.5秒，end=270、start=end-10；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 270 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -309,13 +309,13 @@
       "clue_text": null,
       "media": {
         "kind": "video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=mNUrzFeADdg",
+        "start": 360,
+        "end": 390,
+        "source": "GTV DRAMA 八大劇樂部",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《惡作劇之吻》",
       "acceptable_answers": [
         "惡作劇之吻"
@@ -324,8 +324,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2005,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：GTV DRAMA 八大劇樂部。查證：八大官方經典片段（直樹偷看湘琴情書）；抽幀確認約367秒直樹讀情書畫面，取360-390；YouTube oEmbed驗證連結存在與頻道名 左上劇名logo須遮蔽（影片總長 882 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -344,13 +344,13 @@
       "clue_text": null,
       "media": {
         "kind": "image",
-        "url": null,
-        "start": null,
+        "url": "https://www.youtube.com/watch?v=B5kz8en1nyY",
+        "start": 30,
         "end": null,
-        "source": null,
-        "verified": false
+        "source": "NewShowBiz完全娛樂",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《MVP情人》",
       "acceptable_answers": [
         "MVP情人"
@@ -359,8 +359,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2002,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：NewShowBiz完全娛樂。查證：三立娛樂NewShowBiz片段；抽幀確認30秒為張韶涵制服造型雙人畫面，以該幀為截圖；YouTube oEmbed驗證連結存在與頻道名 media_kind=image，start為截圖秒數；裁切右上劇名小字與左右模糊邊（影片總長 241 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -378,14 +378,14 @@
       "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
       "clue_text": null,
       "media": {
-        "kind": "audio_or_text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=BblS5nkILp0",
+        "start": 140,
+        "end": 170,
+        "source": "三立戲劇",
         "verified": false
       },
-      "media_status": "to_verify",
+      "media_status": "needs_manual_check",
       "answer": "《愛情魔髮師》",
       "acceptable_answers": [
         "愛情魔髮師"
@@ -394,8 +394,8 @@
       "points": 300,
       "difficulty": "hard",
       "year": 2006,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：三立戲劇。查證：三立戲劇官方精華；抽幀確認140-170秒為女主角特寫對白段，經典台詞確切句未對準，需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 左右邊欄為EP20字樣無劇名；上方小logo遮蔽（影片總長 442 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -413,14 +413,14 @@
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
       "clue_text": null,
       "media": {
-        "kind": "image_or_video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=tz-tg5BL4m8",
+        "start": 68,
+        "end": 84,
+        "source": "GTV DRAMA 八大劇樂部",
         "verified": false
       },
-      "media_status": "to_verify",
+      "media_status": "needs_manual_check",
       "answer": "《花樣少年少女》",
       "acceptable_answers": [
         "花樣少年少女"
@@ -429,8 +429,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2006,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：GTV DRAMA 八大劇樂部。查證：八大官方EP05；下載60-300秒段抽幀確認68-84秒為片頭啦啦隊/校園畫面，約85秒起劇名卡；非特定迷因時刻，需人工確認是否符合迷因題；YouTube oEmbed驗證連結存在與頻道名 下緣片頭曲字卡遮蔽；end勿超過84以免露劇名卡（影片總長 2700 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -449,13 +449,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=1GA8z-Wliew",
+        "start": 0,
+        "end": 12,
+        "source": "JOLIN 蔡依林",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《日不落》—蔡依林",
       "acceptable_answers": [
         "日不落",
@@ -466,8 +466,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2007,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：JOLIN 蔡依林。查證：蔡依林官方頻道華納官方MV；RMS起音約1秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 222 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -486,14 +486,14 @@
       "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
       "clue_text": "關鍵字提示：流言、決定、愛下去",
       "media": {
-        "kind": "text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ZGz1kr3Tbwk",
+        "start": 53,
+        "end": 68,
+        "source": "滾石愛情故事 In Love",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《勇氣》—梁靜茹",
       "acceptable_answers": [
         "勇氣",
@@ -504,8 +504,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2000,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：滾石愛情故事 In Love。查證：滾石旗下歌詞版MV duration=239；LRCLIB同步歌詞（239秒版）55.6秒為含「流言」句，取53-68；YouTube oEmbed驗證連結存在與頻道名 只播聲音，歌詞畫面勿顯示（影片總長 239 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -525,13 +525,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
+        "url": "https://www.youtube.com/watch?v=cB7DIIG0ykk",
+        "start": 160,
+        "end": 175,
+        "source": "jolintsaiVEVO",
         "verified": false
       },
-      "media_status": "to_verify",
+      "media_status": "needs_manual_check",
       "answer": "《倒帶》—蔡依林",
       "acceptable_answers": [
         "倒帶",
@@ -542,8 +542,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2004,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：jolintsaiVEVO。查證：蔡依林VEVO官方音源/MV；LRCLIB結構顯示154.7秒起為第二次副歌前堆疊段、176.7秒進最後副歌，本曲無明確獨立bridge，取160-175需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 264 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -563,13 +563,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=M5Y9dandexU",
+        "start": 261,
+        "end": 271,
+        "source": "華研國際",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《熱帶雨林》—S.H.E",
       "acceptable_answers": [
         "熱帶雨林",
@@ -580,8 +580,8 @@
       "points": 300,
       "difficulty": "hard",
       "year": 2002,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：華研國際。查證：華研官方MV duration=278；RMS分析271秒後為靜音片尾，實際歌曲結束約271，取261-271；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到278靜音段（影片總長 278 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -601,13 +601,13 @@
       "clue_text": null,
       "media": {
         "kind": "video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=gkbC1bgwaG4",
+        "start": 3,
+        "end": 28,
+        "source": "三立娛樂",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《命中注定我愛你》",
       "acceptable_answers": [
         "命中注定我愛你"
@@ -616,8 +616,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2008,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：三立娛樂。查證：三立娛樂官方預告；抽幀確認3-28秒為薑母島劇情畫面，約31秒起劇名卡故end=28；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名大字（end前）；字幕為台詞可保留或遮（影片總長 37 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -631,33 +631,35 @@
       "bank": "bank-1",
       "round": 2,
       "reserve": false,
-      "type": "drama_still",
-      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
       "clue_text": null,
       "media": {
-        "kind": "image",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=sh4BwEDtRI0",
+        "start": 17,
+        "end": 32,
+        "source": "福茂唱片",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《海豚灣戀人》",
       "acceptable_answers": [
-        "海豚灣戀人"
+        "海豚灣戀人",
+        "遺失的美好"
       ],
-      "hint": "2003 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2003 年前後的台劇片尾曲。",
       "points": 100,
       "difficulty": "easy",
       "year": 2003,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《遺失的美好》—張韶涵（片尾曲）。來源：福茂唱片。查證：維基/NOWnews載遺失的美好為海豚灣戀人片尾曲（2003原聲帶）；福茂官方MV，RMS顯示14-16秒劇情停頓、17秒起人聲段，取17-32 只播聲音；避開14-16秒停頓（影片總長 284 秒）只播聲音、勿顯示 MV 畫面與標題。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "劇名"
+          "劇名",
+          "歌名/歌手（加分）"
         ]
       }
     },
@@ -670,14 +672,14 @@
       "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
       "clue_text": null,
       "media": {
-        "kind": "audio_or_text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=9fkFKPYUPKg",
+        "start": 72,
+        "end": 102,
+        "source": "Studio886 - Taiwanese & Chinese | Dramas and Shows",
         "verified": false
       },
-      "media_status": "to_verify",
+      "media_status": "needs_manual_check",
       "answer": "《轉角＊遇到愛》",
       "acceptable_answers": [
         "轉角＊遇到愛"
@@ -686,8 +688,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2007,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：Studio886 - Taiwanese & Chinese | Dramas and Shows。查證：未找到華視/三立官方精華，採Studio886授權台劇頻道EP04；下載60秒起段抽幀確認72-102秒為男女主角對話特寫，經典台詞確切句與頻道授權需人工確認；YouTube oEmbed驗證連結存在與頻道名 畫面燒錄中英字幕、無劇名；非電視台官方頻道（影片總長 2522 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -705,14 +707,14 @@
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
       "clue_text": null,
       "media": {
-        "kind": "image_or_video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=YtPQGjjNkxI",
+        "start": 150,
+        "end": 180,
+        "source": "NewShowBiz完全娛樂",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《櫻野三加一》",
       "acceptable_answers": [
         "櫻野三加一"
@@ -721,8 +723,8 @@
       "points": 300,
       "difficulty": "hard",
       "year": 2007,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：NewShowBiz完全娛樂。查證：三立娛樂NewShowBiz片段，標題明示超持久滑壘擁抱；抽幀確認150-180秒為慢動作滑壘/擁抱段；YouTube oEmbed驗證連結存在與頻道名 右上劇名字卡須遮蔽（影片總長 229 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -741,13 +743,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=R2s-H_crYkc",
+        "start": 1,
+        "end": 13,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《倔強》—五月天",
       "acceptable_answers": [
         "倔強",
@@ -758,8 +760,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2004,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；RMS起音約1.5秒，取1-13；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 263 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -778,14 +780,14 @@
       "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
       "clue_text": "關鍵字提示：分手、朋友、時間",
       "media": {
-        "kind": "text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=JM9rx_hN1Ko",
+        "start": 74,
+        "end": 89,
+        "source": "英皇娛樂 eeg music",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《十年》—陳奕迅",
       "acceptable_answers": [
         "十年",
@@ -796,8 +798,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2003,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：英皇娛樂 eeg music。查證：英皇官方MV duration=204；LRCLIB同步歌詞（205秒版）76.4秒為含「朋友」句，取74-89；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 204 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -817,13 +819,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=NAODcPQcy9U",
+        "start": 149,
+        "end": 164,
+        "source": "愛貝克思 avex taiwan",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《愛你》—王心凌",
       "acceptable_answers": [
         "愛你",
@@ -834,8 +836,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2004,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：愛貝克思 avex taiwan。查證：avex官方MV；LRCLIB結構顯示149.2秒起為第二次副歌後新段落（bridge）、163.7秒進最後副歌，取149-164；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 220 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -855,13 +857,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=lngbs_0j8QM",
+        "start": 216,
+        "end": 226,
+        "source": "Yanzi Sun - Topic",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《天黑黑》—孫燕姿",
       "acceptable_answers": [
         "天黑黑",
@@ -872,8 +874,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2000,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源（2015 Remastered）duration=237；RMS尾段218秒起漸弱、約226秒後近靜音，取216-226為結尾前10秒。原Timeless MV含對白不採用；YouTube oEmbed驗證連結存在與頻道名 只播聲音；Topic音源無MV劇情干擾（影片總長 237 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -893,13 +895,13 @@
       "clue_text": null,
       "media": {
         "kind": "video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=aO4tEZcTm4k",
+        "start": 5,
+        "end": 45,
+        "source": "三立娛樂",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《敗犬女王》",
       "acceptable_answers": [
         "敗犬女王"
@@ -908,8 +910,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2009,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：三立娛樂。查證：三立娛樂官方印象版預告；抽幀確認5-45秒為楊謹華雨中/咖啡店畫面，約57秒起劇名卡；YouTube oEmbed驗證連結存在與頻道名 旁白與字幕含「敗犬」關鍵字，遮字幕並評估旁白線索強度；end勿超過50（影片總長 63 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -928,13 +930,13 @@
       "clue_text": null,
       "media": {
         "kind": "image",
-        "url": null,
-        "start": null,
+        "url": "https://www.youtube.com/watch?v=2ba9N8CSSLE",
+        "start": 280,
         "end": null,
-        "source": null,
-        "verified": false
+        "source": "GTV DRAMA 八大劇樂部",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《鬥魚》",
       "acceptable_answers": [
         "鬥魚"
@@ -943,8 +945,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2004,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：GTV DRAMA 八大劇樂部。查證：八大官方精華；抽幀確認280秒為郭品超特寫，以該幀為截圖；YouTube oEmbed驗證連結存在與頻道名 media_kind=image，start為截圖秒數；裁下方字幕與右上GTV台標（影片總長 617 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -962,14 +964,14 @@
       "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
       "clue_text": null,
       "media": {
-        "kind": "audio_or_text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=qnZVTOWkTFk",
+        "start": 40,
+        "end": 55,
+        "source": "中視CTV官方頻道",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《公主小妹》",
       "acceptable_answers": [
         "公主小妹"
@@ -978,8 +980,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2007,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：中視CTV官方頻道。查證：中視官方預告；抽幀確認約41秒起為親情主題台詞段（燒錄字幕可見），取40-55，約57秒起劇名卡；YouTube oEmbed驗證連結存在與頻道名 上下粉色邊條含 faint 英文劇名，裁切中央畫面（影片總長 62 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -997,14 +999,14 @@
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
       "clue_text": null,
       "media": {
-        "kind": "image_or_video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=7TVA-mpJ1K8",
+        "start": 205,
+        "end": 235,
+        "source": "Studio886 - Taiwanese & Chinese | Dramas and Shows",
         "verified": false
       },
-      "media_status": "to_verify",
+      "media_status": "needs_manual_check",
       "answer": "《不良笑花》",
       "acceptable_answers": [
         "不良笑花"
@@ -1013,8 +1015,8 @@
       "points": 300,
       "difficulty": "hard",
       "year": 2008,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：Studio886 - Taiwanese & Chinese | Dramas and Shows。查證：未找到華視官方精華，採Studio886授權台劇頻道EP01；下載60-360秒段抽幀確認205-235秒為蔣小花誇張機車造型段，迷因時刻與頻道授權需人工確認；YouTube oEmbed驗證連結存在與頻道名 畫面無劇名；非電視台官方頻道（影片總長 2700 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1033,13 +1035,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=gr5fNKK2FaA",
+        "start": 0,
+        "end": 12,
+        "source": "華研國際",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《Super Star》—S.H.E",
       "acceptable_answers": [
         "Super Star",
@@ -1050,8 +1052,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2003,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：華研國際。查證：華研官方MV；RMS起音約0.5秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 190 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1070,14 +1072,14 @@
       "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
       "clue_text": "關鍵字提示：希望、飛翔、絕望",
       "media": {
-        "kind": "text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=be2wvNFTLMc",
+        "start": 71,
+        "end": 86,
+        "source": "福茂唱片",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《隱形的翅膀》—張韶涵",
       "acceptable_answers": [
         "隱形的翅膀",
@@ -1088,8 +1090,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2006,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：福茂唱片。查證：福茂官方MV；官方zh-TW字幕73.3秒為含「希望」句、80.2秒起夢想句，取71-86；YouTube oEmbed驗證連結存在與頻道名 只播聲音；字幕勿顯示（影片總長 226 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1109,13 +1111,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
+        "url": "https://www.youtube.com/watch?v=s1nlIafxVYQ",
+        "start": 172,
+        "end": 187,
+        "source": "Timeless Music",
         "verified": false
       },
-      "media_status": "to_verify",
+      "media_status": "needs_manual_check",
       "answer": "《愛很簡單》—陶喆",
       "acceptable_answers": [
         "愛很簡單",
@@ -1126,8 +1128,8 @@
       "points": 300,
       "difficulty": "hard",
       "year": 1997,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：Timeless Music。查證：官方完整版MV duration=261；LRCLIB專輯版（269秒）bridge約180.3-192秒，MV短8秒故估計172-187，offset未實測需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 261 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1147,13 +1149,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=Y4xCVlyCvX4",
+        "start": 243,
+        "end": 253,
+        "source": "周杰倫 Jay Chou",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《簡單愛》—周杰倫",
       "acceptable_answers": [
         "簡單愛",
@@ -1164,8 +1166,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2001,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：周杰倫 Jay Chou。查證：官方MV duration=269；RMS分析253秒後音量驟降為環境尾聲，歌曲實際結束約253，取243-253；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播253後尾聲（影片總長 269 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1180,33 +1182,35 @@
       "bank": "bank-1",
       "round": 3,
       "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
       "clue_text": null,
       "media": {
-        "kind": "video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=QKb30DgwZ7Y",
+        "start": 0,
+        "end": 15,
+        "source": "相信音樂BinMusic",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《下一站，幸福》",
       "acceptable_answers": [
-        "下一站，幸福"
+        "下一站，幸福",
+        "我愛他"
       ],
-      "hint": "2009 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2009 年前後的台劇片頭曲。",
       "points": 200,
       "difficulty": "medium",
       "year": 2009,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《我愛他》—丁噹（片頭曲）。來源：相信音樂BinMusic。查證：KKBOX載我愛他為下一站，幸福片頭曲；相信音樂官方MV，RMS起音0秒，取0-15 只播聲音（影片總長 294 秒）只播聲音、勿顯示 MV 畫面與標題。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "劇名"
+          "劇名",
+          "歌名/歌手（加分）"
         ]
       }
     },
@@ -1220,13 +1224,13 @@
       "clue_text": null,
       "media": {
         "kind": "image",
-        "url": null,
-        "start": null,
+        "url": "https://www.youtube.com/watch?v=4pBp8H_C09c",
+        "start": 285,
         "end": null,
-        "source": null,
-        "verified": false
+        "source": "三立戲劇",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《放羊的星星》",
       "acceptable_answers": [
         "放羊的星星"
@@ -1235,8 +1239,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2007,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：三立戲劇。查證：三立戲劇官方EP1；下載0-360秒段抽幀確認285秒為劉荷娜特寫，以該幀為截圖；YouTube oEmbed驗證連結存在與頻道名 media_kind=image，start為截圖秒數；裁左右邊欄，遮左上小logo（影片總長 4573 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1254,14 +1258,14 @@
       "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
       "clue_text": null,
       "media": {
-        "kind": "audio_or_text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=cJHRSj5xquA",
+        "start": 6,
+        "end": 36,
+        "source": "公視戲劇 PTS Drama",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《痞子英雄》",
       "acceptable_answers": [
         "痞子英雄"
@@ -1270,8 +1274,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2009,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：公視戲劇 PTS Drama。查證：公視戲劇官方EP6精華；抽幀確認6-36秒為周渝民/趙又廷停車場對峙段，片尾約64秒起劇名卡；YouTube oEmbed驗證連結存在與頻道名 左上公視logo遮蔽；畫面無劇名（影片總長 70 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1290,13 +1294,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=G97_rOdHcnY",
+        "start": 0,
+        "end": 13,
+        "source": "太合音樂 Taihe Music-精選",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《江南》—林俊傑",
       "acceptable_answers": [
         "江南",
@@ -1307,8 +1311,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2004,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：太合音樂 Taihe Music-精選。查證：太合音樂官方完整版MV；RMS分析0-3秒雨聲/笛聲漸入、3秒起主旋律，取0-13；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 264 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1324,29 +1328,27 @@
       "round": 4,
       "reserve": false,
       "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：朋友以上、戀人未滿",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
       "media": {
-        "kind": "text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ekr2nIex040",
+        "start": 6,
+        "end": 18,
+        "source": "ROSÉ",
+        "verified": true
       },
-      "media_status": "to_verify",
-      "answer": "《曖昧》—楊丞琳",
+      "media_status": "verified",
+      "answer": "《APT.》—ROSÉ & Bruno Mars",
       "acceptable_answers": [
-        "曖昧",
-        "曖昧 楊丞琳",
-        "楊丞琳 曖昧"
+        "APT."
       ],
-      "hint": "2005 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "2024 年韓文/英文歌，YouTube 播放破億。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2005,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "year": 2024,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 ROSÉ，2026-12-19 查證觀看數 2,810,120,241（約 28.1 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：字幕 cue：6.7 與 13.2 秒兩輪 아파트 hook；音訊僅下載至 /tmp 做 RMS 分析後刪除 開頭即副歌 hook 兩輪，辨識度最高；只播聲音，勿顯示 MV 標題/字幕（影片總長 173 秒）只播聲音。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1361,30 +1363,28 @@
       "bank": "bank-1",
       "round": 4,
       "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "type": "music_intro",
+      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=x1FV6IrjZCY",
+        "start": 1,
+        "end": 13,
+        "source": "LiSA Official YouTube",
+        "verified": true
       },
-      "media_status": "to_verify",
-      "answer": "《最熟悉的陌生人》—蕭亞軒",
+      "media_status": "verified",
+      "answer": "《紅蓮華》—LiSA（鬼滅之刃 OP）",
       "acceptable_answers": [
-        "最熟悉的陌生人",
-        "最熟悉的陌生人 蕭亞軒",
-        "蕭亞軒 最熟悉的陌生人"
+        "紅蓮華》"
       ],
-      "hint": "1999 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "2019 年前後的經典動漫歌。",
       "points": 300,
       "difficulty": "hard",
-      "year": 1999,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "year": 2019,
+      "verification_status": "media_verified",
+      "notes": "經典動漫歌：《紅蓮華》—LiSA（鬼滅之刃）。來源：LiSA Official YouTube。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方日文字幕 cue：1.1 秒起開頭句；音訊僅下載至 /tmp 做 RMS 分析後刪除 開頭句即標誌性旋律；猜歌名或動畫皆可；只播聲音，勿顯示畫面標題/字幕（影片總長 235 秒）只播聲音。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1404,13 +1404,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=cOBQgUZnceg",
+        "start": 214,
+        "end": 224,
+        "source": "jolintsaiVEVO",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《說愛你》—蔡依林",
       "acceptable_answers": [
         "說愛你",
@@ -1421,8 +1421,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2003,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：jolintsaiVEVO。查證：蔡依林VEVO官方音源 duration=228；RMS分析224秒後靜音，實際結束約224，取214-224；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 228 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1437,33 +1437,35 @@
       "bank": "bank-1",
       "round": 4,
       "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
       "clue_text": null,
       "media": {
-        "kind": "video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9dK9Krc4QNo",
+        "start": 0,
+        "end": 15,
+        "source": "Weibird0305",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《我可能不會愛你》",
       "acceptable_answers": [
-        "我可能不會愛你"
+        "我可能不會愛你",
+        "還是會"
       ],
-      "hint": "2011 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2011 年前後的台劇片尾曲/OST。",
       "points": 200,
       "difficulty": "medium",
       "year": 2011,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "主題曲猜劇：《還是會》—韋禮安（片尾曲/OST）。來源：Weibird0305。查證：韋禮安官方頻道MV標題明示我可能不會愛你OST；RMS起音約0.5秒，取0-15 只播聲音（影片總長 236 秒）只播聲音、勿顯示 MV 畫面與標題。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "劇名"
+          "劇名",
+          "歌名/歌手（加分）"
         ]
       }
     },
@@ -1472,30 +1474,28 @@
       "bank": "bank-1",
       "round": 4,
       "reserve": false,
-      "type": "music_intro",
-      "prompt": "播放音樂前奏，請猜歌名與歌手。",
+      "type": "music_lyrics",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+        "start": 56,
+        "end": 68,
+        "source": "Ed Sheeran",
+        "verified": true
       },
-      "media_status": "to_verify",
-      "answer": "《大城小愛》—王力宏",
+      "media_status": "verified",
+      "answer": "《Shape of You》—Ed Sheeran",
       "acceptable_answers": [
-        "大城小愛",
-        "大城小愛 王力宏",
-        "王力宏 大城小愛"
+        "Shape of You"
       ],
-      "hint": "2007 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "2017 年英文歌，YouTube 播放破億。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2007,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "year": 2017,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 Ed Sheeran，2026-12-19 查證觀看數 6,866,185,623（約 68.7 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方字幕 cue：57.2 秒起副歌歌名句、64.5 秒起 hook 句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌開頭，含歌名 hook；只播聲音；只播聲音，勿顯示 MV 標題/字幕（影片總長 263 秒）只播聲音。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1510,36 +1510,33 @@
       "bank": "bank-1",
       "round": 4,
       "reserve": false,
-      "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：微笑、電到、感覺",
+      "type": "music_intro",
+      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜動畫作品名。",
+      "clue_text": null,
       "media": {
-        "kind": "text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=r7n-L5B0bBw",
+        "start": 0,
+        "end": 12,
+        "source": "日本コロムビア 公式YouTubeチャンネル",
+        "verified": true
       },
-      "media_status": "to_verify",
-      "answer": "《只對你有感覺》—飛輪海、田馥甄",
+      "media_status": "verified",
+      "answer": "航海王（ONE PIECE）",
       "acceptable_answers": [
-        "只對你有感覺",
-        "只對你有感覺 飛輪海、田馥甄",
-        "飛輪海、田馥甄 只對你有感覺"
+        "航海王"
       ],
-      "hint": "2006 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "1999 年前後的經典動漫歌。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2006,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "year": 1999,
+      "verification_status": "media_verified",
+      "notes": "經典動漫歌：《ウィーアー! (We Are!)》—きただにひろし（航海王（ONE PIECE））。來源：日本コロムビア 公式YouTubeチャンネル。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：0.5 秒起前奏全音量進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 日本コロムビア官方音源；前奏＋主歌進場，建議猜動畫作品；只播聲音，勿顯示畫面標題/字幕（影片總長 242 秒）只播聲音。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "歌名",
-          "歌手"
+          "動畫作品名"
         ]
       }
     },
@@ -1553,13 +1550,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=mLk61pfiHQ0",
+        "start": 172,
+        "end": 187,
+        "source": "Golden Era 金曲年代",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《聽海》—張惠妹",
       "acceptable_answers": [
         "聽海",
@@ -1570,8 +1567,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 1997,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：Golden Era 金曲年代。查證：官方MV duration=317；LRCLIB同步歌詞（318秒版）顯示169.8-196.1秒為副歌後間奏段、196.1秒主歌重入，取172-187為bridge/間奏；YouTube oEmbed驗證連結存在與頻道名 只播聲音；MV開頭海浪聲約13秒（影片總長 317 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1591,13 +1588,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=ftfJRzW0MPo",
+        "start": 258,
+        "end": 268,
+        "source": "華研國際",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《說謊》—林宥嘉",
       "acceptable_answers": [
         "說謊",
@@ -1608,8 +1605,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2011,
-      "verification_status": "candidate_needs_verification",
-      "notes": "候選骨架：正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：華研國際。查證：華研官方MV duration=284；RMS分析265-269秒歌曲漸弱結束、270-272秒為劇情音效尖峰，取258-268避開音效；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到270秒音效（影片總長 284 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1629,13 +1626,13 @@
       "clue_text": null,
       "media": {
         "kind": "video",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=WO77nZS-k6k",
+        "start": 0,
+        "end": 16,
+        "source": "華視戲劇頻道",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《海派甜心》",
       "acceptable_answers": [
         "海派甜心"
@@ -1644,8 +1641,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2009,
-      "verification_status": "candidate_needs_verification",
-      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：華視戲劇頻道。查證：華視官方預告；抽幀確認0-16秒為羅志祥蘑菇頭/楊丞琳畫面，約17秒起劇名卡故end=16；YouTube oEmbed驗證連結存在與頻道名 左上劇名logo與下方粉色字幕條須遮蔽（影片總長 20 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1664,13 +1661,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=OSCuOsaOE48",
+        "start": 0,
+        "end": 12,
+        "source": "Michael Wong - Topic",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《童話》—光良",
       "acceptable_answers": [
         "童話",
@@ -1681,8 +1678,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2005,
-      "verification_status": "candidate_needs_verification",
-      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：Michael Wong - Topic。查證：光良Topic官方音源（避開滾石MV長劇情前段）；RMS起音約0.25秒，取0-12；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 245 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1702,13 +1699,13 @@
       "clue_text": null,
       "media": {
         "kind": "image",
-        "url": null,
-        "start": null,
+        "url": "https://www.youtube.com/watch?v=CVw0VboPTzk",
+        "start": 2,
         "end": null,
-        "source": null,
-        "verified": false
+        "source": "中視CTV官方頻道",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《就想賴著你》",
       "acceptable_answers": [
         "就想賴著你"
@@ -1717,8 +1714,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2010,
-      "verification_status": "candidate_needs_verification",
-      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：中視CTV官方頻道。查證：中視官方最終回預告；抽幀確認2秒為言承旭與Ella同框，以該幀為截圖；YouTube oEmbed驗證連結存在與頻道名 media_kind=image，start為截圖秒數；裁上下字幕/宣傳條（影片總長 16 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1736,14 +1733,14 @@
       "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
       "clue_text": "關鍵字提示：簡單、青春、唱給你聽",
       "media": {
-        "kind": "text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=in8NNzwFa-s",
+        "start": 35,
+        "end": 50,
+        "source": "蘇打綠 sodagreen",
         "verified": false
       },
-      "media_status": "to_verify",
+      "media_status": "needs_manual_check",
       "answer": "《小情歌》—蘇打綠",
       "acceptable_answers": [
         "小情歌",
@@ -1754,8 +1751,8 @@
       "points": 100,
       "difficulty": "easy",
       "year": 2006,
-      "verification_status": "candidate_needs_verification",
-      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：蘇打綠 sodagreen。查證：蘇打綠官方MV duration=280、RMS起音約7.25秒（前段靜音/劇情）；LRCLIB專輯版（274秒）首句29.9秒，估計offset約+6秒取35-50，offset未實測需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 280 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1774,14 +1771,14 @@
       "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
       "clue_text": null,
       "media": {
-        "kind": "audio_or_text",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=FEf6joFIyfM",
+        "start": 600,
+        "end": 630,
+        "source": "三立新聞網SETN",
         "verified": false
       },
-      "media_status": "to_verify",
+      "media_status": "needs_manual_check",
       "answer": "《犀利人妻》",
       "acceptable_answers": [
         "犀利人妻"
@@ -1790,8 +1787,8 @@
       "points": 200,
       "difficulty": "medium",
       "year": 2010,
-      "verification_status": "candidate_needs_verification",
-      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：三立新聞網SETN。查證：三立新聞網經典名場面整理；抽幀確認600-630秒為瑞凡哭戲段，經典台詞確切句未以字幕對準，需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 左上紅色劇名字與右上娛樂星聞字須遮蔽（影片總長 726 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1810,13 +1807,13 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": null,
-        "start": null,
-        "end": null,
-        "source": null,
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=rfjeRtVsQXQ",
+        "start": 273,
+        "end": 283,
+        "source": "Yanzi Sun - Topic",
+        "verified": true
       },
-      "media_status": "to_verify",
+      "media_status": "verified",
       "answer": "《我懷念的》—孫燕姿",
       "acceptable_answers": [
         "我懷念的",
@@ -1827,8 +1824,8 @@
       "points": 300,
       "difficulty": "hard",
       "year": 2007,
-      "verification_status": "candidate_needs_verification",
-      "notes": "備用加賽題：預設不計入核心 44 題，主持人啟用後接續出題。正式出題前須查證年份/主演或歌手、取得合法可播放來源並實測起訖秒數；答案僅主持人揭曉時顯示。",
+      "verification_status": "media_verified",
+      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源 duration=289；RMS分析283秒後近靜音，實際結束約283，取273-283；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 289 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,

@@ -1,4 +1,4 @@
-# 題庫安排：3 套，每套單獨約 2 小時
+# 題庫安排：5 套，每套單獨約 2 小時
 
 ## 共通設計
 
@@ -129,3 +129,80 @@
 - 已查證線索（2026-12-19 網路查證）：Bank 2 迷因 6 題與 Bank 3 迷因 2 題的出處（台灣霹靂火汽油番仔火、台灣龍捲風甘安捏、牽手嘉明的味道、世間情明星花露水、甘味人生羊角毛巾、夜市人生爆橘拳、天之驕女洗勒哈囉、幸福來了棒棒糖），標記為 `clue_source_checked_needs_media`，仍需找合法媒體來源。
 - 其餘台詞題 `clue_text` 留空，查證原句與出處後才填；查不到經典台詞的劇改出片段／畫面題或換劇。
 - 正式出題前逐題：①複核年份與主演／歌手 ②找官方來源並實測起訖秒數 ③確認片段不露劇名／歌名（字幕、台標、MV 標題卡）④跑 `scripts/validate_banks.py`。
+
+
+## 2026-12-19 更新：五套題庫與媒體查證
+
+- 新增 **bank-4 🧪 測試組**（流程與媒體測試：9 種題型全齊、難度易到中、媒體 50/50 verified）與 **bank-5 KTV 金曲 × 偶像劇**（正式備選）。套間可重複題目（沿用已查證媒體與時間軸），套內不重複。
+- 新增題型 `drama_theme_song` 主題曲猜劇（每套 3–8 題，只播聲音猜劇名，歌名/歌手加分）。
+- 音樂題加入播放破億外語歌（官方頻道、查證觀看數記錄於 notes）與經典動漫歌（猜歌名/歌手或動畫作品），每套數題，不蓋過台劇與華語主軸。找不到官方來源的動漫歌（龍貓、柯南、蠟筆小新、哆啦A夢）未採用。
+- 2026 劇只留 Yahoo 十大台劇前五名：《欠妳的那場婚禮》《乩身》《急診室的奇蹟》《新手上路》《聰明鎮》，各約 1 題；其餘 2026 劇與角色歌已移除換回經典題。無政治題。
+- 媒體逐題查證：官方 YouTube 連結＋起訖秒數（字幕時間／音訊 RMS 段落分析／低畫質抽幀確認），依據寫在各題 `notes`，研究檔見 `docs/media-research-*.json`。`needs_manual_check` 為有官方來源與候選片段、但確切秒數或來源身分待主持人事先試聽/試看者，不宣稱已驗證可播。
+- 修正：bank-2《夢中的情話》對唱者為阿杜（官方 MV 說明欄），非余天。
+
+## 媒體覆蓋率與待人工確認清單
+
+### bank-1 青春回憶殺：偶像劇黃金年代 × 華語金曲
+- 媒體：{'verified': 41, 'needs_manual_check': 9}；題型：{'drama_clip': 5, 'drama_meme': 4, 'drama_quote': 6, 'drama_still': 5, 'drama_theme_song': 3, 'music_bridge': 5, 'music_ending': 7, 'music_intro': 8, 'music_lyrics': 7}
+- 待人工確認（主持人事先試聽/試看，依據見各題 notes）：
+  - b1-q03 drama_quote 《王子變青蛙》
+  - b1-q11 drama_quote 《愛情魔髮師》
+  - b1-q12 drama_meme 《花樣少年少女》
+  - b1-q15 music_bridge 《倒帶》—蔡依林
+  - b1-q19 drama_quote 《轉角＊遇到愛》
+  - b1-q28 drama_meme 《不良笑花》
+  - b1-q31 music_bridge 《愛很簡單》—陶喆
+  - b1-r04 music_lyrics 《小情歌》—蘇打綠
+  - b1-r05 drama_quote 《犀利人妻》
+
+### bank-2 全民八點檔：本土台劇 × 台語與經典老歌
+- 媒體：{'verified': 30, 'needs_manual_check': 20}；題型：{'drama_clip': 4, 'drama_meme': 7, 'drama_quote': 2, 'drama_still': 4, 'drama_theme_song': 3, 'music_bridge': 6, 'music_ending': 7, 'music_intro': 8, 'music_lyrics': 9}
+- 待人工確認（主持人事先試聽/試看，依據見各題 notes）：
+  - b2-q04 drama_meme 《台灣霹靂火》
+  - b2-q06 music_lyrics 《酒後的心聲》—江蕙
+  - b2-q07 music_bridge 《無人熟識》—張清芳
+  - b2-q13 music_intro 《愛人醉落去》—蔡小虎
+  - b2-q14 music_lyrics 《愛拚才會贏》—葉啟田
+  - b2-q15 music_bridge 《我是不是你最疼愛的人》—潘越雲
+  - b2-q18 drama_still 《台灣阿誠》
+  - b2-q19 drama_quote 《真情滿天下》
+  - b2-q20 drama_meme 《牽手》
+  - b2-q21 music_intro 《人生的歌》—黃乙玲
+  - b2-q22 music_lyrics 《追夢人》—鳳飛飛
+  - b2-q23 music_bridge 《橄欖樹》—齊豫
+  - b2-q27 drama_quote 《家和萬事興》
+  - b2-q30 music_lyrics 《月亮代表我的心》—鄧麗君
+  - b2-q31 music_bridge 《童年》—羅大佑
+  - b2-q37 music_lyrics 《一剪梅》—費玉清
+  - b2-q38 music_bridge 《山丘》—李宗盛
+  - b2-q42 music_lyrics 《被遺忘的時光》—蔡琴
+  - b2-r04 music_intro 《夢中的情話》—江蕙、阿杜
+  - b2-r05 drama_meme 《市井豪門》
+
+### bank-3 跨世代挑戰：新台劇 × 近年熱門歌（進階）
+- 媒體：{'verified': 38, 'needs_manual_check': 12}；題型：{'drama_clip': 4, 'drama_meme': 3, 'drama_quote': 4, 'drama_still': 3, 'drama_theme_song': 4, 'music_bridge': 6, 'music_ending': 6, 'music_intro': 9, 'music_lyrics': 11}
+- 待人工確認（主持人事先試聽/試看，依據見各題 notes）：
+  - b3-q03 drama_quote 《麻醉風暴》
+  - b3-q06 music_lyrics 《小幸運》—田馥甄
+  - b3-q11 drama_quote 《你的孩子不是你的孩子》
+  - b3-q14 music_lyrics 《麻雀》—李榮浩
+  - b3-q23 music_bridge 《年輪說》—楊丞琳
+  - b3-q27 drama_quote 《村裡來了個暴走女外科》
+  - b3-q28 drama_meme 《幸福來了》
+  - b3-q30 music_lyrics 《失落沙洲》—徐佳瑩
+  - b3-q36 music_lyrics 《Forever Young》—艾怡良
+  - b3-q37 music_bridge 《王妃》—蕭敬騰
+  - b3-q42 music_lyrics 《浪子回頭》—茄子蛋
+  - b3-q43 music_bridge 《摯友》—A-Lin
+
+### bank-4 🧪 測試組（流程與媒體測試）：全題型 × 易到中難度
+- 媒體：{'verified': 50}；題型：{'drama_clip': 9, 'drama_meme': 6, 'drama_quote': 1, 'drama_still': 2, 'drama_theme_song': 7, 'music_bridge': 2, 'music_ending': 5, 'music_intro': 10, 'music_lyrics': 8}
+
+### bank-5 KTV 金曲 × 偶像劇：全年代大雜燴（正式備選）
+- 媒體：{'verified': 45, 'needs_manual_check': 5}；題型：{'drama_clip': 7, 'drama_meme': 6, 'drama_quote': 1, 'drama_still': 1, 'drama_theme_song': 8, 'music_bridge': 1, 'music_ending': 3, 'music_intro': 10, 'music_lyrics': 13}
+- 待人工確認（主持人事先試聽/試看，依據見各題 notes）：
+  - b5-q10 drama_meme 《台灣霹靂火》
+  - b5-q29 drama_meme 《牽手》
+  - b5-q32 music_lyrics 《愛拚才會贏》—葉啟田
+  - b5-q35 music_lyrics 《浪子回頭》—茄子蛋
+  - b5-r04 music_lyrics 《小情歌》—蘇打綠

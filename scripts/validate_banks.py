@@ -11,9 +11,11 @@ BANKS_DIR = ROOT / "data" / "banks"
 TYPES = {
     "drama_clip", "drama_still", "drama_quote", "drama_meme",
     "music_intro", "music_lyrics", "music_bridge", "music_ending",
+    "drama_theme_song",
 }
 DIFFICULTIES = {"easy", "medium", "hard"}
-MEDIA_STATUSES = {"to_verify", "verified"}
+MEDIA_STATUSES = {"to_verify", "verified", "needs_manual_check",
+                  "not_found"}
 REQUIRED = [
     "id", "bank", "round", "reserve", "type", "prompt", "clue_text", "media",
     "media_status", "answer", "acceptable_answers", "hint", "points",
@@ -26,8 +28,8 @@ def main() -> int:
     errors: list[str] = []
     seen_ids: dict[str, str] = {}
     files = sorted(BANKS_DIR.glob("bank-*.json"))
-    if len(files) != 3:
-        errors.append(f"預期 3 個題庫檔，實際 {len(files)} 個")
+    if len(files) != 5:
+        errors.append(f"預期 5 個題庫檔，實際 {len(files)} 個")
 
     for path in files:
         try:
@@ -73,6 +75,7 @@ def main() -> int:
         diff_counter: collections.Counter = collections.Counter()
         round_counter: collections.Counter = collections.Counter()
         media_verified = 0
+        media_status_counter = collections.Counter()
 
         for q in questions:
             qid = q.get("id", "<缺 id>")
@@ -100,20 +103,34 @@ def main() -> int:
                 media_verified += 1
                 if not media.get("url"):
                     errors.append(f"{path.name} {qid}: media.verified=true 但 url 為空")
+            if q.get("media_status") == "verified" and not media.get("url"):
+                errors.append(f"{path.name} {qid}: media_status=verified 但 url 為空")
+            if q.get("media_status") == "not_found" and media.get("url"):
+                errors.append(f"{path.name} {qid}: media_status=not_found 但 url 非空")
+            start, end = media.get("start"), media.get("end")
+            if start is not None and end is not None and not start < end:
+                errors.append(f"{path.name} {qid}: media start 須小於 end")
+            if q.get("type") == "drama_theme_song" and \
+                    q["realtime"].get("answer_parts", [None])[0] != "劇名":
+                errors.append(f"{path.name} {qid}: 主題曲猜劇 answer_parts 首項須為劇名")
+            media_status_counter[q.get("media_status")] += 1
             type_counter[q.get("type")] += 1
             diff_counter[q.get("difficulty")] += 1
             round_counter[q.get("round")] += 1
 
-        missing_types = TYPES - {q.get("type") for q in core}
-        if missing_types:
-            errors.append(f"{path.name}: 缺題型 {sorted(missing_types)}")
+        missing_types = TYPES - {q.get("type") for q in questions}
+        if missing_types and doc.get("bank_id") == "bank-4":
+            errors.append(f"{path.name}: 測試組缺題型 {sorted(missing_types)}")
+        elif missing_types:
+            print(f"   （提醒：缺題型 {sorted(missing_types)}）")
 
         print(f"== {path.name}（{doc.get('title')}）==")
         print(f"   題數：核心 {len(core)}＋備用 {len(reserve)}＝{len(questions)}")
         print(f"   題型：{dict(sorted(type_counter.items()))}")
         print(f"   難度：{dict(sorted(diff_counter.items()))}")
         print(f"   回合：{dict(sorted(round_counter.items()))}")
-        print(f"   媒體已實測：{media_verified}/{len(questions)}")
+        print(f"   媒體已實測：{media_verified}/{len(questions)}"
+              f" 狀態：{dict(sorted(media_status_counter.items()))}")
 
     print(f"\n總題數：{len(seen_ids)}，id 唯一檢查完成。")
     if errors:
@@ -121,7 +138,7 @@ def main() -> int:
         for err in errors:
             print(f"  - {err}")
         return 1
-    print("驗證通過：三套題庫 JSON 可解析、id 唯一、必要欄位齊全。")
+    print("驗證通過：五套題庫 JSON 可解析、id 唯一、必要欄位齊全。")
     return 0
 
 

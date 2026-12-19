@@ -393,9 +393,12 @@ class RedBlueTest(unittest.TestCase):
         self.assertEqual(board["team-1"]["color"], "red")
         self.assertEqual(board["team-2"]["color"], "blue")
 
-        # 跳到最後一題（第 44 題），答案不下發玩家
+        # 跳到最後一題（第 44 題），答案不下發玩家（回合結算按繼續）
         for _ in range(43):
             state = self.host("next_question")["state"]
+            if state["phase"] == "round_end":
+                self.assertIsNotNone(state["settlement"])
+                state = self.host("continue_round")["state"]
         self.assertEqual(state["question_index"], 43)
         self.assertEqual(state["host_question"]["round"], 4)
         status, data = self.call(
@@ -419,9 +422,13 @@ class RedBlueTest(unittest.TestCase):
         self.assertGreater(board["team-2"]["score"], 0)
         self.assertEqual(state["last_result"]["entity_color"], "blue")
 
-        # 核心 44 題玩完先結束；一鍵接續備用加賽題
+        # 核心 44 題玩完先回合結算，按繼續後結束；一鍵接續備用加賽題
         state = self.host("next_question")["state"]
+        self.assertEqual(state["phase"], "round_end")
+        self.assertEqual(state["settlement"]["round"], 4)
+        state = self.host("continue_round")["state"]
         self.assertEqual(state["phase"], "finished")
+        self.assertIsNotNone(state["settlement"])
         state = self.host("enable_reserve")["state"]
         self.assertEqual(state["phase"], "playing")
         self.assertEqual(state["question_index"], 44)
@@ -463,6 +470,155 @@ class RedBlueTest(unittest.TestCase):
             host_html = resp.read().decode()
         self.assertIn("enable_reserve", host_html)
         self.assertIn("備用加賽", host_html)
+
+
+class SettlementTest(unittest.TestCase):
+    """個人計分、回合結算、反超判定。"""
+
+    def test_overtake_event(self):
+        self.assertEqual(
+            server.overtake_event({"a": 100, "b": 50},
+                                  {"a": 100, "b": 150})["type"], "overtake")
+        self.assertEqual(
+            server.overtake_event({"a": 100, "b": 50},
+                                  {"a": 100, "b": 100})["type"], "tie")
+        self.assertEqual(
+            server.overtake_event({"a": 100, "b": 100},
+                                  {"a": 200, "b": 100})["type"], "lead")
+        self.assertIsNone(server.overtake_event({"a": 100, "b": 50},
+                                                {"a": 200, "b": 50}))
+        self.assertIsNone(server.overtake_event({"a": 0, "b": 0},
+                                                {"a": 0, "b": 0}))
+
+    def test_personal_scores_and_round_settlement(self):
+        banks = server.load_banks()
+        game = server.Game(banks, room_code="SETT")
+        red = game.join_player("SETT", "阿紅", "team-1")
+        blue = game.join_player("SETT", "阿藍", "team-2")
+        game.host_action("start_game", {})
+        # 紅隊答對：隊分與個人分同步
+        game.host_action("open_buzz", {})
+        game.buzz(red["token"])
+        state = game.host_state()
+        points = state["host_question"]["award_value"]
+        game.host_action("judge_correct", {"fraction": "full"})
+        board = {r["player_id"]: r for r in game.player_leaderboard()}
+        self.assertEqual(board[red["id"]]["score"], points)
+        self.assertEqual(board[red["id"]]["round_score"], points)
+        self.assertEqual(board[red["id"]]["correct_count"], 1)
+        # 藍隊答錯扣分歸個人
+        game.host_action("next_question", {})
+        game.host_action("open_buzz", {})
+        game.buzz(blue["token"])
+        game.host_action("judge_wrong", {})
+        board = {r["player_id"]: r for r in game.player_leaderboard()}
+        self.assertLess(board[blue["id"]]["score"], 0)
+        self.assertEqual(board[blue["id"]]["wrong_count"], 1)
+        # 手動修正隊分不歸個人；帶 player_id 才歸屬
+        before = board[red["id"]]["score"]
+        game.host_action("adjust_score", {"entity_id": "team-1", "delta": 50})
+        board = {r["player_id"]: r for r in game.player_leaderboard()}
+        self.assertEqual(board[red["id"]]["score"], before)
+        game.host_action("adjust_score", {"entity_id": "team-1",
+                                          "player_id": red["id"],
+                                          "delta": 30})
+        board = {r["player_id"]: r for r in game.player_leaderboard()}
+        self.assertEqual(board[red["id"]]["score"], before + 30)
+        # 跳到回合1最後一題並結束 -> round_end 結算含隊總分與成員個人分
+        while game.q_index < 10:
+            game.host_action("next_question", {})
+        game.host_action("next_question", {})
+        self.assertEqual(game.phase, "round_end")
+        settlement = game.settlement()
+        self.assertEqual(settlement["round"], 1)
+        red_team = next(t for t in settlement["teams"]
+                        if t["entity_id"] == "team-1")
+        self.assertEqual(red_team["members"][0]["nickname"], "阿紅")
+        self.assertGreater(red_team["score"], 0)
+        self.assertEqual(settlement["players"][0]["nickname"], "阿紅")
+        # 繼續下一回合：本回合分重置、累計保留
+        game.host_action("continue_round", {})
+        self.assertEqual(game.phase, "playing")
+        self.assertEqual(game.question["round"], 2)
+        board = {r["player_id"]: r for r in game.player_leaderboard()}
+        self.assertEqual(board[red["id"]]["round_score"], 0)
+        self.assertEqual(board[red["id"]]["score"], before + 30)
+        # 反超事件：藍隊加分超越紅隊
+        game.host_action("adjust_score", {"entity_id": "team-2",
+                                          "player_id": blue["id"],
+                                          "delta": 10000})
+        self.assertEqual(game.last_overtake["team"]["type"], "overtake")
+        self.assertEqual(game.last_overtake["team_name"], "藍隊")
+
+
+
+    def test_awards_with_ties(self):
+        banks = server.load_banks()
+        game = server.Game(banks, room_code="AWARD")
+        a = game.join_player("AWARD", "甲", "team-1")
+        b = game.join_player("AWARD", "乙", "team-2")
+        c = game.join_player("AWARD", "丙", "team-2")
+        game.host_action("start_game", {})
+        # 甲乙同分並列 MVP、丙最低菜逼八
+        game.host_action("adjust_score", {"entity_id": "team-1",
+                                          "player_id": a["id"], "delta": 300})
+        game.host_action("adjust_score", {"entity_id": "team-2",
+                                          "player_id": b["id"], "delta": 300})
+        awards = game.awards()
+        self.assertEqual({r["nickname"] for r in awards["mvp"]}, {"甲", "乙"})
+        self.assertEqual([r["nickname"] for r in awards["lowest"]], ["丙"])
+        self.assertEqual(awards["fastest"], [])
+        # 搶答答對記錄反應時間；同秒並列搶答王
+        game.host_action("open_buzz", {})
+        game.buzz(a["token"])
+        game.winner["reaction_ms"] = 1234
+        game.host_action("judge_correct", {"fraction": "full"})
+        awards = game.awards()
+        self.assertEqual([r["nickname"] for r in awards["fastest"]], ["甲"])
+        self.assertEqual(awards["fastest"][0]["best_reaction_ms"], 1234)
+        self.assertTrue(awards["fastest"][0]["best_question_answer"])
+        game.player_stats[b["id"]] = {"correct": 1, "wrong": 0,
+                                      "best_reaction_ms": 1234,
+                                      "best_question_id": "x",
+                                      "best_question_answer": "某題"}
+        awards = game.awards()
+        self.assertEqual({r["nickname"] for r in awards["fastest"]},
+                         {"甲", "乙"})
+        # 結算 payload 含三獎
+        self.assertIn("awards", game.settlement())
+
+
+    def test_avatar_selection_and_validation(self):
+        self.assertEqual(len(server.AVATARS), 15)
+        banks = server.load_banks()
+        game = server.Game(banks, room_code="AVAT")
+        p = game.join_player("AVAT", "阿懶", "team-1", avatar="sloth")
+        self.assertEqual(p["avatar"], "sloth")
+        # 非法頭像拒絕
+        with self.assertRaises(server.GameError):
+            game.join_player("AVAT", "壞人", "team-1", avatar="not-an-animal")
+        with self.assertRaises(server.GameError):
+            game.join_player("AVAT", "壞人", "team-1", avatar="<script>")
+        # 未選頭像給預設值（前端預設隨機，伺服器兜底）
+        q = game.join_player("AVAT", "阿鴨", "team-2")
+        self.assertIn(q["avatar"], server.AVATAR_BY_ID)
+        # 重連（token）恢復頭像；大廳名單/結算/頒獎都帶頭像
+        me = game.player_state(p["token"])["me"]
+        self.assertEqual(me["avatar"], "sloth")
+        self.assertEqual(me["avatar_emoji"], "🦥")
+        state = game.host_state()
+        self.assertEqual(len(state["avatars"]), 15)
+        listed = {r["nickname"]: r for r in state["players"]}
+        self.assertEqual(listed["阿懶"]["avatar_emoji"], "🦥")
+        board = {r["nickname"]: r for r in game.settlement()["players"]}
+        self.assertEqual(board["阿懶"]["avatar"], "sloth")
+        self.assertIn("avatar_emoji", game.awards()["mvp"][0])
+        # 搶答橫幅帶頭像
+        game.host_action("start_game", {})
+        game.host_action("open_buzz", {})
+        winner = game.buzz(p["token"])
+        self.assertEqual(winner["avatar_emoji"], "🦥")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,7 +12,7 @@
 | `question_count` | number | 總題數（50），須等於 `questions` 長度 |
 | `core_question_count` | number | 核心題數（44，單獨約 2 小時） |
 | `reserve_question_count` | number | 備用加賽題數（6，預設不啟用） |
-| `status` | string | 整體狀態，如 `candidate_skeleton_media_to_verify` |
+| `status` | string | 整體狀態，如 `media_researched` |
 | `questions` | array | 題目陣列，依遊玩順序排列 |
 
 ## 每題欄位
@@ -27,7 +27,7 @@
 | `prompt` | string | ✓ | 給玩家看的題目說明（不含答案） |
 | `clue_text` | string \| null | ✓ | 台詞／迷因關鍵句／歌詞關鍵字提示；未查證前為 `null` |
 | `media` | object | ✓ | 見下 |
-| `media_status` | string | ✓ | `to_verify`（未查證）／`verified`（已實測） |
+| `media_status` | string | ✓ | `verified`（官方連結與起訖秒數已查證）／`needs_manual_check`（有官方來源與候選片段，確切秒數或來源身分待人工確認）／`not_found`（找不到可靠來源，url 須為 null）／`to_verify`（未查證） |
 | `answer` | string | ✓ | 標準答案（劇名，或《歌名》—歌手） |
 | `acceptable_answers` | string[] | ✓ | 可接受的其他答法（簡稱、英文名等） |
 | `hint` | string | ✓ | 主持人可選的提示，不得含答案字詞 |
@@ -57,6 +57,7 @@
 | `drama_still` | 台劇畫面／劇照猜劇名 | image |
 | `drama_quote` | 經典台詞猜劇名 | audio_or_text |
 | `drama_meme` | 八點檔迷因猜出處 | image_or_video |
+| `drama_theme_song` | 主題曲猜劇：只播聲音猜劇名，歌名/歌手加分；`realtime.answer_parts[0]` 須為「劇名」 | audio |
 | `music_intro` | 音樂前奏猜歌名＋歌手 | audio |
 | `music_lyrics` | 歌詞關鍵字提示猜歌 | text |
 | `music_bridge` | bridge 段落猜歌 | audio |
@@ -99,3 +100,13 @@
 | `buzz_enabled` | boolean | 本題是否開放手機搶答 |
 | `lockout_seconds` | number | 答錯後該玩家／該隊鎖定秒數（或至本題結束，取先到者） |
 | `answer_parts` | string[] | 答案組成：台劇題 `["劇名"]`，音樂題 `["歌名", "歌手"]`（半分判定用） |
+
+
+## 媒體與本機快取
+
+- `media.kind`：`video`／`image`／`audio`。音樂題與 `drama_theme_song` 一律 `audio`，主持人頁只播聲音、不顯示 MV 畫面與標題；揭曉後才顯示。
+- `drama_still` 若 `media.url` 為 YouTube 連結，`media.start` 為截圖幀秒數，主持人頁載入後停在該幀、不自動播放。
+- `media.start`／`end` 為已查證片段起訖秒數；查證依據（字幕時間、音訊段落分析、抽幀、觀看數等）與遮蔽方式寫在 `notes`，來源頻道寫在 `media.source`。
+- 本機快取：`scripts/download_media.py` 把已查證片段下載到 `media/{question_id}.{ext}`（`.gitignore` 排除，不得提交）；伺服器優先播本機檔（已剪片段、從 0 起算），沒有才用 `media.url` 串流。快取檔需主持人 token 存取。
+- 外語破億歌在 `notes` 記錄查證日期與觀看數；動漫歌 `answer_parts` 可為「歌名＋歌手」或「動畫作品名」。
+- 五套題庫 `bank-1`～`bank-5`（bank-4 為測試組，9 種題型全齊、難度易到中）；套間可重複、套內答案不重複。

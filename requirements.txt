@@ -1,0 +1,8 @@
+# 遊戲伺服器本身只用 Python 3 標準函式庫，不需安裝任何套件即可啟動：
+#   python3 server.py
+# 以下僅供「選配」的媒體下載快取 scripts/download_media.py 使用
+# （把已查證片段下載到本機 media/ 備援；現場有網路時以 YouTube 串流為主）。
+# 安裝：python3 -m pip install -r requirements.txt
+# 另需系統工具 ffmpeg（截圖幀擷取與音訊轉檔）：macOS `brew install ffmpeg`，
+# Windows `winget install Gyan.FFmpeg`，Ubuntu `sudo apt install ffmpeg`。
+yt-dlp==2026.12.12
