@@ -814,9 +814,8 @@ class PhoneAnswerTest(unittest.TestCase):
         self.assertEqual(ps["leaderboard"], [])
         self.assertNotIn("score", ps["me"])
         self.assertTrue(ps["me"]["submitted"])
-        # 結算：紅隊全對拿滿題分，藍隊 0；個人分歸答對者
+        # 全員作答完系統自動結算計分（不需主持人按）
         points = game.award_value(game.question)
-        game.host_action("close_answering", {})
         self.assertEqual(game.scores.get("team-1"), points)
         self.assertEqual(game.scores.get("team-2", 0), 0)
         self.assertEqual(game.player_scores.get(red["id"]), points)

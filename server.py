@@ -770,9 +770,13 @@ class Game:
                 "answer": text, "auto_match": match,
                 "reaction_ms": int((time.monotonic() - self.open_at) * 1000)
                     if self.open_at else None}
+            result = {"submitted": True,
+                      "submitted_count": len(self.submissions)}
+            if len(self.submissions) >= len(self.players) and self.players:
+                self.submissions_visible = True
+                self.act_close_answering({})
             self.broadcast()
-            return {"submitted": True,
-                    "submitted_count": len(self.submissions)}
+            return result
 
     def buzz(self, token):
         """搶答：伺服器收到 POST 的時間為準，第一名鎖定，其餘拒絕。"""
@@ -1291,7 +1295,8 @@ class Game:
                 "auto_match": "full" if answer == self.question["answer"]
                               else "none",
                 "reaction_ms": rng.randint(800, 6000)}
-        self.message = "虛擬玩家已全員作答"
+        self.submissions_visible = True
+        self.act_close_answering({})
         return {"submitted_count": len(self.submissions)}
 
     def act_test_jump(self, p):
