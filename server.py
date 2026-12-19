@@ -2021,6 +2021,12 @@ body.display .audiomask{background:transparent;box-shadow:none;padding:1rem}
 body.display .audiomask .note{font-size:clamp(6rem,18vh,11rem)}
 body.display .audiomask .muted,body.display .audiomask .progress,
 body.display .audiomask .row{display:none!important}
+body.display[data-phase="round_end"] #stage,body.display[data-phase="finished"] #stage{
+grid-column:1/-1;width:min(1100px,94vw);margin:0 auto!important;text-align:center}
+body.display[data-phase="round_end"] #mediacard,body.display[data-phase="finished"] #mediacard{display:none!important}
+body.display #mediabox .tvscreen,body.projector #mediabox .tvscreen{
+position:absolute;left:16.8%;top:33%;width:45.7%!important;height:44.5%!important;
+max-height:none!important;object-fit:cover;border:0!important;outline:0!important}
 #fsbtn{display:none}
 body.display #fsbtn{display:block!important;position:fixed;right:.9rem;bottom:.7rem;z-index:80;
 font-size:1.35rem;padding:.25rem .45rem;background:none;border:0;box-shadow:none;
@@ -2755,6 +2761,7 @@ function renderAnswersPanel() {
 }
 function render() {
   if (!S) return;
+  document.body.dataset.phase = S.phase;
   renderAnswersPanel();
   document.getElementById('headinfo').textContent =
     (S.test_mode ? '🧪 測試模式｜' : '') +
