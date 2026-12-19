@@ -1977,6 +1977,7 @@ body.projector .projectorbar{display:flex;gap:1rem;justify-content:center;align-
 position:fixed;left:0;right:0;bottom:0;padding:.35rem;background:rgba(5,10,36,.72);
 color:#c3cdf5;font-size:.85rem;opacity:.25;transition:opacity .2s;z-index:50}
 body.projector .projectorbar:hover{opacity:1}
+body.display .testbanner,body.display .testpanel{display:none!important}
 body.display button,body.display .projectorbar,body.display .hostonly,
 body.display #stage .row{display:none!important}
 body.display{cursor:auto}
