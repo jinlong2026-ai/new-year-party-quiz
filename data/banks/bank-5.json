@@ -1518,8 +1518,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=Y4xCVlyCvX4",
-        "start": 243,
-        "end": 273,
+        "start": 223,
+        "end": 253,
         "source": "周杰倫 Jay Chou",
         "verified": true
       },
@@ -1535,7 +1535,7 @@
       "difficulty": "easy",
       "year": 2001,
       "verification_status": "media_verified",
-      "notes": "來源：周杰倫 Jay Chou。查證：官方MV duration=269；RMS分析253秒後音量驟降為環境尾聲，歌曲實際結束約253，取243-253；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播253後尾聲（影片總長 269 秒）（本題與 b1-q32 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：周杰倫 Jay Chou。查證：官方MV duration=269；RMS分析253秒後音量驟降為環境尾聲，歌曲實際結束約253，取243-253；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播253後尾聲（影片總長 269 秒）（本題與 b1-q32 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，243-273→223-253，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1556,8 +1556,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=ftfJRzW0MPo",
-        "start": 258,
-        "end": 288,
+        "start": 238,
+        "end": 268,
         "source": "華研國際",
         "verified": true
       },
@@ -1573,7 +1573,7 @@
       "difficulty": "medium",
       "year": 2011,
       "verification_status": "media_verified",
-      "notes": "來源：華研國際。查證：華研官方MV duration=284；RMS分析265-269秒歌曲漸弱結束、270-272秒為劇情音效尖峰，取258-268避開音效；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到270秒音效（影片總長 284 秒）（本題與 b1-q44 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：華研國際。查證：華研官方MV duration=284；RMS分析265-269秒歌曲漸弱結束、270-272秒為劇情音效尖峰，取258-268避開音效；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到270秒音效（影片總長 284 秒）（本題與 b1-q44 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，258-288→238-268，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1594,8 +1594,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=6lbPgfKK7m4",
-        "start": 263,
-        "end": 293,
+        "start": 243,
+        "end": 273,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": true
       },
@@ -1611,7 +1611,7 @@
       "difficulty": "easy",
       "year": 1997,
       "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞219.3-226.6s、RMS最後有聲273s，end=273、start=end-10；oEmbed 200 結尾為長器樂尾奏；MV前8s靜默勿誤用為前奏（影片總長 279 秒）（本題與 b2-q32 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞219.3-226.6s、RMS最後有聲273s，end=273、start=end-10；oEmbed 200 結尾為長器樂尾奏；MV前8s靜默勿誤用為前奏（影片總長 279 秒）（本題與 b2-q32 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，263-293→243-273，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,

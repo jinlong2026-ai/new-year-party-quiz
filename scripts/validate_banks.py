@@ -3,6 +3,7 @@
 import collections
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -116,10 +117,18 @@ def main() -> int:
             if q.get("media_status") == "not_found" and media.get("url"):
                 errors.append(f"{path.name} {qid}: media_status=not_found 但 url 非空")
             start, end = media.get("start"), media.get("end")
+            limit = (30 if str(q.get("type", "")).startswith("music")
+                     or q.get("type") == "drama_theme_song" else 15)
             if (start is not None and end is not None
-                    and q.get("type") != "drama_still" and end - start > (30 if str(q.get("type","")).startswith("music") or q.get("type")=="drama_theme_song" else 15)):
-                errors.append(f"{path.name} {qid}: 片段長度 {end-start} 秒超過上限 15 秒，"
-                              "須修剪斷在關鍵畫面/台詞")
+                    and q.get("type") != "drama_still"
+                    and end - start > limit):
+                errors.append(f"{path.name} {qid}: 片段長度 {end-start} 秒"
+                              f"超過上限 {limit} 秒，須修剪斷在關鍵畫面/台詞")
+            total = re.search(r"影片總長\s*(\d+)\s*秒", q.get("notes") or "")
+            if end is not None and total and end > int(total.group(1)):
+                errors.append(f"{path.name} {qid}: media end {end} 超過"
+                              f"影片總長 {total.group(1)} 秒"
+                              "（結尾題延長須往前取，不得往後延）")
             if start is not None and end is not None and not start < end:
                 errors.append(f"{path.name} {qid}: media start 須小於 end")
             if q.get("type") == "drama_theme_song" and \

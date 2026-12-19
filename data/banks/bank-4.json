@@ -1472,8 +1472,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=lngbs_0j8QM",
-        "start": 216,
-        "end": 246,
+        "start": 196,
+        "end": 226,
         "source": "Yanzi Sun - Topic",
         "verified": true
       },
@@ -1489,7 +1489,7 @@
       "difficulty": "medium",
       "year": 2000,
       "verification_status": "media_verified",
-      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源（2015 Remastered）duration=237；RMS尾段218秒起漸弱、約226秒後近靜音，取216-226為結尾前10秒。原Timeless MV含對白不採用；YouTube oEmbed驗證連結存在與頻道名 只播聲音；Topic音源無MV劇情干擾（影片總長 237 秒）（本題與 b1-q24 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源（2015 Remastered）duration=237；RMS尾段218秒起漸弱、約226秒後近靜音，取216-226為結尾前10秒。原Timeless MV含對白不採用；YouTube oEmbed驗證連結存在與頻道名 只播聲音；Topic音源無MV劇情干擾（影片總長 237 秒）（本題與 b1-q24 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，216-246→196-226，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1510,8 +1510,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=dsGVDCSeErg",
-        "start": 256,
-        "end": 286,
+        "start": 236,
+        "end": 266,
         "source": "Jeff Chang - Topic",
         "verified": true
       },
@@ -1527,7 +1527,7 @@
       "difficulty": "easy",
       "year": 1993,
       "verification_status": "media_verified",
-      "notes": "來源：Jeff Chang - Topic。查證：Topic官方音源；RMS最後有聲266.5s，end=266、start=end-10；oEmbed 200 結尾題扣尾空白約5s（影片總長 271 秒）（本題與 b2-q24 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：Jeff Chang - Topic。查證：Topic官方音源；RMS最後有聲266.5s，end=266、start=end-10；oEmbed 200 結尾題扣尾空白約5s（影片總長 271 秒）（本題與 b2-q24 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，256-286→236-266，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1548,8 +1548,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=ftfJRzW0MPo",
-        "start": 258,
-        "end": 288,
+        "start": 238,
+        "end": 268,
         "source": "華研國際",
         "verified": true
       },
@@ -1565,7 +1565,7 @@
       "difficulty": "medium",
       "year": 2011,
       "verification_status": "media_verified",
-      "notes": "來源：華研國際。查證：華研官方MV duration=284；RMS分析265-269秒歌曲漸弱結束、270-272秒為劇情音效尖峰，取258-268避開音效；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到270秒音效（影片總長 284 秒）（本題與 b1-q44 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：華研國際。查證：華研官方MV duration=284；RMS分析265-269秒歌曲漸弱結束、270-272秒為劇情音效尖峰，取258-268避開音效；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到270秒音效（影片總長 284 秒）（本題與 b1-q44 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，258-288→238-268，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1586,8 +1586,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=6lbPgfKK7m4",
-        "start": 263,
-        "end": 293,
+        "start": 243,
+        "end": 273,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": true
       },
@@ -1603,7 +1603,7 @@
       "difficulty": "easy",
       "year": 1997,
       "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞219.3-226.6s、RMS最後有聲273s，end=273、start=end-10；oEmbed 200 結尾為長器樂尾奏；MV前8s靜默勿誤用為前奏（影片總長 279 秒）（本題與 b2-q32 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞219.3-226.6s、RMS最後有聲273s，end=273、start=end-10；oEmbed 200 結尾為長器樂尾奏；MV前8s靜默勿誤用為前奏（影片總長 279 秒）（本題與 b2-q32 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，263-293→243-273，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1807,8 +1807,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=Leonmui319Y",
-        "start": 234,
-        "end": 264,
+        "start": 214,
+        "end": 244,
         "source": "陳小雲 - Topic",
         "verified": true
       },
@@ -1824,7 +1824,7 @@
       "difficulty": "easy",
       "year": 1992,
       "verification_status": "media_verified",
-      "notes": "來源：陳小雲 - Topic。查證：Topic官方音源；RMS最後有聲244s，end=244、start=end-10；oEmbed 200 結尾題扣尾空白約3s（影片總長 247 秒）（本題與 b2-r06 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：陳小雲 - Topic。查證：Topic官方音源；RMS最後有聲244s，end=244、start=end-10；oEmbed 200 結尾題扣尾空白約3s（影片總長 247 秒）（本題與 b2-r06 重複出題，沿用已查證媒體與時間軸。）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，234-264→214-244，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,

@@ -1405,8 +1405,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=nWb_X3ZJQjw",
-        "start": 260,
-        "end": 290,
+        "start": 240,
+        "end": 270,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": true
       },
@@ -1422,7 +1422,7 @@
       "difficulty": "medium",
       "year": 2000,
       "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV duration=270；RMS分析最後有聲約269.5秒，end=270、start=end-10；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 270 秒）",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV duration=270；RMS分析最後有聲約269.5秒，end=270、start=end-10；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 270 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，260-290→240-270，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1443,8 +1443,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=M5Y9dandexU",
-        "start": 261,
-        "end": 291,
+        "start": 241,
+        "end": 271,
         "source": "華研國際",
         "verified": true
       },
@@ -1460,7 +1460,7 @@
       "difficulty": "hard",
       "year": 2002,
       "verification_status": "media_verified",
-      "notes": "來源：華研國際。查證：華研官方MV duration=278；RMS分析271秒後為靜音片尾，實際歌曲結束約271，取261-271；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到278靜音段（影片總長 278 秒）",
+      "notes": "來源：華研國際。查證：華研官方MV duration=278；RMS分析271秒後為靜音片尾，實際歌曲結束約271，取261-271；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到278靜音段（影片總長 278 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，261-291→241-271，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1481,8 +1481,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=lngbs_0j8QM",
-        "start": 216,
-        "end": 246,
+        "start": 196,
+        "end": 226,
         "source": "Yanzi Sun - Topic",
         "verified": true
       },
@@ -1498,7 +1498,7 @@
       "difficulty": "medium",
       "year": 2000,
       "verification_status": "media_verified",
-      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源（2015 Remastered）duration=237；RMS尾段218秒起漸弱、約226秒後近靜音，取216-226為結尾前10秒。原Timeless MV含對白不採用；YouTube oEmbed驗證連結存在與頻道名 只播聲音；Topic音源無MV劇情干擾（影片總長 237 秒）",
+      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源（2015 Remastered）duration=237；RMS尾段218秒起漸弱、約226秒後近靜音，取216-226為結尾前10秒。原Timeless MV含對白不採用；YouTube oEmbed驗證連結存在與頻道名 只播聲音；Topic音源無MV劇情干擾（影片總長 237 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，216-246→196-226，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1519,8 +1519,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=Y4xCVlyCvX4",
-        "start": 243,
-        "end": 273,
+        "start": 223,
+        "end": 253,
         "source": "周杰倫 Jay Chou",
         "verified": true
       },
@@ -1536,7 +1536,7 @@
       "difficulty": "easy",
       "year": 2001,
       "verification_status": "media_verified",
-      "notes": "來源：周杰倫 Jay Chou。查證：官方MV duration=269；RMS分析253秒後音量驟降為環境尾聲，歌曲實際結束約253，取243-253；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播253後尾聲（影片總長 269 秒）",
+      "notes": "來源：周杰倫 Jay Chou。查證：官方MV duration=269；RMS分析253秒後音量驟降為環境尾聲，歌曲實際結束約253，取243-253；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播253後尾聲（影片總長 269 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，243-273→223-253，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1557,8 +1557,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=cOBQgUZnceg",
-        "start": 214,
-        "end": 244,
+        "start": 194,
+        "end": 224,
         "source": "jolintsaiVEVO",
         "verified": true
       },
@@ -1574,7 +1574,7 @@
       "difficulty": "medium",
       "year": 2003,
       "verification_status": "media_verified",
-      "notes": "來源：jolintsaiVEVO。查證：蔡依林VEVO官方音源 duration=228；RMS分析224秒後靜音，實際結束約224，取214-224；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 228 秒）",
+      "notes": "來源：jolintsaiVEVO。查證：蔡依林VEVO官方音源 duration=228；RMS分析224秒後靜音，實際結束約224，取214-224；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 228 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，214-244→194-224，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1595,8 +1595,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=ftfJRzW0MPo",
-        "start": 258,
-        "end": 288,
+        "start": 238,
+        "end": 268,
         "source": "華研國際",
         "verified": true
       },
@@ -1612,7 +1612,7 @@
       "difficulty": "medium",
       "year": 2011,
       "verification_status": "media_verified",
-      "notes": "來源：華研國際。查證：華研官方MV duration=284；RMS分析265-269秒歌曲漸弱結束、270-272秒為劇情音效尖峰，取258-268避開音效；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到270秒音效（影片總長 284 秒）",
+      "notes": "來源：華研國際。查證：華研官方MV duration=284；RMS分析265-269秒歌曲漸弱結束、270-272秒為劇情音效尖峰，取258-268避開音效；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到270秒音效（影片總長 284 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，258-288→238-268，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1816,8 +1816,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=rfjeRtVsQXQ",
-        "start": 273,
-        "end": 303,
+        "start": 253,
+        "end": 283,
         "source": "Yanzi Sun - Topic",
         "verified": true
       },
@@ -1833,7 +1833,7 @@
       "difficulty": "hard",
       "year": 2007,
       "verification_status": "media_verified",
-      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源 duration=289；RMS分析283秒後近靜音，實際結束約283，取273-283；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 289 秒）",
+      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源 duration=289；RMS分析283秒後近靜音，實際結束約283，取273-283；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 289 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，273-303→253-283，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,

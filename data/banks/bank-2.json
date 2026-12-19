@@ -1406,8 +1406,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=2oZIEr1ghbE",
-        "start": 262,
-        "end": 292,
+        "start": 242,
+        "end": 272,
         "source": "Julie Sue - Topic",
         "verified": true
       },
@@ -1423,7 +1423,7 @@
       "difficulty": "medium",
       "year": 1983,
       "verification_status": "media_verified",
-      "notes": "來源：Julie Sue - Topic。查證：Topic官方音源（電影《搭錯車》歌曲版）；RMS分析最後有聲至272s（總長279含尾空白），end=272、start=end-10；oEmbed 200 結尾題扣片尾空白約7s（影片總長 279 秒）",
+      "notes": "來源：Julie Sue - Topic。查證：Topic官方音源（電影《搭錯車》歌曲版）；RMS分析最後有聲至272s（總長279含尾空白），end=272、start=end-10；oEmbed 200 結尾題扣片尾空白約7s（影片總長 279 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，262-292→242-272，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1444,8 +1444,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=p4YkHQrPt2I",
-        "start": 266,
-        "end": 296,
+        "start": 246,
+        "end": 276,
         "source": "Timeless Music",
         "verified": true
       },
@@ -1461,7 +1461,7 @@
       "difficulty": "hard",
       "year": 1990,
       "verification_status": "media_verified",
-      "notes": "來源：Timeless Music。查證：官方完整版MV；RMS分析起音6s（前6s靜默）、最後有聲276.5s，end=276、start=end-10；oEmbed 200 結尾題扣尾空白約7s（影片總長 283 秒）",
+      "notes": "來源：Timeless Music。查證：官方完整版MV；RMS分析起音6s（前6s靜默）、最後有聲276.5s，end=276、start=end-10；oEmbed 200 結尾題扣尾空白約7s（影片總長 283 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，266-296→246-276，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1482,8 +1482,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=dsGVDCSeErg",
-        "start": 256,
-        "end": 286,
+        "start": 236,
+        "end": 266,
         "source": "Jeff Chang - Topic",
         "verified": true
       },
@@ -1499,7 +1499,7 @@
       "difficulty": "easy",
       "year": 1993,
       "verification_status": "media_verified",
-      "notes": "來源：Jeff Chang - Topic。查證：Topic官方音源；RMS最後有聲266.5s，end=266、start=end-10；oEmbed 200 結尾題扣尾空白約5s（影片總長 271 秒）",
+      "notes": "來源：Jeff Chang - Topic。查證：Topic官方音源；RMS最後有聲266.5s，end=266、start=end-10；oEmbed 200 結尾題扣尾空白約5s（影片總長 271 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，256-286→236-266，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1520,8 +1520,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=6lbPgfKK7m4",
-        "start": 263,
-        "end": 293,
+        "start": 243,
+        "end": 273,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": true
       },
@@ -1537,7 +1537,7 @@
       "difficulty": "easy",
       "year": 1997,
       "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞219.3-226.6s、RMS最後有聲273s，end=273、start=end-10；oEmbed 200 結尾為長器樂尾奏；MV前8s靜默勿誤用為前奏（影片總長 279 秒）",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞219.3-226.6s、RMS最後有聲273s，end=273、start=end-10；oEmbed 200 結尾為長器樂尾奏；MV前8s靜默勿誤用為前奏（影片總長 279 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，263-293→243-273，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1558,8 +1558,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=ZSWeurc1yMw",
-        "start": 339,
-        "end": 369,
+        "start": 319,
+        "end": 349,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": true
       },
@@ -1575,7 +1575,7 @@
       "difficulty": "easy",
       "year": 1996,
       "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞333.8-338.8s、RMS最後有聲349.5s，end=349、start=end-10；oEmbed 200 結尾題扣尾空白約4s（影片總長 353 秒）",
+      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌最後歌詞333.8-338.8s、RMS最後有聲349.5s，end=349、start=end-10；oEmbed 200 結尾題扣尾空白約4s（影片總長 353 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，339-369→319-349，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1596,8 +1596,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=Q3rBOoZyI1Q",
-        "start": 191,
-        "end": 221,
+        "start": 171,
+        "end": 201,
         "source": "Life Records Chinese",
         "verified": true
       },
@@ -1613,7 +1613,7 @@
       "difficulty": "hard",
       "year": 1970,
       "verification_status": "media_verified",
-      "notes": "來源：Life Records Chinese。查證：Life Records官方音檔（Official Audio）；RMS最後有聲201s，end=201、start=end-10；oEmbed 200 結尾題扣尾空白約4s（影片總長 205 秒）",
+      "notes": "來源：Life Records Chinese。查證：Life Records官方音檔（Official Audio）；RMS最後有聲201s，end=201、start=end-10；oEmbed 200 結尾題扣尾空白約4s（影片總長 205 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，191-221→171-201，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1815,8 +1815,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=Leonmui319Y",
-        "start": 234,
-        "end": 264,
+        "start": 214,
+        "end": 244,
         "source": "陳小雲 - Topic",
         "verified": true
       },
@@ -1832,7 +1832,7 @@
       "difficulty": "easy",
       "year": 1992,
       "verification_status": "media_verified",
-      "notes": "來源：陳小雲 - Topic。查證：Topic官方音源；RMS最後有聲244s，end=244、start=end-10；oEmbed 200 結尾題扣尾空白約3s（影片總長 247 秒）",
+      "notes": "來源：陳小雲 - Topic。查證：Topic官方音源；RMS最後有聲244s，end=244、start=end-10；oEmbed 200 結尾題扣尾空白約3s（影片總長 247 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，234-264→214-244，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,

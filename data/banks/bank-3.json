@@ -1410,8 +1410,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=m78lJuzftcc",
-        "start": 330,
-        "end": 360,
+        "start": 310,
+        "end": 340,
         "source": "添翼音樂 TEAM EAR MUSIC",
         "verified": true
       },
@@ -1427,7 +1427,7 @@
       "difficulty": "medium",
       "year": 2020,
       "verification_status": "media_verified",
-      "notes": "來源：添翼音樂 TEAM EAR MUSIC。查證：官方MV英文歌詞字幕末句至319秒；silencedetect實際有聲至340.14秒，結尾前10秒330-340秒(尾奏)；答案以盧廣仲《刻在我心底的名字》為準 MV前段有電影對白、尾段為尾奏；只播聲音遮標題。題庫答案欄位若有亂碼須修正（影片總長 343 秒）",
+      "notes": "來源：添翼音樂 TEAM EAR MUSIC。查證：官方MV英文歌詞字幕末句至319秒；silencedetect實際有聲至340.14秒，結尾前10秒330-340秒(尾奏)；答案以盧廣仲《刻在我心底的名字》為準 MV前段有電影對白、尾段為尾奏；只播聲音遮標題。題庫答案欄位若有亂碼須修正（影片總長 343 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，330-360→310-340，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1448,8 +1448,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=86wypSCXK9M",
-        "start": 296,
-        "end": 326,
+        "start": 276,
+        "end": 306,
         "source": "forgoodmusic",
         "verified": true
       },
@@ -1465,7 +1465,7 @@
       "difficulty": "hard",
       "year": 2019,
       "verification_status": "media_verified",
-      "notes": "來源：forgoodmusic。查證：官方MV silencedetect：歌曲淡出至306.33秒後靜默(其後為片尾靜默)，結尾前10秒296-306秒 只播聲音遮標題；勿播306秒後靜默段（影片總長 344 秒）",
+      "notes": "來源：forgoodmusic。查證：官方MV silencedetect：歌曲淡出至306.33秒後靜默(其後為片尾靜默)，結尾前10秒296-306秒 只播聲音遮標題；勿播306秒後靜默段（影片總長 344 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，296-326→276-306，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1486,8 +1486,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=Hlp8XD0R5qo",
-        "start": 258,
-        "end": 288,
+        "start": 238,
+        "end": 268,
         "source": "Eason Chan",
         "verified": true
       },
@@ -1503,7 +1503,7 @@
       "difficulty": "easy",
       "year": 2021,
       "verification_status": "media_verified",
-      "notes": "來源：Eason Chan。查證：官方MV silencedetect/RMS：歌曲淡出至約268.75秒，270秒後為片尾標誌聲，結尾前10秒258-268秒 只播聲音遮標題；勿播270秒後標誌聲（影片總長 273 秒）",
+      "notes": "來源：Eason Chan。查證：官方MV silencedetect/RMS：歌曲淡出至約268.75秒，270秒後為片尾標誌聲，結尾前10秒258-268秒 只播聲音遮標題；勿播270秒後標誌聲（影片總長 273 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，258-288→238-268，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1524,8 +1524,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=wSBXfzgqHtE",
-        "start": 275,
-        "end": 305,
+        "start": 255,
+        "end": 285,
         "source": "周興哲 Eric Chou",
         "verified": true
       },
@@ -1541,7 +1541,7 @@
       "difficulty": "medium",
       "year": 2016,
       "verification_status": "media_verified",
-      "notes": "來源：周興哲 Eric Chou。查證：官方MV繁中歌詞字幕末句至271.6秒；silencedetect實際有聲至284.74秒，結尾前10秒275-285秒(尾奏) 只播聲音遮標題（影片總長 289 秒）",
+      "notes": "來源：周興哲 Eric Chou。查證：官方MV繁中歌詞字幕末句至271.6秒；silencedetect實際有聲至284.74秒，結尾前10秒275-285秒(尾奏) 只播聲音遮標題（影片總長 289 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，275-305→255-285，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1562,8 +1562,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=7XlqcS6B7WA",
-        "start": 229,
-        "end": 259,
+        "start": 209,
+        "end": 239,
         "source": "GEM鄧紫棋",
         "verified": true
       },
@@ -1579,7 +1579,7 @@
       "difficulty": "medium",
       "year": 2019,
       "verification_status": "media_verified",
-      "notes": "來源：GEM鄧紫棋。查證：官方MV英文歌詞字幕末句至238.8秒，silencedetect靜默自239.22秒，結尾前10秒229-239秒 只播聲音遮標題（影片總長 244 秒）",
+      "notes": "來源：GEM鄧紫棋。查證：官方MV英文歌詞字幕末句至238.8秒，silencedetect靜默自239.22秒，結尾前10秒229-239秒 只播聲音遮標題（影片總長 244 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，229-259→209-239，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1600,8 +1600,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=Dnz-BTz9eDU",
-        "start": 274,
-        "end": 304,
+        "start": 254,
+        "end": 284,
         "source": "怕胖團PAPUN BAND Youtube 官方頻道",
         "verified": true
       },
@@ -1617,7 +1617,7 @@
       "difficulty": "hard",
       "year": 2017,
       "verification_status": "media_verified",
-      "notes": "來源：怕胖團PAPUN BAND Youtube 官方頻道。查證：官方MV英文歌詞字幕末句至265.4秒；silencedetect實際有聲至283.61秒，結尾前10秒274-284秒(尾奏) 只播聲音遮標題（影片總長 286 秒）",
+      "notes": "來源：怕胖團PAPUN BAND Youtube 官方頻道。查證：官方MV英文歌詞字幕末句至265.4秒；silencedetect實際有聲至283.61秒，結尾前10秒274-284秒(尾奏) 只播聲音遮標題（影片總長 286 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，274-304→254-284，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
