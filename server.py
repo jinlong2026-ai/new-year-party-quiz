@@ -1868,6 +1868,14 @@ box-shadow:0 0 24px rgba(255,209,102,.75)}
 animation:pop .45s ease-out;box-shadow:0 0 36px rgba(255,209,102,.6)}
 .clue{text-shadow:0 4px 22px rgba(0,0,0,.65)}
 .champion{animation:pop .6s ease-out;color:var(--gold)}
+#answerspanel{display:none}
+body.show-answers main{grid-template-columns:1.55fr 1fr}
+body.show-answers #boardaside{display:none}
+body.show-answers #answerspanel{display:block}
+#answerspanel .ansrow{font-size:1.3rem;line-height:1.55;padding:.45rem .2rem;
+border-bottom:1px solid var(--line)}
+body.projector.show-answers main{grid-template-columns:1.55fr 1fr}
+body.projector.show-answers #answerspanel{display:block}
 .projectorbar{display:none}
 body.projector header .row,body.projector #headinfo,body.projector aside,
 body.projector .testpanel,body.projector #stage button{display:none!important}
@@ -2020,7 +2028,9 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
     <div class="card" id="stage" style="margin-top:1rem"></div>
     <div class="card testpanel" id="testpanel" style="margin-top:1rem;display:none"></div>
   </section>
-  <aside>
+  <aside id="answerspanel"><div class="card"><h2>👀 每個人的回答</h2>
+    <div id="answerslist"></div></div></aside>
+  <aside id="boardaside">
     <div class="card"><h2>🏆 排行榜</h2><div id="board"></div></div>
     <div class="card" style="margin-top:1rem"><h2>👥 已加入 <span id="pcount"></span></h2>
     <div id="players"></div></div>
@@ -2415,15 +2425,7 @@ function renderStage() {
   if (S.phase === 'revealed') {
     h += '<div class="clue">✅ ' + esc(S.revealed_answer) + '</div>' +
       '<p style="text-align:center">' + esc(S.message) + '</p>' +
-      ((S.submissions && S.submissions.length)
-        ? '<div style="max-width:720px;margin:0 auto;text-align:left">' +
-          S.submissions.map(x => '<div>' +
-            (x.auto_match === 'full' ? '✅' : x.auto_match === 'partial' ? '◐' : '❌') +
-            ' ' + esc(x.nickname) + '（' + esc(x.entity_name) + '）：' +
-            esc(x.answer) +
-            (x.reaction_ms != null ? ' <span class="muted">' +
-              (x.reaction_ms / 1000).toFixed(1) + ' 秒</span>' : '') +
-            '</div>').join('') + '</div>' : '') +
+
       '<div class="row" style="justify-content:center">' +
       '<button class="good" style="font-size:1.2rem" onclick="showAnswer=false;act(\\'next_question\\')">下一題 ▶️</button>' +
       (S.reserve_available
@@ -2440,11 +2442,8 @@ function renderStage() {
           ? '<button class="good" style="font-size:1.2rem" onclick="act(\'show_submissions\')">👀 秀出全員回答</button>' : '') +
         '<button class="good" style="font-size:1.2rem" onclick="act(\'close_answering\')">⏹️ 結束作答並結算</button></div>';
     } else if (S.submissions_visible && S.submissions && S.submissions.length) {
-      h += '<div class="winner">👀 全員回答</div>' +
-        '<div style="max-width:760px;margin:0 auto;text-align:left;font-size:1.35rem;line-height:1.7">' +
-        S.submissions.map(x => '<div>💬 ' + esc(x.nickname) + '（' +
-          esc(x.entity_name) + '）：<b>' + esc(x.answer) + '</b></div>').join('') +
-        '</div><div class="row" style="justify-content:center">' +
+      h += '<div class="winner">👀 全員回答（右邊）</div>' +
+        '<div class="row" style="justify-content:center">' +
         '<button class="good" style="font-size:1.2rem" onclick="act(\'close_answering\')">⏹️ 結算計分</button></div>';
     } else {
       h += '<p style="text-align:center" class="muted">' + esc(S.message) + '</p>' +
@@ -2533,8 +2532,24 @@ function renderTestPanel() {
     '</div>';
 }
 
+function renderAnswersPanel() {
+  const show = !!(S && (S.submissions_visible || S.scored) &&
+    S.submissions && S.submissions.length);
+  document.body.classList.toggle('show-answers', show);
+  if (!show) return;
+  document.getElementById('answerslist').innerHTML =
+    S.submissions.map(x => '<div class="ansrow">' +
+      (S.scored ? (x.auto_match === 'full' ? '✅' :
+        x.auto_match === 'partial' ? '◐' : '❌') : '💬') +
+      ' ' + esc(x.nickname) + '（' + esc(x.entity_name) + '）：<b>' +
+      esc(x.answer) + '</b>' +
+      (x.reaction_ms != null ? ' <span class="muted">' +
+        (x.reaction_ms / 1000).toFixed(1) + ' 秒</span>' : '') +
+      '</div>').join('');
+}
 function render() {
   if (!S) return;
+  renderAnswersPanel();
   document.getElementById('headinfo').textContent =
     (S.test_mode ? '🧪 測試模式｜' : '') +
     (S.bank_title || '') + '｜房間碼 ' + S.room_code + '｜' +
