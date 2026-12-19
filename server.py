@@ -1681,7 +1681,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/":
                 self._send(200, LANDING_HTML, "text/html; charset=utf-8")
-            elif path == "/host":
+            elif path in ("/host", "/display"):
                 self._send(200, HOST_HTML, "text/html; charset=utf-8")
             elif path == "/join":
                 self._send(200, PLAYER_HTML, "text/html; charset=utf-8")
@@ -1977,6 +1977,9 @@ body.projector .projectorbar{display:flex;gap:1rem;justify-content:center;align-
 position:fixed;left:0;right:0;bottom:0;padding:.35rem;background:rgba(5,10,36,.72);
 color:#c3cdf5;font-size:.85rem;opacity:.25;transition:opacity .2s;z-index:50}
 body.projector .projectorbar:hover{opacity:1}
+body.display button,body.display .projectorbar,body.display .hostonly,
+body.display #stage .row{display:none!important}
+body.display{cursor:none}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;
  transition:none!important}}
@@ -2099,7 +2102,8 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
   <div><div class="party-title"><span class="title-emoji">🎆</span> 影歌挑戰賽</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀 <span class="ny-badge ny-year"></span></div></div>
   <div id="headinfo" class="muted">連線中…（若一直停在這裡，請確認伺服器已用最新版重新啟動）</div>
   <div class="row">
-    <button class="good" onclick="toggleProjector()">📽️ 投影模式</button>
+    <button class="good" onclick="openDisplay()">📺 開電視畫面</button>
+    <button class="secondary" onclick="toggleProjector()">📽️ 投影模式（同畫面）</button>
     <button class="secondary" onclick="act('reset')">重置回大廳</button>
     <button class="secondary" onclick="act('finish')">結束遊戲</button>
   </div>
@@ -2728,6 +2732,15 @@ function versusHtml(S, withAdjust) {
     '</div>';
   return '<div class="versus">' + card(rows[0]) + '<div class="vs">VS</div>' + card(rows[1]) + '</div>' +
     (rows[0].score === rows[1].score ? '<p class="muted" style="text-align:center">目前平手</p>' : '');
+}
+function openDisplay() {
+  window.open('/display?token=' + encodeURIComponent(token), '_blank');
+}
+const IS_DISPLAY = location.pathname === '/display' ||
+  new URLSearchParams(location.search).get('display') === '1';
+if (IS_DISPLAY) {
+  document.body.classList.add('projector', 'display');
+  document.title = '影歌挑戰賽｜電視畫面';
 }
 function toggleProjector() {
   const on = document.body.classList.toggle('projector');
