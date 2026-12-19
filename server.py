@@ -1929,24 +1929,24 @@ body.show-answers #boardaside{display:none}
 body.show-answers #answerspanel{display:block}
 #answerspanel .ansrow{font-size:1.3rem;line-height:1.55;padding:.45rem .2rem;
 border-bottom:1px solid var(--line)}
-/* Kahoot 式題目頁：上方題目橫幅、中央媒體、下方四色形狀選項磚 */
-.kq-prompt{background:#fff;color:#1c2340;font-weight:950;text-align:center;
-font-size:clamp(1.5rem,3.4vw,2.6rem);padding:.9rem 1.2rem;border-radius:0 0 1.2rem 1.2rem;
-box-shadow:0 10px 34px rgba(0,0,0,.4);margin:0 auto;max-width:1100px}
-.kq-options{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;padding:.7rem;max-width:1500px;margin:0 auto;width:100%}
-.kq-opt{display:flex;align-items:center;gap:.9rem;color:#fff;font-weight:950;text-align:left;
-font-size:clamp(1.25rem,2.6vw,2.1rem);padding:1.1rem 1.3rem;border-radius:.9rem;
-box-shadow:0 8px 22px rgba(0,0,0,.4);min-height:5.2rem}
-.kq-opt .shape{font-size:1.9rem;flex:none;text-shadow:0 2px 6px rgba(0,0,0,.4)}
-.kq-0{background:linear-gradient(160deg,#f04b5e,#d81b3a)}
-.kq-1{background:linear-gradient(160deg,#2e7fe8,#1368ce)}
-.kq-2{background:linear-gradient(160deg,#f2b705,#d89e00)}
-.kq-3{background:linear-gradient(160deg,#2fb84f,#26890c)}
-.kq-opt.dim{opacity:.28;filter:grayscale(.6)}
-.kq-opt.correct{outline:5px solid #fff;transform:scale(1.02)}
-.kq-count{display:inline-grid;place-items:center;width:5.2rem;height:5.2rem;border-radius:50%;
-background:#46178f;color:#fff;font-weight:950;font-size:1.5rem;border:4px solid #fff;
-box-shadow:0 10px 28px rgba(0,0,0,.45)}
+/* 題目頁 UX：題目置頂、媒體置中、選項大磚置底、作答人數、揭曉變暗
+   視覺走自家跨年夜空＋金色，不用 Kahoot 的四色形狀 */
+.kq-prompt{color:#fff8e7;font-weight:950;text-align:center;
+font-size:clamp(1.7rem,3.8vw,3rem);padding:1rem 1.2rem .4rem;margin:0 auto;max-width:1200px;
+text-shadow:0 4px 26px rgba(255,158,44,.45)}
+.kq-options{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;padding:.8rem;max-width:1400px;margin:0 auto;width:100%}
+.kq-opt{display:flex;align-items:center;gap:1rem;color:#fff8e7;font-weight:900;text-align:left;
+font-size:clamp(1.25rem,2.6vw,2.1rem);padding:1.15rem 1.35rem;border-radius:1.1rem;min-height:5.2rem;
+background:linear-gradient(165deg,rgba(38,52,130,.92),rgba(13,20,58,.95));
+border:2px solid rgba(255,209,102,.5);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.kq-opt .shape{display:grid;place-items:center;width:2.6rem;height:2.6rem;flex:none;border-radius:50%;
+background:linear-gradient(180deg,#ffd166,#ff9e2c);color:#2a1800;font-size:1.35rem;font-weight:950}
+.kq-opt.dim{opacity:.25;filter:grayscale(.7)}
+.kq-opt.correct{border-color:#ffd166;background:linear-gradient(165deg,rgba(120,84,10,.95),rgba(60,40,4,.95));
+box-shadow:0 0 0 3px #ffd166,0 14px 36px rgba(255,158,44,.5);transform:scale(1.02)}
+.kq-count{display:inline-grid;place-items:center;min-width:5.2rem;height:5.2rem;padding:0 1rem;border-radius:999px;
+background:rgba(5,10,36,.8);color:var(--gold);font-weight:950;font-size:1.5rem;
+border:2px solid rgba(255,209,102,.65);box-shadow:0 10px 28px rgba(0,0,0,.45)}
 /* 投影模式＝投影片：全螢幕只看得到題目，其餘全部退場 */
 .projectorbar{display:none}
 body.projector{overflow:hidden}
@@ -2541,7 +2541,7 @@ function renderStage() {
           '<div class="kq-opt kq-' + i +
           (S.phase === 'revealed'
             ? (o === S.revealed_answer ? ' correct' : ' dim') : '') +
-          '"><span class="shape">' + '▲◆●■'[i] + '</span>' + esc(o) +
+          '"><span class="shape">' + 'ABCD'[i] + '</span>' + esc(o) +
           (S.phase === 'revealed' && o === S.revealed_answer ? ' ✅' : '') +
           '</div>').join('') + '</div>'
       : '');
@@ -2942,7 +2942,7 @@ function renderAnswerBox(S) {
     optBox.innerHTML = (S.me.options || []).map((o, i) =>
       '<button class="kq-opt kq-' + i + '" style="width:100%" ' +
       'onclick="submitAnswer(this.dataset.v)" data-v="' + esc(o) + '">' +
-      '<span class="shape">' + '▲◆●■'[i] + '</span>' + esc(o) + '</button>').join('');
+      '<span class="shape">' + 'ABCD'[i] + '</span>' + esc(o) + '</button>').join('');
   } else {
     optBox.innerHTML = '';
     inputWrap.style.display = '';
