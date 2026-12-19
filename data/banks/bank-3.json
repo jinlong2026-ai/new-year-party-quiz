@@ -1003,26 +1003,26 @@
       "reserve": false,
       "type": "drama_meme",
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
-      "clue_text": "我的棒棒糖呢？",
+      "clue_text": "明星花露水回春橋段（待確認呈現方式）",
       "media": {
         "kind": "video",
-        "url": "https://www.youtube.com/watch?v=sxSzYSAMA8Q",
-        "start": 60,
-        "end": 75,
-        "source": "民視新聞網 Formosa TV News network",
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=um0rHXJoSVE",
+        "start": 35,
+        "end": 56,
+        "source": "三立娛樂",
+        "verified": true
       },
-      "media_status": "needs_manual_check",
-      "answer": "《幸福來了》",
+      "media_status": "verified",
+      "answer": "《世間情》",
       "acceptable_answers": [
-        "幸福來了"
+        "世間情"
       ],
-      "hint": "2018 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2013 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 300,
       "difficulty": "hard",
-      "year": 2018,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：民視新聞網 Formosa TV News network。查證：民視新聞官方影片抽幀確認約60-75秒王中皇吃棒棒糖與劇中插入片段；『我的棒棒糖呢』原句未在此段逐字確認，另有民視戲劇館官方預告可作備援 下緣新聞標題含棒棒糖梗(屬線索)與主播/演員名，須遮下緣與右上台標；出題前人工確認原句（影片總長 140 秒）",
+      "year": 2013,
+      "verification_status": "media_verified",
+      "notes": "來源：三立娛樂。查證：三立官方年度票選回春片段；抽幀35s『我來試試看』、40-45s明星花露水瓶身、50-55s發光回春特效；oEmbed 200 左上世間情logo全程須遮蔽（影片總長 56 秒）（取代原 b3-q28 《幸福來了》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q28 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,

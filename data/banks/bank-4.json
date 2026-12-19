@@ -17,23 +17,23 @@
       "clue_text": null,
       "media": {
         "kind": "video",
-        "url": "https://www.youtube.com/watch?v=niJ_RN58Ec8",
-        "start": 5,
-        "end": 16,
-        "source": "華視戲劇頻道",
+        "url": "https://www.youtube.com/watch?v=jUJfLKy-84U",
+        "start": 0,
+        "end": 12,
+        "source": "民視戲劇館 Formosa TV Dramas",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《流星花園》",
+      "answer": "《飛龍在天》",
       "acceptable_answers": [
-        "流星花園"
+        "飛龍在天"
       ],
-      "hint": "2001 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2000 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 100,
       "difficulty": "easy",
-      "year": 2001,
+      "year": 2000,
       "verification_status": "media_verified",
-      "notes": "來源：華視戲劇頻道。查證：ytsearch找到華視官方預告「衫菜篇」；下載240p抽幀12格確認杉菜/道明寺畫面，片尾約17秒起為劇名卡故end=16；YouTube oEmbed驗證連結存在與頻道名 左上劇名logo須遮蔽；約8-11秒有「杉菜」大字卡，遮中右或接受為角色線索（影片總長 20 秒）（本題與 b1-q01 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：ytsearch民視官方預告EP193-197；oEmbed 200；抽幀0/3/6/9s為古裝打鬥與婚服對手戲，15s起劇名片尾卡故end=12 左上劇名logo與右上贊助字樣須遮蔽；勿播15s後片尾卡（影片總長 25 秒）（取代原 b4-q01 《流星花園》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q01 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -344,23 +344,23 @@
       "clue_text": null,
       "media": {
         "kind": "video",
-        "url": "https://www.youtube.com/watch?v=qnZVTOWkTFk",
-        "start": 40,
-        "end": 55,
-        "source": "中視CTV官方頻道",
+        "url": "https://www.youtube.com/watch?v=cJHRSj5xquA",
+        "start": 6,
+        "end": 36,
+        "source": "公視戲劇 PTS Drama",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《公主小妹》",
+      "answer": "《痞子英雄》",
       "acceptable_answers": [
-        "公主小妹"
+        "痞子英雄"
       ],
-      "hint": "2007 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2009 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 100,
       "difficulty": "easy",
-      "year": 2007,
+      "year": 2009,
       "verification_status": "media_verified",
-      "notes": "來源：中視CTV官方頻道。查證：中視官方預告；抽幀確認約41秒起為親情主題台詞段（燒錄字幕可見），取40-55，約57秒起劇名卡；YouTube oEmbed驗證連結存在與頻道名 上下粉色邊條含 faint 英文劇名，裁切中央畫面（影片總長 62 秒）（本題與 b1-q27 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：公視戲劇 PTS Drama。查證：公視戲劇官方EP6精華；抽幀確認6-36秒為周渝民/趙又廷停車場對峙段，片尾約64秒起劇名卡；YouTube oEmbed驗證連結存在與頻道名 左上公視logo遮蔽；畫面無劇名（影片總長 70 秒）（取代原 b4-q10《公主小妹》：上下邊條含劇名需大面積遮蔽，依規則移除；沿用 b1-q35 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1032,26 +1032,26 @@
       "reserve": false,
       "type": "drama_meme",
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
-      "clue_text": "羊角毛巾講電話",
+      "clue_text": null,
       "media": {
         "kind": "video",
-        "url": "https://www.youtube.com/watch?v=YRuFM5w4r_I",
-        "start": 48,
-        "end": 68,
-        "source": "中天新聞",
+        "url": "https://www.youtube.com/watch?v=9EIOt9HiJys",
+        "start": 330,
+        "end": 360,
+        "source": "終極系列",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《甘味人生》",
+      "answer": "《終極一班》",
       "acceptable_answers": [
-        "甘味人生"
+        "終極一班"
       ],
-      "hint": "2015 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2005 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2015,
+      "year": 2005,
       "verification_status": "media_verified",
-      "notes": "來源：中天新聞。查證：中天新聞官方報導，說明欄明載羊角頭毛巾講電話；抽幀48-80s江國賓包毛巾講電話；oEmbed 200 新聞畫面含甘味人生logo（左下）與跑馬字幕，須遮蔽下三分之一與四角（影片總長 89 秒）（本題與 b2-q35 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：終極系列。查證：終極系列官方頻道片段，標題明示荷包蛋爆炸；抽幀確認約345秒爆炸畫面，取330-360；YouTube oEmbed驗證連結存在與頻道名 右上八大台標遮蔽；畫面無劇名大字（影片總長 461 秒）（取代原 b4-q29 《甘味人生》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b1-q04 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1550,23 +1550,23 @@
       "clue_text": null,
       "media": {
         "kind": "video",
-        "url": "https://www.youtube.com/watch?v=aO4tEZcTm4k",
-        "start": 5,
-        "end": 45,
-        "source": "三立娛樂",
+        "url": "https://www.youtube.com/watch?v=i2QCyvUiyWc",
+        "start": 55,
+        "end": 80,
+        "source": "民視戲劇館 Formosa TV Dramas",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《敗犬女王》",
+      "answer": "《意難忘》",
       "acceptable_answers": [
-        "敗犬女王"
+        "意難忘"
       ],
-      "hint": "2009 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2004 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2009,
+      "year": 2004,
       "verification_status": "media_verified",
-      "notes": "來源：三立娛樂。查證：三立娛樂官方印象版預告；抽幀確認5-45秒為楊謹華雨中/咖啡店畫面，約57秒起劇名卡；YouTube oEmbed驗證連結存在與頻道名 旁白與字幕含「敗犬」關鍵字，遮字幕並評估旁白線索強度；end勿超過50（影片總長 63 秒）（本題與 b1-q25 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方『經典印象【意難忘EP2】』；抽幀60/80s為小南國對峙戲、字幕無劇名；oEmbed 200 抽幀未見劇名logo，播放前仍檢查四角台標（影片總長 200 秒）（取代原 b4-q43 《敗犬女王》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q09 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1766,28 +1766,28 @@
       "bank": "bank-4",
       "round": 5,
       "reserve": true,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "type": "drama_still",
+      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
       "clue_text": null,
       "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=WO77nZS-k6k",
-        "start": 0,
-        "end": 16,
-        "source": "華視戲劇頻道",
+        "kind": "image",
+        "url": "https://www.youtube.com/watch?v=0LN77V7toxA",
+        "start": 20,
+        "end": null,
+        "source": "公視戲劇 PTS Drama",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《海派甜心》",
+      "answer": "《一把青》",
       "acceptable_answers": [
-        "海派甜心"
+        "一把青"
       ],
-      "hint": "2009 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2015 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 100,
       "difficulty": "easy",
-      "year": 2009,
+      "year": 2015,
       "verification_status": "media_verified",
-      "notes": "來源：華視戲劇頻道。查證：華視官方預告；抽幀確認0-16秒為羅志祥蘑菇頭/楊丞琳畫面，約17秒起劇名卡故end=16；YouTube oEmbed驗證連結存在與頻道名 左上劇名logo與下方粉色字幕條須遮蔽（影片總長 20 秒）（本題與 b1-r01 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：公視戲劇 PTS Drama。查證：官方戰爭篇60秒預告抽幀確認20秒為飛行員主演畫面，作截圖時間點 右上小劇名logo須遮蔽；media_kind=image、url為影片、start為截圖秒（影片總長 61 秒）（取代原 b4-r05 《海派甜心》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q02 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,

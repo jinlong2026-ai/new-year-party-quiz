@@ -1674,6 +1674,19 @@ box-shadow:0 0 24px rgba(255,209,102,.75)}
 animation:pop .45s ease-out;box-shadow:0 0 36px rgba(255,209,102,.6)}
 .clue{text-shadow:0 4px 22px rgba(0,0,0,.65)}
 .champion{animation:pop .6s ease-out;color:var(--gold)}
+.projectorbar{display:none}
+body.projector header .row,body.projector #headinfo,body.projector aside,
+body.projector .testpanel,body.projector #stage button{display:none!important}
+body.projector main{grid-template-columns:1fr;padding:.4rem 1rem;max-width:1500px;margin:0 auto}
+body.projector header{padding:.4rem 1.2rem}
+body.projector .party-title{font-size:1.5rem}
+body.projector #mediabox video,body.projector #mediabox img{width:100%;max-height:66vh;object-fit:contain;background:#000;border-radius:1rem}
+body.projector #stage{font-size:1.35rem;text-align:center}
+body.projector .qrwrap img{width:min(62vh,560px)}
+body.projector .projectorbar{display:flex;gap:1rem;justify-content:center;align-items:center;
+position:fixed;left:0;right:0;bottom:0;padding:.35rem;background:rgba(5,10,36,.72);
+color:#c3cdf5;font-size:.85rem;opacity:.25;transition:opacity .2s;z-index:50}
+body.projector .projectorbar:hover{opacity:1}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;
  transition:none!important}}
@@ -1796,6 +1809,7 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
   <div><div class="party-title"><span class="title-emoji">🎆</span> 跨年紅藍大對決</div><div class="party-sub">猜台劇 × 猜歌・新年派對遊戲秀 <span class="ny-badge ny-year"></span></div></div>
   <div id="headinfo" class="muted"></div>
   <div class="row">
+    <button class="good" onclick="toggleProjector()">📽️ 投影模式</button>
     <button class="secondary" onclick="act('reset')">重置回大廳</button>
     <button class="secondary" onclick="act('finish')">結束遊戲</button>
   </div>
@@ -1818,6 +1832,8 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
     <div id="players"></div></div>
   </aside>
 </main>
+<div class="projectorbar"><span>📽️ 投影模式｜空白 播放/暫停・O 開放搶答・1 答對全分・2 半分・3 答錯・H 提示・R 揭曉・N 下一題・P 退出</span>
+<button class="secondary" onclick="toggleProjector()">退出投影</button></div>
 <script>
 const token = new URLSearchParams(location.search).get('token') || '';
 let S = null, showAnswer = false, lastJoinUrl = '', lastTeamSig = '', lastFxKey = '';
@@ -2368,6 +2384,28 @@ function versusHtml(S, withAdjust) {
   return '<div class="versus">' + card(rows[0]) + '<div class="vs">VS</div>' + card(rows[1]) + '</div>' +
     (rows[0].score === rows[1].score ? '<p class="muted" style="text-align:center">目前平手</p>' : '');
 }
+function toggleProjector() {
+  const on = document.body.classList.toggle('projector');
+  if (on && document.documentElement.requestFullscreen)
+    document.documentElement.requestFullscreen().catch(() => {});
+  if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+document.addEventListener('keydown', e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === 'p') { toggleProjector(); return; }
+  if (!document.body.classList.contains('projector')) return;
+  if (e.code === 'Space') { e.preventDefault(); mediaToggle(); }
+  else if (k === 'o') act('open_buzz');
+  else if (k === '1') act('judge_correct', {fraction:'full'});
+  else if (k === '2') act('judge_correct', {fraction:'half'});
+  else if (k === '3') act('judge_wrong');
+  else if (k === 'h') act('show_hint');
+  else if (k === 'r') act('reveal');
+  else if (k === 'n') act('next_question');
+});
+if (new URLSearchParams(location.search).get('project') === '1')
+  document.body.classList.add('projector');
 const es = new EventSource('/api/events?role=host&token=' + encodeURIComponent(token));
 let autoTestStarted = false;
 es.onmessage = e => {

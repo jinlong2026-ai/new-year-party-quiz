@@ -679,23 +679,23 @@
       "clue_text": null,
       "media": {
         "kind": "video",
-        "url": "https://www.youtube.com/watch?v=aO4tEZcTm4k",
-        "start": 5,
-        "end": 45,
-        "source": "三立娛樂",
+        "url": "https://www.youtube.com/watch?v=i2QCyvUiyWc",
+        "start": 55,
+        "end": 80,
+        "source": "民視戲劇館 Formosa TV Dramas",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《敗犬女王》",
+      "answer": "《意難忘》",
       "acceptable_answers": [
-        "敗犬女王"
+        "意難忘"
       ],
-      "hint": "2009 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2004 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2009,
+      "year": 2004,
       "verification_status": "media_verified",
-      "notes": "來源：三立娛樂。查證：三立娛樂官方印象版預告；抽幀確認5-45秒為楊謹華雨中/咖啡店畫面，約57秒起劇名卡；YouTube oEmbed驗證連結存在與頻道名 旁白與字幕含「敗犬」關鍵字，遮字幕並評估旁白線索強度；end勿超過50（影片總長 63 秒）（本題與 b1-q25 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：民視官方『經典印象【意難忘EP2】』；抽幀60/80s為小南國對峙戲、字幕無劇名；oEmbed 200 抽幀未見劇名logo，播放前仍檢查四角台標（影片總長 200 秒）（取代原 b5-q19 《敗犬女王》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q09 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -827,23 +827,23 @@
       "clue_text": null,
       "media": {
         "kind": "video",
-        "url": "https://www.youtube.com/watch?v=niJ_RN58Ec8",
-        "start": 5,
-        "end": 16,
-        "source": "華視戲劇頻道",
+        "url": "https://www.youtube.com/watch?v=jUJfLKy-84U",
+        "start": 0,
+        "end": 12,
+        "source": "民視戲劇館 Formosa TV Dramas",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《流星花園》",
+      "answer": "《飛龍在天》",
       "acceptable_answers": [
-        "流星花園"
+        "飛龍在天"
       ],
-      "hint": "2001 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2000 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 100,
       "difficulty": "easy",
-      "year": 2001,
+      "year": 2000,
       "verification_status": "media_verified",
-      "notes": "來源：華視戲劇頻道。查證：ytsearch找到華視官方預告「衫菜篇」；下載240p抽幀12格確認杉菜/道明寺畫面，片尾約17秒起為劇名卡故end=16；YouTube oEmbed驗證連結存在與頻道名 左上劇名logo須遮蔽；約8-11秒有「杉菜」大字卡，遮中右或接受為角色線索（影片總長 20 秒）（本題與 b1-q01 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "來源：民視戲劇館 Formosa TV Dramas。查證：ytsearch民視官方預告EP193-197；oEmbed 200；抽幀0/3/6/9s為古裝打鬥與婚服對手戲，15s起劇名片尾卡故end=12 左上劇名logo與右上贊助字樣須遮蔽；勿播15s後片尾卡（影片總長 25 秒）（取代原 b5-q23 《流星花園》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q01 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1514,33 +1514,35 @@
       "bank": "bank-5",
       "round": 4,
       "reserve": false,
-      "type": "drama_quote",
-      "prompt": "主持人唸出查證後的經典台詞（或播放原聲），請猜劇名。",
+      "type": "drama_theme_song",
+      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
       "clue_text": null,
       "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=qnZVTOWkTFk",
-        "start": 40,
-        "end": 55,
-        "source": "中視CTV官方頻道",
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=NjI2viFFwsg",
+        "start": 0,
+        "end": 15,
+        "source": "民視戲劇館 Formosa TV Dramas",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《公主小妹》",
+      "answer": "《黃金歲月》",
       "acceptable_answers": [
-        "公主小妹"
+        "黃金歲月",
+        "彩色人生"
       ],
-      "hint": "2007 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2021 年前後的台劇主題曲。",
       "points": 100,
       "difficulty": "easy",
-      "year": 2007,
+      "year": 2021,
       "verification_status": "media_verified",
-      "notes": "來源：中視CTV官方頻道。查證：中視官方預告；抽幀確認約41秒起為親情主題台詞段（燒錄字幕可見），取40-55，約57秒起劇名卡；YouTube oEmbed驗證連結存在與頻道名 上下粉色邊條含 faint 英文劇名，裁切中央畫面（影片總長 62 秒）（本題與 b1-q27 重複出題，沿用已查證媒體與時間軸。）",
+      "notes": "主題曲猜劇：《彩色人生》—吳申梅（主題曲）。來源：民視戲劇館 Formosa TV Dramas。查證：民視官方片頭曲OP1完整版；RMS起音0s；oEmbed 200 只播聲音猜劇名；OP畫面含劇名勿秀（影片總長 134 秒）只播聲音、勿顯示 MV 畫面與標題。（取代原 b5-q42 《公主小妹》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b2-q34 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "劇名"
+          "劇名",
+          "歌名/歌手（加分）"
         ]
       }
     },

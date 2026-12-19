@@ -1258,26 +1258,26 @@
       "reserve": false,
       "type": "drama_meme",
       "prompt": "顯示／播放八點檔迷因畫面或台詞，請猜出處劇名。",
-      "clue_text": "羊角毛巾講電話",
+      "clue_text": null,
       "media": {
         "kind": "video",
-        "url": "https://www.youtube.com/watch?v=YRuFM5w4r_I",
-        "start": 48,
-        "end": 68,
-        "source": "中天新聞",
+        "url": "https://www.youtube.com/watch?v=fE_06AY6e40",
+        "start": 62,
+        "end": 82,
+        "source": "華視戲劇頻道",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《甘味人生》",
+      "answer": "《我的婆婆怎麼那麼可愛》",
       "acceptable_answers": [
-        "甘味人生"
+        "我的婆婆怎麼那麼可愛"
       ],
-      "hint": "2015 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2020 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2015,
+      "year": 2020,
       "verification_status": "media_verified",
-      "notes": "來源：中天新聞。查證：中天新聞官方報導，說明欄明載羊角頭毛巾講電話；抽幀48-80s江國賓包毛巾講電話；oEmbed 200 新聞畫面含甘味人生logo（左下）與跑馬字幕，須遮蔽下三分之一與四角（影片總長 89 秒）",
+      "notes": "來源：華視戲劇頻道。查證：華視官方EP16精華每5秒抽幀讀燒錄字幕：約75秒彩香口誤塞班島/斑塞笑點，62-82秒涵蓋前後反應 左上劇名logo與右上台標須遮蔽；標題含劇名須遮蔽（影片總長 211 秒）（取代原 b2-q35 《甘味人生》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q04 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1708,23 +1708,23 @@
       "clue_text": null,
       "media": {
         "kind": "image",
-        "url": "https://www.youtube.com/watch?v=Ei0hWhY5P2g",
-        "start": 24,
+        "url": "https://www.youtube.com/watch?v=0LN77V7toxA",
+        "start": 20,
         "end": null,
-        "source": "三立台劇 SET Drama",
+        "source": "公視戲劇 PTS Drama",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《金家好媳婦》",
+      "answer": "《一把青》",
       "acceptable_answers": [
-        "金家好媳婦"
+        "一把青"
       ],
-      "hint": "2018 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2015 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2018,
+      "year": 2015,
       "verification_status": "media_verified",
-      "notes": "來源：三立台劇 SET Drama。查證：三立官方EP42預告；抽幀24s為全體演員海報畫面截圖點；oEmbed 200 media_kind=image、url為官方影片、start=截圖秒數；海報上方金家好媳婦劇名大字須遮蔽（影片總長 29 秒）",
+      "notes": "來源：公視戲劇 PTS Drama。查證：官方戰爭篇60秒預告抽幀確認20秒為飛行員主演畫面，作截圖時間點 右上小劇名logo須遮蔽；media_kind=image、url為影片、start為截圖秒（影片總長 61 秒）（取代原 b2-r03 《金家好媳婦》：原片段有大字卡/大面積文字需遮蔽，依 2026-12-19 規則移除；沿用 b3-q02 已查證媒體。）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,

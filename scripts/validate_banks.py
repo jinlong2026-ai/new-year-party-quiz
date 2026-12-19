@@ -89,6 +89,14 @@ def main() -> int:
                 errors.append(f"{path.name} {qid}: bank 與檔案 bank_id 不符")
             if q.get("type") not in TYPES:
                 errors.append(f"{path.name} {qid}: 未知題型 {q.get('type')}")
+            # 大字卡/大面積文字需遮蔽的片段不得入庫（遮了看不到畫面）
+            notes = (q.get("notes") or "").split("（取代原")[0]
+            for bad in ("大字卡", "遮中右", "遮中左", "下三分之一", "遮下緣",
+                        "劇名大字須遮蔽", "下方粉色", "上下粉色邊條",
+                        "下緣片頭曲字卡", "遮字幕並評估"):
+                if bad in notes:
+                    errors.append(f"{path.name} {qid}: 片段含大面積文字（{bad}），"
+                                  "須換乾淨片段，不得靠遮蔽出題")
             if q.get("difficulty") not in DIFFICULTIES:
                 errors.append(f"{path.name} {qid}: 未知難度 {q.get('difficulty')}")
             if q.get("media_status") not in MEDIA_STATUSES:
