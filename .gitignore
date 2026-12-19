@@ -19,3 +19,4 @@ dist/
 
 # 本機媒體快取（版權片段，僅供活動現場，勿 commit）
 media/
+.host-token

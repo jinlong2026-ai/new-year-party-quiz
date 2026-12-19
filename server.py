@@ -31,6 +31,34 @@ BANKS_DIR = ROOT / "data" / "banks"
 MEDIA_DIR = ROOT / "media"
 MEDIA_EXTS = (".mp4", ".m4a", ".mp3", ".webm", ".jpg", ".jpeg", ".png", ".webp")
 MEDIA_SUBDIRS = ("audio-only", "video-masked", "stills-masked", "reveal")
+# 主持人 token 存本機檔案（gitignore），重啟伺服器沿用同一連結，
+# 避免舊分頁 token 失效變空白頁；--new-token 可換新。
+HOST_TOKEN_FILE = ROOT / ".host-token"
+
+
+def load_or_create_host_token(rotate=False, path=HOST_TOKEN_FILE):
+    if not rotate and path.exists():
+        token = path.read_text(encoding="utf-8").strip()
+        if len(token) >= 16:
+            return token
+    token = secrets.token_urlsafe(24)
+    path.write_text(token + "\n", encoding="utf-8")
+    try:
+        path.chmod(0o600)
+    except OSError:
+        pass
+    return token
+
+
+class QuietThreadingHTTPServer(ThreadingHTTPServer):
+    """瀏覽器關閉/重整造成的連線重置不印 traceback（非故障）。"""
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        import sys
+        if isinstance(sys.exc_info()[1], (ConnectionResetError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
 
 
 def local_media_name(question_id, reveal=False):
@@ -1509,8 +1537,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def make_server(bind="0.0.0.0", port=8765, host_token=None, room_code=None):
     game = Game(load_banks(), room_code=room_code, port=port)
-    httpd = ThreadingHTTPServer((bind, port), Handler)
-    httpd.daemon_threads = True
+    httpd = QuietThreadingHTTPServer((bind, port), Handler)
     httpd.game = game
     httpd.host_token = host_token or secrets.token_urlsafe(18)
     game.port = httpd.server_address[1]
@@ -1523,8 +1550,11 @@ def main():
     parser = argparse.ArgumentParser(description="跨年同樂活動本機 Wi-Fi 搶答伺服器")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--bind", default="0.0.0.0")
+    parser.add_argument("--new-token", action="store_true",
+                        help="換新的主持人連結 token（舊連結失效）")
     args = parser.parse_args()
-    httpd = make_server(bind=args.bind, port=args.port)
+    httpd = make_server(bind=args.bind, port=args.port,
+                        host_token=load_or_create_host_token(args.new_token))
     game = httpd.game
     print("🎉 跨年同樂活動伺服器已啟動（主持人與玩家請連同一個 Wi-Fi）", flush=True)
     print(f"   房間碼：{game.room_code}")
@@ -1783,14 +1813,27 @@ function avatarHtml(emoji, bg) {
   return '<span class="avatar" style="background:' + esc(bg || '#888') + '">' +
     esc(emoji || '🐾') + '</span>';
 }
+let staleShown = false;
+function showStaleLink() {
+  if (staleShown) return; staleShown = true;
+  const div = document.createElement('div');
+  div.style.cssText = 'position:fixed;inset:auto 1rem 1rem 1rem;z-index:99;' +
+    'background:#fff3cd;color:#5b4300;border:2px solid #ffb020;border-radius:1rem;' +
+    'padding:1rem 1.2rem;font-weight:800;box-shadow:0 12px 40px rgba(0,0,0,.5)';
+  div.textContent = '⚠️ 這個主持人連結已失效（伺服器重啟或換了 token）。' +
+    '請改開終端機印出的最新主持人連結；新版伺服器重啟會沿用同一連結。';
+  document.body.appendChild(div);
+}
 async function act(action, extra = {}) {
   const r = await fetch('/api/host/action', {method:'POST',
     headers:{'Content-Type':'application/json'},
     body: JSON.stringify({token, action, ...extra})});
   const d = await r.json();
-  if (!d.ok) alert(d.error || '操作失敗');
+  if (!d.ok) { if (r.status === 401) showStaleLink(); else alert(d.error || '操作失敗'); }
   return d;
 }
+fetch('/api/state?role=host&token=' + encodeURIComponent(token))
+  .then(r => { if (r.status === 401) showStaleLink(); }).catch(() => {});
 // ---- 媒體播放（只播本機下載處理後檔案；YouTube 嵌入常被停用且標題露答案）----
 let mediaKey = '', mediaTimer = null;
 let playState = {playing:false, offset:0, startedAt:0, dur:0};
