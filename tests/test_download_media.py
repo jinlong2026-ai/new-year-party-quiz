@@ -9,6 +9,20 @@ class MaskTest(unittest.TestCase):
             regs = dm.mask_regions({"id":"x","notes":"左下 logo 下三分之一"}, preset, {})
             self.assertFalse([r for r in regs if r[1] > 0.5 and r[3] < 0.9], preset)
 
+class DefaultMaskCoverageTest(unittest.TestCase):
+    def test_default_covers_top_corners_and_band(self):
+        regs = dm.mask_regions({"id":"x","notes":"左上劇名logo與右上台標須遮蔽"}, "default", {})
+        def covered(x,y): return any(rx<=x<rx+rw and ry<=y<ry+rh for rx,ry,rw,rh in regs)
+        for x,y in [(0.02,0.02),(0.28,0.16),(0.72,0.16),(0.98,0.02),(0.5,0.09)]:
+            self.assertTrue(covered(x,y),(x,y,regs))
+        self.assertFalse(covered(0.5,0.85))  # 下方字幕不遮
+        self.assertLessEqual(dm.mask_area(regs),0.20)
+    def test_notes_side_strips(self):
+        regs = dm.mask_regions({"id":"x","notes":"裁左右模糊邊；右側下集預告直式字須遮蔽"}, "default", {})
+        self.assertTrue(any(r[0]==0 and r[3]==1.0 for r in regs))
+        self.assertTrue(any(r[0]>=0.93 and r[3]==1.0 for r in regs))
+        self.assertLessEqual(dm.mask_area(regs),0.20)
+
 class ForceReloadTest(unittest.TestCase):
     def test_force_deletes_old_files_before_download(self):
         q = {"id":"test-q99","type":"drama_clip",
