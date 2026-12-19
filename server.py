@@ -497,6 +497,8 @@ class Game:
         self.submissions = {}        # player_id -> {answer, auto_match, reaction_ms}
         self.scored = False          # 本題已結算
         self.submissions_visible = False  # 主持人秀出全員回答
+        self.countdown_until = None  # 每題開始前倒數 3 秒（monotonic）
+        self.question_seq = 0        # 倒數計時器防舊題觸發
 
     # -- 基本查詢 ---------------------------------------------------------
     @property
@@ -936,6 +938,24 @@ class Game:
         self.submissions = {}
         self.scored = False
         self.submissions_visible = False
+        # 每題開始前倒數 3 秒，倒數完影片/題目出現並自動開放作答
+        self.question_seq += 1
+        seq = self.question_seq
+        self.countdown_until = time.monotonic() + 3
+        timer = threading.Timer(3.0, self._countdown_done, args=(seq,))
+        timer.daemon = True
+        timer.start()
+
+    def _countdown_done(self, seq):
+        with self.lock:
+            if seq != self.question_seq or self.phase != "playing" \
+                    or self.scored or self.answering_open:
+                return
+            self.countdown_until = None
+            self.answering_open = True
+            self.open_at = time.monotonic()
+            self.message = "作答開始！"
+            self.broadcast()
 
     def act_open_buzz(self, p):
         if self.phase != "playing" or not self.question:
@@ -956,9 +976,11 @@ class Game:
             raise GameError("目前沒有進行中的題目", 409)
         if self.scored:
             raise GameError("本題已結算，請進下一題", 409)
+        self.countdown_until = None
+        self.question_seq += 1
         self.answering_open = True
         self.open_at = time.monotonic()
-        self.message = "開放作答！大家在手機回答"
+        self.message = "作答開始！大家在手機回答"
 
     def act_show_submissions(self, p):
         """全員輸入完後，主持人把每個人的回答秀在電視上（結算前先看笑點）。"""
@@ -1388,6 +1410,8 @@ class Game:
             "answering_open": self.answering_open,
             "submitted_count": len(self.submissions),
             "scored": self.scored, "submissions_visible": self.submissions_visible,
+            "countdown_seconds": max(0.0, self.countdown_until - time.monotonic())
+                if self.countdown_until else 0,
             "winner": self.winner,
             "locked_entities": sorted(self.locked_entities),
             "teams": self.teams,
@@ -2153,6 +2177,27 @@ function renderMedia(q) {
   const key = q.id + '|' + (m.local_name || '') + '@' + (m.local_version || '') + '|' +
     (m.local_reveal_name || '') + '|' + (revealed ? 'revealed' : 'live');
   card.style.display = '';
+  if (S.countdown_seconds > 0 && S.phase === 'playing') {
+    head.textContent = q.type_label + '・第 ' + (S.question_index + 1) +
+      ' / ' + S.question_total + ' 題';
+    if (mediaKey !== 'countdown|' + q.id) {
+      mediaKey = 'countdown|' + q.id; stopProgress();
+      const endAt = Date.now() + S.countdown_seconds * 1000;
+      box.innerHTML = '<div id="countdownnum" style="text-align:center;' +
+        'font-size:clamp(6rem,22vw,13rem);font-weight:950;color:var(--gold);' +
+        'line-height:1.15;text-shadow:0 6px 34px rgba(255,158,44,.55)">3</div>' +
+        '<p style="text-align:center;font-size:1.3rem">準備作答…</p>';
+      const tick = () => {
+        const el = document.getElementById('countdownnum');
+        if (!el) return;
+        const left = Math.ceil((endAt - Date.now()) / 1000);
+        el.textContent = left > 0 ? left : '開始！';
+        if (left > 0) setTimeout(tick, 120);
+      };
+      tick();
+    }
+    return;
+  }
   head.textContent = q.type_label + '・第 ' + (S.question_index + 1) + ' / ' +
     S.question_total + ' 題' + (m.local_name ? '・本機遮蔽版' : '・尚未下載');
   if (key === mediaKey) return;  // 同一題不重建播放器，SSE 重繪不中斷播放
@@ -2170,7 +2215,7 @@ function renderMedia(q) {
   if (isMusic) {
     if (!localUrl) { box.innerHTML = notDownloadedHtml(q); return; }
     box.innerHTML = audioMaskHtml(q,
-      '<audio id="localaudio" preload="auto" src="' + esc(localUrl) + '"></audio>') +
+      '<audio id="localaudio" preload="auto" autoplay src="' + esc(localUrl) + '"></audio>') +
       sourceLink;
     const audio = document.getElementById('localaudio');
     audio.addEventListener('timeupdate', () => {
@@ -2191,7 +2236,7 @@ function renderMedia(q) {
     box.innerHTML = '<img class="media" src="' + esc(showUrl) +
       '" alt="題目畫面">' + clue + sourceLink;
   } else {
-    box.innerHTML = '<video controls preload="auto" src="' + esc(showUrl) +
+    box.innerHTML = '<video controls preload="auto" autoplay src="' + esc(showUrl) +
       '"></video>' + clue + sourceLink;
   }
 }
@@ -2448,7 +2493,9 @@ function renderStage() {
     } else {
       h += '<p style="text-align:center" class="muted">' + esc(S.message) + '</p>' +
         '<div class="row" style="justify-content:center">' +
-        '<button class="good" style="font-size:1.2rem" onclick="act(\'open_answering\')">📱 開放全員作答</button></div>';
+        ((S.countdown_seconds > 0)
+          ? '<span class="muted">倒數後自動開放作答</span>'
+          : '<button class="good" style="font-size:1.2rem" onclick="act(\'open_answering\')">📱 開放全員作答</button>') + '</div>';
     }
     h += '<div class="row" style="justify-content:center">' +
       (S.hint_shown ? '<span>💡 提示：' + esc(q.hint) + '</span>'
@@ -2895,6 +2942,7 @@ function render(S) {
     ? (focus ? (S.phase === 'lobby' ? '看電視大廳' : '看電視揭曉') : S.message)
     : S.me.submitted ? '✅ 已作答'
     : S.answering_open ? '📱 作答開放中！'
+    : S.countdown_seconds > 0 ? '⏳ 倒數中，看電視…'
     : '看電視線索';
   renderAnswerBox(S);
   const fxKey = S.phase;

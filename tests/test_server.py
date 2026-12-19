@@ -822,3 +822,14 @@ class PhoneAnswerTest(unittest.TestCase):
         self.assertEqual(game.player_scores.get(red["id"]), points)
         self.assertEqual(game.phase, "revealed")
         self.assertEqual(len(game.host_state()["submissions"]), 2)
+
+class CountdownTest(unittest.TestCase):
+    def test_countdown_then_auto_open(self):
+        game = server.Game(server.load_banks(), room_code="TEST")
+        game.host_action("select_bank", {"bank_id": "bank-4"})
+        game.join_player("TEST", "小紅", "team-1", None)
+        game.host_action("start_game", {})
+        self.assertFalse(game.answering_open)
+        self.assertGreater(game.host_state()["countdown_seconds"], 0)
+        game._countdown_done(game.question_seq)
+        self.assertTrue(game.answering_open)
