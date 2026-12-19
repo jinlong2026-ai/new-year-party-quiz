@@ -1928,17 +1928,31 @@ body.show-answers #boardaside{display:none}
 body.show-answers #answerspanel{display:block}
 #answerspanel .ansrow{font-size:1.3rem;line-height:1.55;padding:.45rem .2rem;
 border-bottom:1px solid var(--line)}
-body.projector.show-answers main{grid-template-columns:1.55fr 1fr}
-body.projector.show-answers #answerspanel{display:block}
+/* 投影模式＝投影片：全螢幕只看得到題目，其餘全部退場 */
 .projectorbar{display:none}
-body.projector header .row,body.projector #headinfo,body.projector aside,
-body.projector .testpanel,body.projector #stage button{display:none!important}
-body.projector main{grid-template-columns:1fr;padding:.4rem 1rem;max-width:1500px;margin:0 auto}
-body.projector header{padding:.4rem 1.2rem}
-body.projector .party-title{font-size:1.5rem}
-body.projector #mediabox video,body.projector #mediabox img{width:100%;max-height:66vh;object-fit:contain;background:#000;border-radius:1rem}
-body.projector #stage{font-size:1.35rem;text-align:center}
-body.projector .qrwrap img{width:min(62vh,560px)}
+body.projector{overflow:hidden}
+body.projector header,body.projector #boardaside,body.projector .testpanel,
+body.projector .testbanner,body.projector #mediahead,body.projector .hostonly,
+body.projector #stage .muted,body.projector #lobby .row{display:none!important}
+body.projector main{grid-template-columns:1fr;padding:0;max-width:none;margin:0;height:100dvh}
+body.projector section{display:flex;flex-direction:column;height:100dvh}
+body.projector .card{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:0!important}
+body.projector #lobby{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100dvh;text-align:center}
+body.projector #lobby h2{font-size:clamp(2rem,5vw,3.6rem);color:var(--gold)}
+body.projector .qrwrap img{width:min(58vh,560px)}
+body.projector #mediacard{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+body.projector #mediabox{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
+body.projector #mediabox video,body.projector #mediabox img{width:100vw;height:100dvh;max-height:100dvh;object-fit:contain;background:#000;border-radius:0}
+body.projector #mediabox .clue{font-size:clamp(2.4rem,6vw,5rem);font-weight:950;text-align:center;padding:2rem}
+body.projector #stage{position:fixed;left:0;right:0;bottom:0;z-index:40;text-align:center;
+padding:.6rem 1rem 2.2rem;background:linear-gradient(transparent,rgba(3,6,26,.88) 45%)}
+body.projector #stage .winner{font-size:clamp(1.6rem,3.6vw,2.8rem);background:none;border:0;box-shadow:none}
+body.projector #stage .clue{font-size:clamp(2.2rem,5.5vw,4.6rem);font-weight:950;color:var(--gold)}
+body.projector.show-answers main{grid-template-columns:1.55fr 1fr}
+body.projector.show-answers #answerspanel{display:block;height:100dvh;overflow:auto;
+background:rgba(5,10,36,.82);padding:1.2rem}
+body.projector.show-answers #answerspanel .ansrow{font-size:1.45rem}
+body.projector.show-answers #mediabox video,body.projector.show-answers #mediabox img{width:100%}
 body.projector .projectorbar{display:flex;gap:1rem;justify-content:center;align-items:center;
 position:fixed;left:0;right:0;bottom:0;padding:.35rem;background:rgba(5,10,36,.72);
 color:#c3cdf5;font-size:.85rem;opacity:.25;transition:opacity .2s;z-index:50}
