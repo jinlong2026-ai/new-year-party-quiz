@@ -2006,8 +2006,7 @@ background:radial-gradient(circle,#fdf6ea 0 12%,#c96f3b 13% 100%);font-size:1.6r
 .turntable{position:relative;width:min(88%,760px);margin:0 auto}
 .turntable-base{width:100%;display:block;border-radius:1rem}
 .vinyl-img{position:absolute;left:12.5%;top:22%;width:56.5%;aspect-ratio:1;
-border-radius:50%;object-fit:cover;transform:scale(1.05);
-animation:vinylspin 4s linear infinite}
+border-radius:50%;object-fit:cover;animation:vinylspin 4s linear infinite}
 body.display #mediacard,body.display #stage{width:100%;margin:0!important}
 body.display #mediabox{height:auto;flex:none}
 body.display #stage{flex:none}
