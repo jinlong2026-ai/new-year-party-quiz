@@ -650,5 +650,132 @@ class LocalMediaTest(unittest.TestCase):
                       server.PLAYER_HTML)
 
 
+class TestModeTest(unittest.TestCase):
+    """主持人單人測試模式：無真人加入、虛擬玩家模擬搶答、快速跳轉。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.httpd = server.make_server(bind="127.0.0.1", port=0,
+                                      host_token=HOST_TOKEN, room_code="TSTM")
+        cls.port = cls.httpd.server_address[1]
+        cls.base = f"http://127.0.0.1:{cls.port}"
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever,
+                                      daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+
+    def call(self, method, path, body=None, expect_error=False):
+        req = urllib.request.Request(
+            self.base + path, method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                return resp.status, json.loads(resp.read().decode())
+        except urllib.error.HTTPError as exc:
+            payload = json.loads(exc.read().decode())
+            if expect_error:
+                return exc.code, payload
+            raise AssertionError(f"{method} {path} -> {exc.code}: {payload}")
+
+    def host(self, action, **extra):
+        status, data = self.call("POST", "/api/host/action",
+                                 {"token": HOST_TOKEN, "action": action,
+                                  **extra})
+        self.assertTrue(data["ok"], data)
+        return data["state"]
+
+    def test_host_only_test_mode_full_flow(self):
+        # 無主持人 token 不能進測試模式；正式模式不能用測試操作
+        status, _ = self.call("POST", "/api/host/action",
+                              {"action": "start_test_mode"},
+                              expect_error=True)
+        self.assertEqual(status, 401)
+        status, _ = self.call(
+            "POST", "/api/host/action",
+            {"token": HOST_TOKEN, "action": "test_buzz",
+             "team_id": "team-1"}, expect_error=True)
+        self.assertEqual(status, 409)
+
+        # 無真人加入直接開始：紅藍各 2 名虛擬玩家、跳題清單含媒體狀態
+        state = self.host("start_test_mode", bank_id="bank-4")
+        self.assertTrue(state["test_mode"])
+        self.assertEqual(state["phase"], "playing")
+        self.assertEqual(state["player_count"], 4)
+        self.assertTrue(all(p["virtual"] for p in state["players"]))
+        self.assertEqual(len(state["test_questions"]), 50)
+        self.assertIn("media_downloaded", state["test_questions"][0])
+        self.assertIn("download_media.py --only",
+                      state["test_questions"][0]["download_command"])
+        # 測試模式中真人不能加入，避免污染
+        status, _ = self.call("POST", "/api/player/join",
+                              {"room_code": "TSTM", "nickname": "真人",
+                               "team_id": "team-1"}, expect_error=True)
+        self.assertEqual(status, 409)
+
+        # 模擬紅隊搶答（指定反應時間）→ 答錯鎖定、藍隊再搶答對全分
+        points = state["host_question"]["award_value"]
+        state = self.host("test_buzz", team_id="team-1", reaction_ms=1500)
+        self.assertEqual(state["winner"]["nickname"], "紅隊測試員A")
+        self.assertEqual(state["winner"]["reaction_ms"], 1500)
+        state = self.host("judge_wrong")
+        self.assertEqual(state["buzz_state"], "open")
+        self.assertIn("team-1", state["locked_entities"])
+        # 被鎖定隊伍模擬搶答也要被拒
+        status, _ = self.call(
+            "POST", "/api/host/action",
+            {"token": HOST_TOKEN, "action": "test_buzz",
+             "team_id": "team-1", "reaction_ms": 900}, expect_error=True)
+        self.assertEqual(status, 409)
+        state = self.host("test_buzz", team_id="team-2", reaction_ms=800)
+        self.assertEqual(state["winner"]["nickname"], "藍隊測試員A")
+        state = self.host("judge_correct", fraction="full")
+        board = {r["entity_id"]: r["score"] for r in state["leaderboard"]}
+        self.assertEqual(board["team-1"], -(points // 2))
+        self.assertEqual(board["team-2"], points)
+
+        # 跳題（含備用題自動啟用）、跳回合結算（無獎項）、跳最終頒獎
+        state = self.host("test_jump", index=10)
+        self.assertEqual(state["question_index"], 10)
+        self.assertEqual(state["phase"], "playing")
+        state = self.host("test_jump", round=5)
+        self.assertTrue(state["reserve_enabled"])
+        self.assertTrue(state["host_question"]["reserve"])
+        state = self.host("test_jump", question_id="b4-q01")
+        self.assertEqual(state["question_index"], 0)
+        state = self.host("test_jump_settlement")
+        self.assertEqual(state["phase"], "round_end")
+        self.assertIsNotNone(state["settlement"])
+        self.assertEqual(len(state["settlement"]["teams"]), 2)
+        state = self.host("test_jump_awards")
+        self.assertEqual(state["phase"], "finished")
+        awards = state["settlement"]["awards"]
+        self.assertEqual(awards["mvp"][0]["nickname"], "藍隊測試員A")
+        self.assertEqual(awards["fastest"][0]["best_reaction_ms"], 800)
+        self.assertTrue(awards["lowest"])
+
+        # 退出測試模式：虛擬玩家與分數清除、回大廳、真人可再加入
+        state = self.host("exit_test_mode")
+        self.assertFalse(state["test_mode"])
+        self.assertEqual(state["phase"], "lobby")
+        self.assertEqual(state["player_count"], 0)
+        self.assertTrue(all(r["score"] == 0 for r in state["leaderboard"]))
+        status, data = self.call("POST", "/api/player/join",
+                                 {"room_code": "TSTM", "nickname": "真人",
+                                  "team_id": "team-1"})
+        self.assertTrue(data["ok"], data)
+        # 正式開始不含虛擬玩家
+        state = self.host("start_game")
+        self.assertEqual(state["player_count"], 1)
+        self.assertFalse(any(p["virtual"] for p in state["players"]))
+        # 主持人頁有測試模式入口與標示
+        self.assertIn("🧪 測試模式（單人，不需玩家加入）", server.HOST_HTML)
+        self.assertIn("測試模式控制台", server.HOST_HTML)
+        self.assertIn("退出測試模式", server.HOST_HTML)
+
+
 if __name__ == "__main__":
     unittest.main()

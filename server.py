@@ -11,6 +11,7 @@ import json
 import mimetypes
 import pathlib
 import queue
+import random
 import re
 import secrets
 import socket
@@ -450,6 +451,8 @@ class Game:
         self.open_at = None
         self.message = "等待主持人開始"
         self.last_result = None
+        self.test_mode = False  # 主持人單人測試模式（虛擬玩家，不需真人加入）
+        self.test_buzz_counts = {}  # team_id -> 已模擬搶答次數（輪流派成員）
 
     # -- 基本查詢 ---------------------------------------------------------
     @property
@@ -529,6 +532,7 @@ class Game:
                 "avatar_emoji": AVATAR_BY_ID.get(player.get("avatar"), {}).get("emoji", "🐾"),
                 "avatar_bg": AVATAR_BY_ID.get(player.get("avatar"), {}).get("bg", "#888"),
                 "team_id": player["team_id"],
+                "virtual": bool(player.get("virtual")),
                 "team_name": team["name"] if team else None,
                 "color": team.get("color") if team else None,
                 "color_hex": team.get("color_hex") if team else None,
@@ -625,6 +629,8 @@ class Game:
     # -- 玩家 -------------------------------------------------------------
     def join_player(self, room_code, nickname, team_id, avatar=None):
         with self.lock:
+            if self.test_mode:
+                raise GameError("測試模式中，暫不開放玩家加入（主持人退出測試模式後再加入）", 409)
             if (room_code or "").upper() != self.room_code:
                 raise GameError("房間碼不正確", 403)
             nickname = (nickname or "").strip()[:20]
@@ -664,7 +670,20 @@ class Game:
             player = self.player_by_token(token)
             if not player:
                 raise GameError("玩家身分無效，請重新加入", 401)
+            return self._buzz_player(player)
+
+    def _buzz_player(self, player, simulated_reaction_ms=None):
+        """搶答核心（真人與測試模式虛擬玩家共用，判定/鎖定規則一致）。
+
+        simulated_reaction_ms 僅測試模式使用：把開放時間回推，模擬反應秒數。
+        """
+        with self.lock:
             now = time.monotonic()
+            if simulated_reaction_ms is not None and self.phase == "playing" \
+                    and self.buzz_state in ("closed", "open") and not self.winner:
+                # 模擬搶答自動視為已開放，並以指定反應時間回推 open_at
+                self.buzz_state = "open"
+                self.open_at = now - simulated_reaction_ms / 1000
             entity = self.entity_of(player)
             attempt = {"player_id": player["id"], "nickname": player["nickname"],
                        "entity_id": entity, "at": now}
@@ -692,7 +711,10 @@ class Game:
                 "avatar_bg": AVATAR_BY_ID.get(player.get("avatar"), {}).get("bg", "#888"),
                 "entity_id": entity, "entity_name": self.entity_name(entity),
                 **{f"entity_{k}": v for k, v in self.entity_color(entity).items()},
-                "reaction_ms": int((now - self.open_at) * 1000) if self.open_at else None,
+                "reaction_ms": simulated_reaction_ms
+                    if simulated_reaction_ms is not None
+                    else int((now - self.open_at) * 1000) if self.open_at
+                    else None,
             }
             self.buzz_state = "locked"
             self.message = f"{self.winner['avatar_emoji']} {player['nickname']}（{self.winner['entity_name']}）搶到了！"
@@ -771,6 +793,10 @@ class Game:
     def act_start_game(self, p):
         if not self.bank:
             raise GameError("尚未選題庫")
+        if self.test_mode:
+            self._ensure_virtual_players()
+        else:
+            self._remove_virtual_players()  # 虛擬玩家絕不進正式局
         self.scores = {}
         self.player_scores = {}
         self.player_round_scores = {}
@@ -939,13 +965,173 @@ class Game:
     def act_kick_player(self, p):
         self.players.pop(p.get("player_id"), None)
 
+    # -- 主持人單人測試模式 -------------------------------------------------
+    # 不需真人掃 QR：自動建立紅藍各 2 名虛擬玩家，主持人一鍵模擬搶答，
+    # 用既有判答/計分/結算/頒獎流程完整走完；退出即清除虛擬玩家與分數。
+    VIRTUAL_PLAYERS = (
+        ("紅隊測試員A", "team-1", "fox"), ("紅隊測試員B", "team-1", "pig"),
+        ("藍隊測試員A", "team-2", "owl"), ("藍隊測試員B", "team-2", "frog"),
+    )
+
+    def _ensure_virtual_players(self):
+        existing = {pl["nickname"] for pl in self.players.values()
+                    if pl.get("virtual")}
+        for nickname, team_id, avatar in self.VIRTUAL_PLAYERS:
+            if nickname in existing:
+                continue
+            self.player_seq += 1
+            pid = f"player-{self.player_seq}"
+            self.players[pid] = {
+                "id": pid, "token": secrets.token_urlsafe(24),
+                "nickname": nickname, "avatar": avatar,
+                "team_id": team_id, "joined_at": time.time(),
+                "virtual": True,
+            }
+
+    def _remove_virtual_players(self):
+        self.players = {pid: pl for pid, pl in self.players.items()
+                        if not pl.get("virtual")}
+
+    def _require_test_mode(self):
+        if not self.test_mode:
+            raise GameError("此操作僅限測試模式（請先按「🧪 測試模式」）", 409)
+
+    def act_start_test_mode(self, p):
+        """進入測試模式並直接開始：可帶 bank_id，預設用目前選的題庫。"""
+        if p.get("bank_id") is not None:
+            if p["bank_id"] not in self.banks:
+                raise GameError("題庫不存在")
+            self.bank_id = p["bank_id"]
+        if not self.bank:
+            raise GameError("尚未選題庫")
+        self.test_mode = True
+        self.mode = "team"
+        self.reserve_enabled = False
+        self._ensure_virtual_players()
+        self.act_start_game({})
+        self.message = "🧪 測試模式：虛擬玩家已就位，主持人單人測試中"
+        return {"test_mode": True}
+
+    def act_exit_test_mode(self, p):
+        """退出測試模式：清除虛擬玩家與測試分數，回到正式大廳。"""
+        self._require_test_mode()
+        bank_id, join_ip = self.bank_id, self.join_ip
+        real_players = {pid: pl for pid, pl in self.players.items()
+                        if not pl.get("virtual")}
+        teams, team_seq = self.teams, self.team_seq
+        self.reset_all()  # test_mode=False、分數/統計全清、phase=lobby
+        self.players, self.bank_id, self.join_ip = real_players, bank_id, join_ip
+        self.teams, self.team_seq = teams, team_seq
+        self.player_seq = max(
+            [int(pid.split("-")[1]) for pid in real_players] or [0])
+        self.message = "已退出測試模式，回到大廳（測試分數已清除）"
+        return {"test_mode": False}
+
+    def act_test_buzz(self, p):
+        """模擬某隊（或指定虛擬成員）搶答；未開放時自動開放。
+
+        reaction_ms 可指定模擬反應時間，未指定隨機 0.8–3.5 秒。
+        同隊多次模擬會輪流派不同成員，方便測個人排名/獎項。
+        """
+        self._require_test_mode()
+        if self.phase != "playing" or not self.question:
+            raise GameError("目前沒有進行中的題目", 409)
+        if self.winner:
+            raise GameError("已有人搶到，請先判定", 409)
+        reaction = p.get("reaction_ms")
+        if reaction is None:
+            reaction = random.randint(800, 3500)
+        if not isinstance(reaction, int) or not 0 <= reaction <= 60000:
+            raise GameError("模擬反應時間錯誤（0–60000 ms）")
+        player = None
+        if p.get("player_id"):
+            player = self.players.get(p["player_id"])
+            if not player or not player.get("virtual"):
+                raise GameError("找不到該虛擬玩家")
+        else:
+            team_id = p.get("team_id")
+            members = [pl for pl in self.players.values()
+                       if pl.get("virtual") and pl["team_id"] == team_id]
+            if not members:
+                raise GameError("請指定 team-1（紅隊）或 team-2（藍隊）")
+            members.sort(key=lambda pl: pl["nickname"])
+            count = self.test_buzz_counts.get(team_id, 0)
+            player = members[count % len(members)]
+            self.test_buzz_counts[team_id] = count + 1
+        return self._buzz_player(player, simulated_reaction_ms=reaction)
+
+    def act_test_jump(self, p):
+        """快速跳題：index（0 起）/ question_id / round 三選一。
+
+        跳到備用題（round 5）會自動啟用備用加賽；逐題檢查媒體與遮蔽用。
+        """
+        self._require_test_mode()
+        if not self.bank:
+            raise GameError("尚未選題庫")
+        all_q = self.core_questions() + self.reserve_questions()
+        index = None
+        if p.get("question_id"):
+            index = next((i for i, q in enumerate(all_q)
+                          if q["id"] == p["question_id"]), None)
+            if index is None:
+                raise GameError("找不到該題目 id")
+        elif p.get("round") is not None:
+            index = next((i for i, q in enumerate(all_q)
+                          if q["round"] == p["round"]), None)
+            if index is None:
+                raise GameError("找不到該回合")
+        elif isinstance(p.get("index"), int):
+            index = p["index"]
+            if not 0 <= index < len(all_q):
+                raise GameError(f"題號超出範圍（0–{len(all_q) - 1}）")
+        else:
+            raise GameError("請指定 index、question_id 或 round")
+        if index >= len(self.core_questions()):
+            self.reserve_enabled = True
+        self.q_index = index
+        self._load_question()
+        q = self.question
+        downloaded = bool(local_media_name(q["id"]))
+        self.message = (f"🧪 已跳到第 {index + 1} 題（{q['id']}），"
+                        + ("媒體已下載" if downloaded
+                           else "媒體尚未下載"))
+        return {"question_index": index, "question_id": q["id"],
+                "media_downloaded": downloaded}
+
+    def act_test_jump_settlement(self, p):
+        """直接跳回合結算（只列隊分與個人分，不公布獎項）。"""
+        self._require_test_mode()
+        round_no = p.get("round")
+        if round_no is None:
+            q = self.question
+            round_no = q["round"] if q else (self.settlement_round or 1)
+        self.settlement_round = round_no
+        self.phase = "round_end"
+        self.buzz_state = "closed"
+        self.winner = None
+        self.message = f"🧪 測試：回合 {round_no} 結算"
+        return {"settlement_round": round_no}
+
+    def act_test_jump_awards(self, p):
+        """直接跳最終結算頒獎（MVP/搶答王/菜逼八）。"""
+        self._require_test_mode()
+        self.phase = "finished"
+        self.buzz_state = "closed"
+        self.winner = None
+        self.message = "🧪 測試：最終結算頒獎"
+        return {"phase": "finished"}
+
+
     def act_finish(self, p):
         self.phase = "finished"
         self.buzz_state = "closed"
         self.message = "遊戲結束！"
 
     def act_reset(self, p):
-        players, bank_id, mode = self.players, self.bank_id, self.mode
+        # 重置一併退出測試模式：只保留真人玩家，虛擬玩家與測試分數清除
+        players = {pid: pl for pid, pl in self.players.items()
+                   if not pl.get("virtual")}
+        bank_id, mode = self.bank_id, self.mode
         teams, team_seq = self.teams, self.team_seq
         join_ip = self.join_ip
         self.reset_all()
@@ -973,6 +1159,7 @@ class Game:
     def _common_state(self):
         state = {
             "room_code": self.room_code,
+            "test_mode": self.test_mode,
             "phase": self.phase,
             "mode": self.mode,
             "bank_id": self.bank_id,
@@ -992,6 +1179,7 @@ class Game:
                          "avatar": p.get("avatar"),
                          "avatar_emoji": AVATAR_BY_ID.get(p.get("avatar"), {}).get("emoji", "🐾"),
                          "avatar_bg": AVATAR_BY_ID.get(p.get("avatar"), {}).get("bg", "#888"),
+                         "virtual": bool(p.get("virtual")),
                          "team_id": p["team_id"]} for p in self.players.values()],
             "avatars": AVATARS,
             "player_count": len(self.players),
@@ -1040,6 +1228,22 @@ class Game:
                 state["me"] = None
             return state
 
+    def _test_question_list(self):
+        """測試模式跳題清單（主持人專用）：含每題媒體下載狀態與下載指令。"""
+        rows = []
+        all_q = self.core_questions() + self.reserve_questions()
+        for i, q in enumerate(all_q):
+            downloaded = bool(local_media_name(q["id"]))
+            rows.append({
+                "index": i, "id": q["id"], "round": q["round"],
+                "reserve": bool(q.get("reserve")), "type": q["type"],
+                "type_label": TYPE_LABELS.get(q["type"], q["type"]),
+                "media_downloaded": downloaded,
+                "download_command":
+                    f"python3 scripts/download_media.py --only {q['id']}",
+            })
+        return rows
+
     def host_state(self):
         with self.lock:
             state = self._common_state()
@@ -1056,6 +1260,8 @@ class Game:
                 "join_ip": self.join_ip,
                 "ip_candidates": lan_ip_candidates(),
                 "hint_shown": self.hint_shown,
+                "test_questions": self._test_question_list()
+                    if self.test_mode else [],
                 "attempts": [
                     {k: a[k] for k in ("nickname", "entity_id", "result")}
                     for a in self.attempts],
@@ -1534,6 +1740,10 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
 @keyframes overtakeglow{0%,100%{transform:scale(1)}50%{transform:scale(1.06);box-shadow:0 0 34px var(--gold)}}
 .floatpoints{position:absolute;right:.8rem;top:.4rem;font-weight:950;font-size:1.5rem;color:var(--gold);animation:floatup 1.6s ease-out forwards;pointer-events:none}
 @keyframes floatup{from{opacity:0;transform:translateY(10px)}25%{opacity:1}to{opacity:0;transform:translateY(-34px)}}
+.testbanner{display:none;background:repeating-linear-gradient(45deg,#5b3a00 0 18px,#7a4d00 18px 36px);color:#ffe9a8;font-weight:950;text-align:center;padding:.7rem 1rem;font-size:1.15rem;letter-spacing:.06em;border-bottom:3px solid var(--gold)}
+.testbanner button{margin-left:1rem;padding:.35rem .9rem}
+.testpanel{border:2px dashed var(--gold)}
+.testpanel select{max-width:100%}
 .overtake-banner{text-align:center;font-size:clamp(1.8rem,5vw,3rem);font-weight:950;color:var(--gold);animation:pop .5s ease-out;margin:.6rem 0}
 @media (prefers-reduced-motion:reduce){.teamcard.overtaking,.floatpoints,.overtake-banner{animation:none}.scorebar i{transition:none}}
 
@@ -1546,6 +1756,8 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
     <button class="secondary" onclick="act('finish')">結束遊戲</button>
   </div>
 </header>
+<div class="testbanner" id="testbanner">🧪 測試模式（主持人單人測試，虛擬玩家搶答）— 活動當天請勿使用
+<button class="secondary" onclick="act('exit_test_mode')">退出測試模式</button></div>
 <main>
   <section>
     <div class="card" id="lobby"></div>
@@ -1554,6 +1766,7 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
       <div id="mediabox"></div>
     </div>
     <div class="card" id="stage" style="margin-top:1rem"></div>
+    <div class="card testpanel" id="testpanel" style="margin-top:1rem;display:none"></div>
   </section>
   <aside>
     <div class="card"><h2>🏆 排行榜</h2><div id="board"></div></div>
@@ -1749,7 +1962,10 @@ function renderLobby() {
     '</div>' +
     '<div id="teamedit"></div>' +
     '<div class="row"><button class="good" style="font-size:1.3rem" ' +
-    'onclick="act(\\'start_game\\')">▶️ 開始遊戲</button></div>';
+    'onclick="act(\\'start_game\\')">▶️ 開始遊戲</button>' +
+    '<button class="secondary" style="font-size:1.15rem" ' +
+    'onclick="act(\\'start_test_mode\\')">🧪 測試模式（單人，不需玩家加入）</button></div>' +
+    '<p class="muted">測試模式會自動建立紅藍虛擬玩家，主持人一鍵模擬搶答、跳題檢查媒體；退出後清除測試分數，不影響正式局。</p>';
   if (S.join_url !== lastJoinUrl) {
     lastJoinUrl = S.join_url;
     document.getElementById('qrimg').src =
@@ -1971,13 +2187,80 @@ function renderStage() {
     '</div>';
   el.innerHTML = h;
 }
+// ---- 🧪 主持人單人測試模式面板 ----
+let testPanelSig = '', testReactionMs = '';
+function testBuzz(teamId) {
+  const extra = {team_id: teamId};
+  const v = parseInt(testReactionMs, 10);
+  if (!isNaN(v)) extra.reaction_ms = v;
+  act('test_buzz', extra);
+}
+function testJump() {
+  const sel = document.getElementById('testjump');
+  if (sel) act('test_jump', {index: +sel.value});
+}
+function renderTestPanel() {
+  const el = document.getElementById('testpanel');
+  if (!S.test_mode) { el.style.display = 'none'; testPanelSig = ''; return; }
+  el.style.display = '';
+  const sig = [S.phase, S.question_index, S.buzz_state,
+    S.winner ? S.winner.player_id : '', S.reserve_enabled,
+    S.test_questions.map(q => q.media_downloaded ? 1 : 0).join('')].join('|');
+  if (sig === testPanelSig) return;
+  testPanelSig = sig;
+  const canBuzz = S.phase === 'playing' && !S.winner;
+  const cur = S.test_questions[S.question_index];
+  const mediaNote = S.phase === 'playing' || S.phase === 'revealed'
+    ? (cur && cur.media_downloaded
+        ? '<p>🎬 本題媒體：✅ 已下載</p>'
+        : '<p>🎬 本題媒體：⚠️ 未下載，請執行 <code>' +
+          esc(cur ? cur.download_command : '') + '</code></p>')
+    : '';
+  el.innerHTML =
+    '<h2>🧪 測試模式控制台</h2>' + mediaNote +
+    '<div class="row"><b>模擬搶答</b>' +
+    '<button class="bad" ' + (canBuzz ? '' : 'disabled') +
+    ' onclick="testBuzz(\\'team-1\\')">🔴 紅隊搶答</button>' +
+    '<button ' + (canBuzz ? '' : 'disabled') +
+    ' style="background:linear-gradient(180deg,#42a5f5,#1e88e5);color:#fff" ' +
+    'onclick="testBuzz(\\'team-2\\')">🔵 藍隊搶答</button>' +
+    '<label class="muted">模擬反應 ms（空白隨機）</label>' +
+    '<input id="testreaction" type="number" min="0" max="60000" size="7" ' +
+    'value="' + esc(testReactionMs) + '" ' +
+    'oninput="testReactionMs=this.value">' +
+    '<span class="muted">同隊多次搶答會輪流派成員；判答用上方既有按鈕（全分／半分／答錯鎖定）</span></div>' +
+    '<div class="row"><b>快速跳轉</b>' +
+    '<select id="testjump">' + S.test_questions.map(q =>
+      '<option value="' + q.index + '"' +
+      (q.index === S.question_index ? ' selected' : '') + '>第 ' +
+      (q.index + 1) + ' 題｜' + (q.reserve ? '備用' : '回合 ' + q.round) +
+      '｜' + esc(q.type_label) + '｜' + esc(q.id) + '｜' +
+      (q.media_downloaded ? '✅已下載' : '⚠️未下載') + '</option>').join('') +
+    '</select><button class="secondary" onclick="testJump()">跳到此題</button>' +
+    [1,2,3,4,5].map(r =>
+      '<button class="secondary" onclick="act(\\'test_jump\\',{round:' + r +
+      '})">回合 ' + r + '</button>').join('') + '</div>' +
+    '<div class="row">' +
+    '<button class="secondary" onclick="act(\\'test_jump_settlement\\')">📊 跳回合結算</button>' +
+    '<button class="secondary" onclick="act(\\'test_jump_awards\\')">🏅 跳最終頒獎</button>' +
+    (S.reserve_available
+      ? '<button class="secondary" onclick="act(\\'enable_reserve\\')">＋ 啟用備用題</button>' : '') +
+    '<button class="secondary" onclick="act(\\'start_test_mode\\')">↺ 重新開始測試</button>' +
+    '<button class="bad" onclick="act(\\'exit_test_mode\\')">退出測試模式（清除分數）</button>' +
+    '</div>';
+}
+
 function render() {
   if (!S) return;
   document.getElementById('headinfo').textContent =
+    (S.test_mode ? '🧪 測試模式｜' : '') +
     (S.bank_title || '') + '｜房間碼 ' + S.room_code + '｜' +
     (S.mode === 'team' ? '紅藍兩隊' : '個人模式');
+  document.getElementById('testbanner').style.display =
+    S.test_mode ? 'block' : 'none';
   renderLobby();
   renderStage();
+  renderTestPanel();
   const fxKey = S.phase + '|' + (S.winner ? S.winner.player_id + '@' + S.question_index : '');
   if (fxKey !== lastFxKey) {
     if (S.phase === 'finished' && lastFxKey) celebrate('champion');
@@ -1991,6 +2274,7 @@ function render() {
   document.getElementById('players').innerHTML = S.players.map(p =>
     '<div class="row" style="justify-content:space-between"><span>' +
     avatarHtml(p.avatar_emoji, p.avatar_bg) + ' ' + esc(p.nickname) +
+    (p.virtual ? ' <span class="muted">（虛擬）</span>' : '') +
     (S.mode === 'team' ? ' <span class="team-' + esc((S.teams.find(t => t.id === p.team_id) || {}).color || '') +
       '"><span class="dot"></span>' + esc((S.teams.find(t => t.id === p.team_id) || {}).name || '') + '</span>' : '') +
     '</span><span class="muted">' +
@@ -2028,7 +2312,16 @@ function versusHtml(S, withAdjust) {
     (rows[0].score === rows[1].score ? '<p class="muted" style="text-align:center">目前平手</p>' : '');
 }
 const es = new EventSource('/api/events?role=host&token=' + encodeURIComponent(token));
-es.onmessage = e => { S = JSON.parse(e.data); render(); };
+let autoTestStarted = false;
+es.onmessage = e => {
+  S = JSON.parse(e.data); render();
+  // 主持人連結加 &test=1 直接進測試模式（仍需主持人 token）
+  if (!autoTestStarted && S.phase === 'lobby' && !S.test_mode &&
+      new URLSearchParams(location.search).get('test') === '1') {
+    autoTestStarted = true;
+    act('start_test_mode');
+  }
+};
 es.onerror = () => { document.getElementById('headinfo').textContent = '連線中斷，自動重連中…'; };
 </script>""" + _FX + """</body></html>"""
 
