@@ -6,17 +6,16 @@
 
 資料夾結構（檔名一律用題目 id，不露答案）：
     media/audio-only/     猜歌／主題曲猜劇：只抽音訊（.m4a），主持人頁遮罩播放
-    media/video-masked/   台劇片段／迷因／台詞：裁切片段＋遮蔽 logo/標題/字幕帶（.mp4）
+    media/video-masked/   台劇片段／迷因／台詞：裁切片段＋遮蔽上方 logo/劇名（下方字幕保留）（.mp4）
     media/stills-masked/  截圖題：抽幀＋遮蔽（.jpg）
     media/reveal/         揭曉用未遮蔽版影片／截圖（.mp4/.jpg），揭曉後才顯示
     media/raw/            原始下載片段（--keep-raw 才保留，預設處理後刪除）
     media/manifest.json   每題狀態／檔案／失敗原因（可續跑）
 
 遮蔽預設（可用 --mask 與 --mask-region 覆寫，題目 notes 的提示會自動加區）：
-    左上與右上 logo 角（各 30% 寬 × 18% 高）＋上方標題帶（10% 高）
-    ＋下方字幕／標題帶（14% 高），以不透明深色塊遮蔽。
-    notes 出現「左下」「左右邊欄」「遮中右」「下三分之一」等提示時自動加遮該區；
-    notes 出現「字幕為台詞可保留」時不遮下方字幕帶。
+    左上與右上 logo 角＋上方劇名／標題帶，以不透明深色塊遮蔽。
+    下方不遮（保留字幕，劇名大多在上方）；notes 出現「左右邊欄」「遮中右」
+    等提示時自動加遮該區，下方遮蔽只在 --mask-region 明確指定時才做。
 
 需求：yt-dlp（pip install -r requirements.txt）與 ffmpeg（系統套件管理安裝）。
 
@@ -28,7 +27,7 @@
     python3 scripts/download_media.py --bank bank-4 --dry-run
     python3 scripts/download_media.py --bank bank-4 --force        # 已完成也重做
     python3 scripts/download_media.py --bank bank-4 --keep-raw     # 保留原始片段
-    python3 scripts/download_media.py --only b4-q01 --mask corners # 只遮四角
+    python3 scripts/download_media.py --only b4-q01 --mask corners # 只遮上方兩角
     python3 scripts/download_media.py --only b4-q01 --mask-region b4-q01:0.55,0.3,0.45,0.4
 
 已完成的題目預設跳過（可中斷續跑）。下載的版權影音只供活動現場使用，
@@ -59,19 +58,18 @@ MUSIC_TYPES = {"music_intro", "music_lyrics", "music_bridge",
 VIDEO_TYPES = {"drama_clip", "drama_meme", "drama_quote"}
 ALL_TYPES = MUSIC_TYPES | VIDEO_TYPES | {"drama_still"}
 
-# 遮蔽區以畫面比例表示 (x, y, w, h)，0~1。
+# 遮蔽區以畫面比例表示 (x, y, w, h)，0~1。下方一律不遮（保留字幕），劇名/logo 大多在上方。
 MASK_PRESETS = {
-    # 預設：左右上 logo 角＋上下標題/字幕帶
+    # 預設：左右上 logo 角＋上方劇名/標題帶
     "default": [(0.0, 0.0, 0.32, 0.24), (0.68, 0.0, 0.32, 0.24),
-                (0.0, 0.0, 1.0, 0.12), (0.0, 0.86, 1.0, 0.14)],
-    # 只遮四角（字幕/台詞線索保留時用）
-    "corners": [(0.0, 0.0, 0.30, 0.18), (0.70, 0.0, 0.30, 0.18),
-                (0.0, 0.84, 0.26, 0.16), (0.74, 0.84, 0.26, 0.16)],
-    "full": [(0.0, 0.0, 0.34, 0.22), (0.66, 0.0, 0.34, 0.22),
-             (0.0, 0.0, 1.0, 0.14), (0.0, 0.80, 1.0, 0.20)],
+                (0.0, 0.0, 1.0, 0.12)],
+    # 只遮上方兩角
+    "corners": [(0.0, 0.0, 0.30, 0.18), (0.70, 0.0, 0.30, 0.18)],
+    # 上方加強遮蔽（劇名大字/標題帶較高時用），下方仍保留字幕
+    "full": [(0.0, 0.0, 0.34, 0.26), (0.66, 0.0, 0.34, 0.26),
+             (0.0, 0.0, 1.0, 0.18)],
     "none": [],
 }
-BOTTOM_BAND = (0.0, 0.86, 1.0, 0.14)
 
 
 def category(qtype):
@@ -119,14 +117,7 @@ def mask_regions(q, preset, overrides):
     custom = (q.get("media") or {}).get("mask")
     if custom:
         regions = [tuple(r) for r in custom]
-    if "字幕為台詞可保留" in notes or "字幕可保留" in notes:
-        regions = [r for r in regions if r != BOTTOM_BAND]
-    if "左下" in notes:
-        regions.append((0.0, 0.78, 0.34, 0.22))
-    if "右下" in notes:
-        regions.append((0.66, 0.78, 0.34, 0.22))
-    if "下三分之一" in notes:
-        regions.append((0.0, 0.67, 1.0, 0.33))
+    # 下方不自動遮（保留字幕）；左下/右下 logo 等特殊情況用 --mask-region 指定
     if "左右邊欄" in notes or "裁左右" in notes:
         regions += [(0.0, 0.0, 0.12, 1.0), (0.88, 0.0, 0.12, 1.0)]
     if "遮中右" in notes:
