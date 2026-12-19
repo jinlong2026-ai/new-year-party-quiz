@@ -1556,6 +1556,7 @@ class Game:
                     "reserve": bool(q.get("reserve")), "type": q["type"],
                     "type_label": TYPE_LABELS.get(q["type"], q["type"]),
                     "prompt": q["prompt"], "clue_text": q["clue_text"],
+                    "options": self.question_options(q),
                     "media": {**q["media"],
                               "local_name": local_media_name(q["id"]),
                               "local_version": local_media_version(q["id"]),
@@ -1928,6 +1929,24 @@ body.show-answers #boardaside{display:none}
 body.show-answers #answerspanel{display:block}
 #answerspanel .ansrow{font-size:1.3rem;line-height:1.55;padding:.45rem .2rem;
 border-bottom:1px solid var(--line)}
+/* Kahoot 式題目頁：上方題目橫幅、中央媒體、下方四色形狀選項磚 */
+.kq-prompt{background:#fff;color:#1c2340;font-weight:950;text-align:center;
+font-size:clamp(1.5rem,3.4vw,2.6rem);padding:.9rem 1.2rem;border-radius:0 0 1.2rem 1.2rem;
+box-shadow:0 10px 34px rgba(0,0,0,.4);margin:0 auto;max-width:1100px}
+.kq-options{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;padding:.7rem;max-width:1500px;margin:0 auto;width:100%}
+.kq-opt{display:flex;align-items:center;gap:.9rem;color:#fff;font-weight:950;text-align:left;
+font-size:clamp(1.25rem,2.6vw,2.1rem);padding:1.1rem 1.3rem;border-radius:.9rem;
+box-shadow:0 8px 22px rgba(0,0,0,.4);min-height:5.2rem}
+.kq-opt .shape{font-size:1.9rem;flex:none;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.kq-0{background:linear-gradient(160deg,#f04b5e,#d81b3a)}
+.kq-1{background:linear-gradient(160deg,#2e7fe8,#1368ce)}
+.kq-2{background:linear-gradient(160deg,#f2b705,#d89e00)}
+.kq-3{background:linear-gradient(160deg,#2fb84f,#26890c)}
+.kq-opt.dim{opacity:.28;filter:grayscale(.6)}
+.kq-opt.correct{outline:5px solid #fff;transform:scale(1.02)}
+.kq-count{display:inline-grid;place-items:center;width:5.2rem;height:5.2rem;border-radius:50%;
+background:#46178f;color:#fff;font-weight:950;font-size:1.5rem;border:4px solid #fff;
+box-shadow:0 10px 28px rgba(0,0,0,.45)}
 /* 投影模式＝投影片：全螢幕只看得到題目，其餘全部退場 */
 .projectorbar{display:none}
 body.projector{overflow:hidden}
@@ -1944,8 +1963,9 @@ body.projector #mediacard{flex:1;display:flex;flex-direction:column;justify-cont
 body.projector #mediabox{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
 body.projector #mediabox video,body.projector #mediabox img{width:100vw;height:100dvh;max-height:100dvh;object-fit:contain;background:#000;border-radius:0}
 body.projector #mediabox .clue{font-size:clamp(2.4rem,6vw,5rem);font-weight:950;text-align:center;padding:2rem}
-body.projector #stage{position:fixed;left:0;right:0;bottom:0;z-index:40;text-align:center;
-padding:.6rem 1rem 2.2rem;background:linear-gradient(transparent,rgba(3,6,26,.88) 45%)}
+body.projector #stage{position:relative;z-index:40;text-align:center;padding:0 0 .4rem;background:none}
+body.projector #mediabox video,body.projector #mediabox img{height:auto;max-height:52dvh;width:min(96vw,1200px);border-radius:1rem}
+body.projector.show-answers #mediabox video,body.projector.show-answers #mediabox img{max-height:52dvh}
 body.projector #stage .winner{font-size:clamp(1.6rem,3.6vw,2.8rem);background:none;border:0;box-shadow:none}
 body.projector #stage .clue{font-size:clamp(2.2rem,5.5vw,4.6rem);font-weight:950;color:var(--gold)}
 body.projector.show-answers main{grid-template-columns:1.55fr 1fr}
@@ -2511,8 +2531,16 @@ function renderStage() {
     '・第 ' + (S.question_index + 1) + ' / ' + S.question_total + ' 題</span>' +
     '<span>' + esc(q.type_label) + '・' + esc(q.difficulty) + '・本題 ' + q.award_value + ' 分' +
     (q.round === 4 ? '（回合 4 雙倍）' : '') + (S.hint_shown ? '（提示減半）' : '') + '</span></div>' +
-    '<p class="muted">' + esc(q.prompt) + '（答：' + esc(q.answer_parts.join('＋')) + '）</p>' +
-    '';
+    '<div class="kq-prompt">' + esc(q.prompt) + '</div>' +
+    (S.answer_format === 'choice' && q.options && S.countdown_seconds <= 0
+      ? '<div class="kq-options">' + q.options.map((o, i) =>
+          '<div class="kq-opt kq-' + i +
+          (S.phase === 'revealed'
+            ? (o === S.revealed_answer ? ' correct' : ' dim') : '') +
+          '"><span class="shape">' + '▲◆●■'[i] + '</span>' + esc(o) +
+          (S.phase === 'revealed' && o === S.revealed_answer ? ' ✅' : '') +
+          '</div>').join('') + '</div>'
+      : '');
   if (S.phase === 'revealed') {
     h += '<div class="clue">✅ ' + esc(S.revealed_answer) + '</div>' +
       '<p style="text-align:center">' + esc(S.message) + '</p>' +
@@ -2524,10 +2552,9 @@ function renderStage() {
       '</div>';
   } else {
     if (S.answering_open) {
-      h += '<div class="winner">📱 全員作答中（' +
-        (S.answer_format === 'choice' ? '四選一' : '輸入題') + '）<br>' +
-        '<span style="font-size:1.4rem">已作答 ' + S.submitted_count +
-        ' / ' + S.player_count + ' 人</span></div>' +
+      h += '<div style="text-align:center"><span class="kq-count">' +
+        S.submitted_count + '/' + S.player_count + '</span>' +
+        '<div style="font-weight:950;font-size:1.2rem;margin-top:.3rem">已作答</div></div>' +
         '<div class="row" style="justify-content:center">' +
         (S.submitted_count >= S.player_count && S.player_count > 0
           ? '<button class="good" style="font-size:1.2rem" onclick="act(\\'show_submissions\\')">👀 秀出全員回答</button>' : '') +
@@ -2900,9 +2927,9 @@ function renderAnswerBox(S) {
   if (S.answer_format === 'choice') {
     inputWrap.style.display = 'none';
     optBox.innerHTML = (S.me.options || []).map((o, i) =>
-      '<button class="secondary" style="font-size:1.25rem;padding:1rem" ' +
+      '<button class="kq-opt kq-' + i + '" style="width:100%" ' +
       'onclick="submitAnswer(this.dataset.v)" data-v="' + esc(o) + '">' +
-      'ABCD'[i] + '. ' + esc(o) + '</button>').join('');
+      '<span class="shape">' + '▲◆●■'[i] + '</span>' + esc(o) + '</button>').join('');
   } else {
     optBox.innerHTML = '';
     inputWrap.style.display = '';
