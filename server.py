@@ -1961,10 +1961,10 @@ body.projector #lobby h2{font-size:clamp(2rem,5vw,3.6rem);color:var(--gold)}
 body.projector .qrwrap img{width:min(58vh,560px)}
 body.projector #mediacard{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 body.projector #mediabox{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
-body.projector #mediabox video,body.projector #mediabox img{width:100vw;height:100dvh;max-height:100dvh;object-fit:contain;background:#000;border-radius:0}
+body.projector #mediabox video,body.projector #mediabox img:not(.vinyl-img):not(.turntable-base){width:100vw;height:100dvh;max-height:100dvh;object-fit:contain;background:#000;border-radius:0}
 body.projector #mediabox .clue{font-size:clamp(2.4rem,6vw,5rem);font-weight:950;text-align:center;padding:2rem}
 body.projector #stage{position:relative;z-index:40;text-align:center;padding:0 0 .4rem;background:none}
-body.projector #mediabox video,body.projector #mediabox img{height:auto;max-height:52dvh;width:min(96vw,1200px);border-radius:1rem}
+body.projector #mediabox video,body.projector #mediabox img:not(.vinyl-img):not(.turntable-base){height:auto;max-height:52dvh;width:min(96vw,1200px);border-radius:1rem}
 body.projector.show-answers #mediabox video,body.projector.show-answers #mediabox img{max-height:52dvh}
 body.projector #stage .winner{font-size:clamp(1.6rem,3.6vw,2.8rem);background:none;border:0;box-shadow:none}
 body.projector #stage .clue{font-size:clamp(2.2rem,5.5vw,4.6rem);font-weight:950;color:var(--gold)}
@@ -1996,10 +1996,6 @@ body.display #mediabox video,body.display #mediabox img:not(.vinyl-img):not(.tur
 border:26px solid #6b4226;outline:6px solid #8a5a3b;border-radius:2.2rem;
 box-shadow:0 26px 60px rgba(59,47,47,.45),inset 0 0 0 4px #3b2f2f;background:#000}
 body.display #mediabox{position:relative}
-body.display #mediabox::before{content:"";position:absolute;left:50%;top:-64px;width:4px;height:70px;
-background:#8a7a6a;transform:rotate(-24deg);transform-origin:bottom;z-index:-1}
-body.display #mediabox::after{content:"";position:absolute;left:50%;top:-64px;width:4px;height:70px;
-background:#8a7a6a;transform:rotate(24deg);transform-origin:bottom;z-index:-1}
 .vinyl{width:min(38vh,320px);height:min(38vh,320px);border-radius:50%;margin:0 auto;
 background:repeating-radial-gradient(circle,#1c1c1c 0 3px,#2b2b2b 3px 6px);
 display:grid;place-items:center;box-shadow:0 18px 44px rgba(59,47,47,.4);
