@@ -499,6 +499,9 @@ class Game:
         self.submissions_visible = False  # 主持人秀出全員回答
         self.countdown_until = None  # 每題開始前倒數 3 秒（monotonic）
         self.question_seq = 0        # 倒數計時器防舊題觸發
+        self.scores_published = True  # 主持人按「公佈分數」後才更新電視分數
+        self.scores_snapshot = {}
+        self.player_scores_snapshot = {}
 
     # -- 基本查詢 ---------------------------------------------------------
     @property
@@ -553,20 +556,30 @@ class Game:
                             ("color", "color_hex", "color_label")}
         return {"color": None, "color_hex": None, "color_label": None}
 
+    def _display_score(self, entity):
+        if not self.scores_published and self.phase in ("playing", "revealed"):
+            return self.scores_snapshot.get(entity, 0)
+        return self.scores.get(entity, 0)
+
+    def _display_player_score(self, player_id):
+        if not self.scores_published and self.phase in ("playing", "revealed"):
+            return self.player_scores_snapshot.get(player_id, 0)
+        return self.player_scores.get(player_id, 0)
+
     def leaderboard(self):
         if self.mode == "team":
             rows = [{"entity_id": t["id"], "name": t["name"],
                      "color": t.get("color"), "color_hex": t.get("color_hex"),
                      "color_label": t.get("color_label"),
-                     "score": self.scores.get(t["id"], 0)} for t in self.teams]
+                     "score": self._display_score(t["id"])} for t in self.teams]
         else:
             rows = [{"entity_id": p["id"], "name": p["nickname"],
                      "color": None, "color_hex": None, "color_label": None,
-                     "score": self.scores.get(p["id"], 0)}
+                     "score": self._display_score(p["id"])}
                     for p in self.players.values()]
         return sorted(rows, key=lambda r: -r["score"])
 
-    def player_leaderboard(self):
+    def player_leaderboard(self, real=False):
         rows = []
         for player in self.players.values():
             team = next((t for t in self.teams
@@ -583,7 +596,7 @@ class Game:
                 "color": team.get("color") if team else None,
                 "color_hex": team.get("color_hex") if team else None,
                 "color_label": team.get("color_label") if team else None,
-                "score": self.player_scores.get(player["id"], 0),
+                "score": self.player_scores.get(player["id"], 0) if real else self._display_player_score(player["id"]),
                 "round_score": self.player_round_scores.get(player["id"], 0),
                 "correct_count": stats.get("correct", 0),
                 "wrong_count": stats.get("wrong", 0),
@@ -616,7 +629,7 @@ class Game:
         同分/同秒並列同時列出；無玩家或無答對紀錄時對應獎項為空清單。
         """
         players = players if players is not None \
-            else self.player_leaderboard()
+            else self.player_leaderboard(real=True)
         if not players:
             return {"mvp": [], "fastest": [], "lowest": []}
         top = max(r["score"] for r in players)
@@ -942,6 +955,9 @@ class Game:
         self.submissions = {}
         self.scored = False
         self.submissions_visible = False
+        self.scores_published = False
+        self.scores_snapshot = dict(self.scores)
+        self.player_scores_snapshot = dict(self.player_scores)
         # 每題開始前倒數 3 秒，倒數完影片/題目出現並自動開放作答
         self.question_seq += 1
         seq = self.question_seq
@@ -985,6 +1001,12 @@ class Game:
         self.answering_open = True
         self.open_at = time.monotonic()
         self.message = "作答開始！大家在手機回答"
+
+    def act_publish_scores(self, p):
+        """主持人按公佈分數：電視分數才更新（含滾動/反超動畫）。"""
+        self.scores_published = True
+        self.message = "分數公佈！"
+        return {"scores_published": True}
 
     def act_show_submissions(self, p):
         """全員輸入完後，主持人把每個人的回答秀在電視上（結算前先看笑點）。"""
@@ -1074,6 +1096,7 @@ class Game:
                             "entity_color": self.winner.get("entity_color"),
                             "entity_color_hex": self.winner.get("entity_color_hex"),
                             "points_delta": award}
+        self.scores_published = True
         self.message = f"答對！{self.winner['entity_name']} +{award} 分"
         self.phase = "revealed"
         self.buzz_state = "closed"
@@ -1090,6 +1113,7 @@ class Game:
             self.winner["player_id"], {"correct": 0, "wrong": 0})
         stats["wrong"] += 1
         self.locked_entities.add(entity)
+        self.scores_published = True
         self.last_result = {"type": "wrong", "entity_name": self.winner["entity_name"],
                             "entity_color": self.winner.get("entity_color"),
                             "entity_color_hex": self.winner.get("entity_color_hex"),
@@ -1415,6 +1439,7 @@ class Game:
             "answering_open": self.answering_open,
             "submitted_count": len(self.submissions),
             "scored": self.scored, "submissions_visible": self.submissions_visible,
+            "scores_published": self.scores_published,
             "countdown_seconds": max(0.0, self.countdown_until - time.monotonic())
                 if self.countdown_until else 0,
             "winner": self.winner,
@@ -2445,7 +2470,9 @@ function renderStage() {
       (S.reserve_available
         ? '<button class="secondary" onclick="act(\\'enable_reserve\\')">＋ 啟用備用加賽題</button>' : '') +
       '<button class="good" style="font-size:1.3rem" ' +
-      'onclick="act(\\'continue_round\\')">繼續下一回合 ▶️</button></div>';
+      'onclick="act(\\'continue_round\\')">' +
+      (S.question_index + 1 >= S.question_total
+        ? '🏁 最後展示結算畫面' : '繼續下一回合 ▶️') + '</button></div>';
     return;
   }
   if (S.phase === 'finished') {
