@@ -59,17 +59,17 @@ VIDEO_TYPES = {"drama_clip", "drama_meme", "drama_quote"}
 ALL_TYPES = MUSIC_TYPES | VIDEO_TYPES | {"drama_still"}
 
 # 遮蔽區以畫面比例表示 (x, y, w, h)，0~1。下方一律不遮（保留字幕），劇名/logo 大多在上方。
-MASK_VERSION = 3  # 遮蔽邏輯版本；舊版檔案重跑時自動刪除重做
+MASK_VERSION = 4  # 遮蔽邏輯版本；舊版檔案重跑時自動刪除重做
 MASK_MAX_AREA = 0.20  # 遮蔽總面積上限：畫面的 20%，超過自動縮小
 MASK_PRESETS = {
-    # 預設：左右上 logo 角＋上方劇名帶（聯集約 15%，該遮好就遮好）
-    "default": [(0.0, 0.0, 0.30, 0.18), (0.70, 0.0, 0.30, 0.18),
-                (0.0, 0.0, 1.0, 0.10)],
-    # 只遮上方兩角（約 9%）
-    "corners": [(0.0, 0.0, 0.28, 0.16), (0.72, 0.0, 0.28, 0.16)],
-    # 上方加強遮蔽（劇名大字時用，約 19%），下方仍保留字幕
-    "full": [(0.0, 0.0, 0.32, 0.20), (0.68, 0.0, 0.32, 0.20),
-             (0.0, 0.0, 1.0, 0.13)],
+    # 預設：左右上小角＋上方薄帶（聯集約 10%，必要最小範圍，畫面不要遮太多）
+    "default": [(0.0, 0.0, 0.24, 0.14), (0.76, 0.0, 0.24, 0.14),
+                (0.0, 0.0, 1.0, 0.07)],
+    # 只遮上方兩小角（約 5%）
+    "corners": [(0.0, 0.0, 0.22, 0.12), (0.78, 0.0, 0.22, 0.12)],
+    # 上方加強遮蔽（劇名較明顯時用，約 13%），下方仍保留字幕
+    "full": [(0.0, 0.0, 0.28, 0.16), (0.72, 0.0, 0.28, 0.16),
+             (0.0, 0.0, 1.0, 0.10)],
     "none": [],
 }
 
@@ -161,15 +161,15 @@ def mask_regions(q, preset, overrides):
         regions = [tuple(r) for r in custom]
     # 下方不自動遮（保留字幕）；左下/右下 logo 等特殊情況用 --mask-region 指定
     if any(k in notes for k in ("邊欄", "裁左右", "模糊邊")):
-        regions += [(0.0, 0.0, 0.05, 1.0), (0.95, 0.0, 0.05, 1.0)]
+        regions += [(0.0, 0.0, 0.04, 1.0), (0.96, 0.0, 0.04, 1.0)]
     if "右側" in notes and ("直式" in notes or "小字" in notes or "預告" in notes):
-        regions.append((0.93, 0.0, 0.07, 1.0))
+        regions.append((0.94, 0.0, 0.06, 1.0))
     if "左側" in notes and ("直式" in notes or "小字" in notes):
-        regions.append((0.0, 0.0, 0.07, 1.0))
+        regions.append((0.0, 0.0, 0.06, 1.0))
     if "遮中右" in notes:
         regions.append((0.55, 0.18, 0.40, 0.22))  # 中右大字卡，小範圍遮
     if "上方" in notes and ("大字" in notes or "劇名" in notes or "logo" in notes):
-        regions.append((0.0, 0.0, 1.0, 0.14))
+        regions.append((0.0, 0.0, 1.0, 0.10))  # 上方薄帶，必要最小
     regions += overrides.get(q["id"], [])
     # 去重、夾在 0~1
     seen, out = set(), []

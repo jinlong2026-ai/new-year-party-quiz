@@ -1,6 +1,6 @@
 {
   "bank_id": "bank-3",
-  "title": "跨世代挑戰：新台劇 × 近年熱門歌（進階）",
+  "title": "大學到出社會：新台劇 × 獨立樂團 × 近年熱門歌",
   "target_duration_minutes": 120,
   "question_count": 90,
   "core_question_count": 84,
@@ -47,33 +47,36 @@
       "bank": "bank-3",
       "round": 1,
       "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
       "clue_text": null,
       "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=T2kmtCwfBCM",
-        "start": 38,
-        "end": 58,
-        "source": "Netflix Taiwan",
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=rfjeRtVsQXQ",
+        "start": 253,
+        "end": 283,
+        "source": "Yanzi Sun - Topic",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《欠妳的那場婚禮》",
+      "answer": "《我懷念的》—孫燕姿",
       "acceptable_answers": [
-        "欠妳的那場婚禮"
+        "我懷念的",
+        "我懷念的 孫燕姿",
+        "孫燕姿 我懷念的"
       ],
-      "hint": "2026 年台劇；嚴藝文執導，張孝全、蘇慧倫主演，穿越時空回望中年婚姻與遺憾。",
+      "hint": "2007 年前後的作品；先猜歌名，再補歌手可加分。",
       "points": 100,
       "difficulty": "easy",
-      "year": 2026,
+      "year": 2007,
       "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認38-58秒張孝全/蘇慧倫片段，100秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 118 秒）（2026-12-19 依長度上限15秒修剪片段：38-58→38-53，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 53→58，確保笑點演完多留收尾。）",
+      "notes": "來源：Yanzi Sun - Topic。查證：孫燕姿Topic官方音源 duration=289；RMS分析283秒後近靜音，實際結束約283，取273-283；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 289 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，273-303→253-283，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（2026-12-20 年齡重設計：取代原《欠妳的那場婚禮》，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "劇名"
+          "歌名",
+          "歌手"
         ]
       }
     },
@@ -82,33 +85,36 @@
       "bank": "bank-3",
       "round": 1,
       "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
       "clue_text": null,
       "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=sUNJ2TEkoHo",
-        "start": 58,
-        "end": 78,
-        "source": "Netflix Taiwan",
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=G97_rOdHcnY",
+        "start": 0,
+        "end": 30,
+        "source": "太合音樂 Taihe Music-精選",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《乩身》",
+      "answer": "《江南》—林俊傑",
       "acceptable_answers": [
-        "乩身"
+        "江南",
+        "江南 林俊傑",
+        "林俊傑 江南"
       ],
-      "hint": "2026 年台劇；柯震東、王柏傑主演，融合三太子信仰與宮廟文化的奇幻動作劇。",
+      "hint": "2004 年前後的作品；先猜歌名，再補歌手可加分。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2026,
+      "year": 2004,
       "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認58-78秒柯震東/宮廟奇幻片段，120秒後Netflix卡避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 137 秒）（2026-12-19 依長度上限15秒修剪片段：58-78→58-73，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 73→78，確保笑點演完多留收尾。）",
+      "notes": "來源：太合音樂 Taihe Music-精選。查證：太合音樂官方完整版MV；RMS分析0-3秒雨聲/笛聲漸入、3秒起主旋律，取0-13；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 264 秒）（2026-12-20 年齡重設計：取代原《乩身》，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "劇名"
+          "歌名",
+          "歌手"
         ]
       }
     },
@@ -257,33 +263,34 @@
       "bank": "bank-3",
       "round": 1,
       "reserve": false,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "type": "music_intro",
+      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
       "clue_text": null,
       "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=sbeqKZKxQXw",
-        "start": 172,
-        "end": 192,
-        "source": "Vidol TV（三立影音平台）",
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=x1FV6IrjZCY",
+        "start": 1,
+        "end": 31,
+        "source": "LiSA Official YouTube",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《天下第一味》",
+      "answer": "《紅蓮華》—LiSA（鬼滅之刃 OP）",
       "acceptable_answers": [
-        "天下第一味"
+        "紅蓮華》"
       ],
-      "hint": "2006 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
+      "hint": "2019 年前後的經典動漫歌。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2006,
+      "year": 2019,
       "verification_status": "media_verified",
-      "notes": "來源：Vidol TV（三立影音平台）。查證：Vidol官方精華（阿萬師招牌段）；抽幀180s廚師群戲；0s有天下第一味大標題故避開；oEmbed 200 左上小劇名logo與右上Vidol字樣須遮蔽（影片總長 583 秒）（2026-12-19 依長度上限15秒修剪片段：170-200→172-187，斷在關鍵畫面/台詞段。）（擴充至90題：沿用 b2-q17 已查證媒體與時間軸，跨套重複）（2026-12-20 迷因/片段收尾放寬：end 187→192，確保笑點演完多留收尾。）",
+      "notes": "經典動漫歌：《紅蓮華》—LiSA（鬼滅之刃）。來源：LiSA Official YouTube。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：官方日文字幕 cue：1.1 秒起開頭句；音訊僅下載至 /tmp 做 RMS 分析後刪除 開頭句即標誌性旋律；猜歌名或動畫皆可；只播聲音，勿顯示畫面標題/字幕（影片總長 235 秒）只播聲音。（2026-12-20 年齡重設計：取代原《天下第一味》，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "劇名"
+          "歌名",
+          "歌手"
         ]
       }
     },
@@ -332,23 +339,23 @@
       "clue_text": null,
       "media": {
         "kind": "image",
-        "url": "https://www.youtube.com/watch?v=kla_gOPhprU",
-        "start": 68,
+        "url": "https://www.youtube.com/watch?v=CVw0VboPTzk",
+        "start": 2,
         "end": null,
-        "source": "Netflix Taiwan",
+        "source": "中視CTV官方頻道",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《聰明鎮》",
+      "answer": "《就想賴著你》",
       "acceptable_answers": [
-        "聰明鎮"
+        "就想賴著你"
       ],
-      "hint": "2026 年台劇；改編伊藤潤二作品，梁詠琪、陳姸霏主演，升學競爭的神秘小鎮。",
+      "hint": "2010 年前後的台劇；可先給年代或主演提示（主演待查證後補）。",
       "points": 300,
       "difficulty": "hard",
-      "year": 2026,
+      "year": 2010,
       "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認約68-70秒雙人畫面，作截圖時間點，片尾劇名/Netflix卡避開 media_kind=image、url為影片、start為截圖秒；右上浮水印與標題須遮蔽（影片總長 105 秒）",
+      "notes": "來源：中視CTV官方頻道。查證：中視官方最終回預告；抽幀確認2秒為言承旭與Ella同框，以該幀為截圖；YouTube oEmbed驗證連結存在與頻道名 media_kind=image，start為截圖秒數；裁上下字幕/宣傳條（影片總長 16 秒）（2026-12-20 年齡重設計：取代原《聰明鎮》，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -362,33 +369,36 @@
       "bank": "bank-3",
       "round": 1,
       "reserve": false,
-      "type": "drama_still",
-      "prompt": "顯示台劇畫面／劇照（遮蔽劇名），請猜劇名。",
+      "type": "music_ending",
+      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
       "clue_text": null,
       "media": {
-        "kind": "image",
-        "url": "https://www.youtube.com/watch?v=YxYYvQCve1w",
-        "start": 20,
-        "end": null,
-        "source": "Netflix Taiwan",
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=cOBQgUZnceg",
+        "start": 194,
+        "end": 224,
+        "source": "jolintsaiVEVO",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《急診室的奇蹟》",
+      "answer": "《說愛你》—蔡依林",
       "acceptable_answers": [
-        "急診室的奇蹟"
+        "說愛你",
+        "說愛你 蔡依林",
+        "蔡依林 說愛你"
       ],
-      "hint": "2026 年台劇；霍建華、楊謹華主演，描繪第一線醫護的醫療職人劇。",
+      "hint": "2003 年前後的作品；先猜歌名，再補歌手可加分。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2026,
+      "year": 2003,
       "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認20秒霍建華醫師特寫，作截圖時間點，90秒劇名卡避開 media_kind=image、url為影片、start為截圖秒；標題與浮水印須遮蔽（影片總長 114 秒）",
+      "notes": "來源：jolintsaiVEVO。查證：蔡依林VEVO官方音源 duration=228；RMS分析224秒後靜音，實際結束約224，取214-224；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 228 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，214-244→194-224，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（2026-12-20 年齡重設計：取代原《急診室的奇蹟》，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "劇名"
+          "歌名",
+          "歌手"
         ]
       }
     },
@@ -1321,35 +1331,37 @@
       "bank": "bank-3",
       "round": 2,
       "reserve": false,
-      "type": "drama_theme_song",
-      "prompt": "播放經典台劇主題曲片段（只播聲音、不露畫面），請猜是哪一部劇。歌名或歌手可作加分。",
+      "type": "music_lyrics",
+      "prompt": "播放歌詞段落，請猜歌名與歌手。",
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=3_NVTGLlm5g",
-        "start": 1,
-        "end": 31,
-        "source": "豪記唱片 HCM Music",
-        "verified": true
+        "url": "https://www.youtube.com/watch?v=CbH2F0kXgTY",
+        "start": 65,
+        "end": 95,
+        "source": "Official髭男dism",
+        "verified": true,
+        "reveal_start": 65,
+        "reveal_end": 95
       },
       "media_status": "verified",
-      "answer": "《嫁妝》",
+      "answer": "《ミックスナッツ (Mixed Nuts)》—Official髭男dism",
       "acceptable_answers": [
-        "嫁妝",
-        "幸福的嫁妝"
+        "ミックスナッツ (Mixed Nuts)",
+        "《ミックスナッツ (Mixed Nuts)》—Official髭男dism"
       ],
-      "hint": "2014 年前後的台劇主題曲。",
+      "hint": "日文歌曲，2022年前後發行。",
       "points": 300,
       "difficulty": "hard",
-      "year": 2014,
-      "verification_status": "media_verified",
-      "notes": "主題曲猜劇：《幸福的嫁妝》—向蕙玲（主題曲）。來源：豪記唱片 HCM Music。查證：官方完整版MV標題明載民視八點檔《嫁妝》片尾曲；RMS起音1s；oEmbed 200 只播聲音猜劇名（影片總長 265 秒）只播聲音、勿顯示 MV 畫面與標題。（擴充至90題：沿用 b2-q33 已查證媒體與時間軸，跨套重複）",
+      "year": 2022,
+      "verification_status": "verified",
+      "notes": "日文歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=65 秒，reveal段65-95秒（副歌秒數已查證）；影片總長 229 秒（2026-12-20 年齡重設計：取代原《嫁妝》，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
-        "lockout_seconds": 10,
+        "lockout_seconds": 5,
         "answer_parts": [
-          "劇名",
-          "歌名/歌手（加分）"
+          "歌名",
+          "歌手"
         ]
       }
     },
@@ -1940,25 +1952,25 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=anurOHpo0aY",
-        "start": 164,
-        "end": 194,
-        "source": "Rainie Yang's Official Channel楊丞琳官方專屬頻道",
+        "url": "https://www.youtube.com/watch?v=cB7DIIG0ykk",
+        "start": 160,
+        "end": 190,
+        "source": "jolintsaiVEVO",
         "verified": false
       },
       "media_status": "needs_manual_check",
-      "answer": "《年輪說》—楊丞琳",
+      "answer": "《倒帶》—蔡依林",
       "acceptable_answers": [
-        "年輪說",
-        "年輪說 楊丞琳",
-        "楊丞琳 年輪說"
+        "倒帶",
+        "倒帶 蔡依林",
+        "蔡依林 倒帶"
       ],
-      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "2004 年前後的作品；先猜歌名，再補歌手可加分。",
       "points": 300,
       "difficulty": "hard",
-      "year": 2016,
+      "year": 2004,
       "verification_status": "media_needs_manual_check",
-      "notes": "來源：Rainie Yang's Official Channel楊丞琳官方專屬頻道。查證：官方MV無字幕軌；RMS段落能量推估第二段副歌前bridge約164-179秒 須人工聽確認bridge段落(年輪計數段)起訖；只播聲音遮標題（影片總長 266 秒）",
+      "notes": "來源：jolintsaiVEVO。查證：蔡依林VEVO官方音源/MV；LRCLIB結構顯示154.7秒起為第二次副歌前堆疊段、176.7秒進最後副歌，本曲無明確獨立bridge，取160-175需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 264 秒）（2026-12-20 年齡重設計：取代原《年輪說》—楊丞琳，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -1978,25 +1990,25 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=Mqr-kjvXsk8",
-        "start": 157,
-        "end": 187,
-        "source": "華研國際",
-        "verified": true
+        "url": "https://www.youtube.com/watch?v=s1nlIafxVYQ",
+        "start": 172,
+        "end": 202,
+        "source": "Timeless Music",
+        "verified": false
       },
-      "media_status": "verified",
-      "answer": "《兜圈》—林宥嘉",
+      "media_status": "needs_manual_check",
+      "answer": "《愛很簡單》—陶喆",
       "acceptable_answers": [
-        "兜圈",
-        "兜圈 林宥嘉",
-        "林宥嘉 兜圈"
+        "愛很簡單",
+        "愛很簡單 陶喆",
+        "陶喆 愛很簡單"
       ],
-      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "1997 年前後的作品；先猜歌名，再補歌手可加分。",
       "points": 300,
       "difficulty": "hard",
-      "year": 2016,
-      "verification_status": "media_verified",
-      "notes": "來源：華研國際。查證：官方MV繁中歌詞字幕：副歌重複至156秒，156.7-188.8秒為未重複bridge段，取157-172秒 只播聲音遮標題/MV字幕（影片總長 242 秒）",
+      "year": 1997,
+      "verification_status": "media_needs_manual_check",
+      "notes": "來源：Timeless Music。查證：官方完整版MV duration=261；LRCLIB專輯版（269秒）bridge約180.3-192秒，MV短8秒故估計172-187，offset未實測需人工聽確認；YouTube oEmbed驗證連結存在與頻道名 只播聲音（影片總長 261 秒）（2026-12-20 年齡重設計：取代原《兜圈》—林宥嘉，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -2049,33 +2061,34 @@
       "bank": "bank-3",
       "round": 3,
       "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "type": "music_lyrics",
+      "prompt": "播放歌詞段落，請猜歌名與歌手。",
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=vGqpGFH3vh8",
-        "start": 140,
-        "end": 170,
-        "source": "A-Lin官方專屬頻道",
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=M2cckDmNLMI",
+        "start": 61,
+        "end": 91,
+        "source": "Kenshi Yonezu  米津玄師",
+        "verified": true,
+        "reveal_start": 61,
+        "reveal_end": 91
       },
-      "media_status": "needs_manual_check",
-      "answer": "《摯友》—A-Lin",
+      "media_status": "verified",
+      "answer": "《KICK BACK》—米津玄師",
       "acceptable_answers": [
-        "摯友",
-        "摯友 A-Lin",
-        "A-Lin 摯友"
+        "KICK BACK",
+        "《KICK BACK》—米津玄師"
       ],
-      "hint": "2022 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "日文歌曲，2022年前後發行。",
       "points": 200,
       "difficulty": "medium",
       "year": 2022,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：A-Lin官方專屬頻道。查證：官方MV英文歌詞字幕：首段副歌至138.6秒、下一人聲164.2秒，140-155秒為間奏bridge推估段 須人工聽確認間奏段是否適合作bridge題；只播聲音遮標題（影片總長 332 秒）",
+      "verification_status": "verified",
+      "notes": "日文歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=61 秒，reveal段61-91秒（副歌秒數已查證）；影片總長 227 秒（2026-12-20 年齡重設計：取代原《摯友》—A-Lin，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
-        "lockout_seconds": 10,
+        "lockout_seconds": 5,
         "answer_parts": [
           "歌名",
           "歌手"
@@ -2203,44 +2216,44 @@
       }
     },
     {
-      "id": "b3-q81",
-      "bank": "bank-3",
-      "round": 3,
-      "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=RhfUGpEp9to",
-        "start": 93,
-        "end": 123,
-        "source": "滾石唱片 ROCK RECORDS",
-        "verified": true,
-        "reveal_start": 138,
-        "reveal_end": 168
+        "url": "https://www.youtube.com/watch?v=UdnSKw0wI8I",
+        "start": 0,
+        "end": 30,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
       },
-      "media_status": "verified",
-      "answer": "《領悟》—辛曉琪",
+      "media_status": "needs_manual_check",
+      "answer": "《癡情的男子漢》—玖壹壹",
       "acceptable_answers": [
-        "領悟",
-        "領悟 辛曉琪",
-        "辛曉琪 領悟"
+        "癡情的男子漢",
+        "癡情的男子漢 玖壹壹",
+        "《癡情的男子漢》—玖壹壹"
       ],
-      "hint": "1994 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "台灣團體歌曲，2012年前後發行。",
       "points": 200,
       "difficulty": "medium",
-      "year": 1994,
-      "verification_status": "media_verified",
-      "notes": "來源：滾石唱片 ROCK RECORDS。查證：滾石官方MV；字幕軌結構：主歌18-92s、93.6-114.8s為副歌前bridge段、115.3s副歌，取93-108s；oEmbed 200 只播聲音（字幕含歌名）（影片總長 314 秒）（擴充至90題：沿用 b2-q43 已查證媒體與時間軸，跨套重複）",
+      "year": 2012,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 YouTube oEmbed 核對標題與頻道（玖壹壹）；播30秒；揭曉副歌 chorus_start=45 秒候選，reveal段45-75秒，正式玩前試聽確認起訖秒數（2026-12-20 年齡重設計：取代原《領悟》—辛曉琪，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
-        "lockout_seconds": 10,
+        "lockout_seconds": 5,
         "answer_parts": [
           "歌名",
           "歌手"
         ]
-      }
+      },
+      "id": "b3-q81",
+      "bank": "bank-3",
+      "reserve": false,
+      "round": 3
     },
     {
       "id": "b3-q06",
@@ -2281,42 +2294,44 @@
       }
     },
     {
-      "id": "b3-q14",
-      "bank": "bank-3",
-      "round": 3,
-      "reserve": false,
       "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：平凡、飛翔、明天",
+      "prompt": "播放音樂片段，請猜歌名與歌手。",
+      "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=2l4x_TvBKiw",
-        "start": 64,
-        "end": 94,
-        "source": "李榮浩 Ronghao Li",
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=z-di-4lIPUY",
+        "start": 0,
+        "end": 30,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75
       },
       "media_status": "needs_manual_check",
-      "answer": "《麻雀》—李榮浩",
+      "answer": "《愛的總鋪師》—玖壹壹",
       "acceptable_answers": [
-        "麻雀",
-        "麻雀 李榮浩",
-        "李榮浩 麻雀"
+        "愛的總鋪師",
+        "愛的總鋪師 玖壹壹",
+        "《愛的總鋪師》—玖壹壹"
       ],
-      "hint": "2019 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "台灣團體歌曲，2014年前後發行。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2019,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：李榮浩 Ronghao Li。查證：官方MV無字幕軌；silencedetect起音0.5秒、RMS能量約66秒上升推估副歌段64-79秒 須人工聽確認關鍵字句(平凡/飛翔)位置；只播聲音遮標題（影片總長 268 秒）",
+      "year": 2014,
+      "verification_status": "candidate_needs_verification",
+      "notes": "官方頻道連結經 YouTube oEmbed 核對標題與頻道（玖壹壹）；播30秒；揭曉副歌 chorus_start=45 秒候選，reveal段45-75秒，正式玩前試聽確認起訖秒數（2026-12-20 年齡重設計：取代原《麻雀》—李榮浩，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
-        "lockout_seconds": 10,
+        "lockout_seconds": 5,
         "answer_parts": [
           "歌名",
           "歌手"
         ]
-      }
+      },
+      "id": "b3-q14",
+      "bank": "bank-3",
+      "reserve": false,
+      "round": 3
     },
     {
       "id": "b3-q20",
@@ -2436,29 +2451,29 @@
       "round": 4,
       "reserve": false,
       "type": "music_lyrics",
-      "prompt": "依歌詞關鍵字提示（不顯示完整歌詞），請猜歌名與歌手。",
-      "clue_text": "關鍵字提示：青春、永遠、年輕",
+      "prompt": "播放外語熱門歌副歌片段（只播聲音、不露畫面），請猜歌名與歌手。",
+      "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=rFj6azCUYrU",
-        "start": 86,
-        "end": 116,
-        "source": "艾怡良 Eve Ai",
-        "verified": false
+        "url": "https://www.youtube.com/watch?v=YVVTZgwYwVo",
+        "start": 59,
+        "end": 89,
+        "source": "DisneyMusicVEVO",
+        "verified": true,
+        "reveal_start": 104,
+        "reveal_end": 134
       },
-      "media_status": "needs_manual_check",
-      "answer": "《Forever Young》—艾怡良",
+      "media_status": "verified",
+      "answer": "《Let It Go》—Idina Menzel",
       "acceptable_answers": [
-        "Forever Young",
-        "Forever Young 艾怡良",
-        "艾怡良 Forever Young"
+        "Let It Go"
       ],
-      "hint": "2016 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "2013 年英文歌，YouTube 播放破億。",
       "points": 300,
       "difficulty": "hard",
-      "year": 2016,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：艾怡良 Eve Ai。查證：官方MV無字幕軌；silencedetect起音0.59秒、RMS能量約88秒上升推估副歌段86-101秒 須人工聽確認Forever Young關鍵句起點；只播聲音遮標題（影片總長 314 秒）",
+      "year": 2013,
+      "verification_status": "media_verified",
+      "notes": "播放破億外語歌：官方頻道 DisneyMusicVEVO，2026-12-19 查證觀看數 439,302,057（約 4.4 億）。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19，>1億）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：自動字幕 cue：59 秒起副歌歌名句、62 秒接下一句；音訊僅下載至 /tmp 做 RMS 分析後刪除 副歌開頭；另有 DisneyMusicVEVO Sing-Along 版（L0MK7qz13bU）查證時 37.75 億觀看，可作備選；只播聲音，勿顯示 MV 標題/字幕（影片總長 225 秒）只播聲音。（擴充至90題：沿用 b2-q36 已查證媒體與時間軸，跨套重複）（2026-12-20 年齡重設計：取代原《Forever Young》—艾怡良，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -2790,25 +2805,25 @@
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=86wypSCXK9M",
-        "start": 276,
-        "end": 306,
-        "source": "forgoodmusic",
+        "url": "https://www.youtube.com/watch?v=ftfJRzW0MPo",
+        "start": 238,
+        "end": 268,
+        "source": "華研國際",
         "verified": true
       },
       "media_status": "verified",
-      "answer": "《彼個所在》—魏如萱",
+      "answer": "《說謊》—林宥嘉",
       "acceptable_answers": [
-        "彼個所在",
-        "彼個所在 魏如萱",
-        "魏如萱 彼個所在"
+        "說謊",
+        "說謊 林宥嘉",
+        "林宥嘉 說謊"
       ],
-      "hint": "2019 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "2011 年前後的作品；先猜歌名，再補歌手可加分。",
       "points": 300,
       "difficulty": "hard",
-      "year": 2019,
+      "year": 2011,
       "verification_status": "media_verified",
-      "notes": "來源：forgoodmusic。查證：官方MV silencedetect：歌曲淡出至306.33秒後靜默(其後為片尾靜默)，結尾前10秒296-306秒 只播聲音遮標題；勿播306秒後靜默段（影片總長 344 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，296-326→276-306，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
+      "notes": "來源：華研國際。查證：華研官方MV duration=284；RMS分析265-269秒歌曲漸弱結束、270-272秒為劇情音效尖峰，取258-268避開音效；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到270秒音效（影片總長 284 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，258-288→238-268，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（2026-12-20 年齡重設計：取代原《彼個所在》—魏如萱，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -2899,33 +2914,34 @@
       "bank": "bank-3",
       "round": 4,
       "reserve": false,
-      "type": "music_ending",
-      "prompt": "播放結尾前 10 秒，請猜歌名與歌手。",
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=7XlqcS6B7WA",
-        "start": 209,
-        "end": 239,
-        "source": "GEM鄧紫棋",
-        "verified": true
+        "url": "https://www.youtube.com/watch?v=KpsJWFuVTdI",
+        "start": 0,
+        "end": 30,
+        "source": "いきものがかり",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
       },
-      "media_status": "verified",
-      "answer": "《句號》—鄧紫棋",
+      "media_status": "needs_manual_check",
+      "answer": "《ブルーバード (Blue Bird)》—いきものがかり",
       "acceptable_answers": [
-        "句號",
-        "句號 鄧紫棋",
-        "鄧紫棋 句號"
+        "ブルーバード (Blue Bird)",
+        "《ブルーバード (Blue Bird)》—いきものがかり"
       ],
-      "hint": "2019 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "日文歌曲，2008年前後發行。",
       "points": 200,
       "difficulty": "medium",
-      "year": 2019,
-      "verification_status": "media_verified",
-      "notes": "來源：GEM鄧紫棋。查證：官方MV英文歌詞字幕末句至238.8秒，silencedetect靜默自239.22秒，結尾前10秒229-239秒 只播聲音遮標題（影片總長 244 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，229-259→209-239，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）",
+      "year": 2008,
+      "verification_status": "candidate_needs_verification",
+      "notes": "日文歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=45 秒，reveal段45-75秒（副歌秒數為候選，正式玩前試聽確認）；影片總長 216 秒（2026-12-20 年齡重設計：取代原《句號》—鄧紫棋，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
-        "lockout_seconds": 10,
+        "lockout_seconds": 5,
         "answer_parts": [
           "歌名",
           "歌手"
@@ -3135,33 +3151,37 @@
       "bank": "bank-3",
       "round": 5,
       "reserve": true,
-      "type": "drama_clip",
-      "prompt": "播放台劇片段（遮蔽劇名與台標），請猜劇名。",
+      "type": "music_intro",
+      "prompt": "播放音樂前奏，請猜歌名與歌手。",
       "clue_text": null,
       "media": {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=E5lRW_B6zSU",
-        "start": 58,
-        "end": 78,
-        "source": "Netflix Taiwan",
-        "verified": true
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=AW5_k_Cf4wM",
+        "start": 0,
+        "end": 30,
+        "source": "Attack on Titan Official",
+        "verified": true,
+        "reveal_start": 45,
+        "reveal_end": 75
       },
-      "media_status": "verified",
-      "answer": "《新手上路》",
+      "media_status": "needs_manual_check",
+      "answer": "《紅蓮の弓矢》—Linked Horizon",
       "acceptable_answers": [
-        "新手上路"
+        "紅蓮の弓矢",
+        "《紅蓮の弓矢》—Linked Horizon"
       ],
-      "hint": "2026 年台劇；陳意涵、劉冠廷主演，以奇幻設定探討育兒與家庭。",
+      "hint": "日文歌曲，2013年前後發行。",
       "points": 100,
       "difficulty": "easy",
-      "year": 2026,
-      "verification_status": "media_verified",
-      "notes": "來源：Netflix Taiwan。查證：Netflix Taiwan正式預告抽幀確認58-78秒主演片段，100秒演員名卡與片尾避開 標題含劇名須遮蔽；右上浮水印可遮（影片總長 128 秒）（2026-12-19 依長度上限15秒修剪片段：58-78→58-73，斷在關鍵畫面/台詞段。）（2026-12-20 迷因/片段收尾放寬：end 73→78，確保笑點演完多留收尾。）",
+      "year": 2013,
+      "verification_status": "candidate_needs_verification",
+      "notes": "日文歌；官方頻道連結沿用既有查證（docs/media-research-foreign-anime.json 或既有題庫）；播30秒；揭曉副歌 chorus_start=45 秒，reveal段45-75秒（副歌秒數為候選，正式玩前試聽確認）；影片總長 92 秒（2026-12-20 年齡重設計：取代原《新手上路》，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）",
       "realtime": {
         "buzz_enabled": true,
-        "lockout_seconds": 10,
+        "lockout_seconds": 5,
         "answer_parts": [
-          "劇名"
+          "歌名",
+          "歌手"
         ]
       }
     },

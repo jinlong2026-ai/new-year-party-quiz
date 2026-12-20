@@ -1,6 +1,6 @@
 {
   "bank_id": "bank-7",
-  "title": "年代金曲 2000–2026",
+  "title": "年代金曲 2000–2026（82/83年次成長史）",
   "target_duration_minutes": 120,
   "question_count": 90,
   "core_question_count": 84,
@@ -1438,38 +1438,33 @@
       "bank": "bank-7",
       "round": 2,
       "reserve": false,
-      "type": "music_bridge",
-      "prompt": "播放 bridge 段落，請猜歌名與歌手。",
+      "type": "music_intro",
+      "prompt": "播放經典動漫歌片段（只播聲音、不露畫面），請猜動畫作品名。",
       "clue_text": null,
       "media": {
         "kind": "audio",
-        "url": "https://www.youtube.com/watch?v=_qNpR1Ew5jA",
-        "start": 150,
-        "end": 180,
-        "source": "相信音樂BinMusic",
-        "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75
+        "url": "https://www.youtube.com/watch?v=AW5_k_Cf4wM",
+        "start": 0,
+        "end": 30,
+        "source": "Attack on Titan Official",
+        "verified": true
       },
-      "media_status": "needs_manual_check",
-      "answer": "《山丘》—李宗盛",
+      "media_status": "verified",
+      "answer": "進擊的巨人",
       "acceptable_answers": [
-        "山丘",
-        "山丘 李宗盛",
-        "李宗盛 山丘"
+        "進擊的巨人"
       ],
-      "hint": "2013 年前後的作品；先猜歌名，再補歌手可加分。",
+      "hint": "2013 年前後的經典動漫歌。",
       "points": 200,
       "difficulty": "medium",
       "year": 2013,
-      "verification_status": "media_needs_manual_check",
-      "notes": "來源：相信音樂BinMusic。查證：相信音樂官方完整版音檔；無字幕，RMS 150-153s低谷為段落轉折，取150-165s為bridge推估，需人工試聽確認；oEmbed 200 bridge判定為結構推估（影片總長 401 秒）（bank-7 年代金曲沿用/查證）",
+      "verification_status": "media_verified",
+      "notes": "經典動漫歌：《紅蓮の弓矢》—Linked Horizon（進擊的巨人）。來源：Attack on Titan Official。查證：yt-dlp --dump-json 查證官方頻道影片 view_count/duration（2026-12-19）；YouTube oEmbed 驗證連結與頻道名；片段時間軸：音訊 RMS：0 秒起合唱前奏進場；音訊僅下載至 /tmp 做 RMS 分析後刪除 Attack on Titan Official 無字幕 OP（92 秒）；德文合唱前奏；只播聲音，勿顯示畫面標題/字幕（影片總長 92 秒）只播聲音。（2026-12-20 年齡重設計：取代原《娘家》，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）（2026-12-20 年齡重設計純音樂修正）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
         "answer_parts": [
-          "歌名",
-          "歌手"
+          "動畫作品名"
         ]
       }
     },
