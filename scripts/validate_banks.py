@@ -12,6 +12,7 @@ BANKS_DIR = ROOT / "data" / "banks"
 TYPES = {
     "drama_clip", "drama_still", "drama_quote", "drama_meme",
     "music_intro", "music_lyrics", "music_bridge", "music_ending",
+    "music_mv_muted", "music_lyrics_text",
     "drama_theme_song",
 }
 DIFFICULTIES = {"easy", "medium", "hard"}
@@ -29,8 +30,8 @@ def main() -> int:
     errors: list[str] = []
     seen_ids: dict[str, str] = {}
     files = sorted(BANKS_DIR.glob("bank-*.json"))
-    if len(files) != 7:
-        errors.append(f"預期 7 個題庫檔，實際 {len(files)} 個")
+    if len(files) != 8:
+        errors.append(f"預期 8 個題庫檔，實際 {len(files)} 個")
 
     for path in files:
         try:
@@ -136,16 +137,43 @@ def main() -> int:
             if q.get("type") == "drama_theme_song" and \
                     q["realtime"].get("answer_parts", [None])[0] != "劇名":
                 errors.append(f"{path.name} {qid}: 主題曲猜劇 answer_parts 首項須為劇名")
+            if q.get("type") == "music_mv_muted":
+                if media.get("kind") != "video":
+                    errors.append(f"{path.name} {qid}: MV靜音題 media.kind 須為 video")
+                if start is None or end is None or not (25 <= end - start <= 35):
+                    errors.append(f"{path.name} {qid}: MV靜音題片段須約30秒")
+                if "不遮蔽" not in (q.get("notes") or ""):
+                    errors.append(f"{path.name} {qid}: MV靜音題 notes 須註明不遮蔽原畫面播放")
+            if q.get("type") == "music_lyrics_text":
+                clue = q.get("clue_text") or ""
+                lines = [ln for ln in clue.splitlines() if ln.strip()]
+                if media.get("kind") != "text":
+                    errors.append(f"{path.name} {qid}: 歌詞大字卡題 media.kind 須為 text")
+                if not (2 <= len(lines) <= 4):
+                    errors.append(f"{path.name} {qid}: 歌詞大字卡 clue_text 須為2-4行")
+                title = re.search(r"《([^》]+)》", q.get("answer") or "")
+                if title and title.group(1) in clue:
+                    errors.append(f"{path.name} {qid}: 歌詞大字卡 clue_text 不得含歌名")
+                if media.get("reveal_start") is None or media.get("reveal_end") is None:
+                    errors.append(f"{path.name} {qid}: 歌詞大字卡題須有揭曉副歌段 reveal_start/end")
             media_status_counter[q.get("media_status")] += 1
             type_counter[q.get("type")] += 1
             diff_counter[q.get("difficulty")] += 1
             round_counter[q.get("round")] += 1
 
-        missing_types = TYPES - {q.get("type") for q in questions}
-        if missing_types and doc.get("bank_id") == "bank-4":
-            errors.append(f"{path.name}: 測試組缺題型 {sorted(missing_types)}")
-        elif missing_types:
-            print(f"   （提醒：缺題型 {sorted(missing_types)}）")
+        present = {q.get("type") for q in questions}
+        if doc.get("bank_id") == "bank-4":
+            missing_types = (TYPES - {"music_mv_muted", "music_lyrics_text"}) - present
+            if missing_types:
+                errors.append(f"{path.name}: 測試組缺題型 {sorted(missing_types)}")
+        elif doc.get("bank_id") == "bank-8":
+            missing_types = {"music_intro", "music_mv_muted", "music_lyrics",
+                             "music_lyrics_text", "music_bridge",
+                             "music_ending"} - present
+            if missing_types:
+                errors.append(f"{path.name}: 純猜歌題庫缺題型 {sorted(missing_types)}")
+            if any(not t.startswith("music") for t in present):
+                errors.append(f"{path.name}: 純猜歌題庫不得含非音樂題型")
 
         print(f"== {path.name}（{doc.get('title')}）==")
         print(f"   題數：核心 {len(core)}＋備用 {len(reserve)}＝{len(questions)}")
@@ -161,7 +189,7 @@ def main() -> int:
         for err in errors:
             print(f"  - {err}")
         return 1
-    print("驗證通過：七套題庫 JSON 可解析、id 唯一、必要欄位齊全。")
+    print("驗證通過：八套題庫 JSON 可解析、id 唯一、必要欄位齊全。")
     return 0
 
 

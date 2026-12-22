@@ -6,7 +6,7 @@
 
 資料夾結構（檔名一律用題目 id，不露答案）：
     media/audio-only/     猜歌／主題曲猜劇：只抽音訊（.m4a），主持人頁遮罩播放
-    media/video-masked/   台劇片段／迷因／台詞：裁切片段＋遮蔽上方 logo/劇名（下方字幕保留）（.mp4）
+    media/video-masked/   台劇片段／迷因／台詞：裁切片段＋遮蔽上方 logo/劇名（下方字幕保留）（.mp4）；MV靜音題同資料夾但原畫面不遮蔽、去音軌
     media/stills-masked/  截圖題：抽幀＋遮蔽（.jpg）
     media/reveal/         揭曉用未遮蔽版影片／截圖（.mp4/.jpg），揭曉後才顯示
     media/raw/            原始下載片段（--keep-raw 才保留，預設處理後刪除）
@@ -55,8 +55,10 @@ DIRS = {
 }
 MUSIC_TYPES = {"music_intro", "music_lyrics", "music_bridge",
                "music_ending", "drama_theme_song"}
-VIDEO_TYPES = {"drama_clip", "drama_meme", "drama_quote"}
-ALL_TYPES = MUSIC_TYPES | VIDEO_TYPES | {"drama_still"}
+# bank-8 新題型：MV 靜音（影片原畫面、不遮蔽）與歌詞大字卡（只下揭曉副歌音訊）
+VIDEO_TYPES = {"drama_clip", "drama_meme", "drama_quote", "music_mv_muted"}
+TEXT_TYPES = {"music_lyrics_text"}
+ALL_TYPES = MUSIC_TYPES | VIDEO_TYPES | TEXT_TYPES | {"drama_still"}
 
 # 遮蔽區以畫面比例表示 (x, y, w, h)，0~1。下方一律不遮（保留字幕），劇名/logo 大多在上方。
 MASK_VERSION = 4  # 遮蔽邏輯版本；舊版檔案重跑時自動刪除重做
@@ -117,6 +119,8 @@ def cap_mask_area(regions, max_area=MASK_MAX_AREA):
 def category(qtype):
     if qtype in MUSIC_TYPES:
         return "audio"
+    if qtype in TEXT_TYPES:
+        return "text"
     if qtype == "drama_still":
         return "still"
     return "video"
@@ -124,12 +128,16 @@ def category(qtype):
 
 def target_path(q):
     cat = category(q["type"])
+    if cat == "text":  # 歌詞大字卡不需題目媒體，只下揭曉副歌音訊
+        return DIRS["reveal"] / f"{q['id']}.m4a"
     ext = {"audio": ".m4a", "video": ".mp4", "still": ".jpg"}[cat]
     return DIRS[cat] / f"{q['id']}{ext}"
 
 
 def reveal_path(q):
     cat = category(q["type"])
+    if cat == "text":
+        return DIRS["reveal"] / f"{q['id']}.m4a"
     if cat == "audio":
         return DIRS["reveal"] / f"{q['id']}.m4a" if (q.get("media") or {}).get("reveal_start") is not None else None
     return DIRS["reveal"] / f"{q['id']}{'.jpg' if cat == 'still' else '.mp4'}"
@@ -153,6 +161,8 @@ def ytdlp_cmd():
 
 def mask_regions(q, preset, overrides):
     """依 preset + notes 提示 + CLI 覆寫，算出遮蔽區清單（比例座標）。"""
+    if q.get("type") == "music_mv_muted":
+        return []  # MV 靜音題原畫面播放，不遮蔽、不馬賽克，字幕也不遮
     regions = list(MASK_PRESETS[preset])
     notes = q.get("notes") or ""
     # 題庫 JSON 未來可直接指定 media.mask: [[x,y,w,h],...]，優先於 preset
@@ -224,11 +234,11 @@ def download_raw(q, ytdlp, dry_run):
         section = f"*{start}-inf"
     else:
         section = None
-    raw = DIRS["raw"] / f"{q['id']}{'.m4a' if cat == 'audio' else '.mp4'}"
+    raw = DIRS["raw"] / f"{q['id']}{'.m4a' if cat in ('audio', 'text') else '.mp4'}"
     cmd = [*ytdlp, "--no-playlist", "--no-warnings",
            "--download-sections", section, "--force-keyframes-at-cuts"] \
         if section else [*ytdlp, "--no-playlist", "--no-warnings"]
-    if cat == "audio":
+    if cat in ("audio", "text"):
         cmd += ["-f", "ba[ext=m4a]/ba/b"]
     else:
         cmd += ["-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]"
@@ -276,7 +286,8 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
     done = target.exists() and (reveal is None or args.no_reveal
                                 or reveal.exists())
     # 舊版遮蔽（manifest 無版本或版本較舊）自動重做，不用記得加 --force
-    stale_mask = (done and category(q["type"]) != "audio"
+    stale_mask = (done and category(q["type"]) not in ("audio", "text")
+                  and q["type"] != "music_mv_muted"
                   and ((manifest_entry or {}).get("mask_version") != MASK_VERSION
                        or (manifest_entry or {}).get("segment")
                        != [media.get("start"), media.get("end")]))
@@ -291,7 +302,7 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
     if args.force and not args.dry_run:
         delete_existing(q)
     cat = category(q["type"])
-    regions = mask_regions(q, args.mask, overrides) if cat != "audio" else []
+    regions = mask_regions(q, args.mask, overrides) if cat not in ("audio", "text") else []
     print(f"{q['id']} {q['type']} -> {rel(target)}"
           + (f"（遮蔽 {len(regions)} 區）" if regions else ""))
     if args.dry_run:
@@ -330,7 +341,14 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
     start, end = media.get("start"), media.get("end")
     dur = (end - start) if (start is not None and end is not None) else None
     try:
-        if cat == "audio":
+        if cat == "text":
+            rs, re_ = media.get("reveal_start"), media.get("reveal_end")
+            lo = min(start, rs) if (rs is not None and start is not None) else (rs or 0)
+            rdur = (re_ - rs) if (rs is not None and re_ is not None) else 30
+            ok, err = run(["ffmpeg", "-y", "-ss", str((rs or 0) - lo),
+                           "-i", str(raw), "-vn", "-t", str(rdur),
+                           "-c:a", "aac", "-b:a", "160k", str(target)])
+        elif cat == "audio":
             rs, re_ = media.get("reveal_start"), media.get("reveal_end")
             lo = min(start, rs) if (rs is not None and start is not None) else (start or 0)
             cmd = ["ffmpeg", "-y", "-ss", str((start or 0) - lo), "-i", str(raw), "-vn"]
@@ -355,9 +373,12 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
                    "-vf", mask_filter(regions)]
             if dur:
                 cmd += ["-t", str(dur)]
-            cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                    "-c:a", "aac", "-b:a", "128k",
-                    "-movflags", "+faststart", str(target)]
+            cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20"]
+            if q["type"] == "music_mv_muted":
+                cmd += ["-an"]  # 靜音片段：只裁30秒＋去音軌，畫面原樣不遮蔽
+            else:
+                cmd += ["-c:a", "aac", "-b:a", "128k"]
+            cmd += ["-movflags", "+faststart", str(target)]
             ok, err = run(cmd)
             if ok and reveal and not args.no_reveal:
                 cmd2 = ["ffmpeg", "-y", "-i", str(raw)]
@@ -387,7 +408,7 @@ def load_questions(args):
             continue
         banks.append(doc)
     if args.bank and args.bank != "all" and not banks:
-        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-6 或 all）")
+        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-8 或 all）")
     only = set(args.only.split(",")) if args.only else None
     types = set(args.type.split(",")) if args.type else None
     if types and not types <= ALL_TYPES:
@@ -400,7 +421,7 @@ def load_questions(args):
                 continue
             if types and q["type"] not in types:
                 continue
-            if getattr(args, "music_seconds", None) and q["type"].startswith(("music", "drama_theme")):
+            if getattr(args, "music_seconds", None) and q["type"] in MUSIC_TYPES:
                 m = q.get("media") or {}
                 if m.get("start") is not None and m.get("end") is not None:
                     if q["type"] == "music_ending":
@@ -415,7 +436,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="下載 YouTube 片段並依題型遮蔽處理到 media/ 分類資料夾")
     parser.add_argument("--bank", default=None,
-                        help="bank-1..bank-6 或 all（預設 all）")
+                        help="bank-1..bank-8 或 all（預設 all）")
     parser.add_argument("--type", help="只處理指定題型，逗號分隔，"
                         "如 drama_clip,drama_meme")
     parser.add_argument("--only", help="只處理指定題目 id，逗號分隔")

@@ -45,3 +45,18 @@ class MaskAreaCapTest(unittest.TestCase):
             for notes in ("", "遮中右 左右邊欄 上方劇名大字"):
                 regs = dm.mask_regions({"id":"x","notes":notes}, preset, {})
                 self.assertLessEqual(dm.mask_area(regs), 0.20, (preset, notes, regs))
+
+class Bank8DownloadTest(unittest.TestCase):
+    def test_mv_muted_no_mask_video_category(self):
+        q = {"id": "b8-q18", "type": "music_mv_muted",
+             "notes": "上方劇名logo 左右邊欄", "media": {}}
+        self.assertEqual(dm.category(q["type"]), "video")
+        self.assertEqual(dm.mask_regions(q, "full", {"b8-q18": [(0, 0, .5, .5)]}), [])
+        self.assertTrue(str(dm.target_path(q)).endswith("video-masked/b8-q18.mp4"))
+        self.assertTrue(str(dm.reveal_path(q)).endswith("reveal/b8-q18.mp4"))
+
+    def test_lyrics_text_only_reveal_audio(self):
+        q = {"id": "b8-q49", "type": "music_lyrics_text", "media": {}}
+        self.assertEqual(dm.category(q["type"]), "text")
+        self.assertTrue(str(dm.target_path(q)).endswith("reveal/b8-q49.m4a"))
+        self.assertEqual(dm.target_path(q), dm.reveal_path(q))

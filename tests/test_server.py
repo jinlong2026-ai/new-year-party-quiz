@@ -863,3 +863,34 @@ class CountdownTest(unittest.TestCase):
         self.assertGreater(game.host_state()["countdown_seconds"], 0)
         game._countdown_done(game.question_seq)
         self.assertTrue(game.answering_open)
+
+class Bank8NewTypesTest(unittest.TestCase):
+    def test_bank8_pure_music_and_new_types(self):
+        banks = server.load_banks()
+        self.assertIn("bank-8", banks)
+        qs = banks["bank-8"]["questions"]
+        self.assertEqual(len(qs), 90)
+        self.assertTrue(all(q["type"].startswith("music") for q in qs))
+        types = {q["type"] for q in qs}
+        self.assertTrue({"music_intro", "music_mv_muted", "music_lyrics",
+                         "music_lyrics_text", "music_bridge",
+                         "music_ending"} <= types)
+        self.assertEqual(len({q["answer"] for q in qs}), 90)
+
+    def test_lyrics_text_payload_clue_without_answer(self):
+        game = server.Game(server.load_banks(), room_code="TEST")
+        game.host_action("select_bank", {"bank_id": "bank-8"})
+        game.join_player("TEST", "小紅", "team-1", None)
+        game.host_action("start_test_mode", {"bank_id": "bank-8"})
+        idx = next(i for i, q in enumerate(game.active_questions())
+                   if q["type"] == "music_lyrics_text")
+        game.host_action("test_jump", {"index": idx})
+        pub = game._public_question()
+        self.assertTrue(pub["clue_text"])
+        self.assertNotIn(game.question["answer"], json.dumps(pub, ensure_ascii=False))
+        self.assertEqual(game.answer_format(), "choice")
+        idx = next(i for i, q in enumerate(game.active_questions())
+                   if q["type"] == "music_mv_muted")
+        game.host_action("test_jump", {"index": idx})
+        self.assertEqual(game.answer_format(), "choice")
+        self.assertIsNone(game._public_question()["clue_text"])

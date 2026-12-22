@@ -1,12 +1,12 @@
 # 題庫資料格式（schema）
 
-每套題庫一個 JSON 檔：`data/banks/bank-{1..7}.json`。
+每套題庫一個 JSON 檔：`data/banks/bank-{1..8}.json`。
 
 ## 檔案層級
 
 | 欄位 | 型別 | 說明 |
 |---|---|---|
-| `bank_id` | string | `bank-1`～`bank-7` |
+| `bank_id` | string | `bank-1`～`bank-8` |
 | `title` | string | 題庫名稱（主持人選庫畫面顯示） |
 | `target_duration_minutes` | number | 目標遊玩時間（120） |
 | `question_count` | number | 總題數（90），須等於 `questions` 長度 |
@@ -63,10 +63,12 @@
 | `music_lyrics` | 歌詞關鍵字提示猜歌 | text |
 | `music_bridge` | bridge 段落猜歌 | audio |
 | `music_ending` | 結尾前 10 秒猜歌 | audio |
+| `music_mv_muted` | MV 靜音猜歌：播放 MV 30 秒原畫面（不遮蔽、不馬賽克、字幕不遮）靠畫面猜 | video |
+| `music_lyrics_text` | 歌詞大字卡猜歌：電視顯示 `clue_text` 歌詞片段 2–4 行（不含歌名），不播音訊；揭曉播副歌 | text |
 
 ## 答案保密規則
 
-- `answer`、`acceptable_answers`、`clue_text`（台詞題除外，台詞本身即線索）**在主持人按揭曉前不得顯示**於畫面、檔名、alt 文字或頁面標題。
+- `answer`、`acceptable_answers`、`clue_text`（台詞題與歌詞大字卡題除外，線索本身即題目）**在主持人按揭曉前不得顯示**於畫面、檔名、alt 文字或頁面標題。
 - `prompt` 與 `hint` 不得包含答案字詞。
 - 公開部署（GitHub Pages）時 JSON 本身可被讀取，保密靠「活動前不公開連結」或改 private／本機版，見 README。
 
@@ -76,7 +78,7 @@
 
 | 分類 | 欄位 | 說明 |
 |---|---|---|
-| 公開（可下發玩家手機） | `id`、`bank`、`round`、`reserve`、`type`、`prompt`、`points`、`difficulty`、`realtime.buzz_enabled`、`realtime.answer_parts` | 玩家只需知道題型、分數與搶答狀態 |
+| 公開（可下發玩家手機） | `id`、`bank`、`round`、`reserve`、`type`、`prompt`、`points`、`difficulty`、`realtime.buzz_enabled`、`realtime.answer_parts`、`clue_text`（僅 `music_lyrics_text`） | 玩家只需知道題型、分數與搶答狀態 |
 | 主持人投影專用 | `clue_text`、`media`（含 `url`／`start`／`end`） | 線索在投影畫面呈現；媒體 URL 可能含劇名／歌名，**不下發手機** |
 | 私有（主持人／伺服器端） | `answer`、`acceptable_answers`、`hint`、`year`、`verification_status`、`notes`、`media_status` | 揭曉前絕不送到玩家裝置；`hint` 由主持人決定是否口頭給出 |
 
@@ -105,9 +107,9 @@
 
 ## 媒體與本機快取
 
-- `media.kind`：`video`／`image`／`audio`。音樂題與 `drama_theme_song` 一律 `audio`，主持人頁只播聲音、不顯示 MV 畫面與標題；揭曉後才顯示。
+- `media.kind`：`video`／`image`／`audio`／`text`。一般音樂題與 `drama_theme_song` 一律 `audio`，只播聲音；`music_mv_muted` 為 `video`，靜音原畫面播放不遮蔽；`music_lyrics_text` 為 `text`，只顯示歌詞，`media.url`／`reveal_start`／`reveal_end` 供揭曉副歌音訊。
 - `drama_still` 若 `media.url` 為 YouTube 連結，`media.start` 為截圖幀秒數，下載腳本抽該幀並遮蔽。
 - `media.start`／`end` 為已查證片段起訖秒數；查證依據（字幕時間、音訊段落分析、抽幀、觀看數等）與遮蔽方式寫在 `notes`，來源頻道寫在 `media.source`。
 - 本機媒體：`scripts/download_media.py` 依題型下載處理到 `media/audio-only|video-masked|stills-masked|reveal/{question_id}.{ext}`（`.gitignore` 排除，不得提交）；伺服器只播本機檔（已剪片段、從 0 起算），未下載顯示「尚未下載」提示、不嵌入 YouTube，揭曉後才顯示來源連結。媒體檔需主持人 token 存取。
 - 外語破億歌在 `notes` 記錄查證日期與觀看數；動漫歌 `answer_parts` 可為「歌名＋歌手」或「動畫作品名」。
-- 七套題庫 `bank-1`～`bank-7`（bank-6 純音樂挑戰，中西日；bank-7 年代金曲 2000–2026，回合依年代分組）（bank-4 為測試組，9 種題型全齊、難度易到中）；套間可重複、套內答案不重複。
+- 七套題庫 `bank-1`～`bank-8`（bank-6 純音樂挑戰，中西日；bank-7 年代金曲 2000–2026，回合依年代分組）（bank-4 為測試組，9 種題型全齊、難度易到中）；套間可重複、套內答案不重複。
