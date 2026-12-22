@@ -60,3 +60,5 @@ class Bank8DownloadTest(unittest.TestCase):
         self.assertEqual(dm.category(q["type"]), "text")
         self.assertTrue(str(dm.target_path(q)).endswith("reveal/b8-q49.m4a"))
         self.assertEqual(dm.target_path(q), dm.reveal_path(q))
+        q["media"] = {"reveal_start": 82, "reveal_end": 102}
+        self.assertEqual(dm.lyrics_reveal_segment(q), (80, 104))

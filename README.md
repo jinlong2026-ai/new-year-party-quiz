@@ -81,7 +81,7 @@ python3 scripts/download_media.py --bank all      # 確認沒問題再下五套
 |---|---|---|
 | `media/audio-only/` | 猜歌／主題曲猜劇 | 只抽音訊，主持人頁遮罩播放、只出聲音 |
 | `media/video-masked/` | 台劇片段／迷因／台詞／MV靜音 | 台劇題裁切＋遮蔽上方 logo/劇名；MV靜音題只裁30秒＋去音軌、原畫面不遮蔽（字幕不遮） |
-| `media/reveal/`（歌詞大字卡） | music_lyrics_text | 題目只顯示歌詞不需媒體；只下載揭曉副歌音訊 |
+| `media/reveal/`（歌詞大字卡） | music_lyrics_text | 題目只顯示歌詞不需媒體；只下載揭曉當局歌詞片段音訊（大字卡歌詞實際唱段，前後各留約2秒緩衝） |
 | `media/stills-masked/` | 經典截圖 | 抽指定秒幀＋遮蔽 |
 | `media/reveal/` | 片段／截圖 | 未遮蔽版，揭曉後才顯示 |
 | `media/raw/` | 全部 | 原始下載片段（`--keep-raw` 才保留，預設處理後刪除） |

@@ -64,7 +64,7 @@
 | `music_bridge` | bridge 段落猜歌 | audio |
 | `music_ending` | 結尾前 10 秒猜歌 | audio |
 | `music_mv_muted` | MV 靜音猜歌：播放 MV 30 秒原畫面（不遮蔽、不馬賽克、字幕不遮）靠畫面猜 | video |
-| `music_lyrics_text` | 歌詞大字卡猜歌：電視顯示 `clue_text` 歌詞片段 2–4 行（不含歌名），不播音訊；揭曉播副歌 | text |
+| `music_lyrics_text` | 歌詞大字卡猜歌：電視顯示 `clue_text` 歌詞片段 2–4 行（不含歌名），不播音訊；揭曉播放當局歌詞片段（大字卡歌詞實際唱段） | text |
 
 ## 答案保密規則
 
@@ -107,7 +107,7 @@
 
 ## 媒體與本機快取
 
-- `media.kind`：`video`／`image`／`audio`／`text`。一般音樂題與 `drama_theme_song` 一律 `audio`，只播聲音；`music_mv_muted` 為 `video`，靜音原畫面播放不遮蔽；`music_lyrics_text` 為 `text`，只顯示歌詞，`media.url`／`reveal_start`／`reveal_end` 供揭曉副歌音訊。
+- `media.kind`：`video`／`image`／`audio`／`text`。一般音樂題與 `drama_theme_song` 一律 `audio`，只播聲音；`music_mv_muted` 為 `video`，靜音原畫面播放不遮蔽；`music_lyrics_text` 為 `text`，只顯示歌詞，`media.url`／`reveal_start`／`reveal_end` 供揭曉當局歌詞片段音訊。
 - `drama_still` 若 `media.url` 為 YouTube 連結，`media.start` 為截圖幀秒數，下載腳本抽該幀並遮蔽。
 - `media.start`／`end` 為已查證片段起訖秒數；查證依據（字幕時間、音訊段落分析、抽幀、觀看數等）與遮蔽方式寫在 `notes`，來源頻道寫在 `media.source`。
 - 本機媒體：`scripts/download_media.py` 依題型下載處理到 `media/audio-only|video-masked|stills-masked|reveal/{question_id}.{ext}`（`.gitignore` 排除，不得提交）；伺服器只播本機檔（已剪片段、從 0 起算），未下載顯示「尚未下載」提示、不嵌入 YouTube，揭曉後才顯示來源連結。媒體檔需主持人 token 存取。

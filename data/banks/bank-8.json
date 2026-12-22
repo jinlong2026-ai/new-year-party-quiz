@@ -1908,12 +1908,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=ZGz1kr3Tbwk",
-        "start": 53,
-        "end": 83,
+        "start": 82,
+        "end": 102,
         "source": "滾石愛情故事 In Love",
         "verified": false,
-        "reveal_start": 53,
-        "reveal_end": 83
+        "reveal_start": 82,
+        "reveal_end": 102
       },
       "media_status": "needs_manual_check",
       "answer": "《勇氣》—梁靜茹",
@@ -1927,7 +1927,7 @@
       "difficulty": "easy",
       "year": 2000,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q14，滾石愛情故事 In Love）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q14，滾石愛情故事 In Love）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 82-102秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1948,12 +1948,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=JM9rx_hN1Ko",
-        "start": 74,
-        "end": 104,
+        "start": 98,
+        "end": 118,
         "source": "英皇娛樂 eeg music",
         "verified": false,
-        "reveal_start": 74,
-        "reveal_end": 104
+        "reveal_start": 98,
+        "reveal_end": 118
       },
       "media_status": "needs_manual_check",
       "answer": "《十年》—陳奕迅",
@@ -1967,7 +1967,7 @@
       "difficulty": "easy",
       "year": 2003,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q22，英皇娛樂 eeg music）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q22，英皇娛樂 eeg music）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 98-118秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1989,11 +1989,11 @@
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=WObbdwgB41c",
         "start": 23,
-        "end": 53,
+        "end": 43,
         "source": "Timeless Music",
         "verified": false,
         "reveal_start": 23,
-        "reveal_end": 53
+        "reveal_end": 43
       },
       "media_status": "needs_manual_check",
       "answer": "《遇見》—孫燕姿",
@@ -2007,7 +2007,7 @@
       "difficulty": "easy",
       "year": 2003,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q06，Timeless Music）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q06，Timeless Music）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 23-43秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2028,12 +2028,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=mGeiABBB5f8",
-        "start": 45,
-        "end": 75,
+        "start": 48,
+        "end": 68,
         "source": "GEM鄧紫棋",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75
+        "reveal_start": 48,
+        "reveal_end": 68
       },
       "media_status": "needs_manual_check",
       "answer": "《泡沫》—鄧紫棋",
@@ -2046,7 +2046,7 @@
       "difficulty": "easy",
       "year": 2012,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q34，GEM鄧紫棋）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q34，GEM鄧紫棋）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 48-68秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2067,12 +2067,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=KqjgLbKZ1h0",
-        "start": 45,
-        "end": 75,
+        "start": 18,
+        "end": 38,
         "source": "HuXiaVEVO",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75
+        "reveal_start": 18,
+        "reveal_end": 38
       },
       "media_status": "needs_manual_check",
       "answer": "《那些年》—胡夏",
@@ -2085,7 +2085,7 @@
       "difficulty": "easy",
       "year": 2011,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q31，HuXiaVEVO）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q31，HuXiaVEVO）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 18-38秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2106,12 +2106,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=78NED_I0lU0",
-        "start": 45,
-        "end": 75,
+        "start": 72,
+        "end": 92,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75
+        "reveal_start": 72,
+        "reveal_end": 92
       },
       "media_status": "needs_manual_check",
       "answer": "《洋蔥》—楊宗緯",
@@ -2124,7 +2124,7 @@
       "difficulty": "easy",
       "year": 2008,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q32，滾石唱片 ROCK RECORDS）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q32，滾石唱片 ROCK RECORDS）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 72-92秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2145,12 +2145,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=EmqfzVT23gs",
-        "start": 45,
-        "end": 75,
+        "start": 68,
+        "end": 88,
         "source": "江蕙 - Topic（大信唱片提供）",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75
+        "reveal_start": 68,
+        "reveal_end": 88
       },
       "media_status": "needs_manual_check",
       "answer": "《家後》—江蕙",
@@ -2164,7 +2164,7 @@
       "difficulty": "easy",
       "year": 2010,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q59，江蕙 - Topic（大信唱片提供））；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q59，江蕙 - Topic（大信唱片提供））；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 68-88秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2185,12 +2185,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=Bbp9ZaJD_eA",
-        "start": 45,
-        "end": 75,
+        "start": 23,
+        "end": 43,
         "source": "周杰倫 Jay Chou",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75
+        "reveal_start": 23,
+        "reveal_end": 43
       },
       "media_status": "needs_manual_check",
       "answer": "《七里香》—周杰倫",
@@ -2203,7 +2203,7 @@
       "difficulty": "easy",
       "year": 2004,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q05，周杰倫 Jay Chou）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q05，周杰倫 Jay Chou）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 23-43秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2224,12 +2224,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=_o0oeyCtoFA",
-        "start": 45,
-        "end": 75,
+        "start": 13,
+        "end": 33,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75
+        "reveal_start": 13,
+        "reveal_end": 33
       },
       "media_status": "needs_manual_check",
       "answer": "《知足》—五月天",
@@ -2242,7 +2242,7 @@
       "difficulty": "easy",
       "year": 2005,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q07，滾石唱片 ROCK RECORDS）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q07，滾石唱片 ROCK RECORDS）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 13-33秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2263,12 +2263,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=OSCuOsaOE48",
-        "start": 45,
-        "end": 75,
+        "start": 18,
+        "end": 38,
         "source": "Michael Wong - Topic",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75
+        "reveal_start": 18,
+        "reveal_end": 38
       },
       "media_status": "needs_manual_check",
       "answer": "《童話》—光良",
@@ -2282,7 +2282,7 @@
       "difficulty": "easy",
       "year": 2005,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-r02，Michael Wong - Topic）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-r02，Michael Wong - Topic）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 18-38秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2303,12 +2303,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=be2wvNFTLMc",
-        "start": 71,
-        "end": 101,
+        "start": 53,
+        "end": 73,
         "source": "福茂唱片",
         "verified": false,
-        "reveal_start": 71,
-        "reveal_end": 101
+        "reveal_start": 53,
+        "reveal_end": 73
       },
       "media_status": "needs_manual_check",
       "answer": "《隱形的翅膀》—張韶涵",
@@ -2322,7 +2322,7 @@
       "difficulty": "easy",
       "year": 2006,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q30，福茂唱片）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q30，福茂唱片）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 53-73秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2343,12 +2343,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=Ie1KcGvBN_k",
-        "start": 116,
-        "end": 146,
+        "start": 114,
+        "end": 134,
         "source": "亞神音樂娛樂",
         "verified": false,
-        "reveal_start": 116,
-        "reveal_end": 146
+        "reveal_start": 114,
+        "reveal_end": 134
       },
       "media_status": "needs_manual_check",
       "answer": "《失落沙洲》—徐佳瑩",
@@ -2362,7 +2362,7 @@
       "difficulty": "medium",
       "year": 2009,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b3-q30，亞神音樂娛樂）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b3-q30，亞神音樂娛樂）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 114-134秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2383,12 +2383,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=3J_bkgexrE8",
-        "start": 45,
-        "end": 75,
+        "start": 48,
+        "end": 68,
         "source": "太合音樂 Taihe Music-精選",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75
+        "reveal_start": 48,
+        "reveal_end": 68
       },
       "media_status": "needs_manual_check",
       "answer": "《曹操》—林俊傑",
@@ -2401,7 +2401,7 @@
       "difficulty": "easy",
       "year": 2006,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q08，太合音樂 Taihe Music-精選）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b7-q08，太合音樂 Taihe Music-精選）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 48-68秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -2422,12 +2422,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=j2311FZWoFQ",
-        "start": 60,
-        "end": 90,
+        "start": 43,
+        "end": 63,
         "source": "No Party For Cao Dong 草東沒有派對",
         "verified": false,
-        "reveal_start": 60,
-        "reveal_end": 90
+        "reveal_start": 43,
+        "reveal_end": 63
       },
       "media_status": "needs_manual_check",
       "answer": "《山海》—草東沒有派對",
@@ -2441,7 +2441,7 @@
       "difficulty": "medium",
       "year": 2016,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b6-q05，No Party For Cao Dong 草東沒有派對）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b6-q05，No Party For Cao Dong 草東沒有派對）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 43-63秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -3456,12 +3456,12 @@
       "media": {
         "kind": "text",
         "url": "https://www.youtube.com/watch?v=gPpZJlE0Ca8",
-        "start": 47,
-        "end": 77,
+        "start": 63,
+        "end": 83,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 47,
-        "reveal_end": 77
+        "reveal_start": 63,
+        "reveal_end": 83
       },
       "media_status": "needs_manual_check",
       "answer": "《挪威的森林》—伍佰",
@@ -3475,7 +3475,7 @@
       "difficulty": "medium",
       "year": 1996,
       "verification_status": "candidate_needs_verification",
-      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q84，滾石唱片 ROCK RECORDS）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉才播 reveal 副歌段音訊；歌詞片段正式玩前人工核對用字。",
+      "notes": "bank-8 純猜歌沿用既有已查證官方連結（來源題 b1-q84，滾石唱片 ROCK RECORDS）；電視只顯示 clue_text 歌詞片段（2行，不含歌名），不播音訊；揭曉播放當局歌詞片段（題目2行歌詞實際唱段，reveal 63-83秒，依既有查證時間軸與歌曲結構推估、未實測，needs_manual_check，正式玩前試聽確認歌詞段對應；下載時前後各留約2秒緩衝）；歌詞片段正式玩前人工核對用字。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,

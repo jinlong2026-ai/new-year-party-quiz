@@ -55,7 +55,7 @@ DIRS = {
 }
 MUSIC_TYPES = {"music_intro", "music_lyrics", "music_bridge",
                "music_ending", "drama_theme_song"}
-# bank-8 新題型：MV 靜音（影片原畫面、不遮蔽）與歌詞大字卡（只下揭曉副歌音訊）
+# bank-8 新題型：MV 靜音（影片原畫面、不遮蔽）與歌詞大字卡（只下揭曉當局歌詞片段音訊）
 VIDEO_TYPES = {"drama_clip", "drama_meme", "drama_quote", "music_mv_muted"}
 TEXT_TYPES = {"music_lyrics_text"}
 ALL_TYPES = MUSIC_TYPES | VIDEO_TYPES | TEXT_TYPES | {"drama_still"}
@@ -126,9 +126,18 @@ def category(qtype):
     return "video"
 
 
+def lyrics_reveal_segment(q):
+    """歌詞大字卡揭曉段：當局歌詞實際唱段，前後各留約2秒緩衝。"""
+    m = q.get("media") or {}
+    rs, re_ = m.get("reveal_start"), m.get("reveal_end")
+    if rs is None or re_ is None:
+        return None
+    return max(0, rs - 2), re_ + 2
+
+
 def target_path(q):
     cat = category(q["type"])
-    if cat == "text":  # 歌詞大字卡不需題目媒體，只下揭曉副歌音訊
+    if cat == "text":  # 歌詞大字卡不需題目媒體，只下揭曉當局歌詞片段音訊
         return DIRS["reveal"] / f"{q['id']}.m4a"
     ext = {"audio": ".m4a", "video": ".mp4", "still": ".jpg"}[cat]
     return DIRS[cat] / f"{q['id']}{ext}"
@@ -226,9 +235,12 @@ def download_raw(q, ytdlp, dry_run):
         sec_start = start or 0
         section = f"*{sec_start}-{sec_start + 3}"
     elif start is not None and end is not None:
-        rs, re_ = media.get("reveal_start"), media.get("reveal_end")
-        lo = min(start, rs) if rs is not None else start
-        hi = max(end, re_) if re_ is not None else end
+        if cat == "text" and lyrics_reveal_segment(q):
+            lo, hi = lyrics_reveal_segment(q)
+        else:
+            rs, re_ = media.get("reveal_start"), media.get("reveal_end")
+            lo = min(start, rs) if rs is not None else start
+            hi = max(end, re_) if re_ is not None else end
         section = f"*{lo}-{hi}"
     elif start is not None:
         section = f"*{start}-inf"
@@ -286,13 +298,13 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
     done = target.exists() and (reveal is None or args.no_reveal
                                 or reveal.exists())
     # 舊版遮蔽（manifest 無版本或版本較舊）自動重做，不用記得加 --force
-    stale_mask = (done and category(q["type"]) not in ("audio", "text")
+    stale_mask = (done and category(q["type"]) != "audio"
                   and q["type"] != "music_mv_muted"
                   and ((manifest_entry or {}).get("mask_version") != MASK_VERSION
                        or (manifest_entry or {}).get("segment")
                        != [media.get("start"), media.get("end")]))
     if stale_mask and not args.force:
-        print(f"{q['id']}: 舊版遮蔽，自動刪除重做（新版上限 20%）")
+        print(f"{q['id']}: 舊版遮蔽/片段，自動刪除重做")
         args = type(args)(**{**vars(args), "force": True})
     if done and not args.force:
         print(f"{q['id']}: 已完成 {rel(target)}，跳過（--force 重做）")
@@ -342,10 +354,9 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
     dur = (end - start) if (start is not None and end is not None) else None
     try:
         if cat == "text":
-            rs, re_ = media.get("reveal_start"), media.get("reveal_end")
-            lo = min(start, rs) if (rs is not None and start is not None) else (rs or 0)
-            rdur = (re_ - rs) if (rs is not None and re_ is not None) else 30
-            ok, err = run(["ffmpeg", "-y", "-ss", str((rs or 0) - lo),
+            seg = lyrics_reveal_segment(q) or (0, 30)
+            lo, rdur = seg[0], seg[1] - seg[0]
+            ok, err = run(["ffmpeg", "-y", "-ss", "0",
                            "-i", str(raw), "-vn", "-t", str(rdur),
                            "-c:a", "aac", "-b:a", "160k", str(target)])
         elif cat == "audio":

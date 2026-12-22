@@ -154,8 +154,13 @@ def main() -> int:
                 title = re.search(r"《([^》]+)》", q.get("answer") or "")
                 if title and title.group(1) in clue:
                     errors.append(f"{path.name} {qid}: 歌詞大字卡 clue_text 不得含歌名")
-                if media.get("reveal_start") is None or media.get("reveal_end") is None:
-                    errors.append(f"{path.name} {qid}: 歌詞大字卡題須有揭曉副歌段 reveal_start/end")
+                rs, re_ = media.get("reveal_start"), media.get("reveal_end")
+                if rs is None or re_ is None:
+                    errors.append(f"{path.name} {qid}: 歌詞大字卡題須有當局歌詞揭曉段 reveal_start/end")
+                elif not (10 <= re_ - rs <= 30):
+                    errors.append(f"{path.name} {qid}: 歌詞大字卡當局歌詞揭曉段須約15-30秒")
+                if "當局歌詞" not in (q.get("notes") or ""):
+                    errors.append(f"{path.name} {qid}: 歌詞大字卡 notes 須註明揭曉播放當局歌詞片段")
             media_status_counter[q.get("media_status")] += 1
             type_counter[q.get("type")] += 1
             diff_counter[q.get("difficulty")] += 1
