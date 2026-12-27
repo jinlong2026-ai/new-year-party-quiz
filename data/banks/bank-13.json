@@ -999,8 +999,8 @@
         "end": 188,
         "source": "華研國際",
         "verified": false,
-        "reveal_start": 86,
-        "reveal_end": 116,
+        "reveal_start": 240,
+        "reveal_end": 270,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1013,7 +1013,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：華研國際。影片總長 288 秒。自動比對不可靠，副歌起點待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "notes": "來源：華研國際。影片總長 288 秒。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1285,8 +1285,8 @@
         "end": 196,
         "source": "韋禮安 WeiBird",
         "verified": false,
-        "reveal_start": 192,
-        "reveal_end": 222,
+        "reveal_start": 144,
+        "reveal_end": 174,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1301,7 +1301,7 @@
       "difficulty": "hard",
       "year": 2021,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：韋禮安 WeiBird。影片總長 275 秒。歌詞時間軸 LRCLIB #28202239（音檔 275 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
+      "notes": "來源：韋禮安 WeiBird。影片總長 275 秒。歌詞時間軸 LRCLIB #28202239（音檔 275 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,

@@ -560,8 +560,8 @@
         "end": null,
         "source": "相信音樂BinMusic",
         "verified": false,
-        "reveal_start": 57,
-        "reveal_end": 87,
+        "reveal_start": 94,
+        "reveal_end": 124,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -574,7 +574,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：相信音樂BinMusic。影片總長 288 秒。歌詞時間軸 LRCLIB #10766923（音檔 283 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
+      "notes": "來源：相信音樂BinMusic。影片總長 288 秒。歌詞時間軸 LRCLIB #10766923（音檔 283 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -721,8 +721,8 @@
         "end": null,
         "source": "相信音樂BinMusic",
         "verified": false,
-        "reveal_start": 58,
-        "reveal_end": 88,
+        "reveal_start": 238,
+        "reveal_end": 268,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -735,7 +735,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：相信音樂BinMusic。影片總長 293 秒。歌詞時間軸 LRCLIB #6523284（音檔 290 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
+      "notes": "來源：相信音樂BinMusic。影片總長 293 秒。歌詞時間軸 LRCLIB #6523284（音檔 290 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1393,8 +1393,8 @@
         "end": 231,
         "source": "老王樂隊",
         "verified": false,
-        "reveal_start": 110,
-        "reveal_end": 140,
+        "reveal_start": 328,
+        "reveal_end": 358,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1409,7 +1409,7 @@
       "difficulty": "medium",
       "year": 2017,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：老王樂隊。影片總長 367 秒。自動比對不可靠，副歌起點待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "notes": "來源：老王樂隊。影片總長 367 秒。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,

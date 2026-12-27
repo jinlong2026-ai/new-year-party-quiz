@@ -264,8 +264,8 @@
         "end": 178,
         "source": "JOLIN 蔡依林",
         "verified": false,
-        "reveal_start": 51,
-        "reveal_end": 81,
+        "reveal_start": 98,
+        "reveal_end": 128,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -278,7 +278,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：JOLIN 蔡依林。影片總長 270 秒。歌詞時間軸 LRCLIB #34754721（音檔 234 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "notes": "來源：JOLIN 蔡依林。影片總長 270 秒。歌詞時間軸 LRCLIB #34754721（音檔 234 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,

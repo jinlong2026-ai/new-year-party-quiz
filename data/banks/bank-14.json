@@ -265,8 +265,8 @@
         "end": 230,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 72,
-        "reveal_end": 102,
+        "reveal_start": 184,
+        "reveal_end": 214,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -279,7 +279,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 273 秒。歌詞時間軸 LRCLIB #29064250（音檔 274 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 273 秒。歌詞時間軸 LRCLIB #29064250（音檔 274 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -753,8 +753,8 @@
         "end": 190,
         "source": "Timeless Music",
         "verified": false,
-        "reveal_start": 87,
-        "reveal_end": 117,
+        "reveal_start": 199,
+        "reveal_end": 229,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -767,7 +767,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Timeless Music。影片總長 292 秒。歌詞時間軸 LRCLIB #13254549（音檔 284 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "notes": "來源：Timeless Music。影片總長 292 秒。歌詞時間軸 LRCLIB #13254549（音檔 284 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
