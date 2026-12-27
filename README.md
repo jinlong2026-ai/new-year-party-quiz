@@ -86,7 +86,7 @@ python3 server.py            # 或 ./start.sh；預設 port 8765，可加 --port
 | bank-17 | 西洋熱門金曲 | 前奏、結尾、副歌、bridge、MV 畫面、歌詞、表情符號 |
 | bank-18 | 日韓熱門與動漫歌 | 前奏、結尾、副歌、bridge、MV 畫面、歌詞、歌詞直翻英文、表情符號 |
 
-- **秒數尚未試聽**：副歌、bridge 起點由歌詞時間軸推算，全部標 `needs_manual_check`。需要優先試聽的歌列在 [docs/themed-banks-review.md](docs/themed-banks-review.md)，改完題庫 JSON 的秒數後重跑下載指令就會自動重做該題。
+- **秒數**：已用整首音檔的語音辨識比對實際演唱並修正（2026-12-28），自動比對無法確認的題目列在 [docs/themed-banks-review.md](docs/themed-banks-review.md)，請先試聽。改完題庫 JSON 的秒數後重跑下載指令就會自動重做該題。
 - **歌詞不放進 repo**：看歌詞、注音、直翻英文三種題型只存 LRCLIB 編號與起訖秒數，跑下載腳本時才抓到本機 `media/lyrics/`，並自動把歌名換成 ○。英文用 MyMemory 免費翻譯 API 機器直翻，每天有字數上限，失敗時隔天重跑即可。
 - 下載：`python3 -m pip install -r requirements.txt` 後執行 `python3 scripts/download_media.py --bank bank-9`。
 

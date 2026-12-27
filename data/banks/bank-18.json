@@ -23,8 +23,8 @@
         "end": null,
         "source": "LiSA Official YouTube",
         "verified": false,
-        "reveal_start": 160,
-        "reveal_end": 190,
+        "reveal_start": 170,
+        "reveal_end": 200,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -38,7 +38,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：LiSA Official YouTube。影片總長 301 秒。歌詞時間軸 LRCLIB #31795756（音檔 301 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：LiSA Official YouTube。影片總長 301 秒。歌詞時間軸 LRCLIB #31795756（音檔 301 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -84,7 +84,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：いきものがかり。影片總長 216 秒。歌詞時間軸 LRCLIB #7969026（音檔 216 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：いきものがかり。影片總長 216 秒。歌詞時間軸 LRCLIB #7969026（音檔 216 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -105,12 +105,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=SX_ViT4Ra7k",
-        "start": 244,
-        "end": 274,
+        "start": 224,
+        "end": 254,
         "source": "Kenshi Yonezu  米津玄師",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75,
+        "reveal_start": 59,
+        "reveal_end": 89,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -124,7 +124,7 @@
       "difficulty": "hard",
       "year": 2018,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Kenshi Yonezu  米津玄師。影片總長 274 秒。歌詞時間軸 LRCLIB #8948466（音檔 274 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Kenshi Yonezu  米津玄師。影片總長 274 秒。歌詞時間軸 LRCLIB #8948466（音檔 274 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -163,7 +163,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：SMTOWN。影片總長 240 秒。歌詞時間軸 LRCLIB #30876284（音檔 203 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 37 秒，副歌可能偏移。",
+      "notes": "來源：SMTOWN。影片總長 240 秒。歌詞時間軸 LRCLIB #30876284（音檔 203 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -202,7 +202,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：BIGBANG。影片總長 240 秒。歌詞時間軸 LRCLIB #5276953（音檔 240 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：BIGBANG。影片總長 240 秒。歌詞時間軸 LRCLIB #5276953（音檔 240 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -223,12 +223,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=PDSkFeMVNFs",
-        "start": 0,
-        "end": 30,
+        "start": 1,
+        "end": 31,
         "source": "RADWIMPS",
         "verified": false,
-        "reveal_start": 67,
-        "reveal_end": 97,
+        "reveal_start": 68,
+        "reveal_end": 98,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -243,7 +243,7 @@
       "difficulty": "medium",
       "year": 2016,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：RADWIMPS。影片總長 292 秒。歌詞時間軸 LRCLIB #36882875（音檔 292 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：RADWIMPS。影片總長 292 秒。歌詞時間軸 LRCLIB #36882875（音檔 292 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -282,7 +282,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：SMTOWN。影片總長 257 秒。歌詞時間軸 LRCLIB #20059011（音檔 254 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：SMTOWN。影片總長 257 秒。歌詞時間軸 LRCLIB #20059011（音檔 254 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -324,7 +324,7 @@
       "difficulty": "medium",
       "year": 2019,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：YOASOBI。影片總長 276 秒。歌詞時間軸 LRCLIB #3871603（音檔 275 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：YOASOBI。影片總長 276 秒。歌詞時間軸 LRCLIB #3871603（音檔 275 秒）。影片有年齡限制無法下載，待換影片（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -354,8 +354,8 @@
         "end": null,
         "source": "Official髭男dism",
         "verified": false,
-        "reveal_start": 75,
-        "reveal_end": 105,
+        "reveal_start": 85,
+        "reveal_end": 115,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -369,7 +369,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Official髭男dism。影片總長 229 秒。歌詞時間軸 LRCLIB #20687182（音檔 229 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Official髭男dism。影片總長 229 秒。歌詞時間軸 LRCLIB #20687182（音檔 229 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -394,8 +394,8 @@
         "end": null,
         "source": "LiSA Official YouTube",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75,
+        "reveal_start": 46,
+        "reveal_end": 76,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -411,7 +411,7 @@
       "difficulty": "easy",
       "year": 2019,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：LiSA Official YouTube。影片總長 235 秒。歌詞時間軸 LRCLIB #29931709（音檔 235 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：LiSA Official YouTube。影片總長 235 秒。歌詞時間軸 LRCLIB #29931709（音檔 235 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -437,12 +437,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=ekr2nIex040",
-        "start": 45,
-        "end": 75,
+        "start": 31,
+        "end": 61,
         "source": "ROSÉ",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75,
+        "reveal_start": 31,
+        "reveal_end": 61,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -458,7 +458,7 @@
       "difficulty": "easy",
       "year": 2024,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：ROSÉ。影片總長 173 秒。歌詞時間軸 LRCLIB #30410107（音檔 170 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：ROSÉ。影片總長 173 秒。歌詞時間軸 LRCLIB #30410107（音檔 170 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -499,7 +499,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Ado。影片總長 203 秒。歌詞時間軸 LRCLIB #8864774（音檔 203 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Ado。影片總長 203 秒。歌詞時間軸 LRCLIB #8864774（音檔 203 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -529,8 +529,8 @@
         "end": null,
         "source": "Hironobu Kageyama - Topic",
         "verified": false,
-        "reveal_start": 57,
-        "reveal_end": 87,
+        "reveal_start": 66,
+        "reveal_end": 96,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -543,7 +543,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Hironobu Kageyama - Topic。影片總長 254 秒。歌詞時間軸 LRCLIB #32441695（音檔 201 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 53 秒，副歌可能偏移；此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
+      "notes": "來源：Hironobu Kageyama - Topic。影片總長 254 秒。歌詞時間軸 LRCLIB #32441695（音檔 201 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -590,7 +590,7 @@
       "difficulty": "hard",
       "year": 2023,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：YOASOBI。影片總長 226 秒。歌詞時間軸 LRCLIB #7159727（音檔 226 秒）。查無可用的歌詞時間軸，副歌起點只是粗估；秒數尚未試聽，活動前請確認。注意：副歌位置未確認。",
+      "notes": "來源：YOASOBI。影片總長 226 秒。歌詞時間軸 LRCLIB #7159727（音檔 226 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -611,12 +611,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=2ips2mM7Zqw",
-        "start": 42,
-        "end": 72,
+        "start": 45,
+        "end": 75,
         "source": "BIGBANG",
         "verified": false,
-        "reveal_start": 42,
-        "reveal_end": 72,
+        "reveal_start": 45,
+        "reveal_end": 75,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -629,7 +629,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：BIGBANG。影片總長 230 秒。歌詞時間軸 LRCLIB #30265526（音檔 230 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：BIGBANG。影片總長 230 秒。歌詞時間軸 LRCLIB #30265526（音檔 230 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -669,7 +669,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Creepy Nuts。影片總長 172 秒。歌詞時間軸 LRCLIB #8248862（音檔 172 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Creepy Nuts。影片總長 172 秒。歌詞時間軸 LRCLIB #8248862（音檔 172 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -695,12 +695,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=o1sUaVJUeB0",
-        "start": 0,
-        "end": 30,
+        "start": 1,
+        "end": 31,
         "source": "HikaruUtadaVEVO",
         "verified": false,
-        "reveal_start": 63,
-        "reveal_end": 93,
+        "reveal_start": 64,
+        "reveal_end": 94,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -713,7 +713,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：HikaruUtadaVEVO。影片總長 258 秒。歌詞時間軸 LRCLIB #29761231（音檔 258 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：HikaruUtadaVEVO。影片總長 258 秒。歌詞時間軸 LRCLIB #29761231（音檔 258 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -752,7 +752,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：wondergirls。影片總長 375 秒。歌詞時間軸 LRCLIB #7896637（音檔 213 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 162 秒，副歌可能偏移。",
+      "notes": "來源：wondergirls。影片總長 375 秒。歌詞時間軸 LRCLIB #7896637（音檔 213 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -793,7 +793,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：YOASOBI。影片總長 204 秒。歌詞時間軸 LRCLIB #32060799（音檔 204 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：YOASOBI。影片總長 204 秒。歌詞時間軸 LRCLIB #32060799（音檔 204 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -814,12 +814,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=i0p1bmr0EmE",
-        "start": 123,
-        "end": 153,
+        "start": 128,
+        "end": 158,
         "source": "JYP Entertainment",
         "verified": false,
-        "reveal_start": 35,
-        "reveal_end": 65,
+        "reveal_start": 39,
+        "reveal_end": 69,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -832,7 +832,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：JYP Entertainment。影片總長 223 秒。歌詞時間軸 LRCLIB #30066873（音檔 224 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：JYP Entertainment。影片總長 223 秒。歌詞時間軸 LRCLIB #30066873（音檔 224 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -871,7 +871,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：BLACKPINK。影片總長 183 秒。歌詞時間軸 LRCLIB #8325759（音檔 183 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。",
+      "notes": "來源：BLACKPINK。影片總長 183 秒。歌詞時間軸 LRCLIB #8325759（音檔 183 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -896,8 +896,8 @@
         "end": 30,
         "source": "HYBE LABELS",
         "verified": false,
-        "reveal_start": 123,
-        "reveal_end": 153,
+        "reveal_start": 56,
+        "reveal_end": 86,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -910,7 +910,7 @@
       "difficulty": "medium",
       "year": 2020,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：HYBE LABELS。影片總長 223 秒。歌詞時間軸 LRCLIB #7918617（音檔 223 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：HYBE LABELS。影片總長 223 秒。歌詞時間軸 LRCLIB #7918617（音檔 223 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -935,8 +935,8 @@
         "end": null,
         "source": "優里 Official YouTube Channel",
         "verified": false,
-        "reveal_start": 63,
-        "reveal_end": 93,
+        "reveal_start": 64,
+        "reveal_end": 94,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -951,7 +951,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：優里 Official YouTube Channel。影片總長 288 秒。歌詞時間軸 LRCLIB #20605926（音檔 288 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：優里 Official YouTube Channel。影片總長 288 秒。歌詞時間軸 LRCLIB #20605926（音檔 288 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -972,12 +972,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=1tk1pqwrOys",
-        "start": 193,
-        "end": 223,
+        "start": 186,
+        "end": 216,
         "source": "Eve",
         "verified": false,
-        "reveal_start": 48,
-        "reveal_end": 78,
+        "reveal_start": 47,
+        "reveal_end": 77,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -994,7 +994,7 @@
       "difficulty": "hard",
       "year": 2020,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Eve。影片總長 223 秒。歌詞時間軸 LRCLIB #36135887（音檔 223 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Eve。影片總長 223 秒。歌詞時間軸 LRCLIB #36135887（音檔 223 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1019,8 +1019,8 @@
         "end": null,
         "source": "KING RECORDS",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75,
+        "reveal_start": 67,
+        "reveal_end": 97,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1036,7 +1036,7 @@
       "difficulty": "easy",
       "year": 1995,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：KING RECORDS。影片總長 244 秒。歌詞時間軸 LRCLIB #8379770（音檔 245 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：KING RECORDS。影片總長 244 秒。歌詞時間軸 LRCLIB #8379770（音檔 245 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1080,7 +1080,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：officialpsy。影片總長 252 秒。歌詞時間軸 LRCLIB #3724820（音檔 252 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：officialpsy。影片總長 252 秒。歌詞時間軸 LRCLIB #3724820（音檔 252 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1119,7 +1119,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：FLOWofficialVEVO。影片總長 265 秒。歌詞時間軸 LRCLIB #5394185（音檔 265 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：FLOWofficialVEVO。影片總長 265 秒。歌詞時間軸 LRCLIB #5394185（音檔 265 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1145,12 +1145,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=M2cckDmNLMI",
-        "start": 113,
-        "end": 143,
+        "start": 112,
+        "end": 142,
         "source": "Kenshi Yonezu  米津玄師",
         "verified": false,
-        "reveal_start": 61,
-        "reveal_end": 91,
+        "reveal_start": 65,
+        "reveal_end": 95,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1164,7 +1164,7 @@
       "difficulty": "hard",
       "year": 2022,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Kenshi Yonezu  米津玄師。影片總長 227 秒。歌詞時間軸 LRCLIB #10451203（音檔 227 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Kenshi Yonezu  米津玄師。影片總長 227 秒。歌詞時間軸 LRCLIB #10451203（音檔 227 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1185,12 +1185,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=1Bk9YpwWEsg",
-        "start": 0,
-        "end": 30,
+        "start": 1,
+        "end": 31,
         "source": "WANDS Official",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75,
+        "reveal_start": 229,
+        "reveal_end": 259,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1206,7 +1206,7 @@
       "difficulty": "medium",
       "year": 1994,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：WANDS Official。影片總長 318 秒。歌詞時間軸 LRCLIB #20951149（音檔 318 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：WANDS Official。影片總長 318 秒。歌詞時間軸 LRCLIB #20951149（音檔 318 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1231,8 +1231,8 @@
         "end": 155,
         "source": "SMTOWN",
         "verified": false,
-        "reveal_start": 33,
-        "reveal_end": 63,
+        "reveal_start": 50,
+        "reveal_end": 80,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1247,7 +1247,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：SMTOWN。影片總長 228 秒。歌詞時間軸 LRCLIB #36192366（音檔 216 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 12 秒，副歌可能偏移。",
+      "notes": "來源：SMTOWN。影片總長 228 秒。歌詞時間軸 LRCLIB #36192366（音檔 216 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1268,12 +1268,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=dy90tA3TT1c",
-        "start": 178,
-        "end": 208,
+        "start": 174,
+        "end": 204,
         "source": "YOASOBI",
         "verified": false,
-        "reveal_start": 45,
-        "reveal_end": 75,
+        "reveal_start": 40,
+        "reveal_end": 70,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1288,7 +1288,7 @@
       "difficulty": "hard",
       "year": 2020,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：YOASOBI。影片總長 208 秒。歌詞時間軸 LRCLIB #7907369（音檔 208 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：YOASOBI。影片總長 208 秒。歌詞時間軸 LRCLIB #7907369（音檔 208 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1327,7 +1327,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Official髭男dism。影片總長 336 秒。歌詞時間軸 LRCLIB #29363557（音檔 336 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Official髭男dism。影片總長 336 秒。歌詞時間軸 LRCLIB #29363557（音檔 336 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1352,8 +1352,8 @@
         "end": null,
         "source": "SMTOWN",
         "verified": false,
-        "reveal_start": 68,
-        "reveal_end": 98,
+        "reveal_start": 70,
+        "reveal_end": 100,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1366,7 +1366,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：SMTOWN。影片總長 239 秒。歌詞時間軸 LRCLIB #33074682（音檔 240 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：SMTOWN。影片總長 239 秒。歌詞時間軸 LRCLIB #33074682（音檔 240 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1392,12 +1392,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=r7n-L5B0bBw",
-        "start": 0,
-        "end": 30,
+        "start": 1,
+        "end": 31,
         "source": "日本コロムビア 公式YouTubeチャンネル",
         "verified": false,
-        "reveal_start": 97,
-        "reveal_end": 127,
+        "reveal_start": 96,
+        "reveal_end": 126,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1412,7 +1412,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：日本コロムビア 公式YouTubeチャンネル。影片總長 242 秒。歌詞時間軸 LRCLIB #7885835（音檔 242 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：日本コロムビア 公式YouTubeチャンネル。影片總長 242 秒。歌詞時間軸 LRCLIB #7885835（音檔 242 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1451,7 +1451,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：JYP Entertainment。影片總長 254 秒。歌詞時間軸 LRCLIB #21255001（音檔 254 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：JYP Entertainment。影片總長 254 秒。歌詞時間軸 LRCLIB #21255001（音檔 254 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1477,8 +1477,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=tLQLa6lM3Us",
-        "start": 84,
-        "end": 114,
+        "start": 85,
+        "end": 115,
         "source": "Aimer Official YouTube Channel",
         "verified": false,
         "reveal_start": 73,
@@ -1497,7 +1497,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Aimer Official YouTube Channel。影片總長 181 秒。歌詞時間軸 LRCLIB #15285507（音檔 181 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Aimer Official YouTube Channel。影片總長 181 秒。歌詞時間軸 LRCLIB #15285507（音檔 181 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1538,7 +1538,7 @@
       "difficulty": "hard",
       "year": 2013,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Attack on Titan Official。影片總長 92 秒。歌詞時間軸 LRCLIB #16133170（音檔 95 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Attack on Titan Official。影片總長 92 秒。歌詞時間軸 LRCLIB #16133170（音檔 95 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1577,7 +1577,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：BLACKPINK。影片總長 215 秒。歌詞時間軸 LRCLIB #7383576（音檔 215 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。",
+      "notes": "來源：BLACKPINK。影片總長 215 秒。歌詞時間軸 LRCLIB #7383576（音檔 215 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1598,12 +1598,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=1FliVTcX8bQ",
-        "start": 78,
-        "end": 108,
+        "start": 79,
+        "end": 109,
         "source": "Ado",
         "verified": false,
-        "reveal_start": 78,
-        "reveal_end": 108,
+        "reveal_start": 79,
+        "reveal_end": 109,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1618,7 +1618,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Ado。影片總長 237 秒。歌詞時間軸 LRCLIB #29694107（音檔 237 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Ado。影片總長 237 秒。歌詞時間軸 LRCLIB #29694107（音檔 237 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1643,8 +1643,8 @@
         "end": null,
         "source": "中島美嘉 Official YouTube Channel",
         "verified": false,
-        "reveal_start": 67,
-        "reveal_end": 97,
+        "reveal_start": 88,
+        "reveal_end": 118,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1659,7 +1659,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：中島美嘉 Official YouTube Channel。影片總長 350 秒。歌詞時間軸 LRCLIB #33149895（音檔 350 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：中島美嘉 Official YouTube Channel。影片總長 350 秒。歌詞時間軸 LRCLIB #33149895（音檔 350 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,

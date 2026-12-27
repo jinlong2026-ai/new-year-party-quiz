@@ -37,7 +37,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：茄子蛋EggPlantEgg。影片總長 396 秒。歌詞時間軸 LRCLIB #10070696（音檔 291 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 105 秒，副歌可能偏移。",
+      "notes": "來源：茄子蛋EggPlantEgg。影片總長 396 秒。歌詞時間軸 LRCLIB #10070696（音檔 291 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -67,8 +67,8 @@
         "end": null,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 47,
-        "reveal_end": 77,
+        "reveal_start": 121,
+        "reveal_end": 151,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -83,7 +83,7 @@
       "difficulty": "easy",
       "year": 1996,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 388 秒。歌詞時間軸 LRCLIB #9288138（音檔 391 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 388 秒。歌詞時間軸 LRCLIB #9288138（音檔 391 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -122,7 +122,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：茄子蛋EggPlantEgg。影片總長 375 秒。歌詞時間軸 LRCLIB #34783346（音檔 375 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：茄子蛋EggPlantEgg。影片總長 375 秒。歌詞時間軸 LRCLIB #34783346（音檔 375 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -143,12 +143,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=COS0pHrCi0k",
-        "start": 137,
-        "end": 167,
+        "start": 140,
+        "end": 170,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 19,
-        "reveal_end": 49,
+        "reveal_start": 21,
+        "reveal_end": 51,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -161,7 +161,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 215 秒。歌詞時間軸 LRCLIB #13790339（音檔 219 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 215 秒。歌詞時間軸 LRCLIB #13790339（音檔 219 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -186,8 +186,8 @@
         "end": 30,
         "source": "Timeless Music",
         "verified": false,
-        "reveal_start": 48,
-        "reveal_end": 78,
+        "reveal_start": 43,
+        "reveal_end": 73,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -200,7 +200,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Timeless Music。影片總長 223 秒。歌詞時間軸 LRCLIB #29582314（音檔 218 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：Timeless Music。影片總長 223 秒。歌詞時間軸 LRCLIB #29582314（音檔 218 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -221,12 +221,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=MHMjzUfYeFs",
-        "start": 100,
-        "end": 130,
+        "start": 103,
+        "end": 133,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 100,
-        "reveal_end": 130,
+        "reveal_start": 103,
+        "reveal_end": 133,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -239,7 +239,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 293 秒。歌詞時間軸 LRCLIB #14465098（音檔 289 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 293 秒。歌詞時間軸 LRCLIB #14465098（音檔 289 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -264,8 +264,8 @@
         "end": 177,
         "source": "玖壹壹",
         "verified": false,
-        "reveal_start": 62,
-        "reveal_end": 92,
+        "reveal_start": 218,
+        "reveal_end": 248,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -281,7 +281,7 @@
       "difficulty": "medium",
       "year": 2014,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：玖壹壹。影片總長 268 秒。歌詞時間軸 LRCLIB #10715767（音檔 262 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 6 秒，副歌可能偏移。",
+      "notes": "來源：玖壹壹。影片總長 268 秒。歌詞時間軸 LRCLIB #10715767（音檔 262 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -302,12 +302,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=PJJhHihvDpo",
-        "start": 278,
-        "end": 308,
+        "start": 277,
+        "end": 307,
         "source": "茄子蛋EggPlantEgg",
         "verified": false,
-        "reveal_start": 81,
-        "reveal_end": 111,
+        "reveal_start": 87,
+        "reveal_end": 117,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -321,7 +321,7 @@
       "difficulty": "hard",
       "year": 2021,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：茄子蛋EggPlantEgg。影片總長 308 秒。歌詞時間軸 LRCLIB #33836073（音檔 308 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：茄子蛋EggPlantEgg。影片總長 308 秒。歌詞時間軸 LRCLIB #33836073（音檔 308 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -360,7 +360,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 238 秒。歌詞時間軸 LRCLIB #16528752（音檔 238 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 238 秒。歌詞時間軸 LRCLIB #16528752（音檔 238 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -385,8 +385,8 @@
         "end": null,
         "source": "玖壹壹",
         "verified": false,
-        "reveal_start": 96,
-        "reveal_end": 126,
+        "reveal_start": 94,
+        "reveal_end": 124,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -401,7 +401,7 @@
       "difficulty": "easy",
       "year": 2012,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：玖壹壹。影片總長 287 秒。歌詞時間軸 LRCLIB #10764826（音檔 350 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔短 63 秒，副歌可能偏移。",
+      "notes": "來源：玖壹壹。影片總長 287 秒。歌詞時間軸 LRCLIB #10764826（音檔 350 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -427,8 +427,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=BuuIbTF0_b0",
-        "start": 0,
-        "end": 30,
+        "start": 2,
+        "end": 32,
         "source": "美秀集團 Amazing Show",
         "verified": false,
         "reveal_start": 148,
@@ -447,7 +447,7 @@
       "difficulty": "medium",
       "year": 2018,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：美秀集團 Amazing Show。影片總長 324 秒。歌詞時間軸 LRCLIB #12578338（音檔 307 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 17 秒，副歌可能偏移；MV 開頭可能有劇情或空白。",
+      "notes": "來源：美秀集團 Amazing Show。影片總長 324 秒。歌詞時間軸 LRCLIB #12578338（音檔 307 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。注意：MV 開頭可能有劇情或空白。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -472,8 +472,8 @@
         "end": 159,
         "source": "玖壹壹",
         "verified": false,
-        "reveal_start": 46,
-        "reveal_end": 76,
+        "reveal_start": 172,
+        "reveal_end": 202,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -486,7 +486,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：玖壹壹。影片總長 235 秒。歌詞時間軸 LRCLIB #12576322（音檔 224 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 11 秒，副歌可能偏移。",
+      "notes": "來源：玖壹壹。影片總長 235 秒。歌詞時間軸 LRCLIB #12576322（音檔 224 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -507,12 +507,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=OPkqtboFFYI",
-        "start": 240,
-        "end": 270,
+        "start": 236,
+        "end": 266,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 51,
-        "reveal_end": 81,
+        "reveal_start": 52,
+        "reveal_end": 82,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -525,7 +525,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 270 秒。歌詞時間軸 LRCLIB #9127877（音檔 270 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 270 秒。歌詞時間軸 LRCLIB #9127877（音檔 270 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -546,12 +546,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=kkc797WQfs0",
-        "start": 58,
-        "end": 88,
+        "start": 74,
+        "end": 104,
         "source": "玖壹壹",
         "verified": false,
-        "reveal_start": 58,
-        "reveal_end": 88,
+        "reveal_start": 74,
+        "reveal_end": 104,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -564,7 +564,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：玖壹壹。影片總長 228 秒。歌詞時間軸 LRCLIB #10763607（音檔 224 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：玖壹壹。影片總長 228 秒。歌詞時間軸 LRCLIB #10763607（音檔 224 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -603,7 +603,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：阿爾發音樂。影片總長 296 秒。歌詞時間軸 LRCLIB #16462529（音檔 287 秒）。查無可用的歌詞時間軸，副歌起點只是粗估；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：副歌位置未確認。",
+      "notes": "來源：阿爾發音樂。影片總長 296 秒。歌詞時間軸 LRCLIB #16462529（音檔 287 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -628,8 +628,8 @@
         "end": 143,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 26,
-        "reveal_end": 56,
+        "reveal_start": 27,
+        "reveal_end": 57,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -642,7 +642,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 239 秒。歌詞時間軸 LRCLIB #8804234（音檔 239 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 239 秒。歌詞時間軸 LRCLIB #8804234（音檔 239 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -663,8 +663,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=EmqfzVT23gs",
-        "start": 224,
-        "end": 254,
+        "start": 217,
+        "end": 247,
         "source": "江蕙 - Topic",
         "verified": false,
         "reveal_start": 45,
@@ -684,7 +684,7 @@
       "difficulty": "hard",
       "year": 2010,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：江蕙 - Topic。影片總長 254 秒。歌詞時間軸 LRCLIB #39559908（音檔 254 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
+      "notes": "來源：江蕙 - Topic。影片總長 254 秒。歌詞時間軸 LRCLIB #39559908（音檔 254 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -709,8 +709,8 @@
         "end": null,
         "source": "美秀集團 Amazing Show",
         "verified": false,
-        "reveal_start": 70,
-        "reveal_end": 100,
+        "reveal_start": 82,
+        "reveal_end": 112,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -725,7 +725,7 @@
       "difficulty": "easy",
       "year": 2019,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：美秀集團 Amazing Show。影片總長 256 秒。歌詞時間軸 LRCLIB #14827736（音檔 224 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 32 秒，副歌可能偏移。",
+      "notes": "來源：美秀集團 Amazing Show。影片總長 256 秒。歌詞時間軸 LRCLIB #14827736（音檔 224 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -769,7 +769,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 224 秒。歌詞時間軸 LRCLIB #33206090（音檔 224 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 224 秒。歌詞時間軸 LRCLIB #33206090（音檔 224 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -794,8 +794,8 @@
         "end": 30,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 21,
-        "reveal_end": 51,
+        "reveal_start": 114,
+        "reveal_end": 144,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -808,7 +808,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 264 秒。歌詞時間軸 LRCLIB #23498223（音檔 261 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 264 秒。歌詞時間軸 LRCLIB #23498223（音檔 261 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -829,12 +829,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=tRa3fOlnN7k",
-        "start": 78,
-        "end": 108,
+        "start": 79,
+        "end": 109,
         "source": "J.Sheon",
         "verified": false,
-        "reveal_start": 78,
-        "reveal_end": 108,
+        "reveal_start": 79,
+        "reveal_end": 109,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -847,7 +847,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：J.Sheon。影片總長 247 秒。歌詞時間軸 LRCLIB #34653971（音檔 247 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：J.Sheon。影片總長 247 秒。歌詞時間軸 LRCLIB #34653971（音檔 247 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -888,7 +888,7 @@
       "difficulty": "easy",
       "year": 1994,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：陳雷 - Topic。影片總長 208 秒。歌詞時間軸 LRCLIB #4971515（音檔 208 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
+      "notes": "來源：陳雷 - Topic。影片總長 208 秒。歌詞時間軸 LRCLIB #4971515（音檔 208 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -913,8 +913,8 @@
         "end": 30,
         "source": "玖壹壹",
         "verified": false,
-        "reveal_start": 62,
-        "reveal_end": 92,
+        "reveal_start": 66,
+        "reveal_end": 96,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -927,7 +927,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：玖壹壹。影片總長 249 秒。歌詞時間軸 LRCLIB #10762804（音檔 242 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 7 秒，副歌可能偏移；MV 開頭可能有劇情或空白。",
+      "notes": "來源：玖壹壹。影片總長 249 秒。歌詞時間軸 LRCLIB #10762804（音檔 242 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。注意：MV 開頭可能有劇情或空白。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -966,7 +966,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 194 秒。歌詞時間軸 LRCLIB #19102301（音檔 193 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 194 秒。歌詞時間軸 LRCLIB #19102301（音檔 193 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -991,8 +991,8 @@
         "end": null,
         "source": "美秀集團 Amazing Show",
         "verified": false,
-        "reveal_start": 43,
-        "reveal_end": 73,
+        "reveal_start": 1,
+        "reveal_end": 31,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1007,7 +1007,7 @@
       "difficulty": "easy",
       "year": 2021,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：美秀集團 Amazing Show。影片總長 232 秒。歌詞時間軸 LRCLIB #14827580（音檔 222 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 10 秒，副歌可能偏移。",
+      "notes": "來源：美秀集團 Amazing Show。影片總長 232 秒。歌詞時間軸 LRCLIB #14827580（音檔 222 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1033,12 +1033,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=kEXCoQNY6Mc",
-        "start": 302,
-        "end": 332,
+        "start": 300,
+        "end": 330,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 73,
-        "reveal_end": 103,
+        "reveal_start": 74,
+        "reveal_end": 104,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1051,7 +1051,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 332 秒。歌詞時間軸 LRCLIB #15544084（音檔 333 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 332 秒。歌詞時間軸 LRCLIB #15544084（音檔 333 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1072,12 +1072,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=JvkqZrYJUe8",
-        "start": 139,
-        "end": 169,
+        "start": 146,
+        "end": 176,
         "source": "玖壹壹",
         "verified": false,
-        "reveal_start": 85,
-        "reveal_end": 115,
+        "reveal_start": 93,
+        "reveal_end": 123,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1090,7 +1090,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：玖壹壹。影片總長 240 秒。歌詞時間軸 LRCLIB #15047051（音檔 238 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：玖壹壹。影片總長 240 秒。歌詞時間軸 LRCLIB #15047051（音檔 238 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1129,7 +1129,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：阿爾發音樂。影片總長 326 秒。歌詞時間軸 LRCLIB #13256669（音檔 261 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 65 秒，副歌可能偏移；MV 開頭可能有劇情或空白。",
+      "notes": "來源：阿爾發音樂。影片總長 326 秒。歌詞時間軸 LRCLIB #13256669（音檔 261 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。注意：MV 開頭可能有劇情或空白。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1154,8 +1154,8 @@
         "end": null,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 82,
-        "reveal_end": 112,
+        "reveal_start": 83,
+        "reveal_end": 113,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1168,7 +1168,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 299 秒。歌詞時間軸 LRCLIB #22790356（音檔 302 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 299 秒。歌詞時間軸 LRCLIB #22790356（音檔 302 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1193,8 +1193,8 @@
         "end": 174,
         "source": "玖壹壹",
         "verified": false,
-        "reveal_start": 67,
-        "reveal_end": 97,
+        "reveal_start": 87,
+        "reveal_end": 117,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1209,7 +1209,7 @@
       "difficulty": "medium",
       "year": 2015,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：玖壹壹。影片總長 262 秒。歌詞時間軸 LRCLIB #8389256（音檔 243 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 19 秒，副歌可能偏移。",
+      "notes": "來源：玖壹壹。影片總長 262 秒。歌詞時間軸 LRCLIB #8389256（音檔 243 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1248,7 +1248,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：SKRpresents 陶山音樂。影片總長 185 秒。歌詞時間軸 LRCLIB #33550663（音檔 185 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：SKRpresents 陶山音樂。影片總長 185 秒。歌詞時間軸 LRCLIB #33550663（音檔 185 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1269,8 +1269,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=x3bDhtuC5yk",
-        "start": 261,
-        "end": 291,
+        "start": 259,
+        "end": 289,
         "source": "茄子蛋EggPlantEgg",
         "verified": false,
         "reveal_start": 15,
@@ -1289,7 +1289,7 @@
       "difficulty": "hard",
       "year": 2017,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：茄子蛋EggPlantEgg。影片總長 291 秒。歌詞時間軸 LRCLIB #13656464（音檔 290 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：茄子蛋EggPlantEgg。影片總長 291 秒。歌詞時間軸 LRCLIB #13656464（音檔 290 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1314,8 +1314,8 @@
         "end": 155,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 28,
-        "reveal_end": 58,
+        "reveal_start": 41,
+        "reveal_end": 71,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1328,7 +1328,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 229 秒。歌詞時間軸 LRCLIB #31946983（音檔 215 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 14 秒，副歌可能偏移。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 229 秒。歌詞時間軸 LRCLIB #31946983（音檔 215 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1367,7 +1367,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：Timeless Music。影片總長 265 秒。歌詞時間軸 LRCLIB #15655086（音檔 265 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：時間軸取自翻唱版本，副歌可能偏移。",
+      "notes": "來源：Timeless Music。影片總長 265 秒。歌詞時間軸 LRCLIB #15655086（音檔 265 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1392,8 +1392,8 @@
         "end": null,
         "source": "美秀集團 Amazing Show",
         "verified": false,
-        "reveal_start": 25,
-        "reveal_end": 55,
+        "reveal_start": 27,
+        "reveal_end": 57,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1408,7 +1408,7 @@
       "difficulty": "easy",
       "year": 2016,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：美秀集團 Amazing Show。影片總長 315 秒。歌詞時間軸 LRCLIB #8987006（音檔 309 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 6 秒，副歌可能偏移。",
+      "notes": "來源：美秀集團 Amazing Show。影片總長 315 秒。歌詞時間軸 LRCLIB #8987006（音檔 309 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1438,8 +1438,8 @@
         "end": 190,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
-        "reveal_start": 72,
-        "reveal_end": 102,
+        "reveal_start": 235,
+        "reveal_end": 265,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1452,7 +1452,7 @@
       "difficulty": "medium",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 292 秒。歌詞時間軸 LRCLIB #20978919（音檔 267 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 25 秒，副歌可能偏移。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 292 秒。歌詞時間軸 LRCLIB #20978919（音檔 267 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1477,8 +1477,8 @@
         "end": 30,
         "source": "玖壹壹",
         "verified": false,
-        "reveal_start": 55,
-        "reveal_end": 85,
+        "reveal_start": 194,
+        "reveal_end": 224,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1493,7 +1493,7 @@
       "difficulty": "medium",
       "year": 2015,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：玖壹壹。影片總長 276 秒。歌詞時間軸 LRCLIB #14991160（音檔 238 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 38 秒，副歌可能偏移；MV 開頭可能有劇情或空白。",
+      "notes": "來源：玖壹壹。影片總長 276 秒。歌詞時間軸 LRCLIB #14991160（音檔 238 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。注意：MV 開頭可能有劇情或空白。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1532,7 +1532,7 @@
       "difficulty": "easy",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 274 秒。歌詞時間軸 LRCLIB #14439038（音檔 274 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 274 秒。歌詞時間軸 LRCLIB #14439038（音檔 274 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1553,8 +1553,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=IE06OrYg_qk",
-        "start": 187,
-        "end": 217,
+        "start": 186,
+        "end": 216,
         "source": "滾石唱片 ROCK RECORDS",
         "verified": false,
         "reveal_start": 61,
@@ -1571,7 +1571,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 217 秒。歌詞時間軸 LRCLIB #32988460（音檔 220 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 217 秒。歌詞時間軸 LRCLIB #32988460（音檔 220 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
@@ -1592,12 +1592,12 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=btPv0-d3NbE",
-        "start": 148,
-        "end": 178,
+        "start": 138,
+        "end": 168,
         "source": "相信音樂BinMusic",
         "verified": false,
-        "reveal_start": 46,
-        "reveal_end": 76,
+        "reveal_start": 35,
+        "reveal_end": 65,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -1610,7 +1610,7 @@
       "difficulty": "hard",
       "year": null,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：相信音樂BinMusic。影片總長 234 秒。歌詞時間軸 LRCLIB #36656464（音檔 235 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "notes": "來源：相信音樂BinMusic。影片總長 234 秒。歌詞時間軸 LRCLIB #36656464（音檔 235 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
