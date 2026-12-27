@@ -62,6 +62,27 @@ python3 server.py            # 或 ./start.sh；預設 port 8765，可加 --port
 
 **媒體狀態說明**：`verified`＝官方連結與起訖秒數已查證（字幕時間／音訊段落分析／抽幀確認，依據寫在每題 `notes`）；`needs_manual_check`＝已找到官方來源與候選片段，但確切秒數或來源身分需主持人事先試聽／試看確認（清單見 `docs/question-bank-plan.md`），不要當作已驗證可播；`not_found` 目前五套皆 0 題。查證研究檔在 `docs/media-research-*.json`。
 
+## 10 個主題題組（bank-9～bank-18，每組 40 題）
+
+全部是猜歌題，400 首歌都不重複。每組 4 回合 × 10 題，沒有備用加賽題；每種出現的題型 5–6 題，所以每組不一定有全部 9 種題型。聽的題目播約 30 秒，揭曉播 30 秒副歌加 MV 畫面。
+
+| 題庫 | 主題 | 題型 |
+|---|---|---|
+| bank-9 | 偶像劇主題曲之夜 | 結尾、副歌、bridge、MV 畫面、歌詞、副歌注音、歌詞直翻英文、表情符號 |
+| bank-10 | 2000 年代金曲：經典情歌 | 前奏、結尾、副歌、MV 畫面、歌詞、副歌注音、歌詞直翻英文、表情符號 |
+| bank-11 | 2000 年代金曲：青春快歌與校園回憶 | 前奏、結尾、bridge、MV 畫面、歌詞、副歌注音、歌詞直翻英文、表情符號 |
+| bank-12 | 2010 年代華語熱門 | 前奏、結尾、副歌、bridge、MV 畫面、歌詞、副歌注音、表情符號 |
+| bank-13 | 抖音與網路爆紅歌 | 前奏、結尾、副歌、bridge、MV 畫面、歌詞、歌詞直翻英文、表情符號 |
+| bank-14 | KTV 情歌必點 | 前奏、結尾、副歌、bridge、MV 畫面、副歌注音、歌詞直翻英文、表情符號 |
+| bank-15 | 天團與獨立樂團之夜 | 前奏、副歌、bridge、MV 畫面、歌詞、副歌注音、歌詞直翻英文、表情符號 |
+| bank-16 | 台語、嘻哈與派對 | 前奏、結尾、副歌、bridge、MV 畫面、歌詞、表情符號 |
+| bank-17 | 西洋熱門金曲 | 前奏、結尾、副歌、bridge、MV 畫面、歌詞、表情符號 |
+| bank-18 | 日韓熱門與動漫歌 | 前奏、結尾、副歌、bridge、MV 畫面、歌詞、歌詞直翻英文、表情符號 |
+
+- **秒數尚未試聽**：副歌、bridge 起點由歌詞時間軸推算，全部標 `needs_manual_check`。需要優先試聽的歌列在 [docs/themed-banks-review.md](docs/themed-banks-review.md)，改完題庫 JSON 的秒數後重跑下載指令就會自動重做該題。
+- **歌詞不放進 repo**：看歌詞、注音、直翻英文三種題型只存 LRCLIB 編號與起訖秒數，跑下載腳本時才抓到本機 `media/lyrics/`，並自動把歌名換成 ○。英文用 MyMemory 免費翻譯 API 機器直翻，每天有字數上限，失敗時隔天重跑即可。
+- 下載：`python3 -m pip install -r requirements.txt` 後執行 `python3 scripts/download_media.py --bank bank-9`。
+
 ## 媒體播放（先下載處理，再本機播放）
 
 > ⚠️ **不要直接嵌入 YouTube**：實測多數官方影片停用嵌入（顯示「無法播放這部影片」），且點進去標題／畫面 logo 會露劇名答案。主持人頁因此**只播本機下載處理後的檔案**，未下載的題目會顯示「尚未下載」與下載指令，揭曉後才顯示來源連結。
@@ -82,6 +103,8 @@ python3 scripts/download_media.py --bank all      # 確認沒問題再下五套
 | `media/audio-only/` | 猜歌／主題曲猜劇 | 只抽音訊，主持人頁遮罩播放、只出聲音 |
 | `media/video-masked/` | 台劇片段／迷因／台詞／MV靜音 | 台劇題裁切＋遮蔽上方 logo/劇名；MV靜音題只裁30秒＋去音軌、原畫面不遮蔽（字幕不遮） |
 | `media/reveal/`（歌詞大字卡） | music_lyrics_text | 題目只顯示歌詞不需媒體；只下載揭曉當局歌詞片段音訊（大字卡歌詞實際唱段，前後各留約2秒緩衝） |
+| `media/lyrics/` | 看歌詞／副歌注音／歌詞直翻英文（bank-9 起） | 依 `lyrics_ref` 抓歌詞片段，轉繁體、遮歌名後存 `.json` |
+| `media/reveal/`（bank-9 起） | 所有題型 | 30 秒副歌＋MV 畫面（有聲 `.mp4`），揭曉後才播 |
 | `media/stills-masked/` | 經典截圖 | 抽指定秒幀＋遮蔽 |
 | `media/reveal/` | 片段／截圖 | 未遮蔽版，揭曉後才顯示 |
 | `media/raw/` | 全部 | 原始下載片段（`--keep-raw` 才保留，預設處理後刪除） |
@@ -125,7 +148,7 @@ python3 scripts/download_media.py --bank all      # 確認沒問題再下五套
 │   └── media-research-*.json    # 逐題媒體查證研究檔
 ├── data/
 │   ├── schema.md                # 題目欄位定義（含玩家 payload 白名單）
-│   └── banks/bank-1.json … bank-5.json
+│   └── banks/bank-1.json … bank-18.json
 ├── scripts/
 │   ├── validate_banks.py        # 題庫驗證
 │   └── download_media.py        # 下載 YT 片段並依題型遮蔽處理到 media/ 分類資料夾

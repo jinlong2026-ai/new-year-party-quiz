@@ -7,6 +7,7 @@
 import json
 import pathlib
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.error
@@ -894,3 +895,69 @@ class Bank8NewTypesTest(unittest.TestCase):
         game.host_action("test_jump", {"index": idx})
         self.assertEqual(game.answer_format(), "choice")
         self.assertIsNone(game._public_question()["clue_text"])
+
+
+class ThemedBanksTest(unittest.TestCase):
+    """bank-9～18 主題題組：40 題、30 秒副歌＋MV 揭曉、歌詞存本機。"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        old = server.MEDIA_DIR
+        self.addCleanup(lambda: setattr(server, "MEDIA_DIR", old))
+        server.MEDIA_DIR = pathlib.Path(self.tmp.name)
+        for name in ("lyrics", "reveal", "audio-only", "video-masked"):
+            (server.MEDIA_DIR / name).mkdir()
+        self.banks = server.load_banks()
+
+    def _game_at(self, bank_id, kind):
+        game = server.Game(self.banks, room_code="TEST")
+        game.host_action("select_bank", {"bank_id": bank_id})
+        game.host_action("start_test_mode", {"bank_id": bank_id})
+        idx = next(i for i, q in enumerate(game.active_questions())
+                   if q["type"] == kind)
+        game.host_action("test_jump", {"index": idx})
+        return game, idx
+
+    def test_banks_are_in_numeric_order(self):
+        self.assertEqual(list(self.banks), [f"bank-{i}" for i in range(1, 19)])
+
+    def test_ten_themes_without_repeats(self):
+        answers = []
+        for i in range(9, 19):
+            bank = self.banks[f"bank-{i}"]
+            self.assertTrue(bank["theme"])
+            self.assertEqual(len(bank["questions"]), 40)
+            answers += [q["answer"] for q in bank["questions"]]
+        self.assertEqual(len(set(answers)), 400)
+
+    def test_lyrics_come_from_local_file(self):
+        game, idx = self._game_at("bank-9", "music_lyrics_zhuyin")
+        q = game.question
+        self.assertIsNone(game._public_question()["clue_text"])
+        self.assertFalse(game._test_question_list()[idx]["media_downloaded"])
+        (server.MEDIA_DIR / "lyrics" / f"{q['id']}.json").write_text(
+            json.dumps({"original": ["測試原文"], "lines": ["測試"],
+                        "zhuyin": ["ㄘㄜˋ ㄕˋ"]}), encoding="utf-8")
+        public = game._public_question()
+        self.assertEqual(public["clue_text"], "ㄘㄜˋ ㄕˋ")
+        self.assertNotIn("測試原文", json.dumps(public, ensure_ascii=False))
+        self.assertTrue(game._test_question_list()[idx]["media_downloaded"])
+        self.assertEqual(game.host_state()["host_question"]["clue_original"], "測試原文")
+        self.assertEqual(game.answer_format(), "choice")
+
+    def test_emoji_needs_no_download_and_options_stay_in_theme(self):
+        game, _ = self._game_at("bank-17", "music_emoji")
+        self.assertTrue(game._public_question()["clue_text"])
+        self.assertTrue(server.media_ready(game.question))
+        theme = {q["answer"] for q in self.banks["bank-17"]["questions"]}
+        options = game.question_options()
+        self.assertEqual(len(options), 4)
+        self.assertLessEqual(set(options), theme)
+
+    def test_game_ends_after_last_question_without_reserve(self):
+        game = server.Game(self.banks, room_code="TEST")
+        game.host_action("select_bank", {"bank_id": "bank-9"})
+        self.assertEqual(len(game.active_questions()), 40)
+        with self.assertRaises(server.GameError):
+            game.host_action("enable_reserve", {})

@@ -1,4 +1,5 @@
-import argparse, importlib.util, pathlib, unittest
+import argparse, importlib.util, io, json, pathlib, tempfile, unittest
+from unittest import mock
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("dm", ROOT/"scripts/download_media.py")
 dm = importlib.util.module_from_spec(spec); spec.loader.exec_module(dm)
@@ -36,9 +37,6 @@ class ForceReloadTest(unittest.TestCase):
         self.assertEqual(status, "failed")  # 下載失敗
         for f in old: self.assertFalse(f.exists(), f)  # 舊檔已先刪除
 
-if __name__ == "__main__":
-    unittest.main()
-
 class MaskAreaCapTest(unittest.TestCase):
     def test_mask_never_exceeds_20_percent(self):
         for preset in dm.MASK_PRESETS:
@@ -62,3 +60,67 @@ class Bank8DownloadTest(unittest.TestCase):
         self.assertEqual(dm.target_path(q), dm.reveal_path(q))
         q["media"] = {"reveal_start": 82, "reveal_end": 102}
         self.assertEqual(dm.lyrics_reveal_segment(q), (80, 104))
+
+class ThemedBankDownloadTest(unittest.TestCase):
+    def question(self, kind, **extra):
+        return {"id": "b9-q01", "type": kind, "answer": "《測試歌》—某人",
+                "media": {"url": "https://www.youtube.com/watch?v=x", "start": 5,
+                          "end": 35, "reveal_start": 60, "reveal_end": 90,
+                          "reveal_video": True}, **extra}
+
+    def test_parse_lrc(self):
+        self.assertEqual(dm.parse_lrc("[ti:x]\n[00:01.50]甲\n[01:02.00] 乙\n[01:05.00]"),
+                         [(1.5, "甲"), (62.0, "乙")])
+
+    def test_hide_title_ignores_case_spacing_and_variants(self):
+        self.assertEqual(dm.hide_title("say honey, now", "Honey"), "say ○○○○○, now")
+        self.assertEqual(dm.hide_title("唱 測試 歌 吧", "測試歌"), "唱 ○○○ 吧")
+        self.assertEqual(dm.hide_title("只有妳好", "你好"), "只有○○")
+
+    def test_lyrics_are_traditional_masked_and_converted(self):
+        payload = {"syncedLyrics": "[00:10.00]测试歌 你好\n[00:20.00]不要這行"}
+        q = self.question("music_lyrics_zhuyin",
+                          lyrics_ref={"id": 1, "from": 10.0, "to": 12.0})
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(dm.DIRS, {"lyrics": pathlib.Path(tmp)}), \
+                mock.patch.object(dm.urllib.request, "urlopen",
+                                  return_value=io.BytesIO(json.dumps(payload).encode())):
+            dm.fetch_lyrics(q)
+            data = json.loads(dm.lyrics_path(q).read_text(encoding="utf-8"))
+        self.assertEqual(data["original"], ["測試歌 你好"])
+        self.assertEqual(data["lines"], ["○○○ 你好"])
+        self.assertIn("ㄋㄧˇ ㄏㄠˇ", data["zhuyin"][0])
+
+    def test_reveal_is_thirty_second_video_with_sound(self):
+        q = self.question("music_emoji")
+        commands = []
+        with tempfile.TemporaryDirectory(dir=dm.ROOT) as tmp:
+            root = pathlib.Path(tmp)
+            dirs = {k: root / k for k in dm.DIRS}
+            for d in dirs.values():
+                d.mkdir()
+
+            def fake_run(cmd, *a, **k):
+                commands.append(cmd)
+                pathlib.Path(cmd[-1]).write_bytes(b"x")
+                return True, None
+            raw = dirs["raw"] / "r.mp4"
+            raw.write_bytes(b"x")
+            args = argparse.Namespace(force=False, dry_run=False,
+                                      no_reveal=False, keep_raw=False)
+            with mock.patch.dict(dm.DIRS, dirs), \
+                    mock.patch.object(dm, "run", fake_run), \
+                    mock.patch.object(dm, "download_raw",
+                                      return_value=(raw, True, None)) as fetch:
+                status, detail = dm.process_question(q, args, "yt-dlp", {})
+                again, _ = dm.process_question(q, args, "yt-dlp", {}, detail)
+        self.assertEqual((status, again), ("ok", "skipped"))
+        part = fetch.call_args.args[0]["media"]
+        self.assertEqual((part["start"], part["end"]), (60, 90))
+        self.assertEqual(commands[0][commands[0].index("-t") + 1], "30")
+        self.assertNotIn("-an", commands[0])
+        self.assertTrue(detail["reveal_file"].endswith("b9-q01.mp4"))
+
+
+if __name__ == "__main__":
+    unittest.main()

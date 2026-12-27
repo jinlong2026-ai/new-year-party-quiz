@@ -1,0 +1,1670 @@
+{
+  "bank_id": "bank-15",
+  "title": "天團與獨立樂團之夜",
+  "theme": "華語樂團",
+  "target_duration_minutes": 90,
+  "question_count": 40,
+  "core_question_count": 40,
+  "reserve_question_count": 0,
+  "status": "media_needs_manual_check",
+  "questions": [
+    {
+      "id": "b15-q01",
+      "bank": "bank-15",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🍻🎉",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=qX2GsMj7154",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 76,
+        "reveal_end": 106,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《乾杯》—五月天",
+      "acceptable_answers": [
+        "乾杯"
+      ],
+      "hint": "聚會舉杯時會說的話",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 385 秒。歌詞時間軸 LRCLIB #8032616（音檔 250 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 135 秒，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q02",
+      "bank": "bank-15",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=iSkRGgYSQfY",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《戀愛ING》—五月天",
+      "acceptable_answers": [
+        "戀愛ING"
+      ],
+      "hint": "歌名用英文進行式",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 175 秒。歌詞時間軸 LRCLIB #24893154（音檔 171 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 24893154,
+        "from": 61.4,
+        "to": 86.2
+      }
+    },
+    {
+      "id": "b15-q03",
+      "bank": "bank-15",
+      "round": 1,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=_o0oeyCtoFA",
+        "start": 149,
+        "end": 179,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 71,
+        "reveal_end": 101,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《知足》—五月天",
+      "acceptable_answers": [
+        "知足",
+        "《知足》—五月天"
+      ],
+      "hint": "懂得珍惜就會擁有",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2005,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 271 秒。歌詞時間軸 LRCLIB #21672553（音檔 261 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 10 秒，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q04",
+      "bank": "bank-15",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=qVKLNfbpCZ0",
+        "start": 122,
+        "end": 152,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 55,
+        "reveal_end": 85,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《東區東區》—八三夭",
+      "acceptable_answers": [
+        "東區東區"
+      ],
+      "hint": "歌名是台北的逛街區域",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 215 秒。歌詞時間軸 LRCLIB #32370110（音檔 215 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q05",
+      "bank": "bank-15",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=lvDa3r1pNuE",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 67,
+        "reveal_end": 97,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《擁抱》—五月天",
+      "acceptable_answers": [
+        "擁抱"
+      ],
+      "hint": "兩個人靠近的動作",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 257 秒。歌詞時間軸 LRCLIB #18687591（音檔 256 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 18687591,
+        "from": 68.1,
+        "to": 82.9
+      }
+    },
+    {
+      "id": "b15-q06",
+      "bank": "bank-15",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=Fn7NLWHJw4s",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 67,
+        "reveal_end": 97,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《派對動物》—五月天",
+      "acceptable_answers": [
+        "派對動物",
+        "五月天 派對動物",
+        "派對動物 五月天"
+      ],
+      "hint": "形容愛玩的人",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 284 秒。歌詞時間軸 LRCLIB #20550945（音檔 263 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 21 秒，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 20550945,
+        "from": 68.6,
+        "to": 68.6
+      }
+    },
+    {
+      "id": "b15-q07",
+      "bank": "bank-15",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=1j_mpwKmlJg",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 58,
+        "reveal_end": 88,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《憨人》—五月天",
+      "acceptable_answers": [
+        "憨人"
+      ],
+      "hint": "形容傻傻堅持的人",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 248 秒。歌詞時間軸 LRCLIB #31946522（音檔 247 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 31946522,
+        "from": 59.1,
+        "to": 65.5
+      }
+    },
+    {
+      "id": "b15-q08",
+      "bank": "bank-15",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🎪🤸",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=2BK9bc8-wbo",
+        "start": null,
+        "end": null,
+        "source": "Cheermusic喜國娛樂",
+        "verified": false,
+        "reveal_start": 108,
+        "reveal_end": 138,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《馬戲團運動》—麋先生",
+      "acceptable_answers": [
+        "馬戲團運動"
+      ],
+      "hint": "歌名有大帳篷表演",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Cheermusic喜國娛樂。影片總長 280 秒。歌詞時間軸 LRCLIB #35992468（音檔 278 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q09",
+      "bank": "bank-15",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=S4JLJVVjevI",
+        "start": 52,
+        "end": 82,
+        "source": "美秀集團 Amazing Show",
+        "verified": false,
+        "reveal_start": 52,
+        "reveal_end": 82,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《捲菸》—美秀集團",
+      "acceptable_answers": [
+        "捲菸",
+        "捲菸 美秀集團",
+        "美秀集團 捲菸"
+      ],
+      "hint": "歌名和抽的東西有關",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：美秀集團 Amazing Show。影片總長 238 秒。歌詞時間軸 LRCLIB #6730242（音檔 233 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q10",
+      "bank": "bank-15",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=in8NNzwFa-s",
+        "start": 0,
+        "end": 30,
+        "source": "蘇打綠 sodagreen",
+        "verified": false,
+        "reveal_start": 28,
+        "reveal_end": 58,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《小情歌》—蘇打綠",
+      "acceptable_answers": [
+        "小情歌",
+        "小情歌 蘇打綠",
+        "蘇打綠 小情歌"
+      ],
+      "hint": "歌名說自己是一首小小的歌",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2006,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：蘇打綠 sodagreen。影片總長 280 秒。歌詞時間軸 LRCLIB #35125142（音檔 280 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q11",
+      "bank": "bank-15",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=kz6fybUvGJM",
+        "start": 79,
+        "end": 109,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 79,
+        "reveal_end": 109,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《天機》—MP魔幻力量",
+      "acceptable_answers": [
+        "天機"
+      ],
+      "hint": "不可洩漏的東西",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 275 秒。歌詞時間軸 LRCLIB #34255622（音檔 275 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q12",
+      "bank": "bank-15",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=ltFNlTWDgU8",
+        "start": 232,
+        "end": 262,
+        "source": "Wendy Wander溫蒂漫步",
+        "verified": false,
+        "reveal_start": 127,
+        "reveal_end": 157,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《我想和你一起》—溫蒂漫步",
+      "acceptable_answers": [
+        "我想和你一起",
+        "《我想和你一起》—溫蒂漫步"
+      ],
+      "hint": "歌名是陪伴的願望",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Wendy Wander溫蒂漫步。影片總長 422 秒。歌詞時間軸 LRCLIB #41713891（音檔 389 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 33 秒，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q13",
+      "bank": "bank-15",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "⛰️🌊",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=j2311FZWoFQ",
+        "start": null,
+        "end": null,
+        "source": "No Party For Cao Dong 草東沒有派對",
+        "verified": false,
+        "reveal_start": 71,
+        "reveal_end": 101,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《山海》—草東沒有派對",
+      "acceptable_answers": [
+        "山海",
+        "山海 草東沒有派對",
+        "草東沒有派對 山海"
+      ],
+      "hint": "歌名是兩種自然景觀",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：No Party For Cao Dong 草東沒有派對。影片總長 310 秒。歌詞時間軸 LRCLIB #25975817（音檔 310 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q14",
+      "bank": "bank-15",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=rHeICF7nAZE",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 57,
+        "reveal_end": 87,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《那你呢》—宇宙人",
+      "acceptable_answers": [
+        "那你呢"
+      ],
+      "hint": "歌名是反問句",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 288 秒。歌詞時間軸 LRCLIB #10766923（音檔 283 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：時間軸取自翻唱版本，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 10766923,
+        "from": 58.5,
+        "to": 66.4
+      }
+    },
+    {
+      "id": "b15-q15",
+      "bank": "bank-15",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ptVBqqvY_RY",
+        "start": 21,
+        "end": 51,
+        "source": "Timeless Music",
+        "verified": false,
+        "reveal_start": 21,
+        "reveal_end": 51,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Fly Away》—F.I.R. 飛兒樂團",
+      "acceptable_answers": [
+        "Fly Away"
+      ],
+      "hint": "歌名是英文，意思是飛走",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Timeless Music。影片總長 284 秒。歌詞時間軸 LRCLIB #21387739（音檔 279 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q16",
+      "bank": "bank-15",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=6Xu-TGL-_qk",
+        "start": 162,
+        "end": 192,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 51,
+        "reveal_end": 81,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《愛在夏天》—告五人",
+      "acceptable_answers": [
+        "愛在夏天"
+      ],
+      "hint": "歌名有一個季節",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 406 秒。歌詞時間軸 LRCLIB #28268865（音檔 406 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q17",
+      "bank": "bank-15",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=q4aPDcZXjGg",
+        "start": 0,
+        "end": 30,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 99,
+        "reveal_end": 129,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《當》—動力火車",
+      "acceptable_answers": [
+        "當"
+      ],
+      "hint": "《還珠格格》主題曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 292 秒。歌詞時間軸 LRCLIB #10764754（音檔 294 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q18",
+      "bank": "bank-15",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=BR09PGobYPk",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 58,
+        "reveal_end": 88,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《帶你飛》—告五人",
+      "acceptable_answers": [
+        "帶你飛"
+      ],
+      "hint": "歌名像航空公司廣告",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 293 秒。歌詞時間軸 LRCLIB #6523284（音檔 290 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 6523284,
+        "from": 59.5,
+        "to": 62.4
+      }
+    },
+    {
+      "id": "b15-q19",
+      "bank": "bank-15",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=GtDRcXtDg-4",
+        "start": 157,
+        "end": 187,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 66,
+        "reveal_end": 96,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《突然好想你》—五月天",
+      "acceptable_answers": [
+        "突然好想你"
+      ],
+      "hint": "歌名說明想念來得很快",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 286 秒。歌詞時間軸 LRCLIB #32463049（音檔 280 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 6 秒，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q20",
+      "bank": "bank-15",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=xWTiOqJqkk0",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 59,
+        "reveal_end": 89,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《傷心的人別聽慢歌》—五月天",
+      "acceptable_answers": [
+        "傷心的人別聽慢歌"
+      ],
+      "hint": "失戀時的選歌建議",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 219 秒。歌詞時間軸 LRCLIB #20257603（音檔 221 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 20257603,
+        "from": 60.7,
+        "to": 64.2
+      }
+    },
+    {
+      "id": "b15-q21",
+      "bank": "bank-15",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=E1tgHfuKMrs",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 51,
+        "reveal_end": 81,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《最好的結局》—八三夭",
+      "acceptable_answers": [
+        "最好的結局"
+      ],
+      "hint": "故事的理想收尾",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 306 秒。歌詞時間軸 LRCLIB #8122493（音檔 300 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 6 秒，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 8122493,
+        "from": 52.3,
+        "to": 58.6
+      }
+    },
+    {
+      "id": "b15-q22",
+      "bank": "bank-15",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=dCxKsuk81dQ",
+        "start": null,
+        "end": null,
+        "source": "tizzybacvideo",
+        "verified": false,
+        "reveal_start": 87,
+        "reveal_end": 117,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《鐵之貝克》—Tizzy Bac",
+      "acceptable_answers": [
+        "鐵之貝克"
+      ],
+      "hint": "鋼琴搖滾樂團的代表作",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：tizzybacvideo。影片總長 380 秒。歌詞時間軸 LRCLIB #18713（音檔 380 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 18713,
+        "from": 88.2,
+        "to": 95.3
+      }
+    },
+    {
+      "id": "b15-q23",
+      "bank": "bank-15",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=eZMH6Mo0f9A",
+        "start": 126,
+        "end": 156,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 40,
+        "reveal_end": 70,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《如果我們不曾相遇》—五月天",
+      "acceptable_answers": [
+        "如果我們不曾相遇"
+      ],
+      "hint": "假設兩個人從沒見過面",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 230 秒。歌詞時間軸 LRCLIB #10022585（音檔 203 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：MV 比音檔長 27 秒，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q24",
+      "bank": "bank-15",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=YrB6zsbeEr8",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 31,
+        "reveal_end": 61,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《瘋狂世界》—五月天",
+      "acceptable_answers": [
+        "瘋狂世界"
+      ],
+      "hint": "樂團早期的搖滾歌",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 205 秒。歌詞時間軸 LRCLIB #16890862（音檔 213 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔短 8 秒，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 16890862,
+        "from": 32.4,
+        "to": 38.6
+      }
+    },
+    {
+      "id": "b15-q25",
+      "bank": "bank-15",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🌬️🪑",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=HqmpIQ9l-uA",
+        "start": null,
+        "end": null,
+        "source": "No Party For Cao Dong 草東沒有派對",
+        "verified": false,
+        "reveal_start": 33,
+        "reveal_end": 63,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《大風吹》—草東沒有派對",
+      "acceptable_answers": [
+        "大風吹"
+      ],
+      "hint": "小時候搶椅子的遊戲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：No Party For Cao Dong 草東沒有派對。影片總長 247 秒。歌詞時間軸 LRCLIB #28129033（音檔 247 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q26",
+      "bank": "bank-15",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=NA4otP-v6iI",
+        "start": null,
+        "end": null,
+        "source": "蘇打綠 sodagreen",
+        "verified": false,
+        "reveal_start": 69,
+        "reveal_end": 99,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《無與倫比的美麗》—蘇打綠",
+      "acceptable_answers": [
+        "無與倫比的美麗"
+      ],
+      "hint": "沒有東西比得上",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：蘇打綠 sodagreen。影片總長 312 秒。歌詞時間軸 LRCLIB #42130582（音檔 307 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 42130582,
+        "from": 70.4,
+        "to": 73.9
+      }
+    },
+    {
+      "id": "b15-q27",
+      "bank": "bank-15",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=5VUUGZ1-nlY",
+        "start": 0,
+        "end": 30,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 50,
+        "reveal_end": 80,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《志明與春嬌》—五月天",
+      "acceptable_answers": [
+        "志明與春嬌"
+      ],
+      "hint": "兩個台語名字的主角",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 280 秒。歌詞時間軸 LRCLIB #16226128（音檔 280 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q28",
+      "bank": "bank-15",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=R2s-H_crYkc",
+        "start": 220,
+        "end": 250,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 1,
+        "reveal_end": 31,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《倔強》—五月天",
+      "acceptable_answers": [
+        "倔強",
+        "五月天 倔強",
+        "倔強 五月天"
+      ],
+      "hint": "不服輸的勵志歌",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2004,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 263 秒。歌詞時間軸 LRCLIB #9261674（音檔 263 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q29",
+      "bank": "bank-15",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=nL_VoX0ZR0E",
+        "start": 65,
+        "end": 95,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 65,
+        "reveal_end": 95,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《藍色的你》—宇宙人",
+      "acceptable_answers": [
+        "藍色的你"
+      ],
+      "hint": "歌名有一種顏色",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 246 秒。歌詞時間軸 LRCLIB #36535495（音檔 246 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q30",
+      "bank": "bank-15",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=c9PEYJdwdwI",
+        "start": null,
+        "end": null,
+        "source": "滅火器 Fire EX.",
+        "verified": false,
+        "reveal_start": 68,
+        "reveal_end": 98,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《長途夜車》—滅火器",
+      "acceptable_answers": [
+        "長途夜車",
+        "滅火器 長途夜車",
+        "長途夜車 滅火器"
+      ],
+      "hint": "歌名是晚上搭的交通工具",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滅火器 Fire EX.。影片總長 186 秒。歌詞時間軸 LRCLIB #30164371（音檔 186 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 30164371,
+        "from": 69.8,
+        "to": 76.8
+      }
+    },
+    {
+      "id": "b15-q31",
+      "bank": "bank-15",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=_zvMspsjNgA",
+        "start": 132,
+        "end": 162,
+        "source": "icyball 冰球樂團",
+        "verified": false,
+        "reveal_start": 66,
+        "reveal_end": 96,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《在2103公里之間》—冰球樂團",
+      "acceptable_answers": [
+        "在2103公里之間",
+        "《在2103公里之間》—冰球樂團",
+        "2103公里之間"
+      ],
+      "hint": "歌名有一段明確距離",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：icyball 冰球樂團。影片總長 234 秒。歌詞時間軸 LRCLIB #8080194（音檔 231 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q32",
+      "bank": "bank-15",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9_068Ekk_fs",
+        "start": 0,
+        "end": 30,
+        "source": "理想混蛋 Bestards",
+        "verified": false,
+        "reveal_start": 32,
+        "reveal_end": 62,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《不是因為天氣晴朗才愛你》—理想混蛋",
+      "acceptable_answers": [
+        "不是因為天氣晴朗才愛你"
+      ],
+      "hint": "歌名提到好天氣",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：理想混蛋 Bestards。影片總長 241 秒。歌詞時間軸 LRCLIB #6882599（音檔 241 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q33",
+      "bank": "bank-15",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=Dnz-BTz9eDU",
+        "start": null,
+        "end": null,
+        "source": "怕胖團PAPUN BAND Youtube 官方頻道",
+        "verified": false,
+        "reveal_start": 254,
+        "reveal_end": 284,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《魚》—怕胖團",
+      "acceptable_answers": [
+        "魚",
+        "怕胖團 魚",
+        "魚 怕胖團"
+      ],
+      "hint": "歌名只有一個字，住在水裡",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：怕胖團PAPUN BAND Youtube 官方頻道。影片總長 286 秒。歌詞時間軸 LRCLIB #34622325（音檔 286 秒）。揭曉副歌起點沿用既有題庫查證值；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 34622325,
+        "from": 79.7,
+        "to": 89.2
+      }
+    },
+    {
+      "id": "b15-q34",
+      "bank": "bank-15",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=oCQnAxrkTUc",
+        "start": 201,
+        "end": 231,
+        "source": "老王樂隊",
+        "verified": false,
+        "reveal_start": 110,
+        "reveal_end": 140,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《我還年輕我還年輕》—老王樂隊",
+      "acceptable_answers": [
+        "我還年輕我還年輕",
+        "我還年輕我還年輕 老王樂隊",
+        "老王樂隊 我還年輕我還年輕"
+      ],
+      "hint": "歌名連說兩次自己不老",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：老王樂隊。影片總長 367 秒。查無可用的歌詞時間軸，副歌起點只是粗估；秒數尚未試聽，活動前請確認。不遮蔽原畫面，靜音播放。注意：副歌位置未確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q35",
+      "bank": "bank-15",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=W9Fq1HC_5hg",
+        "start": 138,
+        "end": 168,
+        "source": "告五人Accusefive",
+        "verified": false,
+        "reveal_start": 115,
+        "reveal_end": 145,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《帶我去找夜生活》—告五人",
+      "acceptable_answers": [
+        "帶我去找夜生活"
+      ],
+      "hint": "晚上不想回家",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：告五人Accusefive。影片總長 326 秒。歌詞時間軸 LRCLIB #8994384（音檔 326 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q36",
+      "bank": "bank-15",
+      "round": 4,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=U-bXx_4Nwx8",
+        "start": 81,
+        "end": 111,
+        "source": "美秀集團 Amazing Show",
+        "verified": false,
+        "reveal_start": 81,
+        "reveal_end": 111,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《戀人》—美秀集團",
+      "acceptable_answers": [
+        "戀人",
+        "《戀人》—美秀集團"
+      ],
+      "hint": "歌名是交往中的兩個人",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2023,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：美秀集團 Amazing Show。影片總長 305 秒。歌詞時間軸 LRCLIB #30359795（音檔 305 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q37",
+      "bank": "bank-15",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "👫🏃💨",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=m99Py_8NtZE",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 61,
+        "reveal_end": 91,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《一起去跑步》—宇宙人",
+      "acceptable_answers": [
+        "一起去跑步"
+      ],
+      "hint": "揪人運動",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 317 秒。歌詞時間軸 LRCLIB #11099601（音檔 308 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔長 9 秒，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q38",
+      "bank": "bank-15",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=pd3eV-SG23E",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 97,
+        "reveal_end": 127,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《後來的我們》—五月天",
+      "acceptable_answers": [
+        "後來的我們"
+      ],
+      "hint": "後來也成為電影片名",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 357 秒。歌詞時間軸 LRCLIB #30745196（音檔 363 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。注意：MV 比音檔短 6 秒，副歌可能偏移。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 30745196,
+        "from": 101.8,
+        "to": 104.9
+      }
+    },
+    {
+      "id": "b15-q39",
+      "bank": "bank-15",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=PlCbgZxonJs",
+        "start": 0,
+        "end": 30,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 105,
+        "reveal_end": 135,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《在這座城市遺失了你》—告五人",
+      "acceptable_answers": [
+        "在這座城市遺失了你",
+        "《在這座城市遺失了你》—告五人"
+      ],
+      "hint": "在都市裡弄丟了一個人",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 397 秒。歌詞時間軸 LRCLIB #35042715（音檔 397 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b15-q40",
+      "bank": "bank-15",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=ZMN9TFioGyg",
+        "start": null,
+        "end": null,
+        "source": "芒果醬Mango Jump",
+        "verified": false,
+        "reveal_start": 32,
+        "reveal_end": 62,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《夏夜晚風》—芒果醬",
+      "acceptable_answers": [
+        "夏夜晚風",
+        "《夏夜晚風》—芒果醬"
+      ],
+      "hint": "歌名是夏天晚上的感覺",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：芒果醬Mango Jump。影片總長 187 秒。歌詞時間軸 LRCLIB #36165414（音檔 187 秒）。副歌起點由歌詞時間軸推算；秒數尚未試聽，活動前請確認。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 36165414,
+        "from": 33.6,
+        "to": 42.3
+      }
+    }
+  ]
+}

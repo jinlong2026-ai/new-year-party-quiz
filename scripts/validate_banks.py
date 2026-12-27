@@ -12,9 +12,20 @@ BANKS_DIR = ROOT / "data" / "banks"
 TYPES = {
     "drama_clip", "drama_still", "drama_quote", "drama_meme",
     "music_intro", "music_lyrics", "music_bridge", "music_ending",
-    "music_mv_muted", "music_lyrics_text",
+    "music_mv_muted", "music_lyrics_text", "music_chorus",
+    "music_lyrics_zhuyin", "music_lyrics_english", "music_emoji",
     "drama_theme_song",
 }
+# 主題題組（bank-9 起，doc 有 theme）：40 題、4 回合 × 10、無備用題，
+# 每種出現的題型 5–6 題，揭曉一律播 30 秒副歌＋MV 畫面。
+THEMED_TYPES = {
+    "music_intro", "music_ending", "music_chorus", "music_bridge",
+    "music_mv_muted", "music_lyrics_text", "music_lyrics_zhuyin",
+    "music_lyrics_english", "music_emoji",
+}
+LYRICS_REF_TYPES = {"music_lyrics_text", "music_lyrics_zhuyin",
+                    "music_lyrics_english"}
+BANK_COUNT = 18
 DIFFICULTIES = {"easy", "medium", "hard"}
 MEDIA_STATUSES = {"to_verify", "verified", "needs_manual_check",
                   "not_found"}
@@ -26,12 +37,60 @@ REQUIRED = [
 MEDIA_REQUIRED = ["kind", "url", "start", "end", "source", "verified"]
 
 
+def check_themed(doc, questions) -> list[str]:
+    """主題題組的專屬規則，回傳錯誤訊息。"""
+    errors = []
+    if len(questions) != 40 or any(q.get("reserve") for q in questions):
+        errors.append(f"主題題組須為 40 題且無備用題，實際 {len(questions)} 題")
+    rounds = collections.Counter(q.get("round") for q in questions)
+    if rounds != collections.Counter({1: 10, 2: 10, 3: 10, 4: 10}):
+        errors.append(f"回合題數 {dict(sorted(rounds.items()))}，預期 4 回合 × 10 題")
+    for kind, count in collections.Counter(q.get("type") for q in questions).items():
+        if kind not in THEMED_TYPES:
+            errors.append(f"主題題組不得使用題型 {kind}")
+        if not 5 <= count <= 6:
+            errors.append(f"題型 {kind} 有 {count} 題，每種題型須 5–6 題")
+    for q in questions:
+        qid, media = q.get("id"), q.get("media") or {}
+        title = re.search(r"《([^》]+)》", q.get("answer") or "")
+        title = title.group(1) if title else ""
+        if not media.get("reveal_video"):
+            errors.append(f"{qid}: 揭曉須播 MV 畫面（media.reveal_video=true）")
+        start, end = media.get("reveal_start"), media.get("reveal_end")
+        if start is None or end is None or abs(end - start - 30) > 0.5:
+            errors.append(f"{qid}: 揭曉副歌須 30 秒")
+        total = re.search(r"影片總長\s*(\d+)\s*秒", q.get("notes") or "")
+        if not total:
+            errors.append(f"{qid}: notes 須註明影片總長")
+        elif end is not None and end > int(total.group(1)):
+            errors.append(f"{qid}: 揭曉段超過影片總長")
+        if title and title.lower() in (q.get("hint") or "").lower():
+            errors.append(f"{qid}: hint 含歌名")
+        is_text = q.get("type") in LYRICS_REF_TYPES | {"music_emoji"}
+        if is_text != (media.get("kind") == "text"):
+            errors.append(f"{qid}: media.kind 與題型不符")
+        if not is_text and (media.get("start") is None or media.get("end") is None
+                            or not 25 <= media["end"] - media["start"] <= 35):
+            errors.append(f"{qid}: 播放片段須約 30 秒")
+        if q.get("type") == "music_emoji" and not q.get("clue_text"):
+            errors.append(f"{qid}: 表情符號題須有 clue_text")
+        if q.get("type") in LYRICS_REF_TYPES:
+            ref = q.get("lyrics_ref") or {}
+            if q.get("clue_text"):
+                errors.append(f"{qid}: 歌詞不得寫進題庫，請用 lyrics_ref")
+            if not ref.get("id") or not 0 <= ref.get("from", -1) <= ref.get("to", -1):
+                errors.append(f"{qid}: lyrics_ref 須有 id／from／to")
+    return errors
+
+
 def main() -> int:
     errors: list[str] = []
     seen_ids: dict[str, str] = {}
-    files = sorted(BANKS_DIR.glob("bank-*.json"))
-    if len(files) != 8:
-        errors.append(f"預期 8 個題庫檔，實際 {len(files)} 個")
+    themed_answers: dict[str, str] = {}
+    files = sorted(BANKS_DIR.glob("bank-*.json"),
+                   key=lambda p: int(p.stem.split("-")[1]))
+    if len(files) != BANK_COUNT:
+        errors.append(f"預期 {BANK_COUNT} 個題庫檔，實際 {len(files)} 個")
 
     for path in files:
         try:
@@ -51,7 +110,14 @@ def main() -> int:
             )
         core = [q for q in questions if not q.get("reserve")]
         reserve = [q for q in questions if q.get("reserve")]
-        if len(questions) != 90 or len(core) != 84 or len(reserve) != 6:
+        themed = bool(doc.get("theme"))
+        if themed:
+            errors += [f"{path.name}: {e}" for e in check_themed(doc, questions)]
+            for q in questions:
+                other = themed_answers.setdefault(q.get("answer"), q.get("id"))
+                if other != q.get("id"):
+                    print(f"   提醒：{q.get('id')} 與 {other} 同一首歌")
+        elif len(questions) != 90 or len(core) != 84 or len(reserve) != 6:
             errors.append(
                 f"{path.name}: 題數 總{len(questions)}/核心{len(core)}/備用{len(reserve)}，"
                 "預期核心 84＋備用 6＝90 題"
@@ -61,7 +127,7 @@ def main() -> int:
         if doc.get("reserve_question_count") != len(reserve):
             errors.append(f"{path.name}: reserve_question_count 與實際備用題數不符")
         round_counts = collections.Counter(q.get("round") for q in questions)
-        if round_counts != collections.Counter({1: 21, 2: 21, 3: 21, 4: 21, 5: 6}):
+        if not themed and round_counts != collections.Counter({1: 21, 2: 21, 3: 21, 4: 21, 5: 6}):
             errors.append(
                 f"{path.name}: 回合題數 {dict(sorted(round_counts.items()))}，"
                 "預期核心 4 回合 × 21 題＋備用加賽 6 題"
@@ -144,7 +210,7 @@ def main() -> int:
                     errors.append(f"{path.name} {qid}: MV靜音題片段須約30秒")
                 if "不遮蔽" not in (q.get("notes") or ""):
                     errors.append(f"{path.name} {qid}: MV靜音題 notes 須註明不遮蔽原畫面播放")
-            if q.get("type") == "music_lyrics_text":
+            if q.get("type") == "music_lyrics_text" and not themed:
                 clue = q.get("clue_text") or ""
                 lines = [ln for ln in clue.splitlines() if ln.strip()]
                 if media.get("kind") != "text":
@@ -168,7 +234,9 @@ def main() -> int:
 
         present = {q.get("type") for q in questions}
         if doc.get("bank_id") == "bank-4":
-            missing_types = (TYPES - {"music_mv_muted", "music_lyrics_text"}) - present
+            missing_types = (TYPES - THEMED_TYPES
+                             | {"music_intro", "music_bridge",
+                                "music_ending"}) - present
             if missing_types:
                 errors.append(f"{path.name}: 測試組缺題型 {sorted(missing_types)}")
         elif doc.get("bank_id") == "bank-8":
@@ -194,7 +262,7 @@ def main() -> int:
         for err in errors:
             print(f"  - {err}")
         return 1
-    print("驗證通過：八套題庫 JSON 可解析、id 唯一、必要欄位齊全。")
+    print("驗證通過：所有題庫 JSON 可解析、id 唯一、必要欄位齊全。")
     return 0
 
 
