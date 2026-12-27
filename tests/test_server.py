@@ -950,10 +950,65 @@ class ThemedBanksTest(unittest.TestCase):
         game, _ = self._game_at("bank-17", "music_emoji")
         self.assertTrue(game._public_question()["clue_text"])
         self.assertTrue(server.media_ready(game.question))
-        theme = {q["answer"] for q in self.banks["bank-17"]["questions"]}
-        options = game.question_options()
-        self.assertEqual(len(options), 4)
-        self.assertLessEqual(set(options), theme)
+        self.assertEqual(len(game.question_options()), 4)
+        # 西洋題組的選項不混進其他主題（中日韓）的歌
+        for q in self.banks["bank-17"]["questions"]:
+            for option in game.question_options(q):
+                self.assertNotRegex(option, r"[\u3040-\u30ff\u4e00-\u9fff]")
+
+    def test_options_confusing_and_not_already_revealed(self):
+        game = server.Game(self.banks, room_code="TEST")
+        for n in range(9, 17):
+            seen = set()
+            for q in self.banks[f"bank-{n}"]["questions"]:
+                options = game.question_options(q)
+                self.assertEqual(len(set(options)), 4)
+                self.assertFalse(seen & (set(options) - {q["answer"]}), q["id"])
+                seen.add(q["answer"])
+        q = next(q for q in self.banks["bank-12"]["questions"]
+                 if q["answer"].startswith("《告白氣球》"))
+        self.assertTrue(all("周杰倫" in o for o in game.question_options(q)))
+
+    def test_partial_credit_rules(self):
+        game = server.Game(self.banks, room_code="TEST")
+        q = next(q for q in self.banks["bank-12"]["questions"]
+                 if q["answer"].startswith("《告白氣球》"))
+
+        def match(text):
+            return game._match_answer(
+                game._norm_answer(text), q["answer"],
+                [q["answer"], *q["acceptable_answers"]])
+        self.assertEqual(match("告白氣球"), "full")
+        self.assertEqual(match("周杰倫 告白氣球"), "full")
+        self.assertEqual(match("周杰倫"), "partial")
+        self.assertEqual(match("氣球"), "partial")
+        self.assertEqual(match("告"), "none")
+        self.assertEqual(match("好"), "none")
+
+    def test_choice_wrong_same_artist_gets_nothing(self):
+        game = server.Game(self.banks, room_code="TEST")
+        game.host_action("select_bank", {"bank_id": "bank-12"})
+        game.host_action("set_answer_mode", {"answer_mode": "choice"})
+        red = game.join_player("TEST", "小明", "team-1", None)
+        game.join_player("TEST", "小華", "team-2", None)
+        game.host_action("start_game", {})
+        game.host_action("open_answering", {})
+        self.assertTrue(game.question["answer"].startswith("《告白氣球》"))
+        wrong = next(o for o in game.question_options()
+                     if o != game.question["answer"])
+        self.assertIn("周杰倫", wrong)
+        game.submit_answer(red["token"], wrong)
+        self.assertEqual(game.submissions[red["id"]]["auto_match"], "none")
+
+    def test_display_sound_mutes_host(self):
+        game = server.Game(self.banks, room_code="TEST")
+        self.assertFalse(game.host_state()["display_sound"])
+        tv = game.subscribe("host", None, display_sound=True)
+        self.assertTrue(game.host_state()["display_sound"])
+        game.host_action("media_control", {"command": "pause"})
+        self.assertEqual(game.host_state()["media_command"]["command"], "pause")
+        game.unsubscribe(tv)
+        self.assertFalse(game.host_state()["display_sound"])
 
     def test_game_ends_after_last_question_without_reserve(self):
         game = server.Game(self.banks, room_code="TEST")

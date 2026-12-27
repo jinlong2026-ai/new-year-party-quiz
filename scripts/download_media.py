@@ -315,6 +315,14 @@ def run(cmd, dry_run=False):
     return True, ""
 
 
+def music_filter(seconds):
+    """音樂片段統一音量（各官方影片音量差很多），頭尾淡入淡出。"""
+    parts = ["loudnorm=I=-16:TP=-1.5:LRA=11", "afade=t=in:d=0.3"]
+    if seconds and seconds > 3:
+        parts.append(f"afade=t=out:st={seconds - 1.2:g}:d=1.2")
+    return ["-af", ",".join(parts), "-ar", "48000"]
+
+
 def download_raw(q, ytdlp, dry_run):
     """下載起訖片段到 media/raw/{id}.mp4（音訊題下 bestaudio 原始檔）。
 
@@ -353,6 +361,9 @@ def download_raw(q, ytdlp, dry_run):
     ok, err = run(cmd, dry_run)
     if dry_run:
         return raw, True, ""
+    if not ok:  # YouTube 偶爾回 403，稍等再試一次
+        time.sleep(8)
+        ok, err = run(cmd)
     if not ok or not raw.exists():
         # yt-dlp 可能產出不同副檔名，找同 id 檔案改名
         cands = [p for p in DIRS["raw"].glob(f"{q['id']}.*")
@@ -431,6 +442,7 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
             ok, err = run(["ffmpeg", "-y", "-i", str(raw), "-t", str(hi - lo),
                            "-c:v", "libx264", "-preset", "veryfast",
                            "-crf", "20", "-pix_fmt", "yuv420p",
+                           *music_filter(hi - lo),
                            "-c:a", "aac", "-b:a", "160k",
                            "-movflags", "+faststart", str(reveal)])
         if not args.keep_raw:
@@ -524,7 +536,8 @@ def process_clip(q, args, ytdlp, overrides, manifest_entry=None):
             cmd = ["ffmpeg", "-y", "-ss", str((start or 0) - lo), "-i", str(raw), "-vn"]
             if dur:
                 cmd += ["-t", str(dur)]
-            cmd += ["-c:a", "aac", "-b:a", "160k", str(target)]
+            cmd += [*music_filter(dur),
+                    "-c:a", "aac", "-b:a", "160k", str(target)]
             ok, err = run(cmd)
             if ok and reveal and rs is not None and not args.no_reveal:
                 rdur = (re_ - rs) if re_ is not None else 30
