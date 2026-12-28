@@ -382,6 +382,10 @@ def delete_existing(q):
     candidates += list(DIRS["raw"].glob(f"{q['id']}.*"))
     candidates += list(DIRS["raw"].glob(f"{q['id']}-src*"))
     candidates += list(DIRS["raw"].glob(f"{q['id']}-reveal*"))
+    # 題型改過時，舊題型資料夾裡的檔案也要清掉，否則伺服器會播到舊檔
+    candidates += [DIRS["audio"] / f"{q['id']}.m4a",
+                   DIRS["video"] / f"{q['id']}.mp4",
+                   DIRS["still"] / f"{q['id']}.jpg"]
     candidates += [DIRS["reveal"] / f"{q['id']}.mp4", lyrics_path(q)]
     for path in candidates:
         if path and path.exists():

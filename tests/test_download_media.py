@@ -37,6 +37,19 @@ class ForceReloadTest(unittest.TestCase):
         self.assertEqual(status, "failed")  # 下載失敗
         for f in old: self.assertFalse(f.exists(), f)  # 舊檔已先刪除
 
+class TypeChangeTest(unittest.TestCase):
+    def test_old_type_file_removed(self):
+        with tempfile.TemporaryDirectory(dir=dm.ROOT) as tmp:
+            dirs = {k: pathlib.Path(tmp) / k for k in dm.DIRS}
+            for d in dirs.values(): d.mkdir()
+            with mock.patch.dict(dm.DIRS, dirs):
+                old = dirs["audio"] / "test-q98.m4a"
+                other = dirs["audio"] / "test-q981.m4a"
+                old.touch(); other.touch()
+                dm.delete_existing({"id": "test-q98", "type": "music_mv_muted"})
+                self.assertFalse(old.exists())
+                self.assertTrue(other.exists())
+
 class MaskAreaCapTest(unittest.TestCase):
     def test_mask_never_exceeds_20_percent(self):
         for preset in dm.MASK_PRESETS:
