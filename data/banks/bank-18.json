@@ -1,0 +1,1673 @@
+{
+  "bank_id": "bank-18",
+  "title": "日韓熱門與動漫歌",
+  "theme": "日文、韓文與動漫歌",
+  "target_duration_minutes": 90,
+  "question_count": 40,
+  "core_question_count": 40,
+  "reserve_question_count": 0,
+  "status": "media_needs_manual_check",
+  "questions": [
+    {
+      "id": "b18-q01",
+      "bank": "bank-18",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=4DxL6IKmXx4",
+        "start": null,
+        "end": null,
+        "source": "LiSA Official YouTube",
+        "verified": false,
+        "reveal_start": 170,
+        "reveal_end": 200,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《炎》—LiSA",
+      "acceptable_answers": [
+        "炎",
+        "Homura"
+      ],
+      "hint": "《鬼滅之刃》無限列車篇主題曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：LiSA Official YouTube。影片總長 301 秒。歌詞時間軸 LRCLIB #31795756（音檔 301 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 31795756,
+        "from": 161.3,
+        "to": 167.3
+      }
+    },
+    {
+      "id": "b18-q02",
+      "bank": "bank-18",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🔵🐦",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=KpsJWFuVTdI",
+        "start": null,
+        "end": null,
+        "source": "いきものがかり",
+        "verified": false,
+        "reveal_start": 56,
+        "reveal_end": 86,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《ブルーバード》—いきものがかり",
+      "acceptable_answers": [
+        "ブルーバード",
+        "Blue Bird",
+        "青鳥"
+      ],
+      "hint": "動畫《火影忍者疾風傳》片頭曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：いきものがかり。影片總長 216 秒。歌詞時間軸 LRCLIB #7969026（音檔 216 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q03",
+      "bank": "bank-18",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=SX_ViT4Ra7k",
+        "start": 224,
+        "end": 254,
+        "source": "Kenshi Yonezu  米津玄師",
+        "verified": false,
+        "reveal_start": 59,
+        "reveal_end": 89,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Lemon》—米津玄師",
+      "acceptable_answers": [
+        "Lemon",
+        "《Lemon》—米津玄師 (Kenshi Yonezu)"
+      ],
+      "hint": "歌名是一種水果",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2018,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Kenshi Yonezu  米津玄師。影片總長 274 秒。歌詞時間軸 LRCLIB #8948466（音檔 274 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q04",
+      "bank": "bank-18",
+      "round": 1,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=U7mPqycQ0tQ",
+        "start": 10,
+        "end": 40,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 77,
+        "reveal_end": 107,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Gee》—少女時代",
+      "acceptable_answers": [
+        "Gee"
+      ],
+      "hint": "彩色緊身褲與螃蟹舞",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 240 秒。歌詞時間軸 LRCLIB #30876284（音檔 203 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q05",
+      "bank": "bank-18",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=AAbokV76tkU",
+        "start": 37,
+        "end": 67,
+        "source": "BIGBANG",
+        "verified": false,
+        "reveal_start": 37,
+        "reveal_end": 67,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《FANTASTIC BABY》—BIGBANG",
+      "acceptable_answers": [
+        "FANTASTIC BABY"
+      ],
+      "hint": "韓國男團的派對神曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：BIGBANG。影片總長 240 秒。歌詞時間軸 LRCLIB #5276953（音檔 240 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q06",
+      "bank": "bank-18",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=PDSkFeMVNFs",
+        "start": 1,
+        "end": 31,
+        "source": "RADWIMPS",
+        "verified": false,
+        "reveal_start": 68,
+        "reveal_end": 98,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《前前前世》—RADWIMPS",
+      "acceptable_answers": [
+        "前前前世",
+        "前前前世》",
+        "Zenzenzense"
+      ],
+      "hint": "動畫電影《你的名字》歌曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：RADWIMPS。影片總長 292 秒。歌詞時間軸 LRCLIB #36882875（音檔 292 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q07",
+      "bank": "bank-18",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=x6QA3m58DQw",
+        "start": 154,
+        "end": 184,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 140,
+        "reveal_end": 170,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《SORRY, SORRY》—Super Junior",
+      "acceptable_answers": [
+        "SORRY, SORRY"
+      ],
+      "hint": "搓手舞神曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 257 秒。歌詞時間軸 LRCLIB #20059011（音檔 254 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q08",
+      "bank": "bank-18",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=by4SYYWlhEs",
+        "start": null,
+        "end": null,
+        "source": "YOASOBI",
+        "verified": false,
+        "reveal_start": 61,
+        "reveal_end": 91,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《夜に駆ける》—YOASOBI",
+      "acceptable_answers": [
+        "夜に駆ける",
+        "《夜に駆ける》—YOASOBI",
+        "向夜晚奔去",
+        "Yoru ni Kakeru"
+      ],
+      "hint": "由小說改編成歌的雙人組成名曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：YOASOBI。影片總長 261 秒。歌詞時間軸 LRCLIB #3871603（音檔 275 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 3871603,
+        "from": 62.4,
+        "to": 64.3
+      }
+    },
+    {
+      "id": "b18-q09",
+      "bank": "bank-18",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🔀🥜🌰",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=CbH2F0kXgTY",
+        "start": null,
+        "end": null,
+        "source": "Official髭男dism",
+        "verified": false,
+        "reveal_start": 85,
+        "reveal_end": 115,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《ミックスナッツ》—Official髭男dism",
+      "acceptable_answers": [
+        "ミックスナッツ",
+        "Mixed Nuts"
+      ],
+      "hint": "動畫《SPY×FAMILY 間諜家家酒》片頭曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Official髭男dism。影片總長 229 秒。歌詞時間軸 LRCLIB #20687182（音檔 229 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q10",
+      "bank": "bank-18",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=x1FV6IrjZCY",
+        "start": null,
+        "end": null,
+        "source": "LiSA Official YouTube",
+        "verified": false,
+        "reveal_start": 46,
+        "reveal_end": 76,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《紅蓮華》—LiSA",
+      "acceptable_answers": [
+        "紅蓮華",
+        "《紅蓮華》—LiSA",
+        "紅蓮華》",
+        "Gurenge"
+      ],
+      "hint": "動畫《鬼滅之刃》片頭曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：LiSA Official YouTube。影片總長 235 秒。歌詞時間軸 LRCLIB #29931709（音檔 235 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 29931709,
+        "from": 47.3,
+        "to": 60.1
+      }
+    },
+    {
+      "id": "b18-q11",
+      "bank": "bank-18",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ekr2nIex040",
+        "start": 31,
+        "end": 61,
+        "source": "ROSÉ",
+        "verified": false,
+        "reveal_start": 31,
+        "reveal_end": 61,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《APT.》—ROSÉ & Bruno Mars",
+      "acceptable_answers": [
+        "APT.",
+        "《APT.》—ROSÉ & Bruno Mars",
+        "APT",
+        "아파트"
+      ],
+      "hint": "源自韓國喝酒遊戲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2024,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：ROSÉ。影片總長 173 秒。歌詞時間軸 LRCLIB #30410107（音檔 170 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q12",
+      "bank": "bank-18",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=Qp3b-RXtz4w",
+        "start": null,
+        "end": null,
+        "source": "Ado",
+        "verified": false,
+        "reveal_start": 50,
+        "reveal_end": 80,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《うっせぇわ》—Ado",
+      "acceptable_answers": [
+        "うっせぇわ",
+        "Usseewa",
+        "吵死了"
+      ],
+      "hint": "歌名是日文的「吵死了」",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Ado。影片總長 203 秒。歌詞時間軸 LRCLIB #8864774（音檔 203 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 8864774,
+        "from": 51.1,
+        "to": 54.2
+      }
+    },
+    {
+      "id": "b18-q13",
+      "bank": "bank-18",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=JZQ3oUSSyHo",
+        "start": null,
+        "end": null,
+        "source": "Hironobu Kageyama - Topic",
+        "verified": false,
+        "reveal_start": 66,
+        "reveal_end": 96,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《CHA-LA HEAD-CHA-LA》—影山ヒロノブ",
+      "acceptable_answers": [
+        "CHA-LA HEAD-CHA-LA"
+      ],
+      "hint": "動畫《七龍珠Z》片頭曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Hironobu Kageyama - Topic。影片總長 254 秒。歌詞時間軸 LRCLIB #32441695（音檔 201 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 32441695,
+        "from": 73.7,
+        "to": 77.2
+      }
+    },
+    {
+      "id": "b18-q14",
+      "bank": "bank-18",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ZRtdQ81jPUQ",
+        "start": 196,
+        "end": 226,
+        "source": "YOASOBI",
+        "verified": false,
+        "reveal_start": 101,
+        "reveal_end": 131,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《アイドル》—YOASOBI",
+      "acceptable_answers": [
+        "アイドル",
+        "《アイドル》—YOASOBI",
+        "Idol",
+        "偶像"
+      ],
+      "hint": "動畫《我推的孩子》片頭曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2023,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：YOASOBI。影片總長 226 秒。歌詞時間軸 LRCLIB #7159727（音檔 226 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q15",
+      "bank": "bank-18",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=2ips2mM7Zqw",
+        "start": 45,
+        "end": 75,
+        "source": "BIGBANG",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《BANG BANG BANG》—BIGBANG",
+      "acceptable_answers": [
+        "BANG BANG BANG"
+      ],
+      "hint": "歌名像三聲槍響",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：BIGBANG。影片總長 230 秒。歌詞時間軸 LRCLIB #30265526（音檔 230 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q16",
+      "bank": "bank-18",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=mLW35YMzELE",
+        "start": null,
+        "end": null,
+        "source": "Creepy Nuts",
+        "verified": false,
+        "reveal_start": 49,
+        "reveal_end": 79,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Bling-Bang-Bang-Born》—Creepy Nuts",
+      "acceptable_answers": [
+        "Bling-Bang-Bang-Born",
+        "BBBB"
+      ],
+      "hint": "動畫《肌肉魔法使》片頭曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Creepy Nuts。影片總長 172 秒。歌詞時間軸 LRCLIB #8248862（音檔 172 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 8248862,
+        "from": 50.8,
+        "to": 53.9
+      }
+    },
+    {
+      "id": "b18-q17",
+      "bank": "bank-18",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=o1sUaVJUeB0",
+        "start": 1,
+        "end": 31,
+        "source": "HikaruUtadaVEVO",
+        "verified": false,
+        "reveal_start": 64,
+        "reveal_end": 94,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《First Love》—宇多田ヒカル",
+      "acceptable_answers": [
+        "First Love"
+      ],
+      "hint": "歌名是初戀",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：HikaruUtadaVEVO。影片總長 258 秒。歌詞時間軸 LRCLIB #29761231（音檔 258 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q18",
+      "bank": "bank-18",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=BA7fdSkp8ds",
+        "start": 206,
+        "end": 236,
+        "source": "wondergirls",
+        "verified": false,
+        "reveal_start": 309,
+        "reveal_end": 339,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Nobody》—Wonder Girls",
+      "acceptable_answers": [
+        "Nobody"
+      ],
+      "hint": "復古風拍手指舞步",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：wondergirls。影片總長 375 秒。歌詞時間軸 LRCLIB #7896637（音檔 213 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q19",
+      "bank": "bank-18",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🗡️🛡️🧝",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=OIBODIPC_8Y",
+        "start": null,
+        "end": null,
+        "source": "YOASOBI",
+        "verified": false,
+        "reveal_start": 67,
+        "reveal_end": 97,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《勇者》—YOASOBI",
+      "acceptable_answers": [
+        "勇者",
+        "Yuusha",
+        "The Brave"
+      ],
+      "hint": "動畫《葬送的芙莉蓮》片頭曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：YOASOBI。影片總長 204 秒。歌詞時間軸 LRCLIB #32060799（音檔 204 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q20",
+      "bank": "bank-18",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=i0p1bmr0EmE",
+        "start": 128,
+        "end": 158,
+        "source": "JYP Entertainment",
+        "verified": false,
+        "reveal_start": 39,
+        "reveal_end": 69,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《What is Love?》—TWICE",
+      "acceptable_answers": [
+        "What is Love?"
+      ],
+      "hint": "MV 向多部愛情電影致敬",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：JYP Entertainment。影片總長 223 秒。歌詞時間軸 LRCLIB #30066873（音檔 224 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q21",
+      "bank": "bank-18",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=ioNng23DkIM",
+        "start": 100,
+        "end": 130,
+        "source": "BLACKPINK",
+        "verified": false,
+        "reveal_start": 40,
+        "reveal_end": 70,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《How You Like That》—BLACKPINK",
+      "acceptable_answers": [
+        "How You Like That"
+      ],
+      "hint": "歌名是問你喜不喜歡",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：BLACKPINK。影片總長 183 秒。歌詞時間軸 LRCLIB #8325759（音檔 183 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q22",
+      "bank": "bank-18",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=gdZLi9oWNZg",
+        "start": 0,
+        "end": 30,
+        "source": "HYBE LABELS",
+        "verified": false,
+        "reveal_start": 56,
+        "reveal_end": 86,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Dynamite》—BTS",
+      "acceptable_answers": [
+        "Dynamite"
+      ],
+      "hint": "歌名是炸藥",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：HYBE LABELS。影片總長 223 秒。歌詞時間軸 LRCLIB #7918617（音檔 223 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q23",
+      "bank": "bank-18",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🏜️💐🥀",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=kzZ6KXDM1RI",
+        "start": null,
+        "end": null,
+        "source": "優里 Official YouTube Channel",
+        "verified": false,
+        "reveal_start": 64,
+        "reveal_end": 94,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《ドライフラワー》—優里",
+      "acceptable_answers": [
+        "ドライフラワー",
+        "Dry Flower",
+        "乾燥花"
+      ],
+      "hint": "不會枯萎但沒有水分的花",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：優里 Official YouTube Channel。影片總長 288 秒。歌詞時間軸 LRCLIB #20605926（音檔 288 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q24",
+      "bank": "bank-18",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=1tk1pqwrOys",
+        "start": 186,
+        "end": 216,
+        "source": "Eve",
+        "verified": false,
+        "reveal_start": 47,
+        "reveal_end": 77,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《廻廻奇譚》—Eve",
+      "acceptable_answers": [
+        "廻廻奇譚",
+        "《廻廻奇譚》—Eve",
+        "廻廻奇譚》",
+        "迴迴奇譚",
+        "Kaikai Kitan"
+      ],
+      "hint": "動畫《咒術迴戰》片頭曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Eve。影片總長 223 秒。歌詞時間軸 LRCLIB #36135887（音檔 223 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q25",
+      "bank": "bank-18",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=o6wtDPVkKqI",
+        "start": null,
+        "end": null,
+        "source": "KING RECORDS",
+        "verified": false,
+        "reveal_start": 67,
+        "reveal_end": 97,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《残酷な天使のテーゼ》—高橋洋子",
+      "acceptable_answers": [
+        "残酷な天使のテーゼ",
+        "《残酷な天使のテーゼ》—高橋洋子",
+        "殘酷天使的行動綱領",
+        "殘酷天使綱領"
+      ],
+      "hint": "動畫《新世紀福音戰士》片頭曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1995,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：KING RECORDS。影片總長 244 秒。歌詞時間軸 LRCLIB #8379770（音檔 245 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 8379770,
+        "from": 71.3,
+        "to": 74.8
+      }
+    },
+    {
+      "id": "b18-q26",
+      "bank": "bank-18",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+        "start": 69,
+        "end": 99,
+        "source": "officialpsy",
+        "verified": false,
+        "reveal_start": 69,
+        "reveal_end": 99,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Gangnam Style》—PSY",
+      "acceptable_answers": [
+        "Gangnam Style"
+      ],
+      "hint": "騎馬舞",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：officialpsy。影片總長 252 秒。歌詞時間軸 LRCLIB #3724820（音檔 252 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q27",
+      "bank": "bank-18",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=AE4b9jO1uB4",
+        "start": null,
+        "end": null,
+        "source": "FLOWofficialVEVO",
+        "verified": false,
+        "reveal_start": 33,
+        "reveal_end": 63,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《GO!!!》—FLOW",
+      "acceptable_answers": [
+        "GO!!!"
+      ],
+      "hint": "動畫《火影忍者》片頭曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：FLOWofficialVEVO。影片總長 265 秒。歌詞時間軸 LRCLIB #5394185（音檔 265 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 5394185,
+        "from": 64.4,
+        "to": 68.7
+      }
+    },
+    {
+      "id": "b18-q28",
+      "bank": "bank-18",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=M2cckDmNLMI",
+        "start": 112,
+        "end": 142,
+        "source": "Kenshi Yonezu  米津玄師",
+        "verified": false,
+        "reveal_start": 65,
+        "reveal_end": 95,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《KICK BACK》—米津玄師",
+      "acceptable_answers": [
+        "KICK BACK",
+        "《KICK BACK》—米津玄師"
+      ],
+      "hint": "動畫《鏈鋸人》片頭曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2022,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Kenshi Yonezu  米津玄師。影片總長 227 秒。歌詞時間軸 LRCLIB #10451203（音檔 227 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q29",
+      "bank": "bank-18",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=1Bk9YpwWEsg",
+        "start": 1,
+        "end": 31,
+        "source": "WANDS Official",
+        "verified": false,
+        "reveal_start": 229,
+        "reveal_end": 259,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《世界が終るまでは…》—WANDS",
+      "acceptable_answers": [
+        "世界が終るまでは…",
+        "《世界が終るまでは…》—WANDS",
+        "直到世界盡頭",
+        "直到世界的盡頭"
+      ],
+      "hint": "動畫《灌籃高手》片尾曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 1994,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：WANDS Official。影片總長 318 秒。歌詞時間軸 LRCLIB #20951149（音檔 318 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q30",
+      "bank": "bank-18",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=HtJS32n6LNQ",
+        "start": 125,
+        "end": 155,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 50,
+        "reveal_end": 80,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《MIROTIC》—東方神起",
+      "acceptable_answers": [
+        "MIROTIC",
+        "咒文",
+        "주문"
+      ],
+      "hint": "韓國五人男團的代表作",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 228 秒。歌詞時間軸 LRCLIB #36192366（音檔 216 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q31",
+      "bank": "bank-18",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=dy90tA3TT1c",
+        "start": 174,
+        "end": 204,
+        "source": "YOASOBI",
+        "verified": false,
+        "reveal_start": 40,
+        "reveal_end": 70,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《怪物》—YOASOBI",
+      "acceptable_answers": [
+        "怪物",
+        "《怪物》—YOASOBI",
+        "Monster"
+      ],
+      "hint": "動畫《BEASTARS》片頭曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：YOASOBI。影片總長 208 秒。歌詞時間軸 LRCLIB #7907369（音檔 208 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q32",
+      "bank": "bank-18",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=TQ8WlA2GXbk",
+        "start": 187,
+        "end": 217,
+        "source": "Official髭男dism",
+        "verified": false,
+        "reveal_start": 251,
+        "reveal_end": 281,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Pretender》—Official髭男dism",
+      "acceptable_answers": [
+        "Pretender"
+      ],
+      "hint": "日本樂團的抒情代表作",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Official髭男dism。影片總長 336 秒。歌詞時間軸 LRCLIB #29363557（音檔 336 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q33",
+      "bank": "bank-18",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=roughtzsCDI",
+        "start": null,
+        "end": null,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 70,
+        "reveal_end": 100,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Ring Ding Dong》—SHINee",
+      "acceptable_answers": [
+        "Ring Ding Dong"
+      ],
+      "hint": "副歌超洗腦的男團歌",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 239 秒。歌詞時間軸 LRCLIB #33074682（音檔 240 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 33074682,
+        "from": 69.3,
+        "to": 73.2
+      }
+    },
+    {
+      "id": "b18-q34",
+      "bank": "bank-18",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=r7n-L5B0bBw",
+        "start": 1,
+        "end": 31,
+        "source": "日本コロムビア 公式YouTubeチャンネル",
+        "verified": false,
+        "reveal_start": 96,
+        "reveal_end": 126,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《ウィーアー!》—きただにひろし",
+      "acceptable_answers": [
+        "ウィーアー!",
+        "We Are",
+        "We Are!"
+      ],
+      "hint": "動畫《航海王》第一首片頭曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：日本コロムビア 公式YouTubeチャンネル。影片總長 242 秒。歌詞時間軸 LRCLIB #7885835（音檔 242 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q35",
+      "bank": "bank-18",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=ePpPVE-GGJw",
+        "start": null,
+        "end": null,
+        "source": "JYP Entertainment",
+        "verified": false,
+        "reveal_start": 215,
+        "reveal_end": 245,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《TT》—TWICE",
+      "acceptable_answers": [
+        "TT"
+      ],
+      "hint": "歌名是哭臉表情符號",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：JYP Entertainment。影片總長 254 秒。歌詞時間軸 LRCLIB #21255001（音檔 254 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 21255001,
+        "from": 58.1,
+        "to": 60.5
+      }
+    },
+    {
+      "id": "b18-q36",
+      "bank": "bank-18",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=tLQLa6lM3Us",
+        "start": 85,
+        "end": 115,
+        "source": "Aimer Official YouTube Channel",
+        "verified": false,
+        "reveal_start": 73,
+        "reveal_end": 103,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《残響散歌》—Aimer",
+      "acceptable_answers": [
+        "残響散歌",
+        "殘響散歌",
+        "Zankyosanka"
+      ],
+      "hint": "動畫《鬼滅之刃》遊郭篇片頭曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Aimer Official YouTube Channel。影片總長 181 秒。歌詞時間軸 LRCLIB #15285507（音檔 181 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q37",
+      "bank": "bank-18",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=AW5_k_Cf4wM",
+        "start": 62,
+        "end": 92,
+        "source": "Attack on Titan Official",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 75,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《紅蓮の弓矢》—Linked Horizon",
+      "acceptable_answers": [
+        "紅蓮の弓矢",
+        "《紅蓮の弓矢》—Linked Horizon",
+        "紅蓮的弓矢"
+      ],
+      "hint": "動畫《進擊的巨人》片頭曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2013,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Attack on Titan Official。影片總長 92 秒。歌詞時間軸 LRCLIB #16133170（音檔 95 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q38",
+      "bank": "bank-18",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=IHNzOHi8sJs",
+        "start": 118,
+        "end": 148,
+        "source": "BLACKPINK",
+        "verified": false,
+        "reveal_start": 51,
+        "reveal_end": 81,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《DDU-DU DDU-DU》—BLACKPINK",
+      "acceptable_answers": [
+        "DDU-DU DDU-DU"
+      ],
+      "hint": "歌名模仿槍聲的女團歌",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：BLACKPINK。影片總長 215 秒。歌詞時間軸 LRCLIB #7383576（音檔 215 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q39",
+      "bank": "bank-18",
+      "round": 4,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=1FliVTcX8bQ",
+        "start": 79,
+        "end": 109,
+        "source": "Ado",
+        "verified": false,
+        "reveal_start": 79,
+        "reveal_end": 109,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《新時代》—Ado",
+      "acceptable_answers": [
+        "新時代",
+        "New Genesis",
+        "Shinjidai"
+      ],
+      "hint": "《航海王劇場版：紅髮歌姬》歌曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Ado。影片總長 237 秒。歌詞時間軸 LRCLIB #29694107（音檔 237 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b18-q40",
+      "bank": "bank-18",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "❄️🌸",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=mF5Qq2YheTg",
+        "start": null,
+        "end": null,
+        "source": "中島美嘉 Official YouTube Channel",
+        "verified": false,
+        "reveal_start": 88,
+        "reveal_end": 118,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《雪の華》—中島美嘉",
+      "acceptable_answers": [
+        "雪の華",
+        "雪之華",
+        "Yuki no Hana"
+      ],
+      "hint": "冬天的經典日文情歌",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：中島美嘉 Official YouTube Channel。影片總長 350 秒。歌詞時間軸 LRCLIB #33149895（音檔 350 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1616 @@
+{
+  "bank_id": "bank-17",
+  "title": "西洋熱門金曲",
+  "theme": "西洋流行歌",
+  "target_duration_minutes": 90,
+  "question_count": 40,
+  "core_question_count": 40,
+  "reserve_question_count": 0,
+  "status": "media_needs_manual_check",
+  "questions": [
+    {
+      "id": "b17-q01",
+      "bank": "bank-17",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+        "start": null,
+        "end": null,
+        "source": "Ed Sheeran",
+        "verified": false,
+        "reveal_start": 55,
+        "reveal_end": 85,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Shape of You》—Ed Sheeran",
+      "acceptable_answers": [
+        "Shape of You",
+        "《Shape of You》—Ed Sheeran"
+      ],
+      "hint": "英國創作男歌手的熱帶風快歌",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Ed Sheeran。影片總長 263 秒。歌詞時間軸 LRCLIB #7126680（音檔 263 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 7126680,
+        "from": 59.3,
+        "to": 61.9
+      }
+    },
+    {
+      "id": "b17-q02",
+      "bank": "bank-17",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "💃🐒",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=q0hyYWKXF0Q",
+        "start": null,
+        "end": null,
+        "source": "Tones And I",
+        "verified": false,
+        "reveal_start": 37,
+        "reveal_end": 67,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Dance Monkey》—Tones And I",
+      "acceptable_answers": [
+        "Dance Monkey",
+        "《Dance Monkey》—Tones And I"
+      ],
+      "hint": "歌名有一種動物",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Tones And I。影片總長 236 秒。歌詞時間軸 LRCLIB #7946800（音檔 237 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q03",
+      "bank": "bank-17",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=VPRjCeoBqrI",
+        "start": 17,
+        "end": 47,
+        "source": "Coldplay",
+        "verified": false,
+        "reveal_start": 17,
+        "reveal_end": 47,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《A Sky Full of Stars》—Coldplay",
+      "acceptable_answers": [
+        "A Sky Full of Stars"
+      ],
+      "hint": "歌名是滿天的星星",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Coldplay。影片總長 254 秒。歌詞時間軸 LRCLIB #7359085（音檔 254 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q04",
+      "bank": "bank-17",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "⏰🛌🙋",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=IcrbM1l_BoI",
+        "start": null,
+        "end": null,
+        "source": "AviciiOfficialVEVO",
+        "verified": false,
+        "reveal_start": 36,
+        "reveal_end": 66,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Wake Me Up》—Avicii",
+      "acceptable_answers": [
+        "Wake Me Up"
+      ],
+      "hint": "瑞典 DJ 融合民謠的電音",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：AviciiOfficialVEVO。影片總長 273 秒。歌詞時間軸 LRCLIB #7108881（音檔 272 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q05",
+      "bank": "bank-17",
+      "round": 1,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=RgKAFK5djSk",
+        "start": 130,
+        "end": 160,
+        "source": "Wiz Khalifa Music",
+        "verified": false,
+        "reveal_start": 16,
+        "reveal_end": 46,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《See You Again》—Wiz Khalifa ft. Charlie Puth",
+      "acceptable_answers": [
+        "See You Again",
+        "《See You Again》—Wiz Khalifa ft. Charlie Puth"
+      ],
+      "hint": "電影《玩命關頭7》歌曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Wiz Khalifa Music。影片總長 237 秒。歌詞時間軸 LRCLIB #7801429（音檔 237 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q06",
+      "bank": "bank-17",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=fRh_vgS2dFE",
+        "start": 123,
+        "end": 153,
+        "source": "JustinBieberVEVO",
+        "verified": false,
+        "reveal_start": 123,
+        "reveal_end": 153,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Sorry》—Justin Bieber",
+      "acceptable_answers": [
+        "Sorry"
+      ],
+      "hint": "歌名是道歉用語",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：JustinBieberVEVO。影片總長 205 秒。歌詞時間軸 LRCLIB #7914787（音檔 205 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q07",
+      "bank": "bank-17",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=pRpeEdMmmQ0",
+        "start": 11,
+        "end": 41,
+        "source": "shakiraVEVO",
+        "verified": false,
+        "reveal_start": 53,
+        "reveal_end": 83,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Waka Waka (This Time for Africa)》—Shakira",
+      "acceptable_answers": [
+        "Waka Waka (This Time for Africa)",
+        "Waka Waka",
+        "《Waka Waka (This Time for Africa)》—Shakira"
+      ],
+      "hint": "2010 世界盃主題曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2010,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：shakiraVEVO。影片總長 211 秒。歌詞時間軸 LRCLIB #33247454（音檔 211 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q08",
+      "bank": "bank-17",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=TUVcZfQe-Kw",
+        "start": 198,
+        "end": 228,
+        "source": "Dua Lipa",
+        "verified": false,
+        "reveal_start": 29,
+        "reveal_end": 59,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Levitating》—Dua Lipa",
+      "acceptable_answers": [
+        "Levitating",
+        "《Levitating》—Dua Lipa"
+      ],
+      "hint": "漂浮在空中",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2020,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Dua Lipa。影片總長 230 秒。歌詞時間軸 LRCLIB #7135902（音檔 230 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q09",
+      "bank": "bank-17",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=G7KNmW9a75Y",
+        "start": null,
+        "end": null,
+        "source": "MileyCyrusVEVO",
+        "verified": false,
+        "reveal_start": 27,
+        "reveal_end": 57,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Flowers》—Miley Cyrus",
+      "acceptable_answers": [
+        "Flowers",
+        "《Flowers》—Miley Cyrus"
+      ],
+      "hint": "自己買花送自己",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2023,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MileyCyrusVEVO。影片總長 202 秒。歌詞時間軸 LRCLIB #7227123（音檔 201 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 7227123,
+        "from": 37.3,
+        "to": 41.1
+      }
+    },
+    {
+      "id": "b17-q10",
+      "bank": "bank-17",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=bo_efYhYU2A",
+        "start": 87,
+        "end": 117,
+        "source": "LadyGagaVEVO",
+        "verified": false,
+        "reveal_start": 49,
+        "reveal_end": 79,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Shallow》—Lady Gaga & Bradley Cooper",
+      "acceptable_answers": [
+        "Shallow"
+      ],
+      "hint": "電影《一個巨星的誕生》歌曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：LadyGagaVEVO。影片總長 216 秒。歌詞時間軸 LRCLIB #7877790（音檔 216 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q11",
+      "bank": "bank-17",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=KQ6zr6kCPj8",
+        "start": 66,
+        "end": 96,
+        "source": "LMFAOVEVO",
+        "verified": false,
+        "reveal_start": 188,
+        "reveal_end": 218,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Party Rock Anthem》—LMFAO",
+      "acceptable_answers": [
+        "Party Rock Anthem"
+      ],
+      "hint": "曳步舞神曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：LMFAOVEVO。影片總長 376 秒。歌詞時間軸 LRCLIB #33869013（音檔 351 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q12",
+      "bank": "bank-17",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=rYEDA3JcQqw",
+        "start": 195,
+        "end": 225,
+        "source": "Adele",
+        "verified": false,
+        "reveal_start": 94,
+        "reveal_end": 124,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Rolling in the Deep》—Adele",
+      "acceptable_answers": [
+        "Rolling in the Deep"
+      ],
+      "hint": "英國女歌手的分手力作",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Adele。影片總長 234 秒。歌詞時間軸 LRCLIB #3710488（音檔 233 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q13",
+      "bank": "bank-17",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
+        "start": 0,
+        "end": 30,
+        "source": "LuisFonsiVEVO",
+        "verified": false,
+        "reveal_start": 82,
+        "reveal_end": 112,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Despacito》—Luis Fonsi ft. Daddy Yankee",
+      "acceptable_answers": [
+        "Despacito",
+        "《Despacito》—Luis Fonsi ft. Daddy Yankee"
+      ],
+      "hint": "全球爆紅的西班牙語歌",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：LuisFonsiVEVO。影片總長 282 秒。歌詞時間軸 LRCLIB #7700367（音檔 282 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q14",
+      "bank": "bank-17",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=e-ORhEE9VVg",
+        "start": 149,
+        "end": 179,
+        "source": "Taylor Swift",
+        "verified": false,
+        "reveal_start": 55,
+        "reveal_end": 85,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Blank Space》—Taylor Swift",
+      "acceptable_answers": [
+        "Blank Space"
+      ],
+      "hint": "歌名是空白欄位",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Taylor Swift。影片總長 272 秒。歌詞時間軸 LRCLIB #8202968（音檔 272 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q15",
+      "bank": "bank-17",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=kXYiU_JCYtU",
+        "start": 2,
+        "end": 32,
+        "source": "Linkin Park",
+        "verified": false,
+        "reveal_start": 40,
+        "reveal_end": 70,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Numb》—Linkin Park",
+      "acceptable_answers": [
+        "Numb"
+      ],
+      "hint": "搖滾樂團名曲，歌名是麻木的意思",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Linkin Park。影片總長 187 秒。歌詞時間軸 LRCLIB #36067637（音檔 187 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q16",
+      "bank": "bank-17",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🃏😐",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=bESGLojNYSo",
+        "start": null,
+        "end": null,
+        "source": "LadyGagaVEVO",
+        "verified": false,
+        "reveal_start": 44,
+        "reveal_end": 74,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Poker Face》—Lady Gaga",
+      "acceptable_answers": [
+        "Poker Face"
+      ],
+      "hint": "打牌時不能露出表情",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：LadyGagaVEVO。影片總長 214 秒。歌詞時間軸 LRCLIB #7874622（音檔 214 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q17",
+      "bank": "bank-17",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=7wtfhZwyrcc",
+        "start": 116,
+        "end": 146,
+        "source": "ImagineDragonsVEVO",
+        "verified": false,
+        "reveal_start": 116,
+        "reveal_end": 146,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Believer》—Imagine Dragons",
+      "acceptable_answers": [
+        "Believer",
+        "《Believer》—Imagine Dragons"
+      ],
+      "hint": "歌名是信徒",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：ImagineDragonsVEVO。影片總長 217 秒。歌詞時間軸 LRCLIB #5450802（音檔 217 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q18",
+      "bank": "bank-17",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=SlPhMPnQ58k",
+        "start": null,
+        "end": null,
+        "source": "Maroon5VEVO",
+        "verified": false,
+        "reveal_start": 66,
+        "reveal_end": 96,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Memories》—Maroon 5",
+      "acceptable_answers": [
+        "Memories"
+      ],
+      "hint": "旋律讓人想到卡農",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Maroon5VEVO。影片總長 195 秒。歌詞時間軸 LRCLIB #7331793（音檔 195 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 7331793,
+        "from": 18.3,
+        "to": 20.9
+      }
+    },
+    {
+      "id": "b17-q19",
+      "bank": "bank-17",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=YVVTZgwYwVo",
+        "start": 186,
+        "end": 216,
+        "source": "DisneyMusicVEVO",
+        "verified": false,
+        "reveal_start": 58,
+        "reveal_end": 88,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Let It Go》—Idina Menzel",
+      "acceptable_answers": [
+        "Let It Go",
+        "《Let It Go》—Idina Menzel"
+      ],
+      "hint": "動畫《冰雪奇緣》歌曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2013,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：DisneyMusicVEVO。影片總長 225 秒。歌詞時間軸 LRCLIB #7858270（音檔 225 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q20",
+      "bank": "bank-17",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=hLQl3WQQoQ0",
+        "start": 184,
+        "end": 214,
+        "source": "Adele",
+        "verified": false,
+        "reveal_start": 156,
+        "reveal_end": 186,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Someone Like You》—Adele",
+      "acceptable_answers": [
+        "Someone Like You"
+      ],
+      "hint": "鋼琴伴奏的分手經典",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Adele。影片總長 285 秒。歌詞時間軸 LRCLIB #7137504（音檔 285 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q21",
+      "bank": "bank-17",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=dvgZkm1xWPE",
+        "start": 69,
+        "end": 99,
+        "source": "Coldplay",
+        "verified": false,
+        "reveal_start": 69,
+        "reveal_end": 99,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Viva La Vida》—Coldplay",
+      "acceptable_answers": [
+        "Viva La Vida"
+      ],
+      "hint": "歌名是西班牙文，意思是生命萬歲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Coldplay。影片總長 242 秒。歌詞時間軸 LRCLIB #4147944（音檔 242 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q22",
+      "bank": "bank-17",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "1️⃣2️⃣3️⃣⭐",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=hT_nvWreIhg",
+        "start": null,
+        "end": null,
+        "source": "OneRepublicVEVO",
+        "verified": false,
+        "reveal_start": 76,
+        "reveal_end": 106,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Counting Stars》—OneRepublic",
+      "acceptable_answers": [
+        "Counting Stars",
+        "《Counting Stars》—OneRepublic"
+      ],
+      "hint": "睡不著時抬頭做的事",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2013,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：OneRepublicVEVO。影片總長 283 秒。歌詞時間軸 LRCLIB #8047717（音檔 283 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q23",
+      "bank": "bank-17",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=DyDfgMOUjCI",
+        "start": 1,
+        "end": 31,
+        "source": "BillieEilishVEVO",
+        "verified": false,
+        "reveal_start": 55,
+        "reveal_end": 85,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《bad guy》—Billie Eilish",
+      "acceptable_answers": [
+        "bad guy",
+        "《bad guy》—Billie Eilish"
+      ],
+      "hint": "歌名是壞人",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：BillieEilishVEVO。影片總長 206 秒。歌詞時間軸 LRCLIB #33474100（音檔 206 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q24",
+      "bank": "bank-17",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=CevxZvSJLk8",
+        "start": 73,
+        "end": 103,
+        "source": "KatyPerryVEVO",
+        "verified": false,
+        "reveal_start": 73,
+        "reveal_end": 103,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Roar》—Katy Perry",
+      "acceptable_answers": [
+        "Roar"
+      ],
+      "hint": "叢林裡老虎的叫聲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：KatyPerryVEVO。影片總長 269 秒。歌詞時間軸 LRCLIB #7356993（音檔 269 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q25",
+      "bank": "bank-17",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=eVTXPUF4Oz4",
+        "start": 119,
+        "end": 149,
+        "source": "Linkin Park",
+        "verified": false,
+        "reveal_start": 49,
+        "reveal_end": 79,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《In the End》—Linkin Park",
+      "acceptable_answers": [
+        "In the End"
+      ],
+      "hint": "搖滾樂團名曲，歌名是到最後",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Linkin Park。影片總長 218 秒。歌詞時間軸 LRCLIB #7512251（音檔 218 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q26",
+      "bank": "bank-17",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Pkh8UtuejGw",
+        "start": 0,
+        "end": 30,
+        "source": "ShawnMendesVEVO",
+        "verified": false,
+        "reveal_start": 22,
+        "reveal_end": 52,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Señorita》—Shawn Mendes & Camila Cabello",
+      "acceptable_answers": [
+        "Señorita",
+        "《Señorita》—Shawn Mendes & Camila Cabello"
+      ],
+      "hint": "歌名是西班牙文的小姐",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：ShawnMendesVEVO。影片總長 205 秒。歌詞時間軸 LRCLIB #6927591（音檔 205 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q27",
+      "bank": "bank-17",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "❤️📖",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=8xg3vE8Ie_E",
+        "start": null,
+        "end": null,
+        "source": "Taylor Swift",
+        "verified": false,
+        "reveal_start": 51,
+        "reveal_end": 81,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Love Story》—Taylor Swift",
+      "acceptable_answers": [
+        "Love Story"
+      ],
+      "hint": "羅密歐與茱麗葉主題的鄉村流行歌",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Taylor Swift。影片總長 237 秒。歌詞時間軸 LRCLIB #8049972（音檔 235 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q28",
+      "bank": "bank-17",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=nfWlot6h_JM",
+        "start": null,
+        "end": null,
+        "source": "Taylor Swift",
+        "verified": false,
+        "reveal_start": 46,
+        "reveal_end": 76,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Shake It Off》—Taylor Swift",
+      "acceptable_answers": [
+        "Shake It Off",
+        "《Shake It Off》—Taylor Swift"
+      ],
+      "hint": "把酸民的話甩掉",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2014,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Taylor Swift。影片總長 242 秒。歌詞時間軸 LRCLIB #7243574（音檔 242 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 7243574,
+        "from": 54.3,
+        "to": 57
+      }
+    },
+    {
+      "id": "b17-q29",
+      "bank": "bank-17",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=nfs8NYg7yQM",
+        "start": 195,
+        "end": 225,
+        "source": "Charlie Puth",
+        "verified": false,
+        "reveal_start": 32,
+        "reveal_end": 62,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Attention》—Charlie Puth",
+      "acceptable_answers": [
+        "Attention"
+      ],
+      "hint": "歌名是注意",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Charlie Puth。影片總長 232 秒。歌詞時間軸 LRCLIB #8276851（音檔 232 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q30",
+      "bank": "bank-17",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+        "start": 91,
+        "end": 121,
+        "source": "MarkRonsonVEVO",
+        "verified": false,
+        "reveal_start": 36,
+        "reveal_end": 66,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Uptown Funk》—Mark Ronson ft. Bruno Mars",
+      "acceptable_answers": [
+        "Uptown Funk",
+        "《Uptown Funk》—Mark Ronson ft. Bruno Mars"
+      ],
+      "hint": "復古放克派對歌",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2014,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MarkRonsonVEVO。影片總長 270 秒。歌詞時間軸 LRCLIB #7721158（音檔 270 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q31",
+      "bank": "bank-17",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=YQHsXMglC9A",
+        "start": 335,
+        "end": 365,
+        "source": "Adele",
+        "verified": false,
+        "reveal_start": 231,
+        "reveal_end": 261,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Hello》—Adele",
+      "acceptable_answers": [
+        "Hello",
+        "《Hello》—Adele"
+      ],
+      "hint": "打電話的第一句話",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Adele。影片總長 367 秒。歌詞時間軸 LRCLIB #4737809（音檔 366 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q32",
+      "bank": "bank-17",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=qrO4YZeyl0I",
+        "start": 227,
+        "end": 257,
+        "source": "LadyGagaVEVO",
+        "verified": false,
+        "reveal_start": 74,
+        "reveal_end": 104,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Bad Romance》—Lady Gaga",
+      "acceptable_answers": [
+        "Bad Romance"
+      ],
+      "hint": "歌名是糟糕的戀情",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：LadyGagaVEVO。影片總長 308 秒。歌詞時間軸 LRCLIB #7385499（音檔 308 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q33",
+      "bank": "bank-17",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=fWNaR-rxAic",
+        "start": 109,
+        "end": 139,
+        "source": "CarlyRaeJepsenVEVO",
+        "verified": false,
+        "reveal_start": 32,
+        "reveal_end": 62,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Call Me Maybe》—Carly Rae Jepsen",
+      "acceptable_answers": [
+        "Call Me Maybe"
+      ],
+      "hint": "留電話號碼的搭訕歌",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：CarlyRaeJepsenVEVO。影片總長 199 秒。歌詞時間軸 LRCLIB #8276867（音檔 199 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q34",
+      "bank": "bank-17",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=kffacxfA7G4",
+        "start": 73,
+        "end": 103,
+        "source": "JustinBieberVEVO",
+        "verified": false,
+        "reveal_start": 44,
+        "reveal_end": 74,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Baby》—Justin Bieber",
+      "acceptable_answers": [
+        "Baby"
+      ],
+      "hint": "加拿大男歌手少年時期的代表作",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：JustinBieberVEVO。影片總長 219 秒。歌詞時間軸 LRCLIB #7820834（音檔 219 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q35",
+      "bank": "bank-17",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🔥⚙️🎆",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=QGJuMBdaqIw",
+        "start": null,
+        "end": null,
+        "source": "KatyPerryVEVO",
+        "verified": false,
+        "reveal_start": 58,
+        "reveal_end": 88,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Firework》—Katy Perry",
+      "acceptable_answers": [
+        "Firework"
+      ],
+      "hint": "跨年夜天空會看到的",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：KatyPerryVEVO。影片總長 233 秒。歌詞時間軸 LRCLIB #7606196（音檔 233 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q36",
+      "bank": "bank-17",
+      "round": 4,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=60ItHLz5WEA",
+        "start": 30,
+        "end": 60,
+        "source": "Alan Walker",
+        "verified": false,
+        "reveal_start": 30,
+        "reveal_end": 60,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Faded》—Alan Walker",
+      "acceptable_answers": [
+        "Faded",
+        "《Faded》—Alan Walker"
+      ],
+      "hint": "戴口罩的挪威 DJ",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Alan Walker。影片總長 213 秒。歌詞時間軸 LRCLIB #41357787（音檔 212 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q37",
+      "bank": "bank-17",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=09R8_2nJtjg",
+        "start": 1,
+        "end": 31,
+        "source": "Maroon5VEVO",
+        "verified": false,
+        "reveal_start": 136,
+        "reveal_end": 166,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Sugar》—Maroon 5",
+      "acceptable_answers": [
+        "Sugar",
+        "《Sugar》—Maroon 5"
+      ],
+      "hint": "MV 以突襲婚禮為主題",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Maroon5VEVO。影片總長 301 秒。歌詞時間軸 LRCLIB #8057531（音檔 301 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q38",
+      "bank": "bank-17",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=UtF6Jej8yb4",
+        "start": 159,
+        "end": 189,
+        "source": "AviciiOfficialVEVO",
+        "verified": false,
+        "reveal_start": 34,
+        "reveal_end": 64,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《The Nights》—Avicii",
+      "acceptable_answers": [
+        "The Nights"
+      ],
+      "hint": "父親給兒子的人生建議",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：AviciiOfficialVEVO。影片總長 191 秒。歌詞時間軸 LRCLIB #33947333（音檔 191 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b17-q39",
+      "bank": "bank-17",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=H5v3kku4y6Q",
+        "start": null,
+        "end": null,
+        "source": "HarryStylesVEVO",
+        "verified": false,
+        "reveal_start": 33,
+        "reveal_end": 63,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《As It Was》—Harry Styles",
+      "acceptable_answers": [
+        "As It Was",
+        "《As It Was》—Harry Styles"
+      ],
+      "hint": "前 One Direction 成員的歌",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2022,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：HarryStylesVEVO。影片總長 166 秒。歌詞時間軸 LRCLIB #7802387（音檔 167 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 7802387,
+        "from": 37.6,
+        "to": 40.5
+      }
+    },
+    {
+      "id": "b17-q40",
+      "bank": "bank-17",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=3AtDnEC4zak",
+        "start": 127,
+        "end": 157,
+        "source": "Charlie Puth",
+        "verified": false,
+        "reveal_start": 53,
+        "reveal_end": 83,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《We Don't Talk Anymore》—Charlie Puth ft. Selena Gomez",
+      "acceptable_answers": [
+        "We Don't Talk Anymore"
+      ],
+      "hint": "分手後不再聯絡的男女對唱",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Charlie Puth。影片總長 231 秒。歌詞時間軸 LRCLIB #7594581（音檔 231 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    }
+  ]
+}

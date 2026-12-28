@@ -6,3 +6,7 @@
 # 另需系統工具 ffmpeg（截圖幀擷取與音訊轉檔）：macOS `brew install ffmpeg`，
 # Windows `winget install Gyan.FFmpeg`，Ubuntu `sudo apt install ffmpeg`。
 yt-dlp==2026.12.12
+# 注音題（music_lyrics_zhuyin）把歌詞轉成注音用
+pypinyin==0.55.0
+# 把簡體歌詞轉成繁體（顯示與遮歌名用）
+opencc-python-reimplemented==0.1.7

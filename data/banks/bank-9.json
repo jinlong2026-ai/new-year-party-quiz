@@ -1,0 +1,1652 @@
+{
+  "bank_id": "bank-9",
+  "title": "偶像劇主題曲之夜",
+  "theme": "偶像劇與台劇歌曲",
+  "target_duration_minutes": 90,
+  "question_count": 40,
+  "core_question_count": 40,
+  "reserve_question_count": 0,
+  "status": "media_needs_manual_check",
+  "questions": [
+    {
+      "id": "b9-q01",
+      "bank": "bank-9",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🦋👨‍🎓➕🌹👸",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=0NuKS4gK0Lw",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 74,
+        "reveal_end": 104,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《梁山伯與茱麗葉》—卓文萱、曹格",
+      "acceptable_answers": [
+        "梁山伯與茱麗葉"
+      ],
+      "hint": "偶像劇《戀愛女王》片尾曲，中西兩段悲戀合體",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 238 秒。歌詞時間軸 LRCLIB #21790759（音檔 238 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q02",
+      "bank": "bank-9",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=b1E70mAzNwY",
+        "start": null,
+        "end": null,
+        "source": "福茂唱片",
+        "verified": false,
+        "reveal_start": 65,
+        "reveal_end": 95,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Love More》—畢書盡",
+      "acceptable_answers": [
+        "Love More"
+      ],
+      "hint": "戲劇《料理高校生》插曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：福茂唱片。影片總長 245 秒。歌詞時間軸 LRCLIB #30862407（音檔 250 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 30862407,
+        "from": 72.6,
+        "to": 79.1
+      }
+    },
+    {
+      "id": "b9-q03",
+      "bank": "bank-9",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=4iRupuNet3Q",
+        "start": 136,
+        "end": 166,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 136,
+        "reveal_end": 166,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《想見你想見你想見你》—八三夭",
+      "acceptable_answers": [
+        "想見你想見你想見你",
+        "八三夭 想見你想見你想見你",
+        "想見你想見你想見你 八三夭"
+      ],
+      "hint": "歌名把同一句話說了三次",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 256 秒。歌詞時間軸 LRCLIB #38237723（音檔 256 秒）。自動比對不可靠，副歌起點待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q04",
+      "bank": "bank-9",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=FCpyn7ojWlw",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 103,
+        "reveal_end": 133,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《不按牌理出牌》—MP魔幻力量",
+      "acceptable_answers": [
+        "不按牌理出牌"
+      ],
+      "hint": "偶像劇《醉後決定愛上你》片頭曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 222 秒。歌詞時間軸 LRCLIB #30698831（音檔 223 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 30698831,
+        "from": 51.1,
+        "to": 55.1
+      }
+    },
+    {
+      "id": "b9-q05",
+      "bank": "bank-9",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=z_iMEjTJsBE",
+        "start": 52,
+        "end": 82,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 52,
+        "reveal_end": 82,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《猜猜看》—曾之喬",
+      "acceptable_answers": [
+        "猜猜看"
+      ],
+      "hint": "戲劇《稍息立正我愛你》片尾曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 262 秒。歌詞時間軸 LRCLIB #12060761（音檔 257 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q06",
+      "bank": "bank-9",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Vd724eXA16Q",
+        "start": 210,
+        "end": 240,
+        "source": "Release - Topic",
+        "verified": false,
+        "reveal_start": 87,
+        "reveal_end": 117,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《夠愛》—東城衛、曾沛慈",
+      "acceptable_answers": [
+        "夠愛"
+      ],
+      "hint": "偶像劇《終極一家》時期的搖滾對唱",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Release - Topic。影片總長 292 秒。歌詞時間軸 LRCLIB #3938511（音檔 292 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q07",
+      "bank": "bank-9",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=oVkAseYw_wo",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 105,
+        "reveal_end": 135,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《好的事情》—嚴爵",
+      "acceptable_answers": [
+        "好的事情"
+      ],
+      "hint": "偶像劇《醉後決定愛上你》片尾曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 268 秒。歌詞時間軸 LRCLIB #22814286（音檔 267 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 22814286,
+        "from": 102.8,
+        "to": 108.5
+      }
+    },
+    {
+      "id": "b9-q08",
+      "bank": "bank-9",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=jOcF78dru3I",
+        "start": null,
+        "end": null,
+        "source": "福茂唱片",
+        "verified": false,
+        "reveal_start": 81,
+        "reveal_end": 111,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《翅膀》—林依晨",
+      "acceptable_answers": [
+        "翅膀"
+      ],
+      "hint": "偶像劇《我可能不會愛你》原聲帶歌曲，由女主角演唱",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：福茂唱片。影片總長 259 秒。歌詞時間軸 LRCLIB #13254894（音檔 264 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 13254894,
+        "from": 103,
+        "to": 107
+      }
+    },
+    {
+      "id": "b9-q09",
+      "bank": "bank-9",
+      "round": 1,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=jbtU1rWNbmc",
+        "start": 158,
+        "end": 188,
+        "source": "福茂唱片",
+        "verified": false,
+        "reveal_start": 98,
+        "reveal_end": 128,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《逆時光的浪》—畢書盡",
+      "acceptable_answers": [
+        "逆時光的浪"
+      ],
+      "hint": "戲劇《愛上哥們》歌曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：福茂唱片。影片總長 289 秒。歌詞時間軸 LRCLIB #36363538（音檔 296 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q10",
+      "bank": "bank-9",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🐂🏀🤔",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=DLuWmbndiek",
+        "start": null,
+        "end": null,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 98,
+        "reveal_end": 128,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《鬥牛要不要》—TANK",
+      "acceptable_answers": [
+        "鬥牛要不要"
+      ],
+      "hint": "籃球偶像劇的同名片頭曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 212 秒。歌詞時間軸 LRCLIB #11330623（音檔 198 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q11",
+      "bank": "bank-9",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9_S2COM9JlA",
+        "start": 222,
+        "end": 252,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 56,
+        "reveal_end": 86,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《兩個人》—黃鴻升",
+      "acceptable_answers": [
+        "兩個人"
+      ],
+      "hint": "戲劇《1989一念間》片尾曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 253 秒。歌詞時間軸 LRCLIB #28043818（音檔 254 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q12",
+      "bank": "bank-9",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=olODk6jhMhM",
+        "start": null,
+        "end": null,
+        "source": "Timeless Music",
+        "verified": false,
+        "reveal_start": 69,
+        "reveal_end": 99,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《一個人想著一個人》—曾沛慈",
+      "acceptable_answers": [
+        "一個人想著一個人"
+      ],
+      "hint": "偶像劇《終極一班2》歌曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Timeless Music。影片總長 244 秒。歌詞時間軸 LRCLIB #10054104（音檔 244 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 10054104,
+        "from": 70.5,
+        "to": 74.3
+      }
+    },
+    {
+      "id": "b9-q13",
+      "bank": "bank-9",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=Tn7Itx_orTA",
+        "start": 192,
+        "end": 222,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 116,
+        "reveal_end": 146,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《明明愛你》—林凡",
+      "acceptable_answers": [
+        "明明愛你"
+      ],
+      "hint": "戲劇《我的自由年代》片尾曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 350 秒。歌詞時間軸 LRCLIB #10762835（音檔 328 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q14",
+      "bank": "bank-9",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=04VXfavbeDs",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 54,
+        "reveal_end": 84,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《指望》—郁可唯",
+      "acceptable_answers": [
+        "指望"
+      ],
+      "hint": "戲劇《犀利人妻》插曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 237 秒。歌詞時間軸 LRCLIB #29867744（音檔 239 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 29867744,
+        "from": 55.6,
+        "to": 59.9
+      }
+    },
+    {
+      "id": "b9-q15",
+      "bank": "bank-9",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=lEtKkPD-pGM",
+        "start": 69,
+        "end": 99,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 69,
+        "reveal_end": 99,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《這不是我》—炎亞綸",
+      "acceptable_answers": [
+        "這不是我"
+      ],
+      "hint": "偶像劇《愛上兩個我》片尾曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 252 秒。歌詞時間軸 LRCLIB #38605802（音檔 249 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q16",
+      "bank": "bank-9",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🚶➡️⚔️🎼",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=DDs5bXh4erM",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 52,
+        "reveal_end": 82,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《入陣曲》—五月天",
+      "acceptable_answers": [
+        "入陣曲"
+      ],
+      "hint": "戲劇《蘭陵王》片頭曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 216 秒。歌詞時間軸 LRCLIB #9646565（音檔 216 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q17",
+      "bank": "bank-9",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=eGNqW9sybyU",
+        "start": null,
+        "end": null,
+        "source": "福茂唱片",
+        "verified": false,
+        "reveal_start": 59,
+        "reveal_end": 89,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《還是會》—韋禮安",
+      "acceptable_answers": [
+        "還是會",
+        "《還是會》—韋禮安"
+      ],
+      "hint": "偶像劇《我可能不會愛你》原聲帶歌曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2011,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：福茂唱片。影片總長 236 秒。歌詞時間軸 LRCLIB #24066243（音檔 235 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 24066243,
+        "from": 78.6,
+        "to": 99.6
+      }
+    },
+    {
+      "id": "b9-q18",
+      "bank": "bank-9",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=-Km_NObPF5E",
+        "start": 218,
+        "end": 248,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 65,
+        "reveal_end": 95,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Someday or One Day》—孫盛希",
+      "acceptable_answers": [
+        "Someday or One Day",
+        "想見你片頭曲"
+      ],
+      "hint": "戲劇《想見你》片頭曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 255 秒。歌詞時間軸 LRCLIB #37063371（音檔 252 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q19",
+      "bank": "bank-9",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Mqr-kjvXsk8",
+        "start": 156,
+        "end": 186,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 44,
+        "reveal_end": 74,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《兜圈》—林宥嘉",
+      "acceptable_answers": [
+        "兜圈"
+      ],
+      "hint": "戲劇《必娶女人》片尾曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 242 秒。歌詞時間軸 LRCLIB #8996832（音檔 243 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q20",
+      "bank": "bank-9",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=Yx4lLUmQMc0",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 54,
+        "reveal_end": 84,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《不要不要》—卓文萱",
+      "acceptable_answers": [
+        "不要不要"
+      ],
+      "hint": "偶像劇《小資女孩向前衝》片頭曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 214 秒。歌詞時間軸 LRCLIB #10757278（音檔 213 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 10757278,
+        "from": 56.1,
+        "to": 59.6
+      }
+    },
+    {
+      "id": "b9-q21",
+      "bank": "bank-9",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=gRhjGGOINLY",
+        "start": 68,
+        "end": 98,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 56,
+        "reveal_end": 86,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《怎麼辦》—S.H.E",
+      "acceptable_answers": [
+        "怎麼辦"
+      ],
+      "hint": "偶像劇《花樣少年少女》歌曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 214 秒。歌詞時間軸 LRCLIB #15185854（音檔 208 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q22",
+      "bank": "bank-9",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=JqipicNx1Ds",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 83,
+        "reveal_end": 113,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《好朋友只是朋友》—郁可唯",
+      "acceptable_answers": [
+        "好朋友只是朋友"
+      ],
+      "hint": "偶像劇《小資女孩向前衝》插曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 259 秒。歌詞時間軸 LRCLIB #38652432（音檔 259 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 38652432,
+        "from": 83.6,
+        "to": 90.8
+      }
+    },
+    {
+      "id": "b9-q23",
+      "bank": "bank-9",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=wgwIfD9Ihik",
+        "start": 76,
+        "end": 106,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 76,
+        "reveal_end": 106,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《微加幸福》—郁可唯",
+      "acceptable_answers": [
+        "微加幸福"
+      ],
+      "hint": "偶像劇《小資女孩向前衝》片尾曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 284 秒。歌詞時間軸 LRCLIB #38882325（音檔 284 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q24",
+      "bank": "bank-9",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=QKb30DgwZ7Y",
+        "start": 191,
+        "end": 221,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 79,
+        "reveal_end": 109,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《我愛他》—丁噹",
+      "acceptable_answers": [
+        "我愛他"
+      ],
+      "hint": "偶像劇《下一站，幸福》片頭曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 294 秒。歌詞時間軸 LRCLIB #42722139（音檔 295 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q25",
+      "bank": "bank-9",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=ih1Sl0qwEqU",
+        "start": null,
+        "end": null,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 76,
+        "reveal_end": 106,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《不會愛》—飛輪海",
+      "acceptable_answers": [
+        "不會愛"
+      ],
+      "hint": "偶像劇《終極一家》片尾曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 256 秒。歌詞時間軸 LRCLIB #30445810（音檔 246 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 30445810,
+        "from": 66,
+        "to": 72.5
+      }
+    },
+    {
+      "id": "b9-q26",
+      "bank": "bank-9",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=ETYg0wqbR_o",
+        "start": null,
+        "end": null,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 54,
+        "reveal_end": 84,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《星光》—S.H.E",
+      "acceptable_answers": [
+        "星光"
+      ],
+      "hint": "偶像劇《真命天女》原聲帶歌曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 236 秒。歌詞時間軸 LRCLIB #22907126（音檔 237 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 22907126,
+        "from": 53.9,
+        "to": 58.9
+      }
+    },
+    {
+      "id": "b9-q27",
+      "bank": "bank-9",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=jS7zzyoixf8",
+        "start": null,
+        "end": null,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 68,
+        "reveal_end": 98,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《只對你有感覺》—飛輪海、田馥甄",
+      "acceptable_answers": [
+        "只對你有感覺"
+      ],
+      "hint": "男團與女歌手合唱的偶像劇名曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 253 秒。歌詞時間軸 LRCLIB #28546817（音檔 255 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 28546817,
+        "from": 67.8,
+        "to": 72.2
+      }
+    },
+    {
+      "id": "b9-q28",
+      "bank": "bank-9",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=1TCgqhpGSEg",
+        "start": 123,
+        "end": 153,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 64,
+        "reveal_end": 94,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《是他不配》—孫盛希",
+      "acceptable_answers": [
+        "是他不配"
+      ],
+      "hint": "戲劇《浮士德的微笑》片頭曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 248 秒。歌詞時間軸 LRCLIB #36117535（音檔 240 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q29",
+      "bank": "bank-9",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=7wvNwOPprBE",
+        "start": 224,
+        "end": 254,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 57,
+        "reveal_end": 87,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《手掌心》—丁噹",
+      "acceptable_answers": [
+        "手掌心"
+      ],
+      "hint": "戲劇《蘭陵王》片尾曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 255 秒。歌詞時間軸 LRCLIB #29984432（音檔 255 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q30",
+      "bank": "bank-9",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🐟👶",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=ybfWYpYhTQQ",
+        "start": null,
+        "end": null,
+        "source": "添翼音樂 TEAM EAR MUSIC",
+        "verified": false,
+        "reveal_start": 67,
+        "reveal_end": 97,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《魚仔》—盧廣仲",
+      "acceptable_answers": [
+        "魚仔"
+      ],
+      "hint": "戲劇《花甲男孩轉大人》主題曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：添翼音樂 TEAM EAR MUSIC。影片總長 281 秒。歌詞時間軸 LRCLIB #7916190（音檔 281 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q31",
+      "bank": "bank-9",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=nu1Wc0U58Zo",
+        "start": 98,
+        "end": 128,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 90,
+        "reveal_end": 120,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《出神入化》—飛輪海",
+      "acceptable_answers": [
+        "出神入化"
+      ],
+      "hint": "偶像劇《終極一家》片頭曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 224 秒。歌詞時間軸 LRCLIB #31300542（音檔 223 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q32",
+      "bank": "bank-9",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=_C-MwjH6laM",
+        "start": 232,
+        "end": 262,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 77,
+        "reveal_end": 107,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《孤單北半球》—林依晨",
+      "acceptable_answers": [
+        "孤單北半球"
+      ],
+      "hint": "遠距離戀愛代表歌，由女演員演唱",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 263 秒。歌詞時間軸 LRCLIB #30301595（音檔 263 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q33",
+      "bank": "bank-9",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🏹🧑🎯",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=0QTV0RAfHho",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 43,
+        "reveal_end": 73,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《射手》—MP魔幻力量",
+      "acceptable_answers": [
+        "射手"
+      ],
+      "hint": "偶像劇《真愛趁現在》歌曲，也是星座之一",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 242 秒。歌詞時間軸 LRCLIB #34072291（音檔 243 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q34",
+      "bank": "bank-9",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=caxiOmSWWEM",
+        "start": 179,
+        "end": 209,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 134,
+        "reveal_end": 164,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《好不容易》—告五人",
+      "acceptable_answers": [
+        "好不容易",
+        "《好不容易》—告五人"
+      ],
+      "hint": "戲劇《華燈初上》歌曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 327 秒。歌詞時間軸 LRCLIB #29775291（音檔 296 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q35",
+      "bank": "bank-9",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=sh4BwEDtRI0",
+        "start": 194,
+        "end": 224,
+        "source": "福茂唱片",
+        "verified": false,
+        "reveal_start": 83,
+        "reveal_end": 113,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《遺失的美好》—張韶涵",
+      "acceptable_answers": [
+        "遺失的美好"
+      ],
+      "hint": "偶像劇《海豚灣戀人》片尾曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：福茂唱片。影片總長 284 秒。歌詞時間軸 LRCLIB #38354413（音檔 284 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q36",
+      "bank": "bank-9",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Wo_KGzyV9w4",
+        "start": 249,
+        "end": 279,
+        "source": "福茂唱片",
+        "verified": false,
+        "reveal_start": 69,
+        "reveal_end": 99,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《我會在你身邊》—朱俐靜、畢書盡",
+      "acceptable_answers": [
+        "我會在你身邊"
+      ],
+      "hint": "男女合唱的偶像劇歌曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：福茂唱片。影片總長 283 秒。歌詞時間軸 LRCLIB #36135389（音檔 282 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q37",
+      "bank": "bank-9",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=CRJDQQXS4uE",
+        "start": null,
+        "end": null,
+        "source": "福茂唱片",
+        "verified": false,
+        "reveal_start": 125,
+        "reveal_end": 155,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Come back to me》—畢書盡",
+      "acceptable_answers": [
+        "Come back to me"
+      ],
+      "hint": "偶像劇《真愛黑白配》片頭曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：福茂唱片。影片總長 200 秒。歌詞時間軸 LRCLIB #7896519（音檔 200 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 7896519,
+        "from": 42.1,
+        "to": 45.6
+      }
+    },
+    {
+      "id": "b9-q38",
+      "bank": "bank-9",
+      "round": 4,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9Y15es8OY0U",
+        "start": 51,
+        "end": 81,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 51,
+        "reveal_end": 81,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《填空》—家家",
+      "acceptable_answers": [
+        "填空"
+      ],
+      "hint": "偶像劇《真愛趁現在》插曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 246 秒。歌詞時間軸 LRCLIB #6931819（音檔 246 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b9-q39",
+      "bank": "bank-9",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=omxSd9IhsnE",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 157,
+        "reveal_end": 187,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《心愛的》—卓文萱、黃鴻升",
+      "acceptable_answers": [
+        "心愛的"
+      ],
+      "hint": "偶像劇《就是要你愛上我》主題曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 211 秒。歌詞時間軸 LRCLIB #28205396（音檔 213 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 28205396,
+        "from": 54.7,
+        "to": 65.3
+      }
+    },
+    {
+      "id": "b9-q40",
+      "bank": "bank-9",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=mLoUFarkyyQ",
+        "start": null,
+        "end": null,
+        "source": "華研國際",
+        "verified": false,
+        "reveal_start": 42,
+        "reveal_end": 72,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《超喜歡你》—飛輪海",
+      "acceptable_answers": [
+        "超喜歡你"
+      ],
+      "hint": "偶像劇《花樣少年少女》插曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：華研國際。影片總長 219 秒。歌詞時間軸 LRCLIB #27090471（音檔 214 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 27090471,
+        "from": 43.1,
+        "to": 49.1
+      }
+    }
+  ]
+}

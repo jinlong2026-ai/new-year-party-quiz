@@ -9,6 +9,7 @@
     media/video-masked/   台劇片段／迷因／台詞：裁切片段＋遮蔽上方 logo/劇名（下方字幕保留）（.mp4）；MV靜音題同資料夾但原畫面不遮蔽、去音軌
     media/stills-masked/  截圖題：抽幀＋遮蔽（.jpg）
     media/reveal/         揭曉用未遮蔽版影片／截圖（.mp4/.jpg），揭曉後才顯示
+    media/lyrics/         歌詞類題目的歌詞／注音文字（.json，依題目 lyrics_ref 從 LRCLIB 抓）
     media/raw/            原始下載片段（--keep-raw 才保留，預設處理後刪除）
     media/manifest.json   每題狀態／檔案／失敗原因（可續跑）
 
@@ -41,6 +42,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -52,12 +54,14 @@ DIRS = {
     "still": MEDIA_DIR / "stills-masked",
     "reveal": MEDIA_DIR / "reveal",
     "raw": MEDIA_DIR / "raw",
+    "lyrics": MEDIA_DIR / "lyrics",
 }
-MUSIC_TYPES = {"music_intro", "music_lyrics", "music_bridge",
+MUSIC_TYPES = {"music_intro", "music_lyrics", "music_chorus", "music_bridge",
                "music_ending", "drama_theme_song"}
 # bank-8 新題型：MV 靜音（影片原畫面、不遮蔽）與歌詞大字卡（只下揭曉當局歌詞片段音訊）
 VIDEO_TYPES = {"drama_clip", "drama_meme", "drama_quote", "music_mv_muted"}
-TEXT_TYPES = {"music_lyrics_text"}
+TEXT_TYPES = {"music_lyrics_text", "music_lyrics_zhuyin",
+              "music_lyrics_english", "music_emoji"}
 ALL_TYPES = MUSIC_TYPES | VIDEO_TYPES | TEXT_TYPES | {"drama_still"}
 
 # 遮蔽區以畫面比例表示 (x, y, w, h)，0~1。下方一律不遮（保留字幕），劇名/logo 大多在上方。
@@ -152,6 +156,95 @@ def reveal_path(q):
     return DIRS["reveal"] / f"{q['id']}{'.jpg' if cat == 'still' else '.mp4'}"
 
 
+def lyrics_path(q):
+    return DIRS["lyrics"] / f"{q['id']}.json"
+
+
+def wants_reveal_video(q):
+    """media.reveal_video：揭曉改播副歌＋MV 畫面（bank-9 起）。"""
+    m = q.get("media") or {}
+    return bool(m.get("reveal_video")) and m.get("reveal_start") is not None
+
+
+def parse_lrc(text):
+    out = []
+    for line in (text or "").splitlines():
+        m = re.match(r"\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$", line)
+        if m and m.group(3).strip():
+            out.append((int(m.group(1)) * 60 + float(m.group(2)),
+                        m.group(3).strip()))
+    return out
+
+
+def to_traditional(text):
+    """LRCLIB 的中文歌詞常是簡體，轉成繁體再顯示、再遮歌名。"""
+    if re.search(r"[ぁ-んァ-ヶ가-힣]", text):
+        return text
+    from opencc import OpenCC
+    return OpenCC("s2tw").convert(text)
+
+
+def hide_title(line, title):
+    """歌詞行內出現歌名時以 ○ 取代，避免題目直接露答案。"""
+    chars = [c for c in title if c.isalnum()]
+    if not chars:
+        return line
+    same = {c: group for group in ("你妳", "台臺", "著着", "痴癡", "菸煙", "鋪舖",
+                                   "硃朱", "裡裏", "才纔", "擱搁")
+            for c in group}
+    pattern = r"[\W_]*".join(f"[{same.get(c, re.escape(c))}]" for c in chars)
+    return re.sub(pattern, "○" * len(chars), line, flags=re.IGNORECASE)
+
+
+def to_zhuyin(line):
+    from pypinyin import Style, pinyin
+    return " ".join(p[0].strip() for p in pinyin(line, style=Style.BOPOMOFO)
+                    if p[0].strip())
+
+
+def to_english(lines):
+    """用 MyMemory 公開翻譯 API 逐行機器直翻；故意保留生硬的翻譯語感。"""
+    text = "".join(lines)
+    source = ("ja" if re.search(r"[ぁ-んァ-ヶ]", text)
+              else "ko" if re.search(r"[가-힣]", text) else "zh-TW")
+    out = []
+    for line in lines:
+        query = urllib.parse.urlencode({"q": line, "langpair": f"{source}|en"})
+        data = json.loads(urllib.request.urlopen(
+            f"https://api.mymemory.translated.net/get?{query}",
+            timeout=30).read())
+        if str(data.get("responseStatus")) != "200":
+            raise ValueError(f"翻譯失敗：{data.get('responseDetails')}")
+        # 優先用機器翻譯結果；其他結果可能是別人貼的翻譯記憶
+        machine = [m["translation"] for m in data.get("matches") or []
+                   if m.get("created-by") == "MT!"]
+        out.append((machine or [data["responseData"]["translatedText"]])[0])
+    return out
+
+
+def fetch_lyrics(q):
+    """依 lyrics_ref 抓歌詞片段存本機；歌詞不寫進題庫 JSON、不進 repo。"""
+    ref = q["lyrics_ref"]
+    req = urllib.request.Request(
+        f"https://lrclib.net/api/get/{int(ref['id'])}",
+        headers={"User-Agent": "party-quiz-prep v1.0"})
+    data = json.loads(urllib.request.urlopen(req, timeout=30).read())
+    original = [s for t, s in parse_lrc(data.get("syncedLyrics"))
+                if ref["from"] - 0.05 <= t <= ref["to"] + 0.05]
+    if not original:
+        raise ValueError("指定時間內找不到歌詞")
+    original = to_traditional("\n".join(original)).split("\n")
+    title = re.search(r"《([^》]+)》", q["answer"]).group(1)
+    lines = [hide_title(s, title) for s in original]
+    out = {"original": original, "lines": lines}
+    if q["type"] == "music_lyrics_zhuyin":
+        out["zhuyin"] = [to_zhuyin(s) for s in lines]
+    elif q["type"] == "music_lyrics_english":
+        out["english"] = to_english(lines)
+    lyrics_path(q).write_text(json.dumps(out, ensure_ascii=False, indent=2),
+                              encoding="utf-8")
+
+
 def is_youtube(url):
     return bool(url) and ("youtube.com/" in url or "youtu.be/" in url)
 
@@ -222,6 +315,14 @@ def run(cmd, dry_run=False):
     return True, ""
 
 
+def music_filter(seconds):
+    """音樂片段統一音量（各官方影片音量差很多），頭尾淡入淡出。"""
+    parts = ["loudnorm=I=-16:TP=-1.5:LRA=11", "afade=t=in:d=0.3"]
+    if seconds and seconds > 3:
+        parts.append(f"afade=t=out:st={seconds - 1.2:g}:d=1.2")
+    return ["-af", ",".join(parts), "-ar", "48000"]
+
+
 def download_raw(q, ytdlp, dry_run):
     """下載起訖片段到 media/raw/{id}.mp4（音訊題下 bestaudio 原始檔）。
 
@@ -260,6 +361,9 @@ def download_raw(q, ytdlp, dry_run):
     ok, err = run(cmd, dry_run)
     if dry_run:
         return raw, True, ""
+    if not ok:  # YouTube 偶爾回 403，稍等再試一次
+        time.sleep(8)
+        ok, err = run(cmd)
     if not ok or not raw.exists():
         # yt-dlp 可能產出不同副檔名，找同 id 檔案改名
         cands = [p for p in DIRS["raw"].glob(f"{q['id']}.*")
@@ -277,6 +381,12 @@ def delete_existing(q):
     candidates = [target_path(q), reveal_path(q)]
     candidates += list(DIRS["raw"].glob(f"{q['id']}.*"))
     candidates += list(DIRS["raw"].glob(f"{q['id']}-src*"))
+    candidates += list(DIRS["raw"].glob(f"{q['id']}-reveal*"))
+    # 題型改過時，舊題型資料夾裡的檔案也要清掉，否則伺服器會播到舊檔
+    candidates += [DIRS["audio"] / f"{q['id']}.m4a",
+                   DIRS["video"] / f"{q['id']}.mp4",
+                   DIRS["still"] / f"{q['id']}.jpg"]
+    candidates += [DIRS["reveal"] / f"{q['id']}.mp4", lyrics_path(q)]
     for path in candidates:
         if path and path.exists():
             path.unlink()
@@ -287,6 +397,71 @@ def delete_existing(q):
 
 
 def process_question(q, args, ytdlp, overrides, manifest_entry=None):
+    """一般題走 process_clip；揭曉要播 MV 副歌或需歌詞檔的題目在此分段處理。"""
+    if not wants_reveal_video(q) and not q.get("lyrics_ref"):
+        return process_clip(q, args, ytdlp, overrides, manifest_entry)
+    media = q["media"]
+    is_text = category(q["type"]) == "text"
+    reveal = DIRS["reveal"] / f"{q['id']}.mp4"
+    segment = [media.get("start"), media.get("end"), media["reveal_start"],
+               media["reveal_end"], media["url"], q.get("lyrics_ref")]
+    # 秒數或來源改過就重做，不用記得加 --force
+    redo = args.force or (manifest_entry or {}).get("segment") != segment
+    detail = {"segment": segment, "file": None, "reveal_file": None}
+    if args.dry_run:
+        clue = ("歌詞 LRCLIB" if q.get("lyrics_ref") else "文字" if is_text
+                else f"{media.get('start')}-{media.get('end')}")
+        print(f"{q['id']} {q['type']}：[dry-run] 題目 {clue}，"
+              f"揭曉 MV {media['reveal_start']}-{media['reveal_end']} {media['url']}")
+        return "ok", {**detail, "dry_run": True}
+    if redo:
+        delete_existing(q)
+    did_work, errors = False, []
+    if q.get("lyrics_ref") and not lyrics_path(q).exists():
+        did_work = True
+        try:
+            fetch_lyrics(q)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"歌詞下載失敗：{exc}")
+    if not is_text:
+        clip = {**q, "media": {k: v for k, v in media.items()
+                               if not k.startswith("reveal_")}}
+        clip_args = type(args)(**{**vars(args), "force": False,
+                                  "no_reveal": True})
+        status, clip_detail = process_clip(
+            clip, clip_args, ytdlp, overrides,
+            {"mask_version": MASK_VERSION,
+             "segment": [media.get("start"), media.get("end")]})
+        did_work = did_work or status != "skipped"
+        if status == "failed":
+            errors.append(clip_detail.get("error"))
+        detail["file"] = clip_detail.get("file")
+    if not args.no_reveal and not reveal.exists():
+        did_work = True
+        lo, hi = media["reveal_start"], media["reveal_end"]
+        part = {**q, "id": f"{q['id']}-reveal", "type": "music_mv_muted",
+                "media": {"url": media["url"], "start": lo, "end": hi}}
+        raw, ok, err = download_raw(part, ytdlp, dry_run=False)
+        if ok:
+            ok, err = run(["ffmpeg", "-y", "-i", str(raw), "-t", str(hi - lo),
+                           "-c:v", "libx264", "-preset", "veryfast",
+                           "-crf", "20", "-pix_fmt", "yuv420p",
+                           *music_filter(hi - lo),
+                           "-c:a", "aac", "-b:a", "160k",
+                           "-movflags", "+faststart", str(reveal)])
+        if not args.keep_raw:
+            raw.unlink(missing_ok=True)
+        if not ok:
+            reveal.unlink(missing_ok=True)
+            errors.append(f"揭曉影片：{err}")
+    if reveal.exists():
+        detail["reveal_file"] = str(reveal.relative_to(ROOT))
+    if errors:
+        return "failed", {**detail, "error": "；".join(str(e) for e in errors)}
+    return ("ok" if did_work else "skipped"), detail
+
+
+def process_clip(q, args, ytdlp, overrides, manifest_entry=None):
     """回傳 (status, detail_dict)。status: ok/skipped/failed/no_url"""
     media = q.get("media") or {}
     url = media.get("url")
@@ -365,7 +540,8 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
             cmd = ["ffmpeg", "-y", "-ss", str((start or 0) - lo), "-i", str(raw), "-vn"]
             if dur:
                 cmd += ["-t", str(dur)]
-            cmd += ["-c:a", "aac", "-b:a", "160k", str(target)]
+            cmd += [*music_filter(dur),
+                    "-c:a", "aac", "-b:a", "160k", str(target)]
             ok, err = run(cmd)
             if ok and reveal and rs is not None and not args.no_reveal:
                 rdur = (re_ - rs) if re_ is not None else 30
@@ -419,7 +595,7 @@ def load_questions(args):
             continue
         banks.append(doc)
     if args.bank and args.bank != "all" and not banks:
-        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-8 或 all）")
+        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-18 或 all）")
     only = set(args.only.split(",")) if args.only else None
     types = set(args.type.split(",")) if args.type else None
     if types and not types <= ALL_TYPES:
@@ -447,7 +623,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="下載 YouTube 片段並依題型遮蔽處理到 media/ 分類資料夾")
     parser.add_argument("--bank", default=None,
-                        help="bank-1..bank-8 或 all（預設 all）")
+                        help="bank-1..bank-18 或 all（預設 all）")
     parser.add_argument("--type", help="只處理指定題型，逗號分隔，"
                         "如 drama_clip,drama_meme")
     parser.add_argument("--only", help="只處理指定題目 id，逗號分隔")

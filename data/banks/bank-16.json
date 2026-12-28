@@ -1,0 +1,1624 @@
+{
+  "bank_id": "bank-16",
+  "title": "台語、嘻哈與派對",
+  "theme": "台語歌、嘻哈與派對歌",
+  "target_duration_minutes": 90,
+  "question_count": 40,
+  "core_question_count": 40,
+  "reserve_question_count": 0,
+  "status": "media_needs_manual_check",
+  "questions": [
+    {
+      "id": "b16-q01",
+      "bank": "bank-16",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=UocMW7BG0ls",
+        "start": null,
+        "end": null,
+        "source": "茄子蛋EggPlantEgg",
+        "verified": false,
+        "reveal_start": 125,
+        "reveal_end": 155,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《這款自作多情》—茄子蛋",
+      "acceptable_answers": [
+        "這款自作多情"
+      ],
+      "hint": "自以為對方也喜歡自己",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：茄子蛋EggPlantEgg。影片總長 396 秒。歌詞時間軸 LRCLIB #10070696（音檔 291 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 10070696,
+        "from": 97.9,
+        "to": 102.6
+      }
+    },
+    {
+      "id": "b16-q02",
+      "bank": "bank-16",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🇳🇴🌲🌲",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=gPpZJlE0Ca8",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 121,
+        "reveal_end": 151,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《挪威的森林》—伍佰",
+      "acceptable_answers": [
+        "挪威的森林",
+        "伍佰 挪威的森林",
+        "挪威的森林 伍佰"
+      ],
+      "hint": "與村上春樹小說同名",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1996,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 388 秒。歌詞時間軸 LRCLIB #9288138（音檔 391 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q03",
+      "bank": "bank-16",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=3Y0Ut5ozaKs",
+        "start": 147,
+        "end": 177,
+        "source": "茄子蛋EggPlantEgg",
+        "verified": false,
+        "reveal_start": 147,
+        "reveal_end": 177,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《浪流連》—茄子蛋",
+      "acceptable_answers": [
+        "浪流連"
+      ],
+      "hint": "台語搖滾樂團，歌名形容四處遊蕩",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：茄子蛋EggPlantEgg。影片總長 375 秒。歌詞時間軸 LRCLIB #34783346（音檔 375 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q04",
+      "bank": "bank-16",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=COS0pHrCi0k",
+        "start": 140,
+        "end": 170,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 21,
+        "reveal_end": 51,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《幹大事》—頑童MJ116",
+      "acceptable_answers": [
+        "幹大事"
+      ],
+      "hint": "嘻哈團體的野心宣言",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 215 秒。歌詞時間軸 LRCLIB #13790339（音檔 219 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q05",
+      "bank": "bank-16",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=umuYnIlxpcc",
+        "start": 0,
+        "end": 30,
+        "source": "Timeless Music",
+        "verified": false,
+        "reveal_start": 43,
+        "reveal_end": 73,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《音浪》—黃立行",
+      "acceptable_answers": [
+        "音浪"
+      ],
+      "hint": "歌名是聲音形成的波",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Timeless Music。影片總長 223 秒。歌詞時間軸 LRCLIB #29582314（音檔 218 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q06",
+      "bank": "bank-16",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=MHMjzUfYeFs",
+        "start": 103,
+        "end": 133,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 103,
+        "reveal_end": 133,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《2030》—頑童MJ116",
+      "acceptable_answers": [
+        "2030"
+      ],
+      "hint": "歌名是四位數字",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 293 秒。歌詞時間軸 LRCLIB #14465098（音檔 289 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q07",
+      "bank": "bank-16",
+      "round": 1,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=z-di-4lIPUY",
+        "start": 123,
+        "end": 153,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 218,
+        "reveal_end": 248,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《愛的總鋪師》—玖壹壹",
+      "acceptable_answers": [
+        "愛的總鋪師",
+        "《愛的總鋪師》—玖壹壹",
+        "愛的總鋪師 玖壹壹",
+        "愛的總舖師"
+      ],
+      "hint": "歌名有辦桌大廚",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2014,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：玖壹壹。影片總長 268 秒。歌詞時間軸 LRCLIB #10715767（音檔 262 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q08",
+      "bank": "bank-16",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=PJJhHihvDpo",
+        "start": 277,
+        "end": 307,
+        "source": "茄子蛋EggPlantEgg",
+        "verified": false,
+        "reveal_start": 87,
+        "reveal_end": 117,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《閣愛妳一擺》—茄子蛋",
+      "acceptable_answers": [
+        "閣愛妳一擺",
+        "《閣愛妳一擺》—茄子蛋"
+      ],
+      "hint": "台語搖滾樂團，再給感情一次機會",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：茄子蛋EggPlantEgg。影片總長 308 秒。歌詞時間軸 LRCLIB #33836073（音檔 308 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q09",
+      "bank": "bank-16",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🌍🥇",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=jPu3u8kfxCw",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 144,
+        "reveal_end": 174,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《世界第一等》—伍佰",
+      "acceptable_answers": [
+        "世界第一等"
+      ],
+      "hint": "劉德華也唱過的台語歌",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 238 秒。歌詞時間軸 LRCLIB #16528752（音檔 238 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q10",
+      "bank": "bank-16",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=UdnSKw0wI8I",
+        "start": null,
+        "end": null,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 94,
+        "reveal_end": 124,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《癡情的男子漢》—玖壹壹",
+      "acceptable_answers": [
+        "癡情的男子漢",
+        "《癡情的男子漢》—玖壹壹",
+        "癡情的男子漢 玖壹壹"
+      ],
+      "hint": "形容專情的硬漢",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2012,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：玖壹壹。影片總長 287 秒。歌詞時間軸 LRCLIB #10764826（音檔 350 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 10764826,
+        "from": 97.1,
+        "to": 105
+      }
+    },
+    {
+      "id": "b16-q11",
+      "bank": "bank-16",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=BuuIbTF0_b0",
+        "start": 2,
+        "end": 32,
+        "source": "美秀集團 Amazing Show",
+        "verified": false,
+        "reveal_start": 238,
+        "reveal_end": 268,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《電火王》—美秀集團",
+      "acceptable_answers": [
+        "電火王",
+        "《電火王》—美秀集團",
+        "電火王 美秀集團"
+      ],
+      "hint": "歌名和電燈有關",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2018,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：美秀集團 Amazing Show。影片總長 324 秒。歌詞時間軸 LRCLIB #12578338（音檔 307 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。注意：MV 開頭可能有劇情或空白。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q12",
+      "bank": "bank-16",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=DyW_RIiakgQ",
+        "start": 129,
+        "end": 159,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 172,
+        "reveal_end": 202,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《回來我身邊》—玖壹壹",
+      "acceptable_answers": [
+        "回來我身邊"
+      ],
+      "hint": "挽回對方的歌",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：玖壹壹。影片總長 235 秒。歌詞時間軸 LRCLIB #12576322（音檔 224 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q13",
+      "bank": "bank-16",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=OPkqtboFFYI",
+        "start": 236,
+        "end": 266,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 52,
+        "reveal_end": 82,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《浪人情歌》—伍佰",
+      "acceptable_answers": [
+        "浪人情歌"
+      ],
+      "hint": "歌名有流浪的人",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 270 秒。歌詞時間軸 LRCLIB #9127877（音檔 270 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q14",
+      "bank": "bank-16",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=kkc797WQfs0",
+        "start": 74,
+        "end": 104,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 74,
+        "reveal_end": 104,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《歪國人》—玖壹壹",
+      "acceptable_answers": [
+        "歪國人"
+      ],
+      "hint": "歌名故意寫錯字，指來自其他國家的人",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：玖壹壹。影片總長 228 秒。歌詞時間軸 LRCLIB #10763607（音檔 224 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q15",
+      "bank": "bank-16",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=cyhvz638Ve8",
+        "start": 162,
+        "end": 192,
+        "source": "阿爾發音樂",
+        "verified": false,
+        "reveal_start": 213,
+        "reveal_end": 243,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《炮仔聲》—江蕙",
+      "acceptable_answers": [
+        "炮仔聲"
+      ],
+      "hint": "婚禮車隊出發時會聽到的聲音",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：阿爾發音樂。影片總長 296 秒。歌詞時間軸 LRCLIB #16462529（音檔 287 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q16",
+      "bank": "bank-16",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=aTf_9o-Vnkg",
+        "start": 113,
+        "end": 143,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 27,
+        "reveal_end": 57,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《走跳》—頑童MJ116",
+      "acceptable_answers": [
+        "走跳"
+      ],
+      "hint": "在外面闖蕩",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 239 秒。歌詞時間軸 LRCLIB #8804234（音檔 239 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q17",
+      "bank": "bank-16",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=EmqfzVT23gs",
+        "start": 217,
+        "end": 247,
+        "source": "江蕙 - Topic",
+        "verified": false,
+        "reveal_start": 196,
+        "reveal_end": 226,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《家後》—江蕙",
+      "acceptable_answers": [
+        "家後",
+        "《家後》—江蕙",
+        "家後 江蕙",
+        "江蕙 家後"
+      ],
+      "hint": "台語裡的太太",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2010,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：江蕙 - Topic。影片總長 254 秒。歌詞時間軸 LRCLIB #39559908（音檔 254 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q18",
+      "bank": "bank-16",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=ouQwJj1V2pE",
+        "start": null,
+        "end": null,
+        "source": "美秀集團 Amazing Show",
+        "verified": false,
+        "reveal_start": 82,
+        "reveal_end": 112,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《我要你愛》—美秀集團",
+      "acceptable_answers": [
+        "我要你愛",
+        "《我要你愛》—美秀集團",
+        "我要你愛 美秀集團"
+      ],
+      "hint": "自製樂器樂團的情歌",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2019,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：美秀集團 Amazing Show。影片總長 256 秒。歌詞時間軸 LRCLIB #14827736（音檔 224 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 14827736,
+        "from": 71.3,
+        "to": 72.9
+      }
+    },
+    {
+      "id": "b16-q19",
+      "bank": "bank-16",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "❤️⏰✉️",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=JJhlRIN90YY",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 185,
+        "reveal_end": 215,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《愛情限時批》—伍佰、萬芳",
+      "acceptable_answers": [
+        "愛情限時批"
+      ],
+      "hint": "男女對唱的台語情書",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 224 秒。歌詞時間軸 LRCLIB #33206090（音檔 224 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q20",
+      "bank": "bank-16",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=-sM8SynMM5I",
+        "start": 0,
+        "end": 30,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 114,
+        "reveal_end": 144,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《FLY OUT》—兄弟本色",
+      "acceptable_answers": [
+        "FLY OUT"
+      ],
+      "hint": "嘻哈超級團體的歌，歌名是英文",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 264 秒。歌詞時間軸 LRCLIB #23498223（音檔 261 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q21",
+      "bank": "bank-16",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=tRa3fOlnN7k",
+        "start": 79,
+        "end": 109,
+        "source": "J.Sheon",
+        "verified": false,
+        "reveal_start": 79,
+        "reveal_end": 109,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《別問很可怕》—J.Sheon",
+      "acceptable_answers": [
+        "別問很可怕"
+      ],
+      "hint": "歌名叫你不要打聽",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：J.Sheon。影片總長 247 秒。歌詞時間軸 LRCLIB #34653971（音檔 247 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q22",
+      "bank": "bank-16",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "😄👌",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=ahVGWxLe-Hw",
+        "start": null,
+        "end": null,
+        "source": "陳雷 - Topic",
+        "verified": false,
+        "reveal_start": 47,
+        "reveal_end": 77,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《歡喜就好》—陳雷",
+      "acceptable_answers": [
+        "歡喜就好",
+        "歡喜就好 陳雷",
+        "陳雷 歡喜就好"
+      ],
+      "hint": "人生不要計較太多",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 1994,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：陳雷 - Topic。影片總長 208 秒。歌詞時間軸 LRCLIB #4971515（音檔 208 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q23",
+      "bank": "bank-16",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=D3cLm-AuMU0",
+        "start": 0,
+        "end": 30,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 66,
+        "reveal_end": 96,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《明天再擱來》—玖壹壹",
+      "acceptable_answers": [
+        "明天再擱來"
+      ],
+      "hint": "歌名像老闆送客時說的話",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：玖壹壹。影片總長 249 秒。歌詞時間軸 LRCLIB #10762804（音檔 242 秒）。副歌起點由整首音檔與歌詞時間軸對齊推算（2026-12-28）。注意：MV 開頭可能有劇情或空白。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q24",
+      "bank": "bank-16",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=fIXTRr22_II",
+        "start": 44,
+        "end": 74,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 44,
+        "reveal_end": 74,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《少年董》—頑童MJ116",
+      "acceptable_answers": [
+        "少年董"
+      ],
+      "hint": "年輕的老闆",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 194 秒。歌詞時間軸 LRCLIB #19102301（音檔 193 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q25",
+      "bank": "bank-16",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=TZ5jAb0nlwo",
+        "start": null,
+        "end": null,
+        "source": "美秀集團 Amazing Show",
+        "verified": false,
+        "reveal_start": 1,
+        "reveal_end": 31,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《懲罰》—美秀集團",
+      "acceptable_answers": [
+        "懲罰",
+        "《懲罰》—美秀集團",
+        "懲罰 美秀集團"
+      ],
+      "hint": "做錯事會得到的東西",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2021,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：美秀集團 Amazing Show。影片總長 232 秒。歌詞時間軸 LRCLIB #14827580（音檔 222 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 14827580,
+        "from": 62.1,
+        "to": 64.5
+      }
+    },
+    {
+      "id": "b16-q26",
+      "bank": "bank-16",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=kEXCoQNY6Mc",
+        "start": 300,
+        "end": 330,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 74,
+        "reveal_end": 104,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《心愛的再會啦》—伍佰",
+      "acceptable_answers": [
+        "心愛的再會啦"
+      ],
+      "hint": "車站離別的台語歌",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 332 秒。歌詞時間軸 LRCLIB #15544084（音檔 333 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q27",
+      "bank": "bank-16",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=JvkqZrYJUe8",
+        "start": 146,
+        "end": 176,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 93,
+        "reveal_end": 123,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《嘻哈庄腳情》—玖壹壹",
+      "acceptable_answers": [
+        "嘻哈庄腳情"
+      ],
+      "hint": "鄉村風格的饒舌歌",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：玖壹壹。影片總長 240 秒。歌詞時間軸 LRCLIB #15047051（音檔 238 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q28",
+      "bank": "bank-16",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=sxOd1BRjbh0",
+        "start": 0,
+        "end": 30,
+        "source": "阿爾發音樂",
+        "verified": false,
+        "reveal_start": 206,
+        "reveal_end": 236,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《博杯》—江蕙",
+      "acceptable_answers": [
+        "博杯"
+      ],
+      "hint": "廟裡問神明的動作",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：阿爾發音樂。影片總長 326 秒。歌詞時間軸 LRCLIB #13256669（音檔 261 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。注意：MV 開頭可能有劇情或空白。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q29",
+      "bank": "bank-16",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🙌👖",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=BE2oPBr76Ck",
+        "start": null,
+        "end": null,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 83,
+        "reveal_end": 113,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《雙手插口袋》—頑童MJ116",
+      "acceptable_answers": [
+        "雙手插口袋"
+      ],
+      "hint": "耍帥時的站姿",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 299 秒。歌詞時間軸 LRCLIB #22790356（音檔 302 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q30",
+      "bank": "bank-16",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=f2u9F-IT9wY",
+        "start": 193,
+        "end": 223,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 87,
+        "reveal_end": 117,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《下輩子》—玖壹壹",
+      "acceptable_answers": [
+        "下輩子",
+        "《下輩子》—玖壹壹",
+        "下輩子 玖壹壹"
+      ],
+      "hint": "今生不夠，約定來生",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：玖壹壹。影片總長 262 秒。歌詞時間軸 LRCLIB #8389256（音檔 243 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q31",
+      "bank": "bank-16",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=HQDDlgGy2hg",
+        "start": 83,
+        "end": 113,
+        "source": "SKRpresents 陶山音樂",
+        "verified": false,
+        "reveal_start": 33,
+        "reveal_end": 63,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Without You》—高爾宣",
+      "acceptable_answers": [
+        "Without You"
+      ],
+      "hint": "歌名是英文，意思是沒有你",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SKRpresents 陶山音樂。影片總長 185 秒。歌詞時間軸 LRCLIB #33550663（音檔 185 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q32",
+      "bank": "bank-16",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=x3bDhtuC5yk",
+        "start": 259,
+        "end": 289,
+        "source": "茄子蛋EggPlantEgg",
+        "verified": false,
+        "reveal_start": 15,
+        "reveal_end": 45,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《浪子回頭》—茄子蛋",
+      "acceptable_answers": [
+        "浪子回頭",
+        "浪子回頭 茄子蛋",
+        "茄子蛋 浪子回頭"
+      ],
+      "hint": "歌名是改過自新的成語",
+      "points": 300,
+      "difficulty": "hard",
+      "year": 2017,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：茄子蛋EggPlantEgg。影片總長 291 秒。歌詞時間軸 LRCLIB #13656464（音檔 290 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q33",
+      "bank": "bank-16",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=hDj47GTTjpQ",
+        "start": 96,
+        "end": 126,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 41,
+        "reveal_end": 71,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《SPOTLIGHT》—頑童MJ116",
+      "acceptable_answers": [
+        "SPOTLIGHT"
+      ],
+      "hint": "歌名是舞台上的聚光燈",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 229 秒。歌詞時間軸 LRCLIB #31946983（音檔 215 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q34",
+      "bank": "bank-16",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🤐🌸",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=VOtZ94JT-xQ",
+        "start": null,
+        "end": null,
+        "source": "Timeless Music",
+        "verified": false,
+        "reveal_start": 206,
+        "reveal_end": 236,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《無言花》—江蕙",
+      "acceptable_answers": [
+        "無言花"
+      ],
+      "hint": "不會說話的植物",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Timeless Music。影片總長 265 秒。歌詞時間軸 LRCLIB #15655086（音檔 265 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q35",
+      "bank": "bank-16",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=p_fEh6dBAG0",
+        "start": null,
+        "end": null,
+        "source": "美秀集團 Amazing Show",
+        "verified": false,
+        "reveal_start": 27,
+        "reveal_end": 57,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《細粒的目睭》—美秀集團",
+      "acceptable_answers": [
+        "細粒的目睭",
+        "《細粒的目睭》—美秀集團",
+        "細粒的目睭 美秀集團"
+      ],
+      "hint": "歌名和小小的眼睛有關",
+      "points": 100,
+      "difficulty": "easy",
+      "year": 2016,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：美秀集團 Amazing Show。影片總長 315 秒。歌詞時間軸 LRCLIB #8987006（音檔 309 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      },
+      "lyrics_ref": {
+        "id": 8987006,
+        "from": 33.2,
+        "to": 39.2
+      }
+    },
+    {
+      "id": "b16-q36",
+      "bank": "bank-16",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=zJx6v_APhWA",
+        "start": 122,
+        "end": 152,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 235,
+        "reveal_end": 265,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《辣台妹》—頑童MJ116",
+      "acceptable_answers": [
+        "辣台妹"
+      ],
+      "hint": "稱讚台灣女生",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 292 秒。歌詞時間軸 LRCLIB #20978919（音檔 267 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。不遮蔽原畫面，靜音播放。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q37",
+      "bank": "bank-16",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=6P8_hBRYxjw",
+        "start": 0,
+        "end": 30,
+        "source": "玖壹壹",
+        "verified": false,
+        "reveal_start": 194,
+        "reveal_end": 224,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《9453》—玖壹壹",
+      "acceptable_answers": [
+        "9453",
+        "9453 玖壹壹",
+        "《9453》—玖壹壹"
+      ],
+      "hint": "歌名是四個數字組成的網路用語",
+      "points": 200,
+      "difficulty": "medium",
+      "year": 2015,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：玖壹壹。影片總長 276 秒。歌詞時間軸 LRCLIB #14991160（音檔 238 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。注意：MV 開頭可能有劇情或空白。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q38",
+      "bank": "bank-16",
+      "round": 4,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=7jYDYon4sGQ",
+        "start": 55,
+        "end": 85,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 55,
+        "reveal_end": 85,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Last Dance》—伍佰",
+      "acceptable_answers": [
+        "Last Dance"
+      ],
+      "hint": "歌名是最後一支舞，也因《想見你》再度走紅",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 274 秒。歌詞時間軸 LRCLIB #14439038（音檔 274 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q39",
+      "bank": "bank-16",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=IE06OrYg_qk",
+        "start": 186,
+        "end": 216,
+        "source": "滾石唱片 ROCK RECORDS",
+        "verified": false,
+        "reveal_start": 183,
+        "reveal_end": 213,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《墓仔埔也敢去》—伍佰",
+      "acceptable_answers": [
+        "墓仔埔也敢去"
+      ],
+      "hint": "歌名提到很恐怖的地方",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：滾石唱片 ROCK RECORDS。影片總長 217 秒。歌詞時間軸 LRCLIB #32988460（音檔 220 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b16-q40",
+      "bank": "bank-16",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=btPv0-d3NbE",
+        "start": 138,
+        "end": 168,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 35,
+        "reveal_end": 65,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《星期五晚上》—Energy",
+      "acceptable_answers": [
+        "星期五晚上"
+      ],
+      "hint": "週末前夕的派對歌",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 234 秒。歌詞時間軸 LRCLIB #36656464（音檔 235 秒）。副歌起點已用本機語音辨識比對實際演唱確認（2026-12-28）。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    }
+  ]
+}
