@@ -806,7 +806,7 @@ class PhoneFocusTest(unittest.TestCase):
         self.assertIn("classList.toggle('answering',", html)
         # 作答區撐滿剩餘空間，選項是大按鈕
         self.assertIn("#answerbox{flex:1;min-height:62vh;display:flex", html)
-        self.assertIn("#options button{min-height:13vh}", html)
+        self.assertIn("#options button{min-height:10vh}", html)
         # 結算/頒獎手機只提示看電視（分數與獎項只在電視）
         self.assertIn("看電視結算", html)
         self.assertIn("看電視頒獎", html)
@@ -846,11 +846,14 @@ class PhoneAnswerTest(unittest.TestCase):
         self.assertEqual(ps["leaderboard"], [])
         self.assertNotIn("score", ps["me"])
         self.assertTrue(ps["me"]["submitted"])
-        # 全員作答完系統自動結算計分（不需主持人按）
-        points = game.award_value(game.question)
-        self.assertEqual(game.scores.get("team-1"), points)
+        # 全員作答完要等題目播完，才自動結算計分（不需主持人按）
+        self.assertEqual(game.phase, "playing")
+        game.host_action("media_ended", {"key": game.play["key"]})
+        points = game.base_value(game.question)
+        self.assertGreaterEqual(game.player_scores.get(red["id"]), points)
+        self.assertEqual(game.scores.get("team-1"),
+                         game.player_scores.get(red["id"]))
         self.assertEqual(game.scores.get("team-2", 0), 0)
-        self.assertEqual(game.player_scores.get(red["id"]), points)
         self.assertEqual(game.phase, "revealed")
         self.assertEqual(len(game.host_state()["submissions"]), 2)
 
@@ -951,6 +954,9 @@ class ThemedBanksTest(unittest.TestCase):
         self.assertTrue(game._public_question()["clue_text"])
         self.assertTrue(server.media_ready(game.question))
         self.assertEqual(len(game.question_options()), 4)
+        # 表情符號題一律用輸入，選「全部四選一」也一樣
+        game.host_action("set_answer_mode", {"answer_mode": "choice"})
+        self.assertEqual(game.answer_format(), "input")
         # 西洋題組的選項不混進其他主題（中日韓）的歌
         for q in self.banks["bank-17"]["questions"]:
             for option in game.question_options(q):
@@ -969,22 +975,6 @@ class ThemedBanksTest(unittest.TestCase):
                  if q["answer"].startswith("《告白氣球》"))
         self.assertTrue(all("周杰倫" in o for o in game.question_options(q)))
 
-    def test_partial_credit_rules(self):
-        game = server.Game(self.banks, room_code="TEST")
-        q = next(q for q in self.banks["bank-12"]["questions"]
-                 if q["answer"].startswith("《告白氣球》"))
-
-        def match(text):
-            return game._match_answer(
-                game._norm_answer(text), q["answer"],
-                [q["answer"], *q["acceptable_answers"]])
-        self.assertEqual(match("告白氣球"), "full")
-        self.assertEqual(match("周杰倫 告白氣球"), "full")
-        self.assertEqual(match("周杰倫"), "partial")
-        self.assertEqual(match("氣球"), "partial")
-        self.assertEqual(match("告"), "none")
-        self.assertEqual(match("好"), "none")
-
     def test_choice_wrong_same_artist_gets_nothing(self):
         game = server.Game(self.banks, room_code="TEST")
         game.host_action("select_bank", {"bank_id": "bank-12"})
@@ -992,13 +982,15 @@ class ThemedBanksTest(unittest.TestCase):
         red = game.join_player("TEST", "小明", "team-1", None)
         game.join_player("TEST", "小華", "team-2", None)
         game.host_action("start_game", {})
-        game.host_action("open_answering", {})
         self.assertTrue(game.question["answer"].startswith("《告白氣球》"))
+        game.question["type"] = "music_chorus"  # 原本是表情符號題，一律用輸入
+        game.host_action("open_answering", {})
         wrong = next(o for o in game.question_options()
                      if o != game.question["answer"])
         self.assertIn("周杰倫", wrong)
         game.submit_answer(red["token"], wrong)
-        self.assertEqual(game.submissions[red["id"]]["auto_match"], "none")
+        sub = game.submissions[red["id"]]
+        self.assertFalse(sub["title_ok"] or sub["artist_ok"])
 
     def test_display_sound_mutes_host(self):
         game = server.Game(self.banks, room_code="TEST")

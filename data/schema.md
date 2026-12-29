@@ -49,9 +49,9 @@
 | `end` | number \| null | 播放終點秒數（實測後填） |
 | `source` | string \| null | 來源說明（如官方頻道名稱） |
 | `verified` | boolean | 是否已實際播放實測 |
-| `reveal_start`／`reveal_end` | number | 揭曉播放副歌段起訖秒數（約30秒，bank-6 音樂題） |
+| `reveal_start`／`reveal_end` | number | 揭曉播放副歌段起訖秒數（bank-9 起 60 秒；其他題庫約 30 秒） |
 
-| `reveal_video` | boolean | `true`＝揭曉播副歌＋MV 畫面（bank-9 起必填，`reveal_start`～`reveal_end` 須 30 秒） |
+| `reveal_video` | boolean | `true`＝揭曉播副歌＋MV 畫面（bank-9 起必填，`reveal_start`～`reveal_end` 須 60 秒） |
 
 ### `lyrics_ref` 物件（bank-9 起的歌詞題）
 
@@ -118,7 +118,7 @@
 |---|---|---|
 | `buzz_enabled` | boolean | 本題是否開放手機搶答 |
 | `lockout_seconds` | number | 答錯後該玩家／該隊鎖定秒數（或至本題結束，取先到者） |
-| `answer_parts` | string[] | 答案組成：台劇題 `["劇名"]`，音樂題 `["歌名", "歌手"]`（半分判定用） |
+| `answer_parts` | string[] | 答案組成：台劇題 `["劇名"]`，音樂題 `["歌名", "歌手"]`（決定要不要另外判定歌手） |
 
 
 ## 媒體與本機快取
