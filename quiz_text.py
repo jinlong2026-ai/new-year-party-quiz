@@ -163,13 +163,16 @@ def title_variants(answer, accepted=()):
     return list(dict.fromkeys(v for v in out if v))
 
 
-def grade(text, answer, accepted=(), ratio=0.6, other_titles=frozenset()):
+def grade(text, answer, accepted=(), ratio=0.6, other_titles=frozenset(),
+          also_artists=()):
     """輸入題自動判定，回傳 (歌名或劇名對不對, 歌手對不對)。
 
     打對 ratio（預設 6 成）的字就算對；但完整打出題庫裡另一首歌的歌名時算錯，
     避免「想見你」「想念你」這種只差一個字的歌互相過關。
+    also_artists：翻唱歌的原唱，打原唱也算答對歌手。
     """
     title, artist = split_answer(answer)
+    artist = "、".join([artist, *also_artists]) if artist else artist
     targets = title_variants(answer, accepted)
     typed = norm(text)
     if not typed:

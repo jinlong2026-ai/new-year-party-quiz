@@ -1101,7 +1101,8 @@ class Game:
             title_ok, artist_ok = grade(
                 text, q["answer"], q.get("acceptable_answers") or [],
                 ratio=self.settings["match_percent"] / 100,
-                other_titles=self._other_titles(q))
+                other_titles=self._other_titles(q),
+                also_artists=q.get("also_artists") or [])
         return {"answer": text, "unknown": unknown, "title_ok": title_ok,
                 "artist_ok": artist_ok, "hinted": self.hint_shown,
                 "marked": False, "reaction_ms": reaction_ms}

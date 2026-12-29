@@ -25,7 +25,7 @@ THEMED_TYPES = {
 }
 LYRICS_REF_TYPES = {"music_lyrics_text", "music_lyrics_zhuyin",
                     "music_lyrics_english"}
-BANK_COUNT = 18
+BANK_COUNT = 19
 DIFFICULTIES = {"easy", "medium", "hard"}
 MEDIA_STATUSES = {"to_verify", "verified", "needs_manual_check",
                   "not_found"}
@@ -64,6 +64,10 @@ def check_themed(doc, questions) -> list[str]:
             errors.append(f"{qid}: notes 須註明影片總長")
         elif end is not None and end > int(total.group(1)):
             errors.append(f"{qid}: 揭曉段超過影片總長")
+        also = q.get("also_artists", [])
+        if not isinstance(also, list) or not all(
+                isinstance(a, str) and a for a in also):
+            errors.append(f"{qid}: also_artists 須為歌手名稱陣列")
         if title and title.lower() in (q.get("hint") or "").lower():
             errors.append(f"{qid}: hint 含歌名")
         is_text = q.get("type") in LYRICS_REF_TYPES | {"music_emoji"}

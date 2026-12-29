@@ -1,12 +1,12 @@
 # 題庫資料格式（schema）
 
-每套題庫一個 JSON 檔：`data/banks/bank-{1..18}.json`。
+每套題庫一個 JSON 檔：`data/banks/bank-{1..19}.json`。
 
 ## 檔案層級
 
 | 欄位 | 型別 | 說明 |
 |---|---|---|
-| `bank_id` | string | `bank-1`～`bank-18` |
+| `bank_id` | string | `bank-1`～`bank-19` |
 | `theme` | string | 主題題組（bank-9 起）才有：40 題、4 回合 × 10、無備用題；四選一干擾項只從同題組抽 |
 | `title` | string | 題庫名稱（主持人選庫畫面顯示） |
 | `target_duration_minutes` | number | 目標遊玩時間（120） |
@@ -31,6 +31,7 @@
 | `media_status` | string | ✓ | `verified`（官方連結與起訖秒數已查證）／`needs_manual_check`（有官方來源與候選片段，確切秒數或來源身分待人工確認）／`not_found`（找不到可靠來源，url 須為 null）／`to_verify`（未查證） |
 | `answer` | string | ✓ | 標準答案（劇名，或《歌名》—歌手） |
 | `acceptable_answers` | string[] | ✓ | 可接受的其他答法（簡稱、英文名等） |
+| `also_artists` | string[] |  | 翻唱題的原唱（bank-19）；玩家打原唱也算答對歌手，屬私有欄位，不下發手機 |
 | `hint` | string | ✓ | 主持人可選的提示，不得含答案字詞 |
 | `points` | number | ✓ | 基本分：easy 100／medium 200／hard 300 |
 | `difficulty` | string | ✓ | `easy`／`medium`／`hard` |

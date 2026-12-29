@@ -34,6 +34,12 @@ class GradeTest(unittest.TestCase):
         self.check("想念你", "《想見你》—八三夭", (False, False),
                    other_titles={"想念你"})
 
+    def test_original_singer_also_counts(self):
+        for name in ("張惠妹", "那英"):
+            self.check(f"默 {name}", "《默》—張惠妹", (True, True),
+                       also_artists=["那英"])
+        self.check("默 那英", "《默》—張惠妹", (True, False))
+
     def test_listing_many_titles_is_wrong(self):
         self.check("晴天 稻香 告白氣球", "《告白氣球》—周杰倫", (False, False),
                    other_titles={"晴天", "稻香"})
