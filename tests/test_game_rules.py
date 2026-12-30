@@ -197,6 +197,7 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(game.q_index, 1)
 
     def test_show_submissions_still_settles_when_media_ends(self):
+        self.game.host_action("update_settings", {"values": {"play_full": True}})
         for n in range(3):
             self.answer(n, unknown=n > 0, text="告白氣球" if n == 0 else "")
         self.game.host_action("show_submissions", {})
@@ -208,7 +209,20 @@ class FlowTest(unittest.TestCase):
         self.game.host_action("open_answering", {})
         self.assertEqual(self.game.open_at, opened)
 
-    def test_everyone_answered_waits_for_full_play(self):
+    def test_reveals_as_soon_as_everyone_has_answered(self):
+        self.answer(0, "告白氣球")
+        self.answer(1, unknown=True)
+        self.assertEqual(self.game.phase, "playing")
+        question_play = self.game.play["key"]
+        self.answer(2, "稻香")
+        self.assertEqual(self.game.phase, "revealed")
+        self.assertEqual(self.game.play["limit"], 60)
+        # 題目晚到的播完回報不能把解答當成播完
+        self.game.host_action("media_ended", {"key": question_play})
+        self.assertIsNone(self.game.finished_key)
+
+    def test_everyone_answered_waits_when_play_full_is_on(self):
+        self.game.host_action("update_settings", {"values": {"play_full": True}})
         for n in range(3):
             self.answer(n, "告白氣球")
         self.assertEqual(self.game.phase, "playing")
@@ -308,6 +322,7 @@ class FlowTest(unittest.TestCase):
 
     def test_text_question_is_timed_by_server(self):
         game = self.game
+        game.host_action("update_settings", {"values": {"play_full": True}})
         game.active_questions()[1]["type"] = "music_emoji"
         game.host_action("next_question", {})
         self.fire(server.Game._countdown_done)

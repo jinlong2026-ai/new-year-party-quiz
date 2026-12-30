@@ -10,7 +10,7 @@ SETTINGS = {
     "question_seconds": (30, 5, 120, "每題播放／歌詞顯示秒數"),
     "reveal_seconds": (60, 5, 180, "解答播放秒數上限"),
     "reveal_idle_seconds": (15, 3, 120, "沒有解答影音時停留秒數"),
-    "play_full": (True, None, None, "全員答完也要等題目播完才公布"),
+    "play_full": (False, None, None, "全員答完仍等題目播完才公布"),
     "replay_gap": (3, 0, 30, "有人沒答時，幾秒後重播一次"),
     "auto_next": (False, None, None, "解答播完自動進下一題"),
     "shuffle": (True, None, None, "每次開局題目順序隨機"),

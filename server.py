@@ -919,7 +919,7 @@ class Game:
         return len(self.players) - len(self.unanswered())
 
     def _settle_if_ready(self):
-        """全員答完、題目也播完就自動結算。"""
+        """全員答完就自動結算（play_full 打開時要等題目播完）。"""
         if self.phase != "playing" or self.scored or not self.players \
                 or not (self.answering_open or self.submissions_visible) \
                 or self.unanswered():

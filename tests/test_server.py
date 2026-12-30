@@ -850,9 +850,8 @@ class PhoneAnswerTest(unittest.TestCase):
         self.assertEqual(ps["leaderboard"], [])
         self.assertNotIn("score", ps["me"])
         self.assertTrue(ps["me"]["submitted"])
-        # 全員作答完要等題目播完，才自動結算計分（不需主持人按）
-        self.assertEqual(game.phase, "playing")
-        game.host_action("media_ended", {"key": game.play["key"]})
+        # 全員作答完就自動結算並公布，不等題目播完，也不需主持人按
+        self.assertEqual(game.phase, "revealed")
         points = game.base_value(game.question)
         self.assertGreaterEqual(game.player_scores.get(red["id"]), points)
         self.assertEqual(game.scores.get("team-1"),
