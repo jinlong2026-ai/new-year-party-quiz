@@ -2611,17 +2611,14 @@ body.display .display-wait{font-size:clamp(1.8rem,3.5vw,2.8rem);color:#a8542a;ma
 .scorebar i{border-radius:999px}
 table td{padding:.55rem .5rem;font-variant-numeric:tabular-nums}
 .versus{gap:1rem}
-/* 主持人頁排行榜：兩隊上下排，隊名在左、分數在右，不放 VS */
-#board .versus{grid-template-columns:minmax(0,1fr);gap:.8rem}
-#board .vs{display:none}
-#board .teamcard{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
-gap:.5rem;padding:.8rem 1rem;text-align:left}
-#board .tname{padding:.3rem 0 .3rem .4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#board .tscore{grid-column:3;font-size:2.4rem}
-#board .leadbadge{grid-column:2;grid-row:1}
-#board .scorebar{grid-column:1/-1;width:100%;max-width:none;height:1rem;margin:0}
-#board .teamcard .row{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0}
+/* 主持人頁排行榜：兩隊左右等寬、整組置中不撐滿，長隊名截斷 */
+#board .versus{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);max-width:720px;margin:0 auto}
+#board .tname{padding:.3rem 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#board .tscore{font-size:clamp(1.8rem,7vw,3.1rem)}
+#board .leadbadge{position:absolute;top:-.8rem;left:50%;transform:translateX(-50%)}
+#board .teamcard .row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.7rem 0 0}
 #board .teamcard .row button{padding:.45rem 0;font-size:1rem}
+@media(max-width:600px){#board .versus{grid-template-columns:repeat(2,minmax(0,1fr))}#board .vs{display:none}}
 .retrotv,.turntable{filter:drop-shadow(0 24px 44px rgba(120,84,50,.28))}
 input,select{border-radius:.75rem;padding:.72rem .85rem}
 input:focus,select:focus{outline:2px solid #c96f3b;outline-offset:1px}
