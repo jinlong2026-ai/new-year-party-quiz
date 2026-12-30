@@ -595,6 +595,8 @@ class Game:
         self.answer_mode = "mixed"  # mixed | choice | input（手機作答方式）
         self.reserve_enabled = False  # 備用加賽題預設不計入核心流程
         self.q_index = 0
+        self.order = None  # 本局的題目順序（開局時產生）；None＝題庫檔案順序
+        self._options_cache = {}
         self.buzz_state = "closed"   # closed | open | locked
         self.winner = None
         self.locked_entities = set()
@@ -631,15 +633,28 @@ class Game:
     def bank(self):
         return self.banks.get(self.bank_id)
 
-    def core_questions(self):
+    def all_questions(self):
         if not self.bank:
             return []
-        return [q for q in self.bank["questions"] if not q.get("reserve")]
+        return self.order or self.bank["questions"]
+
+    def core_questions(self):
+        return [q for q in self.all_questions() if not q.get("reserve")]
 
     def reserve_questions(self):
-        if not self.bank:
-            return []
-        return [q for q in self.bank["questions"] if q.get("reserve")]
+        return [q for q in self.all_questions() if q.get("reserve")]
+
+    def _new_order(self):
+        """開局時決定題目順序；回合跟著位置走，所以每回合題數不變。"""
+        self.order = None
+        self._options_cache = {}  # 選項會避開出過的題目，順序變了要重算
+        if self.settings["shuffle"]:
+            order = []
+            for group in (self.core_questions(), self.reserve_questions()):
+                picked = random.sample(group, len(group))
+                order += [{**q, "round": slot["round"]}
+                          for q, slot in zip(picked, group)]
+            self.order = order
 
     def active_questions(self):
         """預設只出核心題；主持人啟用備用加賽後接續備用題。"""
@@ -851,6 +866,8 @@ class Game:
                 self.finished_key = key
                 if self.settings["auto_next"]:
                     self.act_next_question({})
+                else:
+                    self.message = "解答播完了，主持人按「下一題」繼續"
             elif self.phase == "playing" and not self.scored:
                 self.finished_key = key
                 self.media_done = True
@@ -860,8 +877,8 @@ class Game:
                     gap = self.settings["replay_gap"]
                     self.message = f"還有人沒作答，{gap} 秒後重播一次"
                     self._later(gap, self._replay, key)
-                else:  # 重播完還沒答的就算沒答，不讓全場空等
-                    self.act_close_answering({})
+                else:
+                    self.message = "全部答完才會公布答案"
             else:
                 return
             self.broadcast()
@@ -874,6 +891,20 @@ class Game:
                 self._begin_play("q")
                 self.message = "重播一次，還沒作答的快回答！"
                 self.broadcast()
+
+    def waiting_for(self):
+        """重播完還沒作答的人（暱稱），電視會點名。"""
+        if self.phase != "playing" or not self.answering_open \
+                or self.media_plays < 2 or not self.play \
+                or self.finished_key != self.play["key"]:
+            return []
+        return [self.players[pid]["nickname"] for pid in self.unanswered()]
+
+    def _require_all_answered(self, p):
+        """全部答完才能公布；主持人確認過（force）才可以提早。"""
+        if self.answering_open and self.unanswered() and not p.get("force"):
+            raise GameError(
+                f"還有人沒作答（{self.answered_count()}/{len(self.players)}）", 409)
 
     def unanswered(self):
         return [pid for pid in self.players if pid not in self.submissions]
@@ -1037,7 +1068,8 @@ class Game:
         title, artist = split_answer(q["answer"])
         own = self.banks.get(q["bank"]) or {}
         played = set()
-        for other in own.get("questions") or []:
+        for other in (self.all_questions() if own is self.bank
+                      else own.get("questions") or []):
             if other["id"] == q["id"]:
                 break
             played.add(norm(split_answer(other["answer"])[0]))
@@ -1305,6 +1337,7 @@ class Game:
         self.settlement_round = None
         self.last_overtake = None
         self.q_index = 0
+        self._new_order()
         self._load_question()
         self.message = "遊戲開始！播放線索後開放全員作答"
 
@@ -1400,9 +1433,10 @@ class Game:
 
     def act_close_answering(self, p):
         """結束作答並結算（計分公式見 game_rules.py）。
-        個人分照給；隊伍分是全隊平均（人數不同也公平）。"""
+        隊伍分是全隊個人分加總。"""
         if self.phase != "playing" or not self.question or self.scored:
             raise GameError("目前沒有可結算的題目", 409)
+        self._require_all_answered(p)
         self.answering_open = False
         self.scored = True
         self._apply_scores()
@@ -1413,11 +1447,7 @@ class Game:
         """依目前判定算分；改判時只補差額，手動加減的分數不受影響。"""
         q = self.question
         if self.applied is None:
-            team_size = {}
-            for player in self._members().values():
-                entity = self.entity_of(player)
-                team_size[entity] = team_size.get(entity, 0) + 1
-            self.applied = {"personal": {}, "team": {}, "team_size": team_size,
+            self.applied = {"personal": {}, "team": {},
                             "members": self._members(),
                             "stats": copy.deepcopy(self.player_stats)}
         members = self.applied["members"]
@@ -1429,10 +1459,9 @@ class Game:
             for table in (self.player_scores, self.player_round_scores):
                 table[pid] = table.get(pid, 0) + diff
         deltas = {}
-        for entity, size in self.applied["team_size"].items():
-            total = sum(points for pid, points in personal.items()
-                        if self.entity_of(members[pid]) == entity)
-            deltas[entity] = round(total / size)
+        for entity in {self.entity_of(m) for m in members.values()}:
+            deltas[entity] = sum(points for pid, points in personal.items()
+                                 if self.entity_of(members[pid]) == entity)
             diff = deltas[entity] - self.applied["team"].get(entity, 0)
             if diff:
                 self._add_points(entity, None, diff, before)
@@ -1554,6 +1583,7 @@ class Game:
     def act_reveal(self, p):
         if self.phase != "playing" or not self.question:
             raise GameError("目前沒有可揭曉的題目", 409)
+        self._require_all_answered(p)
         self.answering_open = False
         self._enter_reveal()
         self.message = "答案揭曉"
@@ -1854,6 +1884,7 @@ class Game:
             "answer_format": self.answer_format(),
             "answering_open": self.answering_open,
             "submitted_count": self.answered_count(),
+            "waiting_for": self.waiting_for(),
             "play": self.play if self.phase in ("playing", "revealed") else None,
             "load_seq": self.load_seq, "hint_shown": self.hint_shown,
             "hint_votes": self.hint_tally()[0],
@@ -3293,6 +3324,7 @@ function tvStageHtml(q) {
         ? '<div class="kq-options">' + q.options.map((o, i) => '<div class="kq-opt"><span class="shape">' +
             'ABCD'[i] + '</span>' + esc(o) + '</div>').join('') + '</div>'
         : '<div class="tvhow">📱 用手機輸入' + esc(q.answer_parts.join('＋')) + '</div>') +
+      (S.waiting_for.length ? '<div class="tvhint">⏳ 等 ' + esc(S.waiting_for.join('、')) + ' 作答</div>' : '') +
       (S.hint_shown ? '<div class="tvhint">💡 ' + esc(q.hint) + '（之後答對拿 ' + setting('hint_percent') + '% 分數）</div>'
         : S.hint_votes ? '<div class="tvvote">💡 想看提示 ' + S.hint_votes + ' / ' + S.hint_votes_needed + ' 票</div>' : '');
   }
@@ -3485,7 +3517,7 @@ function renderStage() {
         '<div class="row" style="justify-content:center">' +
         (S.submitted_count >= S.player_count && S.player_count > 0
           ? '<button class="good" style="font-size:1.2rem" onclick="act(\\'show_submissions\\')">👀 秀出全員回答</button>' : '') +
-        '<button class="good" style="font-size:1.2rem" onclick="act(\\'close_answering\\')">⏹️ 結束作答並結算</button></div>';
+        '<button class="good" style="font-size:1.2rem" onclick="endEarly(\\'close_answering\\')">⏹️ 結束作答並結算</button></div>';
     } else if (S.submissions_visible && S.submissions && S.submissions.length) {
       h += '<div class="winner">👀 全員回答</div>' + answersHtml(q) +
         '<div class="row" style="justify-content:center">' +
@@ -3500,7 +3532,7 @@ function renderStage() {
     h += '<div class="row" style="justify-content:center">' +
       (S.hint_shown ? '<span>💡 提示：' + esc(q.hint) + '</span>'
         : '<button class="secondary" onclick="act(\\'show_hint\\')">💡 顯示提示（' + S.hint_votes + ' / ' + S.hint_votes_needed + ' 票）</button>') +
-      '<button class="secondary" onclick="act(\\'reveal\\')">公布答案（本題結束）</button>' +
+      '<button class="secondary" onclick="endEarly(\\'reveal\\')">公布答案（本題結束）</button>' +
       '<button class="secondary" onclick="showAnswer=false;nextQuestion()">跳過本題</button>' +
       (S.reserve_available
         ? '<button class="secondary" onclick="act(\\'enable_reserve\\')">＋ 啟用備用加賽題</button>' : '') +
@@ -3729,6 +3761,12 @@ function toggleProjector() {
   if (on) goFull(); else leaveFull();
   render();
 }
+// 全部答完才公布；還有人沒答時要主持人確認才能提早
+function endEarly(action) {
+  const names = S.answering_open ? S.answers.filter(x => !x.answered).map(x => x.nickname) : [];
+  if (names.length && !confirm('還沒作答：' + names.join('、') + '\\n確定不等他們，直接公布？')) return;
+  act(action, {force: true});
+}
 function nextQuestion() { act('next_question', {load_seq: S.load_seq}); }
 document.addEventListener('keydown', e => {
   if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
@@ -3738,11 +3776,11 @@ document.addEventListener('keydown', e => {
   if (!document.body.classList.contains('projector')) return;
   if (e.code === 'Space') { e.preventDefault(); mediaToggle(); }
   else if (k === 'o') act('open_answering');
-  else if (k === '1') act('close_answering');
+  else if (k === '1') endEarly('close_answering');
   
   
   else if (k === 'h') act('show_hint');
-  else if (k === 'r') act('reveal');
+  else if (k === 'r') endEarly('reveal');
   else if (k === 's' && S.scored && !S.scores_published) act('publish_scores');
   else if (k === 'n') nextQuestion();
 });

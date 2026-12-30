@@ -14,7 +14,11 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import game_rules  # noqa: E402
 import server  # noqa: E402
+
+# 測試要指定第幾題，先關掉隨機順序；隨機本身另有測試
+game_rules.SETTINGS["shuffle"] = (False, None, None, "每次開局題目順序隨機")
 
 HOST_TOKEN = "test-host-token"
 ROOM = "TEST"

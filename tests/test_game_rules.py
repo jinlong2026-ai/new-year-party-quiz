@@ -8,6 +8,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import game_rules  # noqa: E402
 import server  # noqa: E402
 
+# 測試要指定第幾題，先關掉隨機順序；隨機本身另有測試
+game_rules.SETTINGS["shuffle"] = (False, None, None, "每次開局題目順序隨機")
+
 
 def sub(title=True, artist=False, hinted=False, ms=30000):
     return {"title_ok": title, "artist_ok": artist, "hinted": hinted,
@@ -103,16 +106,62 @@ class FlowTest(unittest.TestCase):
         self.answer(2, "稻香")  # 已播滿過，最後一人答完就公布
         self.assertEqual(game.phase, "revealed")
         self.assertEqual((game.play["by"], game.play["limit"]), ("page", 60))
-        self.ended()
+        self.ended()  # 解答播完停著，等主持人按下一題
+        self.assertEqual((game.phase, game.q_index), ("revealed", 0))
+        game.host_action("next_question", {})
         self.assertEqual((game.phase, game.q_index), ("playing", 1))
 
-    def test_replay_ends_the_question_for_those_who_never_answer(self):
+    def test_never_reveals_until_everyone_has_answered(self):
+        game = self.game
         self.answer(0, "告白氣球")
+        self.assertEqual(game.waiting_for(), [])
         self.ended()
         self.fire(server.Game._replay)
         self.ended()
+        self.assertEqual(game.phase, "playing")
+        self.assertEqual(game.host_state(display=True)["waiting_for"], ["乙", "丙"])
+        for action in ("close_answering", "reveal"):
+            with self.assertRaises(server.GameError):
+                game.host_action(action, {})
+        self.answer(1, unknown=True)
+        self.assertEqual(game.phase, "playing")
+        self.answer(2, unknown=True)
+        self.assertEqual(game.phase, "revealed")
+
+    def test_waiting_ends_when_the_last_one_leaves(self):
+        self.answer(0, "告白氣球")
+        self.answer(1, unknown=True)
+        self.ended()
+        self.fire(server.Game._replay)
+        self.ended()
+        self.game.leave_player(self.players[2]["token"])
         self.assertEqual(self.game.phase, "revealed")
-        self.assertGreater(self.game.player_scores[self.players[0]["id"]], 0)
+
+    def test_team_score_is_the_sum_of_its_members(self):
+        game = self.game
+        for n in range(3):
+            self.answer(n, "告白氣球")
+        self.ended()
+        red = [game.player_scores[p["id"]] for p in self.players[:2]]
+        self.assertEqual(game.scores["team-1"], sum(red))
+        self.assertGreater(game.scores["team-1"], game.scores["team-2"])
+
+    def test_each_game_shuffles_the_questions(self):
+        game = self.game
+        plain = [q["id"] for q in game.active_questions()]
+        rounds = [q["round"] for q in game.active_questions()]
+        game.host_action("update_settings", {"values": {"shuffle": True}})
+        seen = set()
+        for _ in range(3):
+            game.host_action("start_game", {})
+            order = game.active_questions()
+            self.assertEqual(sorted(q["id"] for q in order), sorted(plain))
+            self.assertEqual([q["round"] for q in order], rounds)
+            seen.add(tuple(q["id"] for q in order))
+            # 選項避開這一局已經公布過的答案，不是檔案順序
+            shown = {q["answer"] for q in order[:5]}
+            self.assertFalse(shown & set(game.question_options(order[5])))
+        self.assertEqual(len(seen), 3)
 
     def test_player_who_disconnects_after_answering_still_scores(self):
         game, pid = self.game, self.players[0]["id"]
@@ -126,7 +175,7 @@ class FlowTest(unittest.TestCase):
         self.ended()
         self.assertGreater(game.player_scores[pid], 100)
         self.assertEqual(game.scores["team-1"],
-                         round(game.player_scores[pid] / 2))
+                         game.player_scores[pid])
         game.host_action("mark_answer", {"player_id": pid, "field": "title_ok",
                                          "value": False})
         self.assertEqual(game.player_scores[pid], 0)
@@ -143,8 +192,7 @@ class FlowTest(unittest.TestCase):
     def test_late_next_click_does_not_skip_the_new_question(self):
         game = self.game
         seq = game.load_seq
-        game.host_action("reveal", {})
-        self.ended()  # 自動換到第 2 題
+        game.host_action("next_question", {"load_seq": seq})
         game.host_action("next_question", {"load_seq": seq})
         self.assertEqual(game.q_index, 1)
 
@@ -167,11 +215,11 @@ class FlowTest(unittest.TestCase):
         self.ended()
         self.assertEqual(self.game.phase, "revealed")
 
-    def test_auto_next_can_be_turned_off(self):
-        self.game.host_action("update_settings", {"values": {"auto_next": False}})
-        self.game.host_action("reveal", {})
+    def test_auto_next_can_be_turned_on(self):
+        self.game.host_action("update_settings", {"values": {"auto_next": True}})
+        self.game.host_action("reveal", {"force": True})
         self.ended()
-        self.assertEqual(self.game.phase, "revealed")
+        self.assertEqual((self.game.phase, self.game.q_index), ("playing", 1))
 
     def test_live_answers_only_on_host_and_regrade_before_and_after(self):
         game = self.game
@@ -193,21 +241,21 @@ class FlowTest(unittest.TestCase):
         pid = self.players[0]["id"]
         full = game.player_scores[pid]
         self.assertGreater(full, 200)
-        self.assertEqual(game.scores["team-1"], round(full / 2))
+        self.assertEqual(game.scores["team-1"], full)
         self.assertEqual(game.player_stats[pid]["correct"], 1)
         # 公布後改判：補差額，中間手動加的分數保留
         game.host_action("adjust_score", {"entity_id": "team-1",
                                           "player_id": pid, "delta": 30})
         game.host_action("mark_answer", {**mark, "value": False})
         self.assertEqual(game.player_scores[pid], 130)
-        self.assertEqual(game.scores["team-1"], 80)
+        self.assertEqual(game.scores["team-1"], 130)
         self.assertEqual(game.player_stats[pid]["correct"], 0)
         with self.assertRaises(server.GameError):
             game.host_action("mark_answer", {**mark, "value": "yes"})
 
     def test_history_keeps_previous_questions(self):
         self.answer(0, "告白氣球")
-        self.game.host_action("close_answering", {})
+        self.game.host_action("close_answering", {"force": True})
         self.game.host_action("next_question", {})
         self.assertEqual(len(self.game.records), 1)
         record = self.game.records[0]
@@ -270,7 +318,7 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(self.fire(server.Game._play_finished), 30)
         self.assertEqual(game.phase, "revealed")
 
-    def test_text_question_gets_one_more_round_then_settles(self):
+    def test_text_question_gets_one_more_round_then_waits(self):
         game = self.game
         game.active_questions()[1]["type"] = "music_emoji"
         game.host_action("next_question", {})
@@ -279,7 +327,8 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(game.phase, "playing")
         self.fire(server.Game._replay)
         self.fire(server.Game._play_finished)
-        self.assertEqual(game.phase, "revealed")
+        self.assertEqual(game.phase, "playing")
+        self.assertEqual(game.waiting_for(), ["甲", "乙", "丙"])
 
     def test_typing_dont_know_counts_as_unknown(self):
         self.answer(0, "我不知道")
