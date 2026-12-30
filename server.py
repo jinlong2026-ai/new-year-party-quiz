@@ -2700,6 +2700,16 @@ button.mark.on{background:linear-gradient(180deg,#7a9a6a,#5a7d4f);color:#fff;bor
 #historybox{position:fixed;inset:0;z-index:95;background:rgba(59,47,47,.55);display:none;
 place-items:center;padding:1rem}
 #historybox.on{display:grid}
+#askbox{position:fixed;inset:0;z-index:98;background:rgba(59,47,47,.55);display:none;
+place-items:center;padding:1rem}
+#askbox.on{display:grid}
+#askbox .card{width:min(520px,100%);text-align:center}
+#asktext{font-size:1.35rem;font-weight:850;line-height:1.5;white-space:pre-line;margin:.4rem 0 1.2rem}
+#askbox .row{justify-content:center}
+#saybox{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);z-index:99;display:none;
+max-width:90vw;padding:.8rem 1.4rem;border-radius:1rem;background:#3b2f2f;color:#fff8ee;
+font-size:1.15rem;font-weight:850;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+#saybox.on{display:block}
 #historybox .card{width:min(760px,100%);max-height:92dvh;overflow:auto}
 .setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.6rem 1.4rem;margin-top:.8rem}
 .setgrid label{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
@@ -2710,7 +2720,37 @@ place-items:center;padding:1rem}
 """
 
 _FX = """<canvas id="fx" aria-hidden="true"></canvas>
+<div id="askbox"><div class="card" role="alertdialog" aria-modal="true" aria-labelledby="asktext">
+<p id="asktext"></p><div class="row"><button class="secondary" id="askno">取消</button>
+<button id="askyes">確定</button></div></div></div><div id="saybox" role="status"></div>
 <script>
+// 頁面內的提示與確認視窗。瀏覽器原生視窗會讓電視退出全螢幕，所以不用
+(function(){
+  const box=document.getElementById('askbox'), tip=document.getElementById('saybox');
+  const yes=document.getElementById('askyes'), no=document.getElementById('askno');
+  let done=null, timer=null;
+  window.say=function(text){
+    tip.textContent=text;tip.classList.add('on');
+    clearTimeout(timer);timer=setTimeout(()=>tip.classList.remove('on'),4000);};
+  function close(ok){
+    if(!done)return;
+    const f=done;done=null;box.classList.remove('on');f(ok);}
+  window.closeAsk=()=>close(false);
+  window.ask=function(text,label){
+    close(false);
+    document.getElementById('asktext').textContent=text;
+    yes.textContent=label;box.classList.add('on');yes.focus();
+    return new Promise(res=>{done=res;});};
+  yes.onclick=()=>close(true);no.onclick=()=>close(false);
+  box.onclick=e=>{if(e.target===box)close(false);};
+  // 視窗開著時，快捷鍵不要傳到後面的頁面
+  addEventListener('keydown',e=>{
+    if(!done)return;
+    e.stopPropagation();
+    if(e.key==='Escape'){e.preventDefault();close(false);}
+    else if(e.key==='Tab'){e.preventDefault();(document.activeElement===yes?no:yes).focus();}
+  },true);
+})();
 // 跨年煙火/彩帶（本機 canvas 產生，離線可用；不阻擋操作）
 (function(){
   document.querySelectorAll('.ny-year').forEach(el=>{
@@ -2888,7 +2928,9 @@ async function act(action, extra = {}) {
     headers:{'Content-Type':'application/json'},
     body: JSON.stringify({token, action, ...extra})});
   const d = await r.json();
-  if (!d.ok) { if (r.status === 401) showStaleLink(); else alert(d.error || '操作失敗'); }
+  if (!d.ok) { if (r.status === 401) showStaleLink();
+    else if (IS_DISPLAY) console.warn(d.error);  // 錯誤訊息只給主持人看，不要出現在電視上
+    else say(d.error || '操作失敗'); }
   return d;
 }
 fetch('/api/state?role=host&token=' + encodeURIComponent(token))
@@ -3401,7 +3443,7 @@ let records = [], recordAt = 0;
 async function openHistory() {
   const r = await fetch('/api/host/history?token=' + encodeURIComponent(token));
   const d = await r.json();
-  if (!d.ok) { alert(d.error); return; }
+  if (!d.ok) { say(d.error); return; }
   // 正在進行的這題不算「之前」
   records = d.records.filter(x => !S.host_question || x.load_seq !== S.load_seq);
   recordAt = records.length - 1;
@@ -3762,9 +3804,11 @@ function toggleProjector() {
   render();
 }
 // 全部答完才公布；還有人沒答時要主持人確認才能提早
-function endEarly(action) {
+async function endEarly(action) {
+  const seq = S.load_seq;
   const names = S.answering_open ? S.answers.filter(x => !x.answered).map(x => x.nickname) : [];
-  if (names.length && !confirm('還沒作答：' + names.join('、') + '\\n確定不等他們，直接公布？')) return;
+  if (names.length && !await ask('還沒作答：' + names.join('、') + '\\n確定不等他們，直接公布？', '直接公布')) return;
+  if (S.load_seq !== seq || S.phase !== 'playing') return;  // 等確認時已經自動公布
   act(action, {force: true});
 }
 function nextQuestion() { act('next_question', {load_seq: S.load_seq}); }
@@ -3798,6 +3842,7 @@ es = new EventSource('/api/events?role=host&token=' + encodeURIComponent(token) 
   (soundOn ? '&sound=1' : '') + (IS_DISPLAY ? '&display=1' : ''));
 es.onmessage = e => {
   S = JSON.parse(e.data); render(); syncMedia();
+  if (S.phase !== 'playing') closeAsk();
   // 主持人連結加 &test=1 直接進測試模式（仍需主持人 token）
   if (!autoTestStarted && S.phase === 'lobby' && !S.test_mode &&
       new URLSearchParams(location.search).get('test') === '1') {
@@ -3992,7 +4037,7 @@ async function voteHint() {
   if (!d.ok) document.getElementById('answermsg').textContent = d.error;
 }
 async function leaveGame() {
-  if (!confirm('要離開遊戲嗎？離開後個人分數不會保留。')) return;
+  if (!await ask('要離開遊戲嗎？\\n離開後個人分數不會保留。', '離開')) return;
   await post('/api/player/leave', {});
   localStorage.removeItem('nyq_token'); token = '';
   if (es) es.close();

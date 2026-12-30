@@ -860,6 +860,13 @@ class PhoneAnswerTest(unittest.TestCase):
         self.assertEqual(game.phase, "revealed")
         self.assertEqual(len(game.host_state()["submissions"]), 2)
 
+class NoNativeDialogTest(unittest.TestCase):
+    def test_pages_never_open_browser_dialogs(self):
+        """瀏覽器原生視窗會讓電視退出全螢幕。"""
+        for html in (server.HOST_HTML, server.PLAYER_HTML, server.LANDING_HTML):
+            self.assertNotRegex(html, r"\b(alert|confirm|prompt)\(")
+
+
 class CountdownTest(unittest.TestCase):
     def test_countdown_then_auto_open(self):
         game = server.Game(server.load_banks(), room_code="TEST")
