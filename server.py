@@ -2431,7 +2431,6 @@ animation:pop .45s ease-out;box-shadow:0 0 36px rgba(255,209,102,.6)}
 .champion{animation:pop .6s ease-out;color:var(--gold)}
 #answerspanel{display:none}
 body.show-answers main{grid-template-columns:1.55fr 1fr}
-body.show-answers #boardaside{display:none}
 body.show-answers #answerspanel{display:block}
 #answerspanel .ansrow{font-size:1.3rem;line-height:1.55;padding:.45rem .2rem;
 border-bottom:1px solid var(--line)}
@@ -2456,7 +2455,7 @@ border:2px solid rgba(255,209,102,.65);box-shadow:0 10px 28px rgba(0,0,0,.45)}
 /* 投影模式＝投影片：全螢幕只看得到題目，其餘全部退場 */
 .projectorbar{display:none}
 body.projector{overflow:hidden}
-body.projector header,body.projector #boardaside,body.projector .testpanel,
+body.projector header,body.projector #boardbox,body.projector .testpanel,
 body.projector .testbanner,body.projector #mediahead,body.projector .hostonly,
 body.projector #stage .muted,body.projector #lobby .row{display:none!important}
 body.projector main{grid-template-columns:1fr;padding:0;max-width:none;margin:0;height:100dvh}
@@ -2612,6 +2611,17 @@ body.display .display-wait{font-size:clamp(1.8rem,3.5vw,2.8rem);color:#a8542a;ma
 .scorebar i{border-radius:999px}
 table td{padding:.55rem .5rem;font-variant-numeric:tabular-nums}
 .versus{gap:1rem}
+/* 主持人頁排行榜：兩隊上下排，隊名在左、分數在右，不放 VS */
+#board .versus{grid-template-columns:minmax(0,1fr);gap:.8rem}
+#board .vs{display:none}
+#board .teamcard{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+gap:.5rem;padding:.8rem 1rem;text-align:left}
+#board .tname{padding:.3rem 0 .3rem .4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#board .tscore{grid-column:3;font-size:2.4rem}
+#board .leadbadge{grid-column:2;grid-row:1}
+#board .scorebar{grid-column:1/-1;width:100%;max-width:none;height:1rem;margin:0}
+#board .teamcard .row{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0}
+#board .teamcard .row button{padding:.45rem 0;font-size:1rem}
 .retrotv,.turntable{filter:drop-shadow(0 24px 44px rgba(120,84,50,.28))}
 input,select{border-radius:.75rem;padding:.72rem .85rem}
 input:focus,select:focus{outline:2px solid #c96f3b;outline-offset:1px}
@@ -2626,7 +2636,7 @@ body.display .lyrics-card{width:100%}
 /* ===== 電視版面：分數、選項、答案、每人答對與否都在一個畫面內，不捲動 ===== */
 #tvbar,#tvflash{display:none}
 body.display{overflow:hidden}
-body.display #answerspanel,body.display #boardaside{display:none!important}
+body.display #answerspanel,body.display #boardbox{display:none!important}
 body.display main{padding:0 2vw}
 body.display main>section{padding:2vh 0;grid-template-columns:63fr 37fr;min-height:0}
 body.display[data-phase="playing"] main>section,body.display[data-phase="revealed"] main>section{padding:15vh 0 2vh}
@@ -2813,8 +2823,8 @@ HOST_HTML = """<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <title>主持人｜跨年同樂活動</title><style>""" + _CSS + """
 header{display:flex;gap:1rem;align-items:center;justify-content:space-between;
 padding:1rem 1.5rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
-main{display:grid;grid-template-columns:1fr 340px;gap:1rem;padding:1rem 1.5rem}
-@media(max-width:900px){main{grid-template-columns:1fr}}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding:1rem 1.5rem}
+body:not(.projector) #mediabox{max-width:900px;margin:0 auto}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
 .qrwrap{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
 .qrwrap img{width:min(46vh,420px);height:auto;background:#fff;border-radius:1rem;padding:8px}
@@ -2884,6 +2894,11 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
       <div id="mediabox"></div>
     </div>
     <div class="card" id="stage" style="margin-top:1rem"></div>
+    <div id="boardbox">
+      <div class="card" style="margin-top:1rem"><h2>🏆 排行榜</h2><div id="board"></div></div>
+      <div class="card" style="margin-top:1rem"><h2>👥 已加入 <span id="pcount"></span></h2>
+      <div id="players"></div></div>
+    </div>
     <details class="card hostsetup" id="settingscard" style="margin-top:1rem">
       <summary><b>⚙️ 規則設定（秒數、計分、提示）</b></summary>
       <div id="settingsbox" class="setgrid"></div></details>
@@ -2891,11 +2906,6 @@ background:radial-gradient(ellipse at 50% 120%,#3b2a6b,#101736 70%);overflow:hid
   </section>
   <aside id="answerspanel"><div class="card"><h2>👀 每個人的回答</h2>
     <div id="answerslist"></div></div></aside>
-  <aside id="boardaside">
-    <div class="card"><h2>🏆 排行榜</h2><div id="board"></div></div>
-    <div class="card" style="margin-top:1rem"><h2>👥 已加入 <span id="pcount"></span></h2>
-    <div id="players"></div></div>
-  </aside>
 </main>
 <div id="historybox" onclick="if(event.target===this)closeHistory()"><div class="card" id="historycard"></div></div>
 <div id="soundbar" style="display:none;position:fixed;inset:auto 0 0 0;z-index:90;cursor:pointer;
@@ -3724,15 +3734,15 @@ function versusHtml(S, withAdjust) {
   }
   const rows = S.teams.map(t => S.leaderboard.find(r => r.entity_id === t.id));
   const top = Math.max(rows[0].score, rows[1].score);
-  const card = r => '<div class="teamcard team-' + esc(r.color || '') +
-    (r.score === top && rows[0].score !== rows[1].score ? ' leading' : '') + '">' +
+  const leads = r => r.score === top && rows[0].score !== rows[1].score;
+  const card = r => '<div class="teamcard team-' + esc(r.color || '') + (leads(r) ? ' leading' : '') + '">' +
     '<div class="tname"><span class="dot"></span>' + esc(r.name) +
-    '（' + esc(r.color_label || '') + '）</div>' +
+    (withAdjust ? '' : '（' + esc(r.color_label || '') + '）') + '</div>' +
     '<div class="tscore" data-anim-score="team:' + r.entity_id +
     '" data-score="' + r.score + '" data-bar="' +
     (top > 0 ? Math.round(r.score / top * 100) : 0) + '">' + r.score +
     '</div><div class="scorebar"><i></i></div>' +
-    (r.score === top && rows[0].score !== rows[1].score ? '<span class="leadbadge">領先</span>' : '') +
+    (leads(r) ? '<span class="leadbadge">領先</span>' : '') +
     (withAdjust ? '<div class="row" style="justify-content:center">' +
       '<button class="secondary" onclick="act(\\'adjust_score\\',{entity_id:\\'' + r.entity_id + '\\',delta:100})">+100</button>' +
       '<button class="secondary" onclick="act(\\'adjust_score\\',{entity_id:\\'' + r.entity_id + '\\',delta:-100})">-100</button></div>' : '') +
