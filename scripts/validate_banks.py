@@ -25,7 +25,7 @@ THEMED_TYPES = {
 }
 LYRICS_REF_TYPES = {"music_lyrics_text", "music_lyrics_zhuyin",
                     "music_lyrics_english"}
-BANK_COUNT = 19
+BANK_COUNT = 24
 DIFFICULTIES = {"easy", "medium", "hard"}
 MEDIA_STATUSES = {"to_verify", "verified", "needs_manual_check",
                   "not_found"}
@@ -227,7 +227,7 @@ def main() -> int:
                 rs, re_ = media.get("reveal_start"), media.get("reveal_end")
                 if rs is None or re_ is None:
                     errors.append(f"{path.name} {qid}: 歌詞大字卡題須有當局歌詞揭曉段 reveal_start/end")
-                elif not (10 <= re_ - rs <= 30):
+                elif not (10 <= re_ - rs <= (60 if media.get("reveal_video") else 30)):
                     errors.append(f"{path.name} {qid}: 歌詞大字卡當局歌詞揭曉段須約15-30秒")
                 if "當局歌詞" not in (q.get("notes") or ""):
                     errors.append(f"{path.name} {qid}: 歌詞大字卡 notes 須註明揭曉播放當局歌詞片段")

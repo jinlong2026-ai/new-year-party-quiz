@@ -1,12 +1,12 @@
 # 題庫資料格式（schema）
 
-每套題庫一個 JSON 檔：`data/banks/bank-{1..19}.json`。
+每套題庫一個 JSON 檔：`data/banks/bank-{1..24}.json`。
 
 ## 檔案層級
 
 | 欄位 | 型別 | 說明 |
 |---|---|---|
-| `bank_id` | string | `bank-1`～`bank-19` |
+| `bank_id` | string | `bank-1`～`bank-24` |
 | `theme` | string | 主題題組（bank-9 起）才有：40 題、4 回合 × 10、無備用題；四選一干擾項只從同題組抽 |
 | `title` | string | 題庫名稱（主持人選庫畫面顯示） |
 | `target_duration_minutes` | number | 目標遊玩時間（120） |

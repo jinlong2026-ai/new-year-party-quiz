@@ -599,7 +599,7 @@ def load_questions(args):
             continue
         banks.append(doc)
     if args.bank and args.bank != "all" and not banks:
-        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-19 或 all）")
+        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-24 或 all）")
     only = set(args.only.split(",")) if args.only else None
     types = set(args.type.split(",")) if args.type else None
     if types and not types <= ALL_TYPES:
@@ -627,7 +627,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="下載 YouTube 片段並依題型遮蔽處理到 media/ 分類資料夾")
     parser.add_argument("--bank", default=None,
-                        help="bank-1..bank-19 或 all（預設 all）")
+                        help="bank-1..bank-24 或 all（預設 all）")
     parser.add_argument("--type", help="只處理指定題型，逗號分隔，"
                         "如 drama_clip,drama_meme")
     parser.add_argument("--only", help="只處理指定題目 id，逗號分隔")

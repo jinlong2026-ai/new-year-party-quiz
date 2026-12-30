@@ -905,7 +905,7 @@ class Bank8NewTypesTest(unittest.TestCase):
 
 
 class ThemedBanksTest(unittest.TestCase):
-    """bank-9～19 主題題組：40 題、60 秒副歌＋MV 揭曉、歌詞存本機。"""
+    """bank-9～24 主題題組：40 題、60 秒副歌＋MV 揭曉、歌詞存本機。"""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -927,16 +927,16 @@ class ThemedBanksTest(unittest.TestCase):
         return game, idx
 
     def test_banks_are_in_numeric_order(self):
-        self.assertEqual(list(self.banks), [f"bank-{i}" for i in range(1, 20)])
+        self.assertEqual(list(self.banks), [f"bank-{i}" for i in range(1, 25)])
 
     def test_themes_without_repeats(self):
         answers = []
-        for i in range(9, 20):
+        for i in range(9, 25):
             bank = self.banks[f"bank-{i}"]
             self.assertTrue(bank["theme"])
             self.assertEqual(len(bank["questions"]), 40)
             answers += [q["answer"] for q in bank["questions"]]
-        self.assertEqual(len(set(answers)), 440)
+        self.assertEqual(len(set(answers)), 640)
 
     def test_lyrics_come_from_local_file(self):
         game, idx = self._game_at("bank-9", "music_lyrics_zhuyin")
