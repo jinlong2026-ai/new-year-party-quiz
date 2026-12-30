@@ -667,8 +667,8 @@
         "end": 247,
         "source": "江蕙 - Topic",
         "verified": false,
-        "reveal_start": 194,
-        "reveal_end": 254,
+        "reveal_start": 188,
+        "reveal_end": 248,
         "reveal_video": true
       },
       "media_status": "needs_manual_check",
@@ -684,7 +684,7 @@
       "difficulty": "hard",
       "year": 2010,
       "verification_status": "candidate_needs_verification",
-      "notes": "來源：江蕙 - Topic。影片總長 254 秒。歌詞時間軸 LRCLIB #39559908（音檔 254 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。",
+      "notes": "來源：江蕙 - Topic。影片總長 254 秒。歌詞時間軸 LRCLIB #39559908（音檔 254 秒）。歌詞比對不可靠，副歌起點由旋律重複段落推算，待試聽（2026-12-28）。注意：此來源為官方音檔或歌詞影片，揭曉沒有 MV 畫面。（揭曉段落提前為 188-248 秒，避開結尾靜音）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,

@@ -1728,8 +1728,8 @@
         "end": 30,
         "source": "江蕙 - Topic",
         "verified": true,
-        "reveal_start": 194,
-        "reveal_end": 254,
+        "reveal_start": 188,
+        "reveal_end": 248,
         "reveal_video": true
       },
       "media_status": "verified",
@@ -1744,7 +1744,7 @@
       "difficulty": "easy",
       "year": 2010,
       "verification_status": "media_verified",
-      "notes": "來源：江蕙 - Topic（大信唱片提供）。查證：Topic官方音源，說明欄Provided to YouTube by大信唱片；音訊RMS分析起音0.5s；oEmbed 200 只播聲音；start=0涵蓋起音（影片總長 254 秒）（本題與 b2-q05 重複出題，沿用已查證媒體與時間軸。）（2026-12-30 揭曉改播副歌 MV 194-254 秒）",
+      "notes": "來源：江蕙 - Topic（大信唱片提供）。查證：Topic官方音源，說明欄Provided to YouTube by大信唱片；音訊RMS分析起音0.5s；oEmbed 200 只播聲音；start=0涵蓋起音（影片總長 254 秒）（本題與 b2-q05 重複出題，沿用已查證媒體與時間軸。）（2026-12-30 揭曉改播副歌 MV 194-254 秒）（揭曉段落提前為 188-248 秒，避開結尾靜音）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -3105,8 +3105,8 @@
         "end": 271,
         "source": "華研國際",
         "verified": true,
-        "reveal_start": 45,
-        "reveal_end": 105,
+        "reveal_start": 70,
+        "reveal_end": 130,
         "reveal_video": true
       },
       "media_status": "verified",
@@ -3121,7 +3121,7 @@
       "difficulty": "hard",
       "year": 2002,
       "verification_status": "media_verified",
-      "notes": "來源：華研國際。查證：華研官方MV duration=278；RMS分析271秒後為靜音片尾，實際歌曲結束約271，取261-271；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到278靜音段（影片總長 278 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，261-291→241-271，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（擴充至90題：沿用 b1-q16 已查證媒體與時間軸，跨套重複）（2026-12-30 揭曉改播副歌 MV 45-105 秒）",
+      "notes": "來源：華研國際。查證：華研官方MV duration=278；RMS分析271秒後為靜音片尾，實際歌曲結束約271，取261-271；YouTube oEmbed驗證連結存在與頻道名 只播聲音；勿播到278靜音段（影片總長 278 秒）（2026-12-19 音樂題延長30秒修正：結尾題改往前取，261-291→241-271，結束點維持原查證結尾，避免播過歌曲結束/靜音/音效。）（擴充至90題：沿用 b1-q16 已查證媒體與時間軸，跨套重複）（2026-12-30 揭曉改播副歌 MV 70-130 秒）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 10,
@@ -3337,8 +3337,8 @@
       "media": {
         "kind": "audio",
         "url": "https://www.youtube.com/watch?v=UdnSKw0wI8I",
-        "start": 0,
-        "end": 30,
+        "start": 5,
+        "end": 35,
         "source": "玖壹壹",
         "verified": false,
         "reveal_start": 94,
@@ -3357,7 +3357,7 @@
       "difficulty": "medium",
       "year": 2012,
       "verification_status": "candidate_needs_verification",
-      "notes": "官方頻道連結經 YouTube oEmbed 核對標題與頻道（玖壹壹）；播30秒；揭曉副歌 chorus_start=45 秒候選，reveal段45-75秒，正式玩前試聽確認起訖秒數（2026-12-20 年齡重設計：取代原《炮仔聲》，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）（2026-12-30 揭曉改播副歌 MV 94-154 秒）",
+      "notes": "官方頻道連結經 YouTube oEmbed 核對標題與頻道（玖壹壹）；播30秒；揭曉副歌 chorus_start=45 秒候選，reveal段45-75秒，正式玩前試聽確認起訖秒數（2026-12-20 年齡重設計：取代原《炮仔聲》，符合民國82/83年次青春核心；沿用已查證來源題，遮蔽只遮上方必要最小範圍）（2026-12-30 揭曉改播副歌 MV 94-154 秒）（2026-12-30 片段改為 5-35 秒：避開影片開頭靜音）",
       "realtime": {
         "buzz_enabled": true,
         "lockout_seconds": 5,
