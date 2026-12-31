@@ -1,0 +1,1608 @@
+{
+  "bank_id": "bank-24",
+  "title": "韓流 K-pop",
+  "theme": "從第二代到近年的韓國團體",
+  "target_duration_minutes": 90,
+  "question_count": 40,
+  "core_question_count": 40,
+  "reserve_question_count": 0,
+  "status": "media_needs_manual_check",
+  "questions": [
+    {
+      "id": "b24-q01",
+      "bank": "bank-24",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=2Cv3phvP8Ro",
+        "start": null,
+        "end": null,
+        "source": "YG ENTERTAINMENT",
+        "verified": false,
+        "reveal_start": 208,
+        "reveal_end": 268,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《LIES》—BIGBANG",
+      "acceptable_answers": [
+        "LIES",
+        "거짓말",
+        "謊言"
+      ],
+      "hint": "歌名是不說實話，2007 年的成名曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：YG ENTERTAINMENT。影片總長 294 秒。歌詞時間軸 LRCLIB #16957679。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 16957679,
+        "from": 32.9,
+        "to": 40.9
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q02",
+      "bank": "bank-24",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=j7_lSP8Vc3o",
+        "start": 83,
+        "end": 113,
+        "source": "2NE1",
+        "verified": false,
+        "reveal_start": 83,
+        "reveal_end": 143,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《I AM THE BEST》—2NE1",
+      "acceptable_answers": [
+        "I AM THE BEST",
+        "我最紅",
+        "내가 제일 잘 나가"
+      ],
+      "hint": "四人女團，最有自信的一首",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：2NE1。影片總長 214 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q03",
+      "bank": "bank-24",
+      "round": 1,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=XsX3ATc3FbA",
+        "start": 43,
+        "end": 73,
+        "source": "HYBE LABELS",
+        "verified": false,
+        "reveal_start": 162,
+        "reveal_end": 222,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Boy With Luv》—BTS ft. Halsey",
+      "acceptable_answers": [
+        "Boy With Luv"
+      ],
+      "hint": "防彈少年團和美國女歌手合作",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：HYBE LABELS。影片總長 252 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q04",
+      "bank": "bank-24",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=6SwiSpudKWI",
+        "start": 0,
+        "end": 30,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 72,
+        "reveal_end": 132,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Genie》—少女時代",
+      "acceptable_answers": [
+        "Genie",
+        "說出你的願望",
+        "소원을 말해봐"
+      ],
+      "hint": "說出你的願望",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 240 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q05",
+      "bank": "bank-24",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Dww9UjJ4Dt8",
+        "start": 157,
+        "end": 187,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 27,
+        "reveal_end": 87,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Lucifer》—SHINee",
+      "acceptable_answers": [
+        "Lucifer"
+      ],
+      "hint": "五人男團，歌名是墮天使",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 238 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q06",
+      "bank": "bank-24",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🧈",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=WMweEpGlu_U",
+        "start": null,
+        "end": null,
+        "source": "HYBE LABELS",
+        "verified": false,
+        "reveal_start": 27,
+        "reveal_end": 87,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Butter》—BTS",
+      "acceptable_answers": [
+        "Butter"
+      ],
+      "hint": "全英文單曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：HYBE LABELS。影片總長 182 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q07",
+      "bank": "bank-24",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=6pA_Tou-DPI",
+        "start": 290,
+        "end": 320,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 260,
+        "reveal_end": 320,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《The Boys》—少女時代",
+      "acceptable_answers": [
+        "The Boys"
+      ],
+      "hint": "九人女團進軍歐美的歌",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 320 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q08",
+      "bank": "bank-24",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=I3dezFzsNss",
+        "start": null,
+        "end": null,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 90,
+        "reveal_end": 150,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Growl》—EXO",
+      "acceptable_answers": [
+        "Growl",
+        "咆哮",
+        "으르렁"
+      ],
+      "hint": "歌名是野獸低吼的聲音",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 208 秒。歌詞時間軸 LRCLIB #7572524。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 7572524,
+        "from": 37.2,
+        "to": 48.4
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q09",
+      "bank": "bank-24",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=s2EQm6WPMHs",
+        "start": 108,
+        "end": 138,
+        "source": "DSPmedia",
+        "verified": false,
+        "reveal_start": 108,
+        "reveal_end": 168,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Mister》—KARA",
+      "acceptable_answers": [
+        "Mister"
+      ],
+      "hint": "屁股舞很有名",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：DSPmedia。影片總長 193 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q10",
+      "bank": "bank-24",
+      "round": 1,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=Y8JFxS1HlDo",
+        "start": 32,
+        "end": 62,
+        "source": "STARSHIP",
+        "verified": false,
+        "reveal_start": 115,
+        "reveal_end": 175,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《LOVE DIVE》—IVE",
+      "acceptable_answers": [
+        "LOVE DIVE"
+      ],
+      "hint": "張員瑛、安宥真所屬女團",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：STARSHIP。影片總長 179 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q11",
+      "bank": "bank-24",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=s-zRAQmKUkI",
+        "start": 0,
+        "end": 30,
+        "source": "Trouble Maker (Official YouTube Channel)",
+        "verified": false,
+        "reveal_start": 185,
+        "reveal_end": 245,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Trouble Maker》—Trouble Maker",
+      "acceptable_answers": [
+        "Trouble Maker"
+      ],
+      "hint": "泫雅和張賢勝的雙人組合",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Trouble Maker (Official YouTube Channel)。影片總長 259 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q12",
+      "bank": "bank-24",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=kOHB85vDuow",
+        "start": 161,
+        "end": 191,
+        "source": "JYP Entertainment",
+        "verified": false,
+        "reveal_start": 131,
+        "reveal_end": 191,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《FANCY》—TWICE",
+      "acceptable_answers": [
+        "FANCY"
+      ],
+      "hint": "九人女團的性感轉型作",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：JYP Entertainment。影片總長 218 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q13",
+      "bank": "bank-24",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🔥",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=49AfuuRbgGo",
+        "start": null,
+        "end": null,
+        "source": "2NE1",
+        "verified": false,
+        "reveal_start": 157,
+        "reveal_end": 217,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《FIRE》—2NE1",
+      "acceptable_answers": [
+        "FIRE"
+      ],
+      "hint": "四人女團的出道曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：2NE1。影片總長 227 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q14",
+      "bank": "bank-24",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=bwmSjveL3Lc",
+        "start": 210,
+        "end": 240,
+        "source": "BLACKPINK",
+        "verified": false,
+        "reveal_start": 180,
+        "reveal_end": 240,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《BOOMBAYAH》—BLACKPINK",
+      "acceptable_answers": [
+        "BOOMBAYAH"
+      ],
+      "hint": "出道曲之一",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：BLACKPINK。影片總長 244 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q15",
+      "bank": "bank-24",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=vecSVX1QYbQ",
+        "start": null,
+        "end": null,
+        "source": "iKON",
+        "verified": false,
+        "reveal_start": 65,
+        "reveal_end": 125,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《LOVE SCENARIO》—iKON",
+      "acceptable_answers": [
+        "LOVE SCENARIO",
+        "사랑을 했다"
+      ],
+      "hint": "在韓國連小學生都會唱",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：iKON。影片總長 211 秒。歌詞時間軸 LRCLIB #34352009。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 34352009,
+        "from": 5.7,
+        "to": 16.6
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q16",
+      "bank": "bank-24",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=V2hlQkVJZhE",
+        "start": 93,
+        "end": 123,
+        "source": "JYP Entertainment",
+        "verified": false,
+        "reveal_start": 93,
+        "reveal_end": 153,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《LIKEY》—TWICE",
+      "acceptable_answers": [
+        "LIKEY"
+      ],
+      "hint": "歌名和按讚有關",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：JYP Entertainment。影片總長 221 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q17",
+      "bank": "bank-24",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=BlHv3BbBv6A",
+        "start": 39,
+        "end": 69,
+        "source": "JYP Entertainment",
+        "verified": false,
+        "reveal_start": 129,
+        "reveal_end": 189,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Tell Me》—Wonder Girls",
+      "acceptable_answers": [
+        "Tell Me"
+      ],
+      "hint": "復古風，和〈Nobody〉同一團",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：JYP Entertainment。影片總長 247 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q18",
+      "bank": "bank-24",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=2S24-y0Ij3Y",
+        "start": 1,
+        "end": 31,
+        "source": "BLACKPINK",
+        "verified": false,
+        "reveal_start": 120,
+        "reveal_end": 180,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Kill This Love》—BLACKPINK",
+      "acceptable_answers": [
+        "Kill This Love"
+      ],
+      "hint": "開頭是銅管喇叭",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：BLACKPINK。影片總長 193 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q19",
+      "bank": "bank-24",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=r6TwzSGYycM",
+        "start": 147,
+        "end": 177,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 107,
+        "reveal_end": 167,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Mr. Simple》—Super Junior",
+      "acceptable_answers": [
+        "Mr. Simple"
+      ],
+      "hint": "和〈Sorry, Sorry〉同一團",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 292 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q20",
+      "bank": "bank-24",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🩷🐍☠️",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=gQlMMD8auMs",
+        "start": null,
+        "end": null,
+        "source": "BLACKPINK",
+        "verified": false,
+        "reveal_start": 109,
+        "reveal_end": 169,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Pink Venom》—BLACKPINK",
+      "acceptable_answers": [
+        "Pink Venom"
+      ],
+      "hint": "四人女團",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：BLACKPINK。影片總長 193 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q21",
+      "bank": "bank-24",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=pSudEWBAYRE",
+        "start": 167,
+        "end": 197,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 112,
+        "reveal_end": 172,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Love Shot》—EXO",
+      "acceptable_answers": [
+        "Love Shot"
+      ],
+      "hint": "開槍手勢",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 209 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q22",
+      "bank": "bank-24",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=MzCbEdtNbJ0",
+        "start": null,
+        "end": null,
+        "source": "YG ENTERTAINMENT",
+        "verified": false,
+        "reveal_start": 216,
+        "reveal_end": 276,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《HARU HARU》—BIGBANG",
+      "acceptable_answers": [
+        "HARU HARU",
+        "一天一天",
+        "하루하루"
+      ],
+      "hint": "歌名是韓文「一天一天」",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：YG ENTERTAINMENT。影片總長 324 秒。歌詞時間軸 LRCLIB #13948342。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 13948342,
+        "from": 75.46,
+        "to": 90.75
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q23",
+      "bank": "bank-24",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=WyiIGEHQP8o",
+        "start": 61,
+        "end": 91,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 61,
+        "reveal_end": 121,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Red Flavor》—Red Velvet",
+      "acceptable_answers": [
+        "Red Flavor"
+      ],
+      "hint": "夏天的水果主打",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 205 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q24",
+      "bank": "bank-24",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=ASO_zypdnsQ",
+        "start": 27,
+        "end": 57,
+        "source": "officialpsy",
+        "verified": false,
+        "reveal_start": 52,
+        "reveal_end": 112,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《GENTLEMAN》—PSY",
+      "acceptable_answers": [
+        "GENTLEMAN"
+      ],
+      "hint": "大叔的下一首神曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：officialpsy。影片總長 233 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q25",
+      "bank": "bank-24",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=4TWR90KJl84",
+        "start": 0,
+        "end": 30,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 51,
+        "reveal_end": 111,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Next Level》—aespa",
+      "acceptable_answers": [
+        "Next Level"
+      ],
+      "hint": "ㄷ 字手勢舞",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 235 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q26",
+      "bank": "bank-24",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=c7rCyll5AeY",
+        "start": 159,
+        "end": 189,
+        "source": "JYP Entertainment",
+        "verified": false,
+        "reveal_start": 177,
+        "reveal_end": 237,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《CHEER UP》—TWICE",
+      "acceptable_answers": [
+        "CHEER UP"
+      ],
+      "hint": "撒嬌手勢「shy shy shy」",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：JYP Entertainment。影片總長 240 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q27",
+      "bank": "bank-24",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🏆❌😞",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=1CTced9CMMk",
+        "start": null,
+        "end": null,
+        "source": "BIGBANG",
+        "verified": false,
+        "reveal_start": 156,
+        "reveal_end": 216,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《LOSER》—BIGBANG",
+      "acceptable_answers": [
+        "LOSER"
+      ],
+      "hint": "五人男團",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：BIGBANG。影片總長 226 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q28",
+      "bank": "bank-24",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=F0B7HDiY-10",
+        "start": 145,
+        "end": 175,
+        "source": "STARSHIP",
+        "verified": false,
+        "reveal_start": 115,
+        "reveal_end": 175,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《After LIKE》—IVE",
+      "acceptable_answers": [
+        "After LIKE"
+      ],
+      "hint": "取樣了〈I Will Survive〉",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：STARSHIP。影片總長 180 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q29",
+      "bank": "bank-24",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=MBdVXkSdhwU",
+        "start": null,
+        "end": null,
+        "source": "HYBE LABELS",
+        "verified": false,
+        "reveal_start": 151,
+        "reveal_end": 211,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《DNA》—BTS",
+      "acceptable_answers": [
+        "DNA"
+      ],
+      "hint": "歌名和遺傳有關",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：HYBE LABELS。影片總長 255 秒。歌詞時間軸 LRCLIB #7954416。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 7954416,
+        "from": 49.06,
+        "to": 60.52
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q30",
+      "bank": "bank-24",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=TGbwL8kSpEk",
+        "start": 149,
+        "end": 179,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 149,
+        "reveal_end": 209,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Oh!》—少女時代",
+      "acceptable_answers": [
+        "Oh!"
+      ],
+      "hint": "啦啦隊造型",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 214 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q31",
+      "bank": "bank-24",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=Jh4QFaPmdss",
+        "start": 45,
+        "end": 75,
+        "source": "i-dle (아이들)",
+        "verified": false,
+        "reveal_start": 106,
+        "reveal_end": 166,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《TOMBOY》—(G)I-DLE",
+      "acceptable_answers": [
+        "TOMBOY"
+      ],
+      "hint": "女團的叛逆搖滾",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：i-dle (아이들)。影片總長 197 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q32",
+      "bank": "bank-24",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=11cta61wi0g",
+        "start": 0,
+        "end": 30,
+        "source": "HYBE LABELS",
+        "verified": false,
+        "reveal_start": 56,
+        "reveal_end": 116,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Hype Boy》—NewJeans",
+      "acceptable_answers": [
+        "Hype Boy"
+      ],
+      "hint": "五人女團的出道專輯歌曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：HYBE LABELS。影片總長 178 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q33",
+      "bank": "bank-24",
+      "round": 4,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=uR8Mrt1IpXg",
+        "start": 145,
+        "end": 175,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 125,
+        "reveal_end": 185,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Psycho》—Red Velvet",
+      "acceptable_answers": [
+        "Psycho"
+      ],
+      "hint": "歌名是瘋子",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 215 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q34",
+      "bank": "bank-24",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "👸🃏",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=7HDeem-JaSY",
+        "start": null,
+        "end": null,
+        "source": "i-dle (아이들)",
+        "verified": false,
+        "reveal_start": 121,
+        "reveal_end": 181,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Queencard》—(G)I-DLE",
+      "acceptable_answers": [
+        "Queencard"
+      ],
+      "hint": "很有自信的女生",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：i-dle (아이들)。影片總長 210 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q35",
+      "bank": "bank-24",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=fE2h3lGlOsk",
+        "start": 181,
+        "end": 211,
+        "source": "JYP Entertainment",
+        "verified": false,
+        "reveal_start": 151,
+        "reveal_end": 211,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《WANNABE》—ITZY",
+      "acceptable_answers": [
+        "WANNABE"
+      ],
+      "hint": "肩膀舞",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：JYP Entertainment。影片總長 218 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q36",
+      "bank": "bank-24",
+      "round": 4,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=bw9CALKOvAI",
+        "start": 107,
+        "end": 137,
+        "source": "4Minute 포미닛(Official YouTube Channel)",
+        "verified": false,
+        "reveal_start": 107,
+        "reveal_end": 167,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Bubble Pop!》—泫雅",
+      "acceptable_answers": [
+        "Bubble Pop!"
+      ],
+      "hint": "夏天海邊的個人單曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：4Minute 포미닛(Official YouTube Channel)。影片總長 215 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q37",
+      "bank": "bank-24",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=ArmDp-zijuc",
+        "start": 23,
+        "end": 53,
+        "source": "HYBE LABELS",
+        "verified": false,
+        "reveal_start": 140,
+        "reveal_end": 200,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Super Shy》—NewJeans",
+      "acceptable_answers": [
+        "Super Shy"
+      ],
+      "hint": "歌名是很害羞",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：HYBE LABELS。影片總長 200 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q38",
+      "bank": "bank-24",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ofwFr8o8p0Y",
+        "start": 0,
+        "end": 30,
+        "source": "Brown Eyed Girls",
+        "verified": false,
+        "reveal_start": 111,
+        "reveal_end": 171,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Abracadabra》—Brown Eyed Girls",
+      "acceptable_answers": [
+        "Abracadabra"
+      ],
+      "hint": "歌名是咒語，抱胸扭臀舞",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Brown Eyed Girls。影片總長 259 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q39",
+      "bank": "bank-24",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "⭐💥🌌",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=phuiiNCxRMg",
+        "start": null,
+        "end": null,
+        "source": "SMTOWN",
+        "verified": false,
+        "reveal_start": 120,
+        "reveal_end": 180,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Supernova》—aespa",
+      "acceptable_answers": [
+        "Supernova"
+      ],
+      "hint": "四人女團",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMTOWN。影片總長 193 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b24-q40",
+      "bank": "bank-24",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=pyf8cbqyfPs",
+        "start": 188,
+        "end": 218,
+        "source": "HYBE LABELS",
+        "verified": false,
+        "reveal_start": 143,
+        "reveal_end": 203,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《ANTIFRAGILE》—LE SSERAFIM",
+      "acceptable_answers": [
+        "ANTIFRAGILE"
+      ],
+      "hint": "越受打擊越強壯",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：HYBE LABELS。影片總長 231 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    }
+  ]
+}

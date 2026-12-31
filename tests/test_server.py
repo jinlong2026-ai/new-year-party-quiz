@@ -14,7 +14,11 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import game_rules  # noqa: E402
 import server  # noqa: E402
+
+# 測試要指定第幾題，先關掉隨機順序；隨機本身另有測試
+game_rules.SETTINGS["shuffle"] = (False, None, None, "每次開局題目順序隨機")
 
 HOST_TOKEN = "test-host-token"
 ROOM = "TEST"
@@ -806,7 +810,7 @@ class PhoneFocusTest(unittest.TestCase):
         self.assertIn("classList.toggle('answering',", html)
         # 作答區撐滿剩餘空間，選項是大按鈕
         self.assertIn("#answerbox{flex:1;min-height:62vh;display:flex", html)
-        self.assertIn("#options button{min-height:13vh}", html)
+        self.assertIn("#options button{min-height:10vh}", html)
         # 結算/頒獎手機只提示看電視（分數與獎項只在電視）
         self.assertIn("看電視結算", html)
         self.assertIn("看電視頒獎", html)
@@ -846,13 +850,88 @@ class PhoneAnswerTest(unittest.TestCase):
         self.assertEqual(ps["leaderboard"], [])
         self.assertNotIn("score", ps["me"])
         self.assertTrue(ps["me"]["submitted"])
-        # 全員作答完系統自動結算計分（不需主持人按）
-        points = game.award_value(game.question)
-        self.assertEqual(game.scores.get("team-1"), points)
+        # 全員作答完就自動結算並公布，不等題目播完，也不需主持人按
+        self.assertEqual(game.phase, "revealed")
+        points = game.base_value(game.question)
+        self.assertGreaterEqual(game.player_scores.get(red["id"]), points)
+        self.assertEqual(game.scores.get("team-1"),
+                         game.player_scores.get(red["id"]))
         self.assertEqual(game.scores.get("team-2", 0), 0)
-        self.assertEqual(game.player_scores.get(red["id"]), points)
         self.assertEqual(game.phase, "revealed")
         self.assertEqual(len(game.host_state()["submissions"]), 2)
+
+class SoloModeTest(unittest.TestCase):
+    """個人計分：不分隊，每個人各自累計。"""
+
+    def setUp(self):
+        self.game = server.Game(server.load_banks(), room_code="SOLO")
+        self.game._later = lambda *args: None
+        self.game.host_action("select_bank", {"bank_id": "bank-9"})
+        self.game.host_action("set_answer_mode", {"answer_mode": "choice"})
+
+    def join(self, name, team=None):
+        return self.game.join_player("SOLO", name, team)
+
+    def test_each_player_scores_alone(self):
+        game = self.game
+        game.host_action("set_mode", {"mode": "solo"})
+        a, b, c = (self.join(n) for n in "甲乙丙")
+        self.assertIsNone(a["team_id"])
+        game.host_action("start_game", {})
+        game._countdown_done(game.question_seq)
+        right = game.question["answer"]
+        game.submit_answer(a["token"], right)
+        game.submit_answer(b["token"], "", unknown=True)
+        game.submit_answer(c["token"], right)
+        self.assertEqual(game.phase, "revealed")
+        game.host_action("publish_scores", {})
+        state = game.host_state()
+        self.assertEqual(len(state["leaderboard"]), 3)
+        board = {r["entity_id"]: r["score"] for r in state["leaderboard"]}
+        self.assertEqual(board, {p["id"]: game.player_scores.get(p["id"], 0)
+                                 for p in (a, b, c)})
+        self.assertGreater(board[a["id"]], board[c["id"]])
+        self.assertEqual(board[b["id"]], 0)
+        game.host_action("adjust_score", {"entity_id": b["id"], "delta": 100})
+        self.assertEqual((game.scores[b["id"]], game.player_scores[b["id"]]),
+                         (100, 100))
+
+    def test_back_to_teams_gives_everyone_a_team(self):
+        game = self.game
+        self.join("紅", "team-1")
+        game.host_action("set_mode", {"mode": "solo"})
+        for name in "乙丙丁":
+            self.join(name)
+        game.host_action("set_mode", {"mode": "team"})
+        teams = [p["team_id"] for p in game.players.values()]
+        self.assertEqual(teams[0], "team-1")
+        self.assertEqual(sorted(teams), ["team-1"] * 2 + ["team-2"] * 2)
+
+    def test_mode_is_locked_during_a_game_and_kept_after_reset(self):
+        game = self.game
+        game.host_action("set_mode", {"mode": "solo"})
+        self.join("甲")
+        game.host_action("start_game", {})
+        with self.assertRaises(server.GameError):
+            game.host_action("set_mode", {"mode": "team"})
+        game.host_action("reset", {})
+        self.assertEqual(game.mode, "solo")
+
+    def test_test_mode_restores_solo(self):
+        for leave in ("exit_test_mode", "reset"):
+            self.game.host_action("set_mode", {"mode": "solo"})
+            self.game.host_action("start_test_mode", {})
+            self.assertEqual(self.game.mode, "team")
+            self.game.host_action(leave, {})
+            self.assertEqual(self.game.mode, "solo")
+
+
+class NoNativeDialogTest(unittest.TestCase):
+    def test_pages_never_open_browser_dialogs(self):
+        """瀏覽器原生視窗會讓電視退出全螢幕。"""
+        for html in (server.HOST_HTML, server.PLAYER_HTML, server.LANDING_HTML):
+            self.assertNotRegex(html, r"\b(alert|confirm|prompt)\(")
+
 
 class CountdownTest(unittest.TestCase):
     def test_countdown_then_auto_open(self):
@@ -898,7 +977,7 @@ class Bank8NewTypesTest(unittest.TestCase):
 
 
 class ThemedBanksTest(unittest.TestCase):
-    """bank-9～18 主題題組：40 題、30 秒副歌＋MV 揭曉、歌詞存本機。"""
+    """bank-9～24 主題題組：40 題、60 秒副歌＋MV 揭曉、歌詞存本機。"""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -920,16 +999,16 @@ class ThemedBanksTest(unittest.TestCase):
         return game, idx
 
     def test_banks_are_in_numeric_order(self):
-        self.assertEqual(list(self.banks), [f"bank-{i}" for i in range(1, 19)])
+        self.assertEqual(list(self.banks), [f"bank-{i}" for i in range(1, 25)])
 
-    def test_ten_themes_without_repeats(self):
+    def test_themes_without_repeats(self):
         answers = []
-        for i in range(9, 19):
+        for i in range(9, 25):
             bank = self.banks[f"bank-{i}"]
             self.assertTrue(bank["theme"])
             self.assertEqual(len(bank["questions"]), 40)
             answers += [q["answer"] for q in bank["questions"]]
-        self.assertEqual(len(set(answers)), 400)
+        self.assertEqual(len(set(answers)), 640)
 
     def test_lyrics_come_from_local_file(self):
         game, idx = self._game_at("bank-9", "music_lyrics_zhuyin")
@@ -951,6 +1030,9 @@ class ThemedBanksTest(unittest.TestCase):
         self.assertTrue(game._public_question()["clue_text"])
         self.assertTrue(server.media_ready(game.question))
         self.assertEqual(len(game.question_options()), 4)
+        # 表情符號題一律用輸入，選「全部四選一」也一樣
+        game.host_action("set_answer_mode", {"answer_mode": "choice"})
+        self.assertEqual(game.answer_format(), "input")
         # 西洋題組的選項不混進其他主題（中日韓）的歌
         for q in self.banks["bank-17"]["questions"]:
             for option in game.question_options(q):
@@ -969,22 +1051,6 @@ class ThemedBanksTest(unittest.TestCase):
                  if q["answer"].startswith("《告白氣球》"))
         self.assertTrue(all("周杰倫" in o for o in game.question_options(q)))
 
-    def test_partial_credit_rules(self):
-        game = server.Game(self.banks, room_code="TEST")
-        q = next(q for q in self.banks["bank-12"]["questions"]
-                 if q["answer"].startswith("《告白氣球》"))
-
-        def match(text):
-            return game._match_answer(
-                game._norm_answer(text), q["answer"],
-                [q["answer"], *q["acceptable_answers"]])
-        self.assertEqual(match("告白氣球"), "full")
-        self.assertEqual(match("周杰倫 告白氣球"), "full")
-        self.assertEqual(match("周杰倫"), "partial")
-        self.assertEqual(match("氣球"), "partial")
-        self.assertEqual(match("告"), "none")
-        self.assertEqual(match("好"), "none")
-
     def test_choice_wrong_same_artist_gets_nothing(self):
         game = server.Game(self.banks, room_code="TEST")
         game.host_action("select_bank", {"bank_id": "bank-12"})
@@ -992,13 +1058,15 @@ class ThemedBanksTest(unittest.TestCase):
         red = game.join_player("TEST", "小明", "team-1", None)
         game.join_player("TEST", "小華", "team-2", None)
         game.host_action("start_game", {})
-        game.host_action("open_answering", {})
         self.assertTrue(game.question["answer"].startswith("《告白氣球》"))
+        game.question["type"] = "music_chorus"  # 原本是表情符號題，一律用輸入
+        game.host_action("open_answering", {})
         wrong = next(o for o in game.question_options()
                      if o != game.question["answer"])
         self.assertIn("周杰倫", wrong)
         game.submit_answer(red["token"], wrong)
-        self.assertEqual(game.submissions[red["id"]]["auto_match"], "none")
+        sub = game.submissions[red["id"]]
+        self.assertFalse(sub["title_ok"] or sub["artist_ok"])
 
     def test_display_sound_mutes_host(self):
         game = server.Game(self.banks, room_code="TEST")

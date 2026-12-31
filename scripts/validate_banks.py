@@ -17,7 +17,7 @@ TYPES = {
     "drama_theme_song",
 }
 # 主題題組（bank-9 起，doc 有 theme）：40 題、4 回合 × 10、無備用題，
-# 每種出現的題型 5–6 題，揭曉一律播 30 秒副歌＋MV 畫面。
+# 每種出現的題型 5–6 題，揭曉一律播 60 秒（副歌起）＋MV 畫面。
 THEMED_TYPES = {
     "music_intro", "music_ending", "music_chorus", "music_bridge",
     "music_mv_muted", "music_lyrics_text", "music_lyrics_zhuyin",
@@ -25,7 +25,7 @@ THEMED_TYPES = {
 }
 LYRICS_REF_TYPES = {"music_lyrics_text", "music_lyrics_zhuyin",
                     "music_lyrics_english"}
-BANK_COUNT = 18
+BANK_COUNT = 24
 DIFFICULTIES = {"easy", "medium", "hard"}
 MEDIA_STATUSES = {"to_verify", "verified", "needs_manual_check",
                   "not_found"}
@@ -57,21 +57,25 @@ def check_themed(doc, questions) -> list[str]:
         if not media.get("reveal_video"):
             errors.append(f"{qid}: 揭曉須播 MV 畫面（media.reveal_video=true）")
         start, end = media.get("reveal_start"), media.get("reveal_end")
-        if start is None or end is None or abs(end - start - 30) > 0.5:
-            errors.append(f"{qid}: 揭曉副歌須 30 秒")
+        if start is None or end is None or abs(end - start - 60) > 0.5:
+            errors.append(f"{qid}: 揭曉段須 60 秒")
         total = re.search(r"影片總長\s*(\d+)\s*秒", q.get("notes") or "")
         if not total:
             errors.append(f"{qid}: notes 須註明影片總長")
         elif end is not None and end > int(total.group(1)):
             errors.append(f"{qid}: 揭曉段超過影片總長")
+        also = q.get("also_artists", [])
+        if not isinstance(also, list) or not all(
+                isinstance(a, str) and a for a in also):
+            errors.append(f"{qid}: also_artists 須為歌手名稱陣列")
         if title and title.lower() in (q.get("hint") or "").lower():
             errors.append(f"{qid}: hint 含歌名")
         is_text = q.get("type") in LYRICS_REF_TYPES | {"music_emoji"}
         if is_text != (media.get("kind") == "text"):
             errors.append(f"{qid}: media.kind 與題型不符")
         if not is_text and (media.get("start") is None or media.get("end") is None
-                            or not 25 <= media["end"] - media["start"] <= 35):
-            errors.append(f"{qid}: 播放片段須約 30 秒")
+                            or not 30 <= media["end"] - media["start"] <= 35):
+            errors.append(f"{qid}: 播放片段須滿 30 秒")
         if q.get("type") == "music_emoji" and not q.get("clue_text"):
             errors.append(f"{qid}: 表情符號題須有 clue_text")
         if q.get("type") in LYRICS_REF_TYPES:
@@ -223,7 +227,7 @@ def main() -> int:
                 rs, re_ = media.get("reveal_start"), media.get("reveal_end")
                 if rs is None or re_ is None:
                     errors.append(f"{path.name} {qid}: 歌詞大字卡題須有當局歌詞揭曉段 reveal_start/end")
-                elif not (10 <= re_ - rs <= 30):
+                elif not (10 <= re_ - rs <= (60 if media.get("reveal_video") else 30)):
                     errors.append(f"{path.name} {qid}: 歌詞大字卡當局歌詞揭曉段須約15-30秒")
                 if "當局歌詞" not in (q.get("notes") or ""):
                     errors.append(f"{path.name} {qid}: 歌詞大字卡 notes 須註明揭曉播放當局歌詞片段")

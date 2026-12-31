@@ -1,0 +1,1608 @@
+{
+  "bank_id": "bank-22",
+  "title": "電影歌曲之夜",
+  "theme": "華語、日本與西洋電影的主題曲和插曲",
+  "target_duration_minutes": 90,
+  "question_count": 40,
+  "core_question_count": 40,
+  "reserve_question_count": 0,
+  "status": "media_needs_manual_check",
+  "questions": [
+    {
+      "id": "b22-q01",
+      "bank": "bank-22",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=BRcudpJzy1I",
+        "start": 175,
+        "end": 205,
+        "source": "A-Lin官方專屬頻道",
+        "verified": false,
+        "reveal_start": 175,
+        "reveal_end": 235,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《有一種悲傷》—A-Lin",
+      "acceptable_answers": [
+        "有一種悲傷"
+      ],
+      "hint": "《比悲傷更悲傷的故事》主題曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：A-Lin官方專屬頻道。影片總長 240 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q02",
+      "bank": "bank-22",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=yebNIHKAC4A",
+        "start": 98,
+        "end": 128,
+        "source": "Sony Pictures Animation",
+        "verified": false,
+        "reveal_start": 135,
+        "reveal_end": 195,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Golden》—HUNTR/X",
+      "acceptable_answers": [
+        "Golden"
+      ],
+      "hint": "《KPop 獵魔女團》",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Sony Pictures Animation。影片總長 198 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q03",
+      "bank": "bank-22",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=oyQZg2X_cd0",
+        "start": 1,
+        "end": 31,
+        "source": "Golden Era 金曲年代",
+        "verified": false,
+        "reveal_start": 149,
+        "reveal_end": 209,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《國境之南》—范逸臣",
+      "acceptable_answers": [
+        "國境之南"
+      ],
+      "hint": "《海角七號》",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Golden Era 金曲年代。影片總長 223 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q04",
+      "bank": "bank-22",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=GTWqwSNQCcg",
+        "start": null,
+        "end": null,
+        "source": "Interscope Records",
+        "verified": false,
+        "reveal_start": 65,
+        "reveal_end": 125,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《City of Stars》—Ryan Gosling & Emma Stone",
+      "acceptable_answers": [
+        "City of Stars"
+      ],
+      "hint": "《樂來越愛你》",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Interscope Records。影片總長 145 秒。歌詞時間軸 LRCLIB #7587522。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 7587522,
+        "from": 21.15,
+        "to": 40.37
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q05",
+      "bank": "bank-22",
+      "round": 1,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=BCJr1EG1boc",
+        "start": 40,
+        "end": 70,
+        "source": "福茂唱片",
+        "verified": false,
+        "reveal_start": 155,
+        "reveal_end": 215,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《缺口》—庾澄慶",
+      "acceptable_answers": [
+        "缺口"
+      ],
+      "hint": "《等一個人咖啡》主題曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：福茂唱片。影片總長 279 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q06",
+      "bank": "bank-22",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🤏✋🤝🖐️",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=mh0uiWlr4RE",
+        "start": null,
+        "end": null,
+        "source": "梁靜茹  Fish Leong ",
+        "verified": false,
+        "reveal_start": 177,
+        "reveal_end": 237,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《小手拉大手》—梁靜茹",
+      "acceptable_answers": [
+        "小手拉大手"
+      ],
+      "hint": "《貓的報恩》主題曲的中文翻唱",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：梁靜茹  Fish Leong 。影片總長 246 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q07",
+      "bank": "bank-22",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=rKsQ-3N-Bks",
+        "start": 283,
+        "end": 313,
+        "source": "HATA MOTOHIRO",
+        "verified": false,
+        "reveal_start": 72,
+        "reveal_end": 132,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《ひまわりの約束》—秦基博",
+      "acceptable_answers": [
+        "ひまわりの約束",
+        "向日葵的約定",
+        "himawari no yakusoku"
+      ],
+      "hint": "《STAND BY ME 哆啦A夢》",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：HATA MOTOHIRO。影片總長 316 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q08",
+      "bank": "bank-22",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=uIWypArI73w",
+        "start": 225,
+        "end": 255,
+        "source": "周杰倫 Jay Chou",
+        "verified": false,
+        "reveal_start": 225,
+        "reveal_end": 285,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《不能說的秘密》—周杰倫",
+      "acceptable_answers": [
+        "不能說的秘密"
+      ],
+      "hint": "導演自己主演、自己唱的同名電影",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：周杰倫 Jay Chou。影片總長 335 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q09",
+      "bank": "bank-22",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=cPAbx5kgCJo",
+        "start": 77,
+        "end": 107,
+        "source": "DisneyMusicVEVO",
+        "verified": false,
+        "reveal_start": 38,
+        "reveal_end": 98,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《How Far I'll Go》—Auliʻi Cravalho",
+      "acceptable_answers": [
+        "How Far I'll Go"
+      ],
+      "hint": "《海洋奇緣》",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：DisneyMusicVEVO。影片總長 155 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q10",
+      "bank": "bank-22",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=PdjbRvvJAzg",
+        "start": 0,
+        "end": 30,
+        "source": "周杰倫 Jay Chou",
+        "verified": false,
+        "reveal_start": 235,
+        "reveal_end": 295,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《菊花台》—周杰倫",
+      "acceptable_answers": [
+        "菊花台"
+      ],
+      "hint": "《滿城盡帶黃金甲》片尾曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：周杰倫 Jay Chou。影片總長 295 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q11",
+      "bank": "bank-22",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=zvUsOXNPVxo",
+        "start": null,
+        "end": null,
+        "source": "王力宏 Wang Leehom",
+        "verified": false,
+        "reveal_start": 214,
+        "reveal_end": 274,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《你不知道的事》—王力宏",
+      "acceptable_answers": [
+        "你不知道的事"
+      ],
+      "hint": "《戀愛通告》主題曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：王力宏 Wang Leehom。影片總長 274 秒。歌詞時間軸 LRCLIB #5708229。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 5708229,
+        "from": 53.53,
+        "to": 69.99
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q12",
+      "bank": "bank-22",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=-kfVp3tqYvc",
+        "start": 40,
+        "end": 70,
+        "source": "Kelly Yu于文文",
+        "verified": false,
+        "reveal_start": 199,
+        "reveal_end": 259,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《體面》—于文文",
+      "acceptable_answers": [
+        "體面"
+      ],
+      "hint": "《前任 3：再見前任》插曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Kelly Yu于文文。影片總長 282 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q13",
+      "bank": "bank-22",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "✨🌌🔭",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=RTUwaCImChM",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 245,
+        "reveal_end": 305,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《星空》—五月天",
+      "acceptable_answers": [
+        "星空"
+      ],
+      "hint": "幾米繪本改編的同名電影",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 342 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q14",
+      "bank": "bank-22",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=n89SKAymNfA",
+        "start": 308,
+        "end": 338,
+        "source": "RADWIMPS",
+        "verified": false,
+        "reveal_start": 271,
+        "reveal_end": 331,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《なんでもないや》—RADWIMPS",
+      "acceptable_answers": [
+        "なんでもないや",
+        "沒什麼大不了",
+        "nandemonaiya"
+      ],
+      "hint": "《你的名字》",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：RADWIMPS。影片總長 344 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q15",
+      "bank": "bank-22",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9bFHsd3o1w0",
+        "start": 155,
+        "end": 185,
+        "source": "Céline Dion",
+        "verified": false,
+        "reveal_start": 155,
+        "reveal_end": 215,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《My Heart Will Go On》—Celine Dion",
+      "acceptable_answers": [
+        "My Heart Will Go On"
+      ],
+      "hint": "《鐵達尼號》",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Céline Dion。影片總長 280 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q16",
+      "bank": "bank-22",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=DeumyOzKqgI",
+        "start": 133,
+        "end": 163,
+        "source": "Adele",
+        "verified": false,
+        "reveal_start": 223,
+        "reveal_end": 283,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Skyfall》—Adele",
+      "acceptable_answers": [
+        "Skyfall"
+      ],
+      "hint": "007 系列電影",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Adele。影片總長 289 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q17",
+      "bank": "bank-22",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=btPJPFnesV4",
+        "start": 0,
+        "end": 30,
+        "source": "Survivor Band",
+        "verified": false,
+        "reveal_start": 162,
+        "reveal_end": 222,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Eye of the Tiger》—Survivor",
+      "acceptable_answers": [
+        "Eye of the Tiger"
+      ],
+      "hint": "《洛基 3》",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Survivor Band。影片總長 244 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q18",
+      "bank": "bank-22",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=dhjomo8W6Lc",
+        "start": null,
+        "end": null,
+        "source": "Eason Chan",
+        "verified": false,
+        "reveal_start": 204,
+        "reveal_end": 264,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《我們》—陳奕迅",
+      "acceptable_answers": [
+        "我們"
+      ],
+      "hint": "井柏然、周冬雨主演愛情片的主題曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Eason Chan。影片總長 273 秒。歌詞時間軸 LRCLIB #16200738。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 16200738,
+        "from": 192.34,
+        "to": 213.13
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q19",
+      "bank": "bank-22",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=rtOvBOTyX00",
+        "start": 38,
+        "end": 68,
+        "source": "Christina Perri",
+        "verified": false,
+        "reveal_start": 216,
+        "reveal_end": 276,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《A Thousand Years》—Christina Perri",
+      "acceptable_answers": [
+        "A Thousand Years"
+      ],
+      "hint": "《暮光之城：破曉》",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Christina Perri。影片總長 287 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q20",
+      "bank": "bank-22",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "☀️🥵💡📅",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=jpsyk-5jGwY",
+        "start": null,
+        "end": null,
+        "source": "相信音樂BinMusic",
+        "verified": false,
+        "reveal_start": 130,
+        "reveal_end": 190,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《盛夏光年》—五月天",
+      "acceptable_answers": [
+        "盛夏光年"
+      ],
+      "hint": "2006 年同名台灣電影",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：相信音樂BinMusic。影片總長 281 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q21",
+      "bank": "bank-22",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9LW9DpmhrPE",
+        "start": 203,
+        "end": 233,
+        "source": "RADWIMPS",
+        "verified": false,
+        "reveal_start": 0,
+        "reveal_end": 60,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《すずめ》—RADWIMPS",
+      "acceptable_answers": [
+        "すずめ",
+        "鈴芽",
+        "suzume"
+      ],
+      "hint": "新海誠電影，關門的少女",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：RADWIMPS。影片總長 236 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q22",
+      "bank": "bank-22",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ApXoWvfEYVU",
+        "start": 70,
+        "end": 100,
+        "source": "Post Malone",
+        "verified": false,
+        "reveal_start": 70,
+        "reveal_end": 130,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Sunflower》—Post Malone & Swae Lee",
+      "acceptable_answers": [
+        "Sunflower"
+      ],
+      "hint": "《蜘蛛人：新宇宙》",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Post Malone。影片總長 161 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q23",
+      "bank": "bank-22",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ZbZSe6N_BXs",
+        "start": 96,
+        "end": 126,
+        "source": "Pharrell Williams",
+        "verified": false,
+        "reveal_start": 180,
+        "reveal_end": 240,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Happy》—Pharrell Williams",
+      "acceptable_answers": [
+        "Happy"
+      ],
+      "hint": "《神偷奶爸 2》",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Pharrell Williams。影片總長 240 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q24",
+      "bank": "bank-22",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=xFYQQPAOz7Y",
+        "start": 1,
+        "end": 31,
+        "source": "EminemMusic",
+        "verified": false,
+        "reveal_start": 165,
+        "reveal_end": 225,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Lose Yourself》—Eminem",
+      "acceptable_answers": [
+        "Lose Yourself"
+      ],
+      "hint": "《街頭痞子》",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：EminemMusic。影片總長 327 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q25",
+      "bank": "bank-22",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=xLscpRjb8DI",
+        "start": null,
+        "end": null,
+        "source": "莫文蔚 Karen Mok",
+        "verified": false,
+        "reveal_start": 151,
+        "reveal_end": 211,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《這世界那麼多人》—莫文蔚",
+      "acceptable_answers": [
+        "這世界那麼多人"
+      ],
+      "hint": "《我要我們在一起》主題曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：莫文蔚 Karen Mok。影片總長 306 秒。歌詞時間軸 LRCLIB #9617971。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 9617971,
+        "from": 51.53,
+        "to": 79.04
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q26",
+      "bank": "bank-22",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=ru0K8uYEZWw",
+        "start": 40,
+        "end": 70,
+        "source": "Justin Timberlake",
+        "verified": false,
+        "reveal_start": 187,
+        "reveal_end": 247,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Can't Stop the Feeling!》—Justin Timberlake",
+      "acceptable_answers": [
+        "Can't Stop the Feeling!"
+      ],
+      "hint": "《魔髮精靈》",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Justin Timberlake。影片總長 285 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q27",
+      "bank": "bank-22",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🧠💭👉🙋💀🎸",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=E7VPdpEV1m0",
+        "start": null,
+        "end": null,
+        "source": "DisneyMusicVEVO",
+        "verified": false,
+        "reveal_start": 45,
+        "reveal_end": 105,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Remember Me》—Miguel ft. Natalia Lafourcade",
+      "acceptable_answers": [
+        "Remember Me"
+      ],
+      "hint": "《可可夜總會》",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：DisneyMusicVEVO。影片總長 170 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q28",
+      "bank": "bank-22",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=CjxugyZCfuw",
+        "start": 193,
+        "end": 223,
+        "source": "Atlantic Records",
+        "verified": false,
+        "reveal_start": 126,
+        "reveal_end": 186,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《This Is Me》—Keala Settle",
+      "acceptable_answers": [
+        "This Is Me"
+      ],
+      "hint": "《大娛樂家》",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Atlantic Records。影片總長 229 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q29",
+      "bank": "bank-22",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=AJtDXIazrMo",
+        "start": 189,
+        "end": 219,
+        "source": "Ellie Goulding",
+        "verified": false,
+        "reveal_start": 189,
+        "reveal_end": 249,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Love Me Like You Do》—Ellie Goulding",
+      "acceptable_answers": [
+        "Love Me Like You Do"
+      ],
+      "hint": "《格雷的五十道陰影》",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Ellie Goulding。影片總長 249 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q30",
+      "bank": "bank-22",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=o_1aF54DO60",
+        "start": 147,
+        "end": 177,
+        "source": "Lana Del Rey",
+        "verified": false,
+        "reveal_start": 171,
+        "reveal_end": 231,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Young and Beautiful》—Lana Del Rey",
+      "acceptable_answers": [
+        "Young and Beautiful"
+      ],
+      "hint": "《大亨小傳》",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Lana Del Rey。影片總長 238 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q31",
+      "bank": "bank-22",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=1MPZRcyTrcU",
+        "start": 0,
+        "end": 30,
+        "source": "DisneyMusicVEVO",
+        "verified": false,
+        "reveal_start": 43,
+        "reveal_end": 103,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《You've Got a Friend in Me》—Randy Newman",
+      "acceptable_answers": [
+        "You've Got a Friend in Me"
+      ],
+      "hint": "《玩具總動員》",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：DisneyMusicVEVO。影片總長 127 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q32",
+      "bank": "bank-22",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=KjgWWjkNbhU",
+        "start": null,
+        "end": null,
+        "source": "DisneyMusicVEVO",
+        "verified": false,
+        "reveal_start": 157,
+        "reveal_end": 217,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Can You Feel the Love Tonight》—Elton John",
+      "acceptable_answers": [
+        "Can You Feel the Love Tonight"
+      ],
+      "hint": "《獅子王》",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：DisneyMusicVEVO。影片總長 246 秒。歌詞時間軸 LRCLIB #7077888。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 7077888,
+        "from": 204.31,
+        "to": 217.3
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q33",
+      "bank": "bank-22",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=JkK8g6FMEXE",
+        "start": 41,
+        "end": 71,
+        "source": "Aerosmith",
+        "verified": false,
+        "reveal_start": 216,
+        "reveal_end": 276,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《I Don't Want to Miss a Thing》—Aerosmith",
+      "acceptable_answers": [
+        "I Don't Want to Miss a Thing"
+      ],
+      "hint": "《世界末日》",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Aerosmith。影片總長 292 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q34",
+      "bank": "bank-22",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "👨‍👩‍👧‍👦🙅🗣️🔮🐀",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=bvWRMAU6V-c",
+        "start": null,
+        "end": null,
+        "source": "DisneyMusicVEVO",
+        "verified": false,
+        "reveal_start": 74,
+        "reveal_end": 134,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《We Don't Talk About Bruno》—Encanto Cast",
+      "acceptable_answers": [
+        "We Don't Talk About Bruno"
+      ],
+      "hint": "《魔法滿屋》",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：DisneyMusicVEVO。影片總長 221 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q35",
+      "bank": "bank-22",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=c6rP-YP4c5I",
+        "start": 162,
+        "end": 192,
+        "source": "Shakira",
+        "verified": false,
+        "reveal_start": 83,
+        "reveal_end": 143,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Try Everything》—Shakira",
+      "acceptable_answers": [
+        "Try Everything"
+      ],
+      "hint": "《動物方城市》",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Shakira。影片總長 202 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q36",
+      "bank": "bank-22",
+      "round": 4,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=9vT5ni5WDCY",
+        "start": 141,
+        "end": 171,
+        "source": "YOYOROCK 滾石移動",
+        "verified": false,
+        "reveal_start": 141,
+        "reveal_end": 201,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《小美滿》—周深",
+      "acceptable_answers": [
+        "小美滿"
+      ],
+      "hint": "《熱辣滾燙》片尾曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：YOYOROCK 滾石移動。影片總長 214 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q37",
+      "bank": "bank-22",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=gIOyB9ZXn8s",
+        "start": 0,
+        "end": 30,
+        "source": "DisneyMusicVEVO",
+        "verified": false,
+        "reveal_start": 142,
+        "reveal_end": 202,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Into the Unknown》—Idina Menzel & AURORA",
+      "acceptable_answers": [
+        "Into the Unknown"
+      ],
+      "hint": "《冰雪奇緣 2》",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：DisneyMusicVEVO。影片總長 209 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q38",
+      "bank": "bank-22",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=ILRs2r6lcHY",
+        "start": null,
+        "end": null,
+        "source": "DisneyMusicVEVO",
+        "verified": false,
+        "reveal_start": 130,
+        "reveal_end": 190,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《I See the Light》—Mandy Moore & Zachary Levi",
+      "acceptable_answers": [
+        "I See the Light"
+      ],
+      "hint": "《魔髮奇緣》",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：DisneyMusicVEVO。影片總長 204 秒。歌詞時間軸 LRCLIB #22581589。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 22581589,
+        "from": 72.72,
+        "to": 93.81
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q39",
+      "bank": "bank-22",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=rg_zwK_sSEY",
+        "start": 20,
+        "end": 50,
+        "source": "DisneyMusicVEVO",
+        "verified": false,
+        "reveal_start": 157,
+        "reveal_end": 217,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《A Whole New World》—ZAYN & Zhavia Ward",
+      "acceptable_answers": [
+        "A Whole New World"
+      ],
+      "hint": "《阿拉丁》",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：DisneyMusicVEVO。影片總長 242 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b22-q40",
+      "bank": "bank-22",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🔁✍️⭐⭐",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=Scq65uGROKk",
+        "start": null,
+        "end": null,
+        "source": "Fandango (Stream)",
+        "verified": false,
+        "reveal_start": 159,
+        "reveal_end": 219,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Rewrite the Stars》—Zac Efron & Zendaya",
+      "acceptable_answers": [
+        "Rewrite the Stars"
+      ],
+      "hint": "《大娛樂家》",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Fandango (Stream)。影片總長 245 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    }
+  ]
+}

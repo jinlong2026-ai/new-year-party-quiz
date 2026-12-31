@@ -1,0 +1,1698 @@
+{
+  "bank_id": "bank-19",
+  "title": "中國綜藝節目金曲",
+  "theme": "中國音樂綜藝與選秀節目唱紅或翻唱的歌曲",
+  "target_duration_minutes": 90,
+  "question_count": 40,
+  "core_question_count": 40,
+  "reserve_question_count": 0,
+  "status": "media_needs_manual_check",
+  "questions": [
+    {
+      "id": "b19-q01",
+      "bank": "bank-19",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=7_I6UT3JObs",
+        "start": 63,
+        "end": 93,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 63,
+        "reveal_end": 123,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《煙火裡的塵埃》—華晨宇",
+      "acceptable_answers": [
+        "煙火裡的塵埃"
+      ],
+      "hint": "《我想和你唱2》舞台",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 208 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q02",
+      "bank": "bank-19",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "💧🌉",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=1IlJRv9BOrw",
+        "start": null,
+        "end": null,
+        "source": "China HunanTV Official Channel 湖南卫视芒果TV官方频道 ",
+        "verified": false,
+        "reveal_start": 86,
+        "reveal_end": 146,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《淚橋》—古巨基、周深",
+      "acceptable_answers": [
+        "淚橋"
+      ],
+      "also_artists": [
+        "伍佰"
+      ],
+      "hint": "《聲生不息·家年華》舞台",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：China HunanTV Official Channel 湖南卫视芒果TV官方频道 。影片總長 241 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：伍佰。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q03",
+      "bank": "bank-19",
+      "round": 1,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放節目舞台畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=XHedu3KcPP0",
+        "start": 94,
+        "end": 124,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 167,
+        "reveal_end": 227,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《達拉崩吧》—周深",
+      "acceptable_answers": [
+        "達拉崩吧"
+      ],
+      "also_artists": [
+        "洛天依",
+        "言和"
+      ],
+      "hint": "《歌手·當打之年》舞台，一人分飾多角",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 256 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。節目翻唱，原唱：洛天依。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q04",
+      "bank": "bank-19",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=TTfeMfHxZzc",
+        "start": null,
+        "end": null,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 122,
+        "reveal_end": 182,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《沒離開過》—林志炫",
+      "acceptable_answers": [
+        "沒離開過"
+      ],
+      "hint": "《我是歌手》舞台",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 288 秒。歌詞時間軸 LRCLIB #30075006。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 30075006,
+        "from": 47.0,
+        "to": 55.6
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q05",
+      "bank": "bank-19",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=o0eus7wN3dQ",
+        "start": null,
+        "end": null,
+        "source": "SMG音乐频道",
+        "verified": false,
+        "reveal_start": 61,
+        "reveal_end": 121,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《月半小夜曲》—李克勤、周深",
+      "acceptable_answers": [
+        "月半小夜曲"
+      ],
+      "hint": "粵語經典，《我們的歌》舞台",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMG音乐频道。影片總長 292 秒。歌詞時間軸 LRCLIB #38620461。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 38620461,
+        "from": 67.4,
+        "to": 78.7
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q06",
+      "bank": "bank-19",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=4IHsiPgDEYw",
+        "start": 195,
+        "end": 225,
+        "source": "湖南国际频道 Hunan TV International  Official Channel",
+        "verified": false,
+        "reveal_start": 172,
+        "reveal_end": 232,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《存在》—鄧紫棋",
+      "acceptable_answers": [
+        "存在"
+      ],
+      "also_artists": [
+        "汪峰"
+      ],
+      "hint": "《我是歌手2》舞台，歌名兩個字",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：湖南国际频道 Hunan TV International  Official Channel。影片總長 247 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：汪峰。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q07",
+      "bank": "bank-19",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=ZHGN3ViWrns",
+        "start": null,
+        "end": null,
+        "source": "Tencent Video",
+        "verified": false,
+        "reveal_start": 58,
+        "reveal_end": 118,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《消愁》—毛不易",
+      "acceptable_answers": [
+        "消愁"
+      ],
+      "hint": "《明日之子》選手的成名曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Tencent Video。影片總長 185 秒。歌詞時間軸 LRCLIB #7922592。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 7922592,
+        "from": 66.8,
+        "to": 75.7
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q08",
+      "bank": "bank-19",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Z82kpOCHEPs",
+        "start": 26,
+        "end": 56,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 209,
+        "reveal_end": 269,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《成都》—趙雷",
+      "acceptable_answers": [
+        "成都"
+      ],
+      "hint": "《歌手2017》舞台，歌名是城市",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 361 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q09",
+      "bank": "bank-19",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=qsemAj03cbU",
+        "start": 102,
+        "end": 132,
+        "source": "灿星官方频道Canxing Media Official Channel",
+        "verified": false,
+        "reveal_start": 102,
+        "reveal_end": 162,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《悟空》—戴荃",
+      "acceptable_answers": [
+        "悟空"
+      ],
+      "hint": "《中國好歌曲2》的原創歌曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：灿星官方频道Canxing Media Official Channel。影片總長 196 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q10",
+      "bank": "bank-19",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🟥🌹",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=8ZCsvtaXtO4",
+        "start": null,
+        "end": null,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 196,
+        "reveal_end": 256,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《紅玫瑰》—張碧晨",
+      "acceptable_answers": [
+        "紅玫瑰"
+      ],
+      "also_artists": [
+        "陳奕迅"
+      ],
+      "hint": "原唱另有一首同曲的粵語版",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 276 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：陳奕迅。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q11",
+      "bank": "bank-19",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放節目舞台畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=Oq3dVBEdc4M",
+        "start": 194,
+        "end": 224,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 195,
+        "reveal_end": 255,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《阿刁》—張韶涵",
+      "acceptable_answers": [
+        "阿刁"
+      ],
+      "also_artists": [
+        "趙雷"
+      ],
+      "hint": "《歌手2018》舞台，歌裡的主角住在西藏",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 310 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。節目翻唱，原唱：趙雷。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q12",
+      "bank": "bank-19",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=QwQxJJ0DseU",
+        "start": null,
+        "end": null,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 154,
+        "reveal_end": 214,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《過火》—張信哲",
+      "acceptable_answers": [
+        "過火"
+      ],
+      "hint": "《我想和你唱2》舞台，九〇年代情歌",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 253 秒。歌詞時間軸 LRCLIB #18579831。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 18579831,
+        "from": 99.4,
+        "to": 106.2
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q13",
+      "bank": "bank-19",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=_SUwUaP14Gs",
+        "start": null,
+        "end": null,
+        "source": " ZJSTV Music Channel-Welcome to subscribe-",
+        "verified": false,
+        "reveal_start": 84,
+        "reveal_end": 144,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《像我這樣的人》—林俊傑",
+      "acceptable_answers": [
+        "像我這樣的人"
+      ],
+      "also_artists": [
+        "毛不易"
+      ],
+      "hint": "《夢想的聲音3》舞台，原唱是選秀出身的創作歌手",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源： ZJSTV Music Channel-Welcome to subscribe-。影片總長 320 秒。歌詞時間軸 LRCLIB #38233240。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：毛不易。",
+      "lyrics_ref": {
+        "id": 38233240,
+        "from": 34.9,
+        "to": 42.7
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q14",
+      "bank": "bank-19",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=8Cg9dJ1g1yU",
+        "start": 192,
+        "end": 222,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 164,
+        "reveal_end": 224,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《喜歡你》—鄧紫棋",
+      "acceptable_answers": [
+        "喜歡你"
+      ],
+      "also_artists": [
+        "Beyond"
+      ],
+      "hint": "《我是歌手2》舞台，翻唱粵語樂團經典",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 249 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：Beyond。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q15",
+      "bank": "bank-19",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=MlGn6ifnXg4",
+        "start": null,
+        "end": null,
+        "source": " ZJSTV Music Channel-Welcome to subscribe-",
+        "verified": false,
+        "reveal_start": 60,
+        "reveal_end": 120,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《算你狠》—周深、梁龍",
+      "acceptable_answers": [
+        "算你狠"
+      ],
+      "also_artists": [
+        "陳小春"
+      ],
+      "hint": "《天賜的聲音》舞台，原唱是香港男歌手",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源： ZJSTV Music Channel-Welcome to subscribe-。影片總長 292 秒。歌詞時間軸 LRCLIB #9592333。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：陳小春。",
+      "lyrics_ref": {
+        "id": 9592333,
+        "from": 45.7,
+        "to": 56.0
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q16",
+      "bank": "bank-19",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=NGoOpniJwnM",
+        "start": 37,
+        "end": 67,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 101,
+        "reveal_end": 161,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《涼涼》—張碧晨、楊宗緯",
+      "acceptable_answers": [
+        "涼涼"
+      ],
+      "hint": "《三生三世十里桃花》片尾曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 363 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q17",
+      "bank": "bank-19",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=E-vHvB_3cF8",
+        "start": 88,
+        "end": 118,
+        "source": " ZJSTV Music Channel-Welcome to subscribe-",
+        "verified": false,
+        "reveal_start": 88,
+        "reveal_end": 148,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《無價之姐》—李宇春",
+      "acceptable_answers": [
+        "無價之姐"
+      ],
+      "hint": "《乘風破浪的姐姐》主題曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源： ZJSTV Music Channel-Welcome to subscribe-。影片總長 216 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q18",
+      "bank": "bank-19",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🤏🍬😋",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=j23bixpe8Ww",
+        "start": null,
+        "end": null,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 108,
+        "reveal_end": 168,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《有點甜》—汪蘇瀧",
+      "acceptable_answers": [
+        "有點甜"
+      ],
+      "hint": "《我想和你唱2》舞台",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 170 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q19",
+      "bank": "bank-19",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放節目舞台畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=Rwpqk6kBauE",
+        "start": 52,
+        "end": 82,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 142,
+        "reveal_end": 202,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《李白》—單依純",
+      "acceptable_answers": [
+        "李白"
+      ],
+      "also_artists": [
+        "李榮浩"
+      ],
+      "hint": "《歌手2025》最有話題的改編舞台",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 282 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。節目翻唱，原唱：李榮浩。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q20",
+      "bank": "bank-19",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=ET-01JBJxwk",
+        "start": null,
+        "end": null,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 183,
+        "reveal_end": 243,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《說散就散》—李聖傑",
+      "acceptable_answers": [
+        "說散就散"
+      ],
+      "also_artists": [
+        "JC 陳詠桐",
+        "JC",
+        "陳詠桐"
+      ],
+      "hint": "《歌手2018》舞台，原唱是香港女歌手",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 328 秒。歌詞時間軸 LRCLIB #42008512。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：JC 陳詠桐。",
+      "lyrics_ref": {
+        "id": 42008512,
+        "from": 46.3,
+        "to": 60.4
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q21",
+      "bank": "bank-19",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=7cW2NlDlyWg",
+        "start": null,
+        "end": null,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 150,
+        "reveal_end": 210,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《相依為命》—陳小春",
+      "acceptable_answers": [
+        "相依為命"
+      ],
+      "hint": "《聲生不息·大灣區季》舞台",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 259 秒。歌詞時間軸 LRCLIB #24974585。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 24974585,
+        "from": 56.3,
+        "to": 64.8
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q22",
+      "bank": "bank-19",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=8RrUv2Q0Kp4",
+        "start": 200,
+        "end": 230,
+        "source": "火箭少女101 - Topic",
+        "verified": false,
+        "reveal_start": 165,
+        "reveal_end": 225,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《卡路里》—火箭少女101",
+      "acceptable_answers": [
+        "卡路里"
+      ],
+      "hint": "《創造101》女團唱的電影插曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：火箭少女101 - Topic。影片總長 232 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q23",
+      "bank": "bank-19",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=mbpFms-jPDg",
+        "start": null,
+        "end": null,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 104,
+        "reveal_end": 164,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《野子》—蘇運瑩",
+      "acceptable_answers": [
+        "野子"
+      ],
+      "hint": "《我是歌手4》舞台，歌裡一直在吹風",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 341 秒。歌詞時間軸 LRCLIB #31907203。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 31907203,
+        "from": 79.8,
+        "to": 86.0
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q24",
+      "bank": "bank-19",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=0LCakuCM8Ik",
+        "start": 0,
+        "end": 30,
+        "source": " ZJSTV Music Channel-Welcome to subscribe-",
+        "verified": false,
+        "reveal_start": 187,
+        "reveal_end": 247,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《默》—張惠妹",
+      "acceptable_answers": [
+        "默"
+      ],
+      "also_artists": [
+        "那英"
+      ],
+      "hint": "《夢想的聲音》舞台，歌名只有一個字",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源： ZJSTV Music Channel-Welcome to subscribe-。影片總長 282 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：那英。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q25",
+      "bank": "bank-19",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ULYksmjBwzY",
+        "start": 193,
+        "end": 223,
+        "source": " ZJSTV Music Channel-Welcome to subscribe-",
+        "verified": false,
+        "reveal_start": 193,
+        "reveal_end": 253,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《最後一頁》—王赫野、姚曉棠",
+      "acceptable_answers": [
+        "最後一頁"
+      ],
+      "also_artists": [
+        "江語晨"
+      ],
+      "hint": "《天賜的聲音5》舞台",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源： ZJSTV Music Channel-Welcome to subscribe-。影片總長 275 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：江語晨。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q26",
+      "bank": "bank-19",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🐺🌾🕺🪩",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=a_44PrD0xZA",
+        "start": null,
+        "end": null,
+        "source": "宝石Gem - Topic",
+        "verified": false,
+        "reveal_start": 62,
+        "reveal_end": 122,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《野狼disco》—寶石Gem",
+      "acceptable_answers": [
+        "野狼disco"
+      ],
+      "hint": "東北味復古舞曲，唱過「左邊畫條龍」",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：宝石Gem - Topic。影片總長 240 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q27",
+      "bank": "bank-19",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放節目舞台畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=O7W2TiO3p00",
+        "start": 186,
+        "end": 216,
+        "source": "iQIYI SuperShow - Get the iQIYI APP",
+        "verified": false,
+        "reveal_start": 88,
+        "reveal_end": 148,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《阿珍愛上了阿強》—五條人",
+      "acceptable_answers": [
+        "阿珍愛上了阿強"
+      ],
+      "hint": "《樂隊的夏天》樂團的代表作",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：iQIYI SuperShow - Get the iQIYI APP。影片總長 304 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q28",
+      "bank": "bank-19",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=G6ZS7ho5PXM",
+        "start": null,
+        "end": null,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 160,
+        "reveal_end": 220,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《貝加爾湖畔》—李健",
+      "acceptable_answers": [
+        "貝加爾湖畔"
+      ],
+      "hint": "《我是歌手3》舞台，歌名在俄羅斯",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 318 秒。歌詞時間軸 LRCLIB #30702097。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 30702097,
+        "from": 162.7,
+        "to": 178.8
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q29",
+      "bank": "bank-19",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=isIUZ4HMV80",
+        "start": null,
+        "end": null,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 72,
+        "reveal_end": 132,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《浮誇》—林志炫",
+      "acceptable_answers": [
+        "浮誇"
+      ],
+      "also_artists": [
+        "陳奕迅"
+      ],
+      "hint": "《我是歌手》舞台，原唱以粵語版走紅",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 285 秒。歌詞時間軸 LRCLIB #15836655。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：陳奕迅。",
+      "lyrics_ref": {
+        "id": 15836655,
+        "from": 79.8,
+        "to": 85.4
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q30",
+      "bank": "bank-19",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=64sJXJ_TSHI",
+        "start": 134,
+        "end": 164,
+        "source": "iQIYI SuperShow - Get the iQIYI APP",
+        "verified": false,
+        "reveal_start": 104,
+        "reveal_end": 164,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《星球墜落》—艾熱、李佳隆",
+      "acceptable_answers": [
+        "星球墜落"
+      ],
+      "hint": "《中國說唱巔峰對決》舞台",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：iQIYI SuperShow - Get the iQIYI APP。影片總長 167 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q31",
+      "bank": "bank-19",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=cKuUugBNdV8",
+        "start": null,
+        "end": null,
+        "source": " ZJSTV Music Channel-Welcome to subscribe-",
+        "verified": false,
+        "reveal_start": 81,
+        "reveal_end": 141,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《追夢人》—田馥甄",
+      "acceptable_answers": [
+        "追夢人"
+      ],
+      "also_artists": [
+        "鳳飛飛"
+      ],
+      "hint": "《夢想的聲音》舞台，八〇、九〇年代的國語經典",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源： ZJSTV Music Channel-Welcome to subscribe-。影片總長 233 秒。歌詞時間軸 LRCLIB #7976653。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：鳳飛飛。",
+      "lyrics_ref": {
+        "id": 7976653,
+        "from": 79.3,
+        "to": 94.3
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q32",
+      "bank": "bank-19",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=d8CdjWJubU0",
+        "start": 12,
+        "end": 42,
+        "source": "iQIYI SuperShow - Get the iQIYI APP",
+        "verified": false,
+        "reveal_start": 159,
+        "reveal_end": 219,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《出現又離開》—梁博",
+      "acceptable_answers": [
+        "出現又離開"
+      ],
+      "hint": "《我是唱作人》舞台",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：iQIYI SuperShow - Get the iQIYI APP。影片總長 419 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q33",
+      "bank": "bank-19",
+      "round": 4,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=FA9NIGksOyA",
+        "start": 56,
+        "end": 86,
+        "source": "iQIYI TW - Get the iQIYI APP",
+        "verified": false,
+        "reveal_start": 56,
+        "reveal_end": 116,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Ei Ei》—偶像練習生",
+      "acceptable_answers": [
+        "Ei Ei"
+      ],
+      "also_artists": [
+        "蔡徐坤"
+      ],
+      "hint": "選秀節目的主題曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：iQIYI TW - Get the iQIYI APP。影片總長 234 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：蔡徐坤。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q34",
+      "bank": "bank-19",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🐳🐟",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=OpaV2Pjh0es",
+        "start": null,
+        "end": null,
+        "source": " ZJSTV Music Channel-Welcome to subscribe-",
+        "verified": false,
+        "reveal_start": 151,
+        "reveal_end": 211,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《大魚》—周深、郭沁",
+      "acceptable_answers": [
+        "大魚"
+      ],
+      "hint": "同名系列動畫電影的印象曲",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源： ZJSTV Music Channel-Welcome to subscribe-。影片總長 271 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q35",
+      "bank": "bank-19",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放節目舞台畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=CpURgXug9vk",
+        "start": 76,
+        "end": 106,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 87,
+        "reveal_end": 147,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《月光愛人》—李玟",
+      "acceptable_answers": [
+        "月光愛人"
+      ],
+      "hint": "《我是歌手4》歌王之戰，電影《臥虎藏龍》主題曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 392 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q36",
+      "bank": "bank-19",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_zhuyin",
+      "prompt": "把注音唸出來，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=K39yzCe4Zi8",
+        "start": null,
+        "end": null,
+        "source": "SMG上海电视台官方频道 SMG Shanghai TV Official Channel",
+        "verified": false,
+        "reveal_start": 160,
+        "reveal_end": 220,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《一次就好》—費玉清",
+      "acceptable_answers": [
+        "一次就好"
+      ],
+      "also_artists": [
+        "楊宗緯"
+      ],
+      "hint": "《天籟之戰》舞台，歌名只求一回",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：SMG上海电视台官方频道 SMG Shanghai TV Official Channel。影片總長 221 秒。歌詞時間軸 LRCLIB #41006931。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。節目翻唱，原唱：楊宗緯。",
+      "lyrics_ref": {
+        "id": 41006931,
+        "from": 81.6,
+        "to": 92.8
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q37",
+      "bank": "bank-19",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=cXzp1mkNlW8",
+        "start": null,
+        "end": null,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 80,
+        "reveal_end": 140,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《至少還有你》—林憶蓮",
+      "acceptable_answers": [
+        "至少還有你"
+      ],
+      "hint": "《我想和你唱2》舞台",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 279 秒。歌詞時間軸 LRCLIB #38691906。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 38691906,
+        "from": 91.1,
+        "to": 100.2
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q38",
+      "bank": "bank-19",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=tYdumuMh9Jc",
+        "start": 204,
+        "end": 234,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 174,
+        "reveal_end": 234,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《畫心》—張靚穎",
+      "acceptable_answers": [
+        "畫心"
+      ],
+      "hint": "《我想和你唱2》舞台，電影主題曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 241 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q39",
+      "bank": "bank-19",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_english",
+      "prompt": "這是歌詞直翻成英文，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=T--Ve5fvEcM",
+        "start": null,
+        "end": null,
+        "source": "iQIYI SuperShow - Get the iQIYI APP",
+        "verified": false,
+        "reveal_start": 211,
+        "reveal_end": 271,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《沒有理想的人不傷心》—新褲子",
+      "acceptable_answers": [
+        "沒有理想的人不傷心"
+      ],
+      "hint": "《樂隊的夏天》舞台，復古迪斯可風的北京樂團",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：iQIYI SuperShow - Get the iQIYI APP。影片總長 419 秒。歌詞時間軸 LRCLIB #14156470。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 14156470,
+        "from": 131.8,
+        "to": 139.5
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b19-q40",
+      "bank": "bank-19",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=LJd5xIjvMCg",
+        "start": 7,
+        "end": 37,
+        "source": "MangoTV Music Channel",
+        "verified": false,
+        "reveal_start": 200,
+        "reveal_end": 260,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《煎熬》—李佳薇",
+      "acceptable_answers": [
+        "煎熬"
+      ],
+      "hint": "《我是歌手3》舞台，KTV 飆高音挑戰",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：MangoTV Music Channel。影片總長 288 秒。秒數以本機語音辨識比對現場演唱推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    }
+  ]
+}

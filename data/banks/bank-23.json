@@ -1,0 +1,1602 @@
+{
+  "bank_id": "bank-23",
+  "title": "西洋青春 1998–2012",
+  "theme": "國高中時期的西洋流行歌",
+  "target_duration_minutes": 90,
+  "question_count": 40,
+  "core_question_count": 40,
+  "reserve_question_count": 0,
+  "status": "media_needs_manual_check",
+  "questions": [
+    {
+      "id": "b23-q01",
+      "bank": "bank-23",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=4fndeDfaWCg",
+        "start": 166,
+        "end": 196,
+        "source": "Backstreet Boys",
+        "verified": false,
+        "reveal_start": 159,
+        "reveal_end": 219,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《I Want It That Way》—Backstreet Boys",
+      "acceptable_answers": [
+        "I Want It That Way"
+      ],
+      "hint": "美國男子團體，後街的那一團",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Backstreet Boys。影片總長 219 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q02",
+      "bank": "bank-23",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Sv6dMFF_yts",
+        "start": 151,
+        "end": 181,
+        "source": "Fueled By Ramen",
+        "verified": false,
+        "reveal_start": 188,
+        "reveal_end": 248,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《We Are Young》—fun. ft. Janelle Monáe",
+      "acceptable_answers": [
+        "We Are Young"
+      ],
+      "hint": "樂團名是「好玩」",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Fueled By Ramen。影片總長 252 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q03",
+      "bank": "bank-23",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=yKNxeF4KMsY",
+        "start": 2,
+        "end": 32,
+        "source": "Coldplay",
+        "verified": false,
+        "reveal_start": 208,
+        "reveal_end": 268,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Yellow》—Coldplay",
+      "acceptable_answers": [
+        "Yellow"
+      ],
+      "hint": "歌名是一種顏色",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Coldplay。影片總長 272 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q04",
+      "bank": "bank-23",
+      "round": 1,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=C-u5WLJ9Yk4",
+        "start": 40,
+        "end": 70,
+        "source": "Britney Spears",
+        "verified": false,
+        "reveal_start": 174,
+        "reveal_end": 234,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《...Baby One More Time》—Britney Spears",
+      "acceptable_answers": [
+        "...Baby One More Time",
+        "Baby One More Time",
+        "Hit Me Baby One More Time"
+      ],
+      "hint": "小甜甜的出道曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Britney Spears。影片總長 237 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q05",
+      "bank": "bank-23",
+      "round": 1,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=fLexgOxsZu0",
+        "start": 165,
+        "end": 195,
+        "source": "Bruno Mars",
+        "verified": false,
+        "reveal_start": 56,
+        "reveal_end": 116,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《The Lazy Song》—Bruno Mars",
+      "acceptable_answers": [
+        "The Lazy Song"
+      ],
+      "hint": "火星人什麼都不想做",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Bruno Mars。影片總長 199 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q06",
+      "bank": "bank-23",
+      "round": 1,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "💎💎✨",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=lWA2pjMjpBs",
+        "start": null,
+        "end": null,
+        "source": "Rihanna",
+        "verified": false,
+        "reveal_start": 181,
+        "reveal_end": 241,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Diamonds》—Rihanna",
+      "acceptable_answers": [
+        "Diamonds"
+      ],
+      "hint": "巴貝多出身的女歌手，歌名是寶石",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Rihanna。影片總長 282 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q07",
+      "bank": "bank-23",
+      "round": 1,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=LjhCEhWiKXk",
+        "start": null,
+        "end": null,
+        "source": "Bruno Mars",
+        "verified": false,
+        "reveal_start": 172,
+        "reveal_end": 232,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Just the Way You Are》—Bruno Mars",
+      "acceptable_answers": [
+        "Just the Way You Are"
+      ],
+      "hint": "稱讚你原本的樣子就很好",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Bruno Mars。影片總長 236 秒。歌詞時間軸 LRCLIB #7233004。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 7233004,
+        "from": 143.81,
+        "to": 151.68
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q08",
+      "bank": "bank-23",
+      "round": 1,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=CvBfHwUxHIk",
+        "start": 187,
+        "end": 217,
+        "source": "Rihanna",
+        "verified": false,
+        "reveal_start": 187,
+        "reveal_end": 247,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Umbrella》—Rihanna ft. JAY-Z",
+      "acceptable_answers": [
+        "Umbrella"
+      ],
+      "hint": "歌名是下雨天要帶的東西",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Rihanna。影片總長 254 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q09",
+      "bank": "bank-23",
+      "round": 1,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=3YxaaGgTQYM",
+        "start": 159,
+        "end": 189,
+        "source": "Evanescence",
+        "verified": false,
+        "reveal_start": 186,
+        "reveal_end": 246,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Bring Me To Life》—Evanescence",
+      "acceptable_answers": [
+        "Bring Me To Life"
+      ],
+      "hint": "女主唱的哥德搖滾，電影《夜魔俠》",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Evanescence。影片總長 253 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q10",
+      "bank": "bank-23",
+      "round": 1,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=suRsxpoAc5w",
+        "start": 0,
+        "end": 30,
+        "source": "Maroon 5",
+        "verified": false,
+        "reveal_start": 103,
+        "reveal_end": 163,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Moves Like Jagger》—Maroon 5 ft. Christina Aguilera",
+      "acceptable_answers": [
+        "Moves Like Jagger"
+      ],
+      "hint": "歌名提到滾石樂團主唱，有吹口哨",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Maroon 5。影片總長 202 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q11",
+      "bank": "bank-23",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=4m1EFMoRFvY",
+        "start": 40,
+        "end": 70,
+        "source": "Beyoncé",
+        "verified": false,
+        "reveal_start": 9,
+        "reveal_end": 69,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Single Ladies》—Beyoncé",
+      "acceptable_answers": [
+        "Single Ladies",
+        "Single Ladies (Put a Ring on It)"
+      ],
+      "hint": "手背舞很有名",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Beyoncé。影片總長 200 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q12",
+      "bank": "bank-23",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=5NPBIwQyPWE",
+        "start": 220,
+        "end": 250,
+        "source": "Avril Lavigne",
+        "verified": false,
+        "reveal_start": 190,
+        "reveal_end": 250,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Complicated》—Avril Lavigne",
+      "acceptable_answers": [
+        "Complicated"
+      ],
+      "hint": "加拿大女歌手的出道曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Avril Lavigne。影片總長 253 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q13",
+      "bank": "bank-23",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🤲💣💥",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=SR6iYWJxHqs",
+        "start": null,
+        "end": null,
+        "source": "Bruno Mars",
+        "verified": false,
+        "reveal_start": 108,
+        "reveal_end": 168,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Grenade》—Bruno Mars",
+      "acceptable_answers": [
+        "Grenade"
+      ],
+      "hint": "為你擋下爆炸物",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Bruno Mars。影片總長 220 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q14",
+      "bank": "bank-23",
+      "round": 2,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=k4V3Mo61fJM",
+        "start": null,
+        "end": null,
+        "source": "Coldplay",
+        "verified": false,
+        "reveal_start": 233,
+        "reveal_end": 293,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Fix You》—Coldplay",
+      "acceptable_answers": [
+        "Fix You"
+      ],
+      "hint": "英國樂團，歌名是把人修好",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Coldplay。影片總長 293 秒。歌詞時間軸 LRCLIB #8257592。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 8257592,
+        "from": 201.93,
+        "to": 215.67
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q15",
+      "bank": "bank-23",
+      "round": 2,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ZSM3w1v-A_Y",
+        "start": 113,
+        "end": 143,
+        "source": "Timbaland",
+        "verified": false,
+        "reveal_start": 113,
+        "reveal_end": 173,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Apologize》—Timbaland ft. OneRepublic",
+      "acceptable_answers": [
+        "Apologize"
+      ],
+      "hint": "歌名是說對不起",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Timbaland。影片總長 188 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q16",
+      "bank": "bank-23",
+      "round": 2,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Soa3gO7tL-c",
+        "start": 186,
+        "end": 216,
+        "source": "Green Day",
+        "verified": false,
+        "reveal_start": 53,
+        "reveal_end": 113,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Boulevard of Broken Dreams》—Green Day",
+      "acceptable_answers": [
+        "Boulevard of Broken Dreams"
+      ],
+      "hint": "三人龐克樂團，獨自走在路上",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Green Day。影片總長 287 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q17",
+      "bank": "bank-23",
+      "round": 2,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=2Abk1jAONjw",
+        "start": 0,
+        "end": 30,
+        "source": "Lady Gaga",
+        "verified": false,
+        "reveal_start": 154,
+        "reveal_end": 214,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Just Dance》—Lady Gaga ft. Colby O'Donis",
+      "acceptable_answers": [
+        "Just Dance"
+      ],
+      "hint": "女神卡卡的出道單曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Lady Gaga。影片總長 246 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q18",
+      "bank": "bank-23",
+      "round": 2,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=DUT5rEU6pqM",
+        "start": 40,
+        "end": 70,
+        "source": "Shakira",
+        "verified": false,
+        "reveal_start": 1,
+        "reveal_end": 61,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Hips Don't Lie》—Shakira ft. Wyclef Jean",
+      "acceptable_answers": [
+        "Hips Don't Lie"
+      ],
+      "hint": "哥倫比亞女歌手，屁股很誠實",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Shakira。影片總長 218 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q19",
+      "bank": "bank-23",
+      "round": 2,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=ulOb9gIGGd0",
+        "start": 218,
+        "end": 248,
+        "source": "Westlife ",
+        "verified": false,
+        "reveal_start": 189,
+        "reveal_end": 249,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《My Love》—Westlife",
+      "acceptable_answers": [
+        "My Love"
+      ],
+      "hint": "愛爾蘭男團",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Westlife 。影片總長 253 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q20",
+      "bank": "bank-23",
+      "round": 2,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "😇⭕✨",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=bnVUHWCynig",
+        "start": null,
+        "end": null,
+        "source": "Beyoncé",
+        "verified": false,
+        "reveal_start": 132,
+        "reveal_end": 192,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Halo》—Beyoncé",
+      "acceptable_answers": [
+        "Halo"
+      ],
+      "hint": "天使頭上有的東西",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Beyoncé。影片總長 224 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q21",
+      "bank": "bank-23",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=oofSnsGkops",
+        "start": null,
+        "end": null,
+        "source": "James Blunt",
+        "verified": false,
+        "reveal_start": 129,
+        "reveal_end": 189,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《You're Beautiful》—James Blunt",
+      "acceptable_answers": [
+        "You're Beautiful"
+      ],
+      "hint": "在地鐵上一見鍾情",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：James Blunt。影片總長 202 秒。歌詞時間軸 LRCLIB #7831769。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 7831769,
+        "from": 145.78,
+        "to": 156.11
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q22",
+      "bank": "bank-23",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=VuNIsY6JdUw",
+        "start": 177,
+        "end": 207,
+        "source": "Taylor Swift",
+        "verified": false,
+        "reveal_start": 168,
+        "reveal_end": 228,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《You Belong With Me》—Taylor Swift",
+      "acceptable_answers": [
+        "You Belong With Me"
+      ],
+      "hint": "鄉村時期的歌，MV 一人分飾兩個女生",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Taylor Swift。影片總長 228 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q23",
+      "bank": "bank-23",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=XPpTgCho5ZA",
+        "start": 122,
+        "end": 152,
+        "source": "Maroon 5",
+        "verified": false,
+        "reveal_start": 91,
+        "reveal_end": 151,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《This Love》—Maroon 5",
+      "acceptable_answers": [
+        "This Love"
+      ],
+      "hint": "魔力紅早期成名曲",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Maroon 5。影片總長 205 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q24",
+      "bank": "bank-23",
+      "round": 3,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=WpYeekQkAdc",
+        "start": 0,
+        "end": 30,
+        "source": "Black Eyed Peas",
+        "verified": false,
+        "reveal_start": 131,
+        "reveal_end": 191,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Where Is The Love?》—The Black Eyed Peas",
+      "acceptable_answers": [
+        "Where Is The Love?"
+      ],
+      "hint": "黑眼豆豆",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Black Eyed Peas。影片總長 250 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q25",
+      "bank": "bank-23",
+      "round": 3,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=QJO3ROT-A4E",
+        "start": 36,
+        "end": 66,
+        "source": "One Direction",
+        "verified": false,
+        "reveal_start": 106,
+        "reveal_end": 166,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《What Makes You Beautiful》—One Direction",
+      "acceptable_answers": [
+        "What Makes You Beautiful"
+      ],
+      "hint": "英國男團的出道曲",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：One Direction。影片總長 206 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q26",
+      "bank": "bank-23",
+      "round": 3,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=8UVNT4wvIGY",
+        "start": 212,
+        "end": 242,
+        "source": "Gotye",
+        "verified": false,
+        "reveal_start": 107,
+        "reveal_end": 167,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Somebody That I Used To Know》—Gotye ft. Kimbra",
+      "acceptable_answers": [
+        "Somebody That I Used To Know"
+      ],
+      "hint": "MV 把人畫進牆壁",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Gotye。影片總長 243 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q27",
+      "bank": "bank-23",
+      "round": 3,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "💲🏷️",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=qMxX-QOV9tI",
+        "start": null,
+        "end": null,
+        "source": "Jessie J",
+        "verified": false,
+        "reveal_start": 175,
+        "reveal_end": 235,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Price Tag》—Jessie J ft. B.o.B",
+      "acceptable_answers": [
+        "Price Tag"
+      ],
+      "hint": "不是錢的問題",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Jessie J。影片總長 244 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q28",
+      "bank": "bank-23",
+      "round": 3,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=Ra-Om7UMSJc",
+        "start": null,
+        "end": null,
+        "source": "Kelly Clarkson",
+        "verified": false,
+        "reveal_start": 98,
+        "reveal_end": 158,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Because of You》—Kelly Clarkson",
+      "acceptable_answers": [
+        "Because of You"
+      ],
+      "hint": "《美國偶像》第一屆冠軍",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Kelly Clarkson。影片總長 223 秒。歌詞時間軸 LRCLIB #5471281。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 5471281,
+        "from": 146.75,
+        "to": 157.11
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q29",
+      "bank": "bank-23",
+      "round": 3,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=EkHTsc9PU2A",
+        "start": 44,
+        "end": 74,
+        "source": "Jason Mraz",
+        "verified": false,
+        "reveal_start": 44,
+        "reveal_end": 104,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《I'm Yours》—Jason Mraz",
+      "acceptable_answers": [
+        "I'm Yours"
+      ],
+      "hint": "烏克麗麗初學者必彈",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Jason Mraz。影片總長 221 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q30",
+      "bank": "bank-23",
+      "round": 3,
+      "reserve": false,
+      "type": "music_bridge",
+      "prompt": "播放 bridge 段落約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=gH476CxJxfg",
+        "start": 142,
+        "end": 172,
+        "source": "Daniel Powter",
+        "verified": false,
+        "reveal_start": 56,
+        "reveal_end": 116,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Bad Day》—Daniel Powter",
+      "acceptable_answers": [
+        "Bad Day"
+      ],
+      "hint": "歌名是倒楣的時候",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Daniel Powter。影片總長 228 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q31",
+      "bank": "bank-23",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=vx2u5uUu3DE",
+        "start": 0,
+        "end": 30,
+        "source": "Bon Jovi",
+        "verified": false,
+        "reveal_start": 207,
+        "reveal_end": 267,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《It's My Life》—Bon Jovi",
+      "acceptable_answers": [
+        "It's My Life"
+      ],
+      "hint": "美國搖滾樂團，主張活在當下",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Bon Jovi。影片總長 267 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q32",
+      "bank": "bank-23",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=KlyXNRrsk4A",
+        "start": 55,
+        "end": 85,
+        "source": "Katy Perry",
+        "verified": false,
+        "reveal_start": 160,
+        "reveal_end": 220,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Last Friday Night》—Katy Perry",
+      "acceptable_answers": [
+        "Last Friday Night",
+        "Last Friday Night (T.G.I.F.)",
+        "TGIF"
+      ],
+      "hint": "水果姐，週末派對後的早晨",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Katy Perry。影片總長 484 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q33",
+      "bank": "bank-23",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=JRfuAukYTKg",
+        "start": 209,
+        "end": 239,
+        "source": "David Guetta",
+        "verified": false,
+        "reveal_start": 182,
+        "reveal_end": 242,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Titanium》—David Guetta ft. Sia",
+      "acceptable_answers": [
+        "Titanium"
+      ],
+      "hint": "歌名是一種金屬",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：David Guetta。影片總長 245 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q34",
+      "bank": "bank-23",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🪙📞",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=KRaWnd3LJfs",
+        "start": null,
+        "end": null,
+        "source": "Maroon 5",
+        "verified": false,
+        "reveal_start": 160,
+        "reveal_end": 220,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Payphone》—Maroon 5 ft. Wiz Khalifa",
+      "acceptable_answers": [
+        "Payphone"
+      ],
+      "hint": "手機普及後就很少見",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Maroon 5。影片總長 279 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q35",
+      "bank": "bank-23",
+      "round": 4,
+      "reserve": false,
+      "type": "music_lyrics_text",
+      "prompt": "看歌詞片段，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=uelHwf8o7_U",
+        "start": null,
+        "end": null,
+        "source": "EminemMusic",
+        "verified": false,
+        "reveal_start": 69,
+        "reveal_end": 129,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Love The Way You Lie》—Eminem ft. Rihanna",
+      "acceptable_answers": [
+        "Love The Way You Lie"
+      ],
+      "hint": "饒舌歌手和女歌手合作，MV 有火災",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：EminemMusic。影片總長 267 秒。歌詞時間軸 LRCLIB #7860228。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "lyrics_ref": {
+        "id": 7860228,
+        "from": 69.17,
+        "to": 80.24
+      },
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q36",
+      "bank": "bank-23",
+      "round": 4,
+      "reserve": false,
+      "type": "music_chorus",
+      "prompt": "播放副歌約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=Bg59q4puhmg",
+        "start": 175,
+        "end": 205,
+        "source": "Avril Lavigne",
+        "verified": false,
+        "reveal_start": 167,
+        "reveal_end": 227,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Girlfriend》—Avril Lavigne",
+      "acceptable_answers": [
+        "Girlfriend"
+      ],
+      "hint": "加拿大龐克小天后要搶別人的男友",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Avril Lavigne。影片總長 227 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q37",
+      "bank": "bank-23",
+      "round": 4,
+      "reserve": false,
+      "type": "music_intro",
+      "prompt": "播放前奏約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=LOZuxwVk7TU",
+        "start": 0,
+        "end": 30,
+        "source": "Britney Spears",
+        "verified": false,
+        "reveal_start": 151,
+        "reveal_end": 211,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Toxic》—Britney Spears",
+      "acceptable_answers": [
+        "Toxic"
+      ],
+      "hint": "歌名是有毒的",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：Britney Spears。影片總長 211 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q38",
+      "bank": "bank-23",
+      "round": 4,
+      "reserve": false,
+      "type": "music_mv_muted",
+      "prompt": "靜音播放 MV 畫面 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=Eo-KmOd3i7s",
+        "start": 33,
+        "end": 63,
+        "source": "*NSYNC",
+        "verified": false,
+        "reveal_start": 121,
+        "reveal_end": 181,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Bye Bye Bye》—*NSYNC",
+      "acceptable_answers": [
+        "Bye Bye Bye"
+      ],
+      "hint": "《死侍與金鋼狼》開場也用了這首",
+      "points": 200,
+      "difficulty": "medium",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：*NSYNC。影片總長 238 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。靜音播放原畫面，不遮蔽，字幕保留。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q39",
+      "bank": "bank-23",
+      "round": 4,
+      "reserve": false,
+      "type": "music_ending",
+      "prompt": "播放結尾約 30 秒，請猜歌名與歌手。",
+      "clue_text": null,
+      "media": {
+        "kind": "audio",
+        "url": "https://www.youtube.com/watch?v=W-TE_Ys4iwM",
+        "start": 216,
+        "end": 246,
+        "source": "One Direction",
+        "verified": false,
+        "reveal_start": 145,
+        "reveal_end": 205,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Story of My Life》—One Direction",
+      "acceptable_answers": [
+        "Story of My Life"
+      ],
+      "hint": "英國男團的抒情歌",
+      "points": 300,
+      "difficulty": "hard",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：One Direction。影片總長 247 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    },
+    {
+      "id": "b23-q40",
+      "bank": "bank-23",
+      "round": 4,
+      "reserve": false,
+      "type": "music_emoji",
+      "prompt": "看表情符號，請猜歌名與歌手。",
+      "clue_text": "🐘🐘🌍",
+      "media": {
+        "kind": "text",
+        "url": "https://www.youtube.com/watch?v=wpkS2DU_qMs",
+        "start": null,
+        "end": null,
+        "source": "EmiliaVEVO",
+        "verified": false,
+        "reveal_start": 147,
+        "reveal_end": 207,
+        "reveal_video": true
+      },
+      "media_status": "needs_manual_check",
+      "answer": "《Big Big World》—Emilia",
+      "acceptable_answers": [
+        "Big Big World"
+      ],
+      "hint": "瑞典女歌手",
+      "points": 100,
+      "difficulty": "easy",
+      "year": null,
+      "verification_status": "candidate_needs_verification",
+      "notes": "來源：EmiliaVEVO。影片總長 214 秒。秒數以語音辨識比對歌詞時間軸推算（2026-12-30），未逐題試聽。",
+      "realtime": {
+        "buzz_enabled": true,
+        "lockout_seconds": 5,
+        "answer_parts": [
+          "歌名",
+          "歌手"
+        ]
+      }
+    }
+  ]
+}

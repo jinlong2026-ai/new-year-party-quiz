@@ -35,17 +35,22 @@
 media/ 已列入 .gitignore，**不要 commit 進公開 repo**。
 """
 import argparse
+import concurrent.futures
 import json
 import pathlib
 import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from quiz_text import hide_title  # noqa: E402
+
 BANKS_DIR = ROOT / "data" / "banks"
 MEDIA_DIR = ROOT / "media"
 DIRS = {
@@ -156,6 +161,17 @@ def reveal_path(q):
     return DIRS["reveal"] / f"{q['id']}{'.jpg' if cat == 'still' else '.mp4'}"
 
 
+LYRICS_VERSION = 2  # 遮歌名邏輯版本；舊版歌詞檔重跑時自動重抓
+
+
+def lyrics_ready(q):
+    try:
+        data = json.loads(lyrics_path(q).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return data.get("version") == LYRICS_VERSION
+
+
 def lyrics_path(q):
     return DIRS["lyrics"] / f"{q['id']}.json"
 
@@ -182,18 +198,6 @@ def to_traditional(text):
         return text
     from opencc import OpenCC
     return OpenCC("s2tw").convert(text)
-
-
-def hide_title(line, title):
-    """歌詞行內出現歌名時以 ○ 取代，避免題目直接露答案。"""
-    chars = [c for c in title if c.isalnum()]
-    if not chars:
-        return line
-    same = {c: group for group in ("你妳", "台臺", "著着", "痴癡", "菸煙", "鋪舖",
-                                   "硃朱", "裡裏", "才纔", "擱搁")
-            for c in group}
-    pattern = r"[\W_]*".join(f"[{same.get(c, re.escape(c))}]" for c in chars)
-    return re.sub(pattern, "○" * len(chars), line, flags=re.IGNORECASE)
 
 
 def to_zhuyin(line):
@@ -236,11 +240,11 @@ def fetch_lyrics(q):
     original = to_traditional("\n".join(original)).split("\n")
     title = re.search(r"《([^》]+)》", q["answer"]).group(1)
     lines = [hide_title(s, title) for s in original]
-    out = {"original": original, "lines": lines}
+    out = {"version": LYRICS_VERSION, "original": original, "lines": lines}
     if q["type"] == "music_lyrics_zhuyin":
         out["zhuyin"] = [to_zhuyin(s) for s in lines]
     elif q["type"] == "music_lyrics_english":
-        out["english"] = to_english(lines)
+        out["english"] = [hide_title(s, title) for s in to_english(lines)]
     lyrics_path(q).write_text(json.dumps(out, ensure_ascii=False, indent=2),
                               encoding="utf-8")
 
@@ -417,7 +421,7 @@ def process_question(q, args, ytdlp, overrides, manifest_entry=None):
     if redo:
         delete_existing(q)
     did_work, errors = False, []
-    if q.get("lyrics_ref") and not lyrics_path(q).exists():
+    if q.get("lyrics_ref") and not lyrics_ready(q):
         did_work = True
         try:
             fetch_lyrics(q)
@@ -595,7 +599,7 @@ def load_questions(args):
             continue
         banks.append(doc)
     if args.bank and args.bank != "all" and not banks:
-        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-18 或 all）")
+        sys.exit(f"找不到題庫 {args.bank}（可用 bank-1..bank-24 或 all）")
     only = set(args.only.split(",")) if args.only else None
     types = set(args.type.split(",")) if args.type else None
     if types and not types <= ALL_TYPES:
@@ -623,7 +627,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="下載 YouTube 片段並依題型遮蔽處理到 media/ 分類資料夾")
     parser.add_argument("--bank", default=None,
-                        help="bank-1..bank-18 或 all（預設 all）")
+                        help="bank-1..bank-24 或 all（預設 all）")
     parser.add_argument("--type", help="只處理指定題型，逗號分隔，"
                         "如 drama_clip,drama_meme")
     parser.add_argument("--only", help="只處理指定題目 id，逗號分隔")
@@ -638,6 +642,8 @@ def main():
     parser.add_argument("--mask", choices=sorted(MASK_PRESETS),
                         default="default",
                         help="遮蔽預設：default（角+上下帶）/corners/full/none")
+    parser.add_argument("--jobs", type=int, default=1,
+                        help="同時處理幾題（預設 1；太多可能被 YouTube 限速）")
     parser.add_argument("--music-seconds", type=int, default=None,
                         help="音樂題自訂下載秒數（如 20/30/45），結尾題往前取")
     parser.add_argument("--mask-region", action="append", default=[],
@@ -675,20 +681,27 @@ def main():
             manifest = {}
     counts = {"ok": 0, "skipped": 0, "failed": 0, "no_url": 0}
     failures = []
-    for bank_id, q in questions:
+    lock = threading.Lock()
+
+    def handle(item):
+        bank_id, q = item
         status, detail = process_question(q, args, ytdlp, overrides,
                                           manifest.get(q["id"]))
-        counts[status] += 1
-        if status == "failed":
-            failures.append((q["id"], detail.get("error")))
-        if not args.dry_run:
-            manifest[q["id"]] = {
-                "bank": bank_id, "type": q["type"], "status": status,
-                "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                **detail}
-            manifest_path.write_text(
-                json.dumps(manifest, ensure_ascii=False, indent=2),
-                encoding="utf-8")
+        with lock:
+            counts[status] += 1
+            if status == "failed":
+                failures.append((q["id"], detail.get("error")))
+            if not args.dry_run:
+                manifest[q["id"]] = {
+                    "bank": bank_id, "type": q["type"], "status": status,
+                    "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                    **detail}
+                manifest_path.write_text(
+                    json.dumps(manifest, ensure_ascii=False, indent=2),
+                    encoding="utf-8")
+
+    with concurrent.futures.ThreadPoolExecutor(max(1, args.jobs)) as pool:
+        list(pool.map(handle, questions))
     print(f"\n完成：成功 {counts['ok']}、已存在跳過 {counts['skipped']}、"
           f"失敗 {counts['failed']}、無連結 {counts['no_url']}"
           f"（共 {len(questions)} 題）")
