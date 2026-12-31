@@ -2669,9 +2669,9 @@ box-shadow:var(--shadow);font-weight:950;min-width:0}
 box-shadow:var(--shadow);text-align:center;font-weight:950;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .tvsolo .n{font-size:2.5vh;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tvsolo .s{font-size:5vh;line-height:1.05;font-variant-numeric:tabular-nums;color:#a8542a}
-.tvsolo.two{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(11vw,1fr));gap:.8vh .6vw}
-.tvsolo.two div{flex-direction:row;align-items:center;justify-content:space-between;gap:.4vw;height:4.9vh;padding:0 .7vw;border-radius:1vh}
-.tvsolo.two .n{font-size:2.2vh}.tvsolo.two .s{font-size:3.2vh}
+.tvsolo.two{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(12.5vw,1fr));gap:.8vh .5vw}
+.tvsolo.two div{flex-direction:row;align-items:center;justify-content:space-between;gap:.3vw;height:4.9vh;padding:0 .5vw;border-radius:1vh}
+.tvsolo.two .n{font-size:2.1vh}.tvsolo.two .s{font-size:2.5vh}
 body.display[data-mode="solo"] .ranking td:nth-child(2){text-align:left}
 body.display[data-mode="solo"] #tvbar{grid-template-columns:auto minmax(0,1fr)!important}
 .tvmode{font-weight:900;color:#a8542a;font-size:1.25rem}body.display .tvmode{font-size:3.4vh}
@@ -3446,8 +3446,8 @@ function renderTvBar() {
     setHtml(bar, card(rows[0]) + mid + card(rows[1]));
   } else {
     const rows = S.player_leaderboard, few = rows.slice(0, 16);
-    setHtml(bar, mid + '<div class="tvsolo' + (few.length > 8 ? ' two' : '') + '">' + few.map(r => '<div><span class="n">' + rankMark(rows, r) + ' ' +
-      r.avatar_emoji + ' ' + esc(r.nickname) + '</span><span class="s" data-anim-score="tv:' + r.player_id +
+    setHtml(bar, mid + '<div class="tvsolo' + (few.length > 6 ? ' two' : '') + '">' + few.map(r => '<div><span class="n">' + rankMark(rows, r) + ' ' +
+      (few.length > 6 ? '' : r.avatar_emoji + ' ') + esc(r.nickname) + '</span><span class="s" data-anim-score="tv:' + r.player_id +
       '" data-score="' + r.score + '">' + r.score + '</span></div>').join('') + '</div>');
   }
 }
