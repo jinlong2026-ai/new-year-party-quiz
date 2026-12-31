@@ -19,6 +19,7 @@ import socket
 import string
 import threading
 import time
+from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -573,6 +574,7 @@ class Game:
         self._titles_cache = {}
         ips = lan_ip_candidates()
         self.join_ip = ips[0] if ips else "127.0.0.1"
+        self.mode_before_test = "team"
         self.reset_all()
 
     def reset_all(self):
@@ -1270,6 +1272,13 @@ class Game:
         if p.get("mode") not in ("team", "solo"):
             raise GameError("模式錯誤")
         self.mode = p["mode"]
+        if self.mode == "team":
+            # 個人模式時加入的人沒有隊伍，補到人數較少的那隊
+            for player in [*self.players.values(), *self.departed.values()]:
+                if player["team_id"] is None:
+                    sizes = Counter(pl["team_id"] for pl in self.players.values())
+                    player["team_id"] = min(
+                        (t["id"] for t in self.teams), key=lambda i: sizes[i])
 
     def act_set_penalty(self, p):
         if p.get("wrong_penalty") not in ("none", "half", "full"):
@@ -1694,6 +1703,8 @@ class Game:
             self.bank_id = p["bank_id"]
         if not self.bank:
             raise GameError("尚未選題庫")
+        if not self.test_mode:
+            self.mode_before_test = self.mode
         self.test_mode = True
         self.mode = "team"
         self.reserve_enabled = False
@@ -1711,6 +1722,7 @@ class Game:
         teams, team_seq = self.teams, self.team_seq
         self.reset_all()  # test_mode=False、分數/統計全清、phase=lobby
         self.players, self.bank_id, self.join_ip = real_players, bank_id, join_ip
+        self.mode = self.mode_before_test
         self.teams, self.team_seq = teams, team_seq
         self.player_seq = max(
             [int(pid.split("-")[1]) for pid in real_players] or [0])
@@ -1838,7 +1850,8 @@ class Game:
         # 重置一併退出測試模式：只保留真人玩家，虛擬玩家與測試分數清除
         players = {pid: pl for pid, pl in self.players.items()
                    if not pl.get("virtual")}
-        bank_id, mode = self.bank_id, self.mode
+        bank_id = self.bank_id
+        mode = self.mode_before_test if self.test_mode else self.mode
         teams, team_seq = self.teams, self.team_seq
         join_ip = self.join_ip
         self.reset_all()
@@ -2651,7 +2664,22 @@ box-shadow:var(--shadow);font-weight:950;min-width:0}
 .tvteam.leading{box-shadow:0 0 0 .6vh #ffd166,var(--shadow)}
 .tvmid{text-align:center;font-weight:900;color:#a8542a;font-size:2.7vh;line-height:1.35;white-space:nowrap}
 .tvmid b{font-size:3.8vh}
-.tvsolo{grid-column:1/-1;display:flex;gap:1.4vw;justify-content:center;font-size:3.4vh;font-weight:900}
+.tvsolo{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.8vw;min-width:0}
+.tvsolo div{height:10.5vh;padding:.8vh .5vw;border-radius:1.8vh;background:#fffdf8;border:.3vh solid var(--line);
+box-shadow:var(--shadow);text-align:center;font-weight:950;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.tvsolo .n{font-size:2.5vh;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvsolo .s{font-size:5vh;line-height:1.05;font-variant-numeric:tabular-nums;color:#a8542a}
+.tvsolo.two{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(11vw,1fr));gap:.8vh .6vw}
+.tvsolo.two div{flex-direction:row;align-items:center;justify-content:space-between;gap:.4vw;height:4.9vh;padding:0 .7vw;border-radius:1vh}
+.tvsolo.two .n{font-size:2.2vh}.tvsolo.two .s{font-size:3.2vh}
+body.display[data-mode="solo"] .ranking td:nth-child(2){text-align:left}
+body.display[data-mode="solo"] #tvbar{grid-template-columns:auto minmax(0,1fr)!important}
+.tvmode{font-weight:900;color:#a8542a;font-size:1.25rem}body.display .tvmode{font-size:3.4vh}
+.modepick{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:1.2rem 0}
+.modepick b{font-size:1.2rem}.modepick button{font-size:1.2rem}
+.modepick button small{display:block;font-size:.85rem;font-weight:700;opacity:.8}
+.modepick button.on{background:#c96f3b;color:#fff8ee;border-color:#c96f3b}
+#board .solorank{max-width:720px;margin:0 auto}#board .solorank td{font-size:1.15rem;font-weight:850}
 body.display #tvflash.on{display:grid;place-items:center;position:fixed;inset:0;z-index:70;pointer-events:none}
 #tvflash div{font-size:9vh;font-weight:950;color:#fff;background:rgba(168,84,42,.95);padding:3vh 5vw;
 border-radius:3vh;box-shadow:0 3vh 8vh rgba(59,47,47,.5);animation:revealUp .5s ease both}
@@ -3186,17 +3214,20 @@ function renderLobby() {
       '<option ' + (ip === S.join_ip ? 'selected' : '') + '>' + esc(ip) + '</option>').join('') +
     '</select><input id="ipmanual" placeholder="或手動輸入 IP" size="15">' +
     '<button class="secondary" onclick="setIp()">切換 IP 重新產生 QR</button></div>' +
-    '<p class="muted">手機與主持人筆電要連同一個 Wi-Fi；掃描後只需填暱稱、選隊伍。</p>' +
+    '<p class="muted">手機與主持人筆電要連同一個 Wi-Fi；掃描後填暱稱、選頭像' +
+    (S.mode === 'team' ? '和隊伍' : '') + '就能加入。</p>' +
+    '<p class="tvmode">' + (S.mode === 'team' ? '🔴🔵 紅藍兩隊對戰' : '👤 個人賽，各自計分') + '</p>' +
     '<p class="big display-wait">⏳ 等待主持人開始</p>' +
     '</div></div>' +
+    '<div class="modepick hostsetup"><b>計分方式</b>' +
+    [['team','🔴🔵 兩隊','紅藍兩隊，隊員分數加總'],['solo','👤 個人','不分隊，每個人各自計分']].map(([v,t,d]) =>
+      '<button class="secondary' + (S.mode === v ? ' on' : '') + '" aria-pressed="' + (S.mode === v) +
+      '" onclick="act(\\'set_mode\\',{mode:\\'' + v + '\\'})">' + t + '<small>' + d + '</small></button>').join('') + '</div>' +
     '<h2 class="hostsetup">⚙️ 開場設定</h2><div class="row"><label>題庫</label><select id="banksel">' +
     S.banks.map(b => '<option value="' + b.bank_id + '"' +
       (b.bank_id === S.bank_id ? ' selected' : '') + '>' + esc(b.title) +
       '（核心 ' + (b.core_question_count || b.question_count) + ' 題＋備用 ' +
       (b.reserve_question_count || 0) + ' 題）</option>').join('') + '</select>' +
-    '<label>模式</label><select id="modesel">' +
-    '<option value="team"' + (S.mode === 'team' ? ' selected' : '') + '>紅藍兩隊</option>' +
-    '<option value="solo"' + (S.mode === 'solo' ? ' selected' : '') + '>個人</option></select>' +
     '<label>答錯扣分</label><select id="pensel">' +
     [['none','不扣分'],['half','扣一半'],['full','扣全分']].map(([v,t]) =>
       '<option value="' + v + '"' + (S.wrong_penalty === v ? ' selected' : '') + '>' + t + '</option>').join('') +
@@ -3232,7 +3263,6 @@ function renderLobby() {
       '&u=' + encodeURIComponent(S.join_url);
   }
   document.getElementById('banksel').onchange = e => act('select_bank', {bank_id: e.target.value});
-  document.getElementById('modesel').onchange = e => act('set_mode', {mode: e.target.value});
   document.getElementById('pensel').onchange = e => act('set_penalty', {wrong_penalty: e.target.value});
   document.getElementById('anssel').onchange = e => act('set_answer_mode', {answer_mode: e.target.value});
   if (teamSig !== lastTeamSig || !document.getElementById('teamedit').innerHTML) {
@@ -3283,6 +3313,14 @@ function animateScores(root) {
     prevScores[key] = to;
   });
 }
+// 個人模式不顯示隊名
+function teamTag(m) { return S.mode === 'team' ? '（' + esc(m.team_name || '') + '）' : ''; }
+// 名次：同分同名次，還沒有人得分時不給名次
+function rankMark(rows, r) {
+  if (rows[0].score <= 0) return '・';
+  const n = rows.filter(x => x.score > r.score).length;
+  return ['🥇','🥈','🥉'][n] || (n + 1) + '.';
+}
 function overtakeBanner(S) {
   const o = S.last_overtake;
   // 公佈分數之前不能先透露反超
@@ -3292,7 +3330,7 @@ function overtakeBanner(S) {
   if (o.team && o.team.type === 'overtake')
     text = '🔥 反超！' + esc(o.team_name || '') + ' 領先！';
   else if (o.team && o.team.type === 'tie')
-    text = '🤝 追平了！兩隊同分！';
+    text = S.mode === 'team' ? '🤝 追平了！兩隊同分！' : '🤝 追平了！並列第一！';
   else if (o.team && o.team.type === 'lead')
     text = '🚀 ' + esc(o.team_name || '') + ' 取得領先！';
   else if (o.player && o.player.type === 'overtake')
@@ -3304,7 +3342,7 @@ function awardsHtml(S, final) {
   const a = (S.settlement && S.settlement.awards) || S.awards;
   if (!a) return '';
   const names = list => list.map(m => avatarHtml(m.avatar_emoji, m.avatar_bg) + ' ' + esc(m.nickname) +
-    '（' + esc(m.team_name || '') + '）').join('、') || '—';
+    teamTag(m)).join('、') || '—';
   const fastest = a.fastest.length
     ? names(a.fastest) + '・最快 ' +
       (a.fastest[0].best_reaction_ms / 1000).toFixed(2) + ' 秒' +
@@ -3344,15 +3382,17 @@ function settlementHtml(S) {
     '<p class="muted">本回合 ' + (t.round_score >= 0 ? '+' : '') + t.round_score +
     ' 分</p><table class="reveal-members">' + memberRows(t) + '</table></div>';
   const ranking = st.players.map((m, i) =>
-    '<tr><td>' + (i + 1) + '</td><td>' + avatarHtml(m.avatar_emoji, m.avatar_bg) + ' ' + esc(m.nickname) + '（' +
-    esc(m.team_name || '') + '）</td>' +
+    '<tr><td>' + (S.mode === 'team' ? i + 1 : rankMark(st.players, m)) + '</td><td>' +
+    avatarHtml(m.avatar_emoji, m.avatar_bg) + ' ' + esc(m.nickname) + teamTag(m) + '</td>' +
+    (S.mode === 'team' ? '' : '<td style="text-align:right">本回合 ' + (m.round_score >= 0 ? '+' : '') + m.round_score +
+      '</td><td class="muted">答對 ' + m.correct_count + '・答錯 ' + m.wrong_count + '</td>') +
     '<td style="text-align:right;font-weight:900">' +
     '<span data-anim-score="rank:' + m.player_id + '" data-score="' + m.score +
     '">' + m.score + '</span> 分</td></tr>').join('');
   return '<h2 style="text-align:center">📊 ' +
     (S.phase === 'finished' ? '最終結算' : '回合 ' + st.round + ' 結算') +
-    '</h2><div class="versus">' +
-    st.teams.map(teamCard).join('<div class="vs">VS</div>') + '</div>' +
+    '</h2>' + (S.mode === 'team' ? '<div class="versus">' +
+    st.teams.map(teamCard).join('<div class="vs">VS</div>') + '</div>' : '') +
     '<div class="reveal-members ranking"><h3>👤 個人排名</h3><table>' + ranking + '</table></div>' +
     (S.phase === 'finished' ? '<div class="reveal-awards">' + awardsHtml(S, true) + '</div>' : '');
 }
@@ -3405,9 +3445,10 @@ function renderTvBar() {
       '</span><span class="s" data-anim-score="tv:' + r.entity_id + '" data-score="' + r.score + '">' + r.score + '</span></div>';
     setHtml(bar, card(rows[0]) + mid + card(rows[1]));
   } else {
-    setHtml(bar, '<div class="tvsolo"><span>第 ' + (S.question_index + 1) + ' / ' + S.question_total + ' 題</span>' +
-      S.leaderboard.slice(0, 5).map((r, i) => '<span>' + (['🥇','🥈','🥉'][i] || (i + 1) + '.') + ' ' + esc(r.name) +
-        ' ' + r.score + '</span>').join('') + '</div>');
+    const rows = S.player_leaderboard, few = rows.slice(0, 16);
+    setHtml(bar, mid + '<div class="tvsolo' + (few.length > 8 ? ' two' : '') + '">' + few.map(r => '<div><span class="n">' + rankMark(rows, r) + ' ' +
+      r.avatar_emoji + ' ' + esc(r.nickname) + '</span><span class="s" data-anim-score="tv:' + r.player_id +
+      '" data-score="' + r.score + '">' + r.score + '</span></div>').join('') + '</div>');
   }
 }
 let tvFlashTimer = null;
@@ -3497,7 +3538,7 @@ function renderStage() {
     renderMedia(null);
     if (document.body.classList.contains('display')) { el.innerHTML=''; return; }
     el.innerHTML = '<p class="big" style="text-align:center">' + esc(S.message) + '</p>' +
-      '<p class="muted" style="text-align:center">選好題庫與隊伍後按「開始遊戲」。</p>';
+      '<p class="muted" style="text-align:center">選好題庫與計分方式後按「開始遊戲」。</p>';
     return;
   }
   if (S.phase === 'round_end') {
@@ -3514,9 +3555,11 @@ function renderStage() {
   }
   if (S.phase === 'finished') {
     renderMedia(null);
-    const champ = S.leaderboard[0];
-    el.innerHTML = '<div class="clue champion team-' + esc(champ && champ.color ? champ.color : '') +
-      '">🏆 冠軍：<span class="dot"></span>' + esc(champ ? champ.name : '—') +
+    const champs = S.leaderboard.filter(r => r.score === S.leaderboard[0].score);
+    const champ = champs[0];
+    el.innerHTML = '<div class="clue champion team-' + esc(champs.length === 1 ? champ.color || '' : '') + '">🏆 ' +
+      (champs.length > 1 ? '並列冠軍：' : '冠軍：') + (champ && champ.color && champs.length === 1 ? '<span class="dot"></span>' : '') +
+      esc(champs.map(r => r.name).join('、') || '—') +
       (champ ? '（' + champ.score + ' 分）' : '') + '</div>' +
       '<div class="row" style="justify-content:center">' +
       (S.reserve_available
@@ -3670,7 +3713,7 @@ function renderAnswersPanel() {
   document.getElementById('answerslist').innerHTML =
     S.submissions.map(x => '<div class="ansrow">' +
       (S.scored ? judgeIcon(x) : '💬') +
-      ' ' + esc(x.nickname) + '（' + esc(x.entity_name) + '）：<b>' +
+      ' ' + esc(x.nickname) + (S.mode === 'team' ? '（' + esc(x.entity_name) + '）' : '') + '：<b>' +
       esc(x.answer) + '</b>' +
       (x.reaction_ms != null ? ' <span class="muted">' +
         (x.reaction_ms / 1000).toFixed(1) + ' 秒</span>' : '') +
@@ -3725,9 +3768,12 @@ function render() {
   ).join('') || '<p class="muted">尚無玩家加入</p>';
 }
 function versusHtml(S, withAdjust) {
-  if (S.mode !== 'team' || S.leaderboard.length !== 2) {
-    return '<table>' + S.leaderboard.map(r =>
-      '<tr><td>' + esc(r.name) + '</td><td class="score">' + r.score + '</td></tr>').join('') + '</table>';
+  if (S.mode !== 'team') {
+    const all = S.player_leaderboard;
+    return all.length ? '<table class="solorank">' + all.map(r => '<tr><td>' + rankMark(all, r) + '</td><td>' +
+      avatarHtml(r.avatar_emoji, r.avatar_bg) + ' ' + esc(r.nickname) + '</td><td class="score" data-anim-score="board:' +
+      r.player_id + '" data-score="' + r.score + '">' + r.score + '</td></tr>').join('') + '</table>'
+      : '<p class="muted">還沒有玩家加入</p>';
   }
   const rows = S.teams.map(t => S.leaderboard.find(r => r.entity_id === t.id));
   const top = Math.max(rows[0].score, rows[1].score);
@@ -3954,6 +4000,7 @@ const params = new URLSearchParams(location.search);
 let room = (params.get('room') || localStorage.getItem('nyq_room') || '').toUpperCase();
 let token = localStorage.getItem('nyq_token') || '';
 let selectedTeam = '';
+let lobbyMode = '';
 let selectedAvatar = localStorage.getItem('nyq_avatar') || '';
 function avatarHtml(emoji, bg, acc) {
   return '<span class="avatar" style="background:' + esc(bg || '#888') + '">' +
@@ -3977,6 +4024,7 @@ async function loadLobby() {
       '" onclick="selectedAvatar=\\'' + a.id + '\\';localStorage.setItem(\\'nyq_avatar\\',selectedAvatar);loadLobby()">' +
       a.emoji + '<small>' + esc(a.name) + ' ' + esc(a.accessory || '') + '</small></button>').join('');
   }
+  lobbyMode = d.mode;
   document.getElementById('teamwrap').style.display = d.mode === 'team' ? '' : 'none';
   if (!d.teams.some(t => t.id === selectedTeam)) selectedTeam = d.teams.length ? d.teams[0].id : '';
   document.getElementById('teambtns').innerHTML = d.teams.map(t =>
@@ -3988,6 +4036,13 @@ async function loadLobby() {
     esc(t.name) + '（' + esc(t.color_label || '') + '）</button>').join('');
 }
 document.getElementById('room').addEventListener('change', loadLobby);
+// 還在加入畫面時，主持人改了計分方式，就更新要不要選隊
+setInterval(async () => {
+  const code = document.getElementById('room').value.trim();
+  if (!code || document.getElementById('joinbox').style.display === 'none') return;
+  const d = await fetch('/api/lobby?room=' + encodeURIComponent(code)).then(r => r.json()).catch(() => ({}));
+  if (d.ok && d.mode !== lobbyMode) loadLobby();
+}, 3000);
 loadLobby();
 document.getElementById('joinbtn').onclick = async () => {
   room = document.getElementById('room').value.trim().toUpperCase();
@@ -4114,9 +4169,10 @@ function render(S) {
   document.getElementById('joinbox').style.display = 'none';
   document.getElementById('gamebox').style.display = '';
   document.getElementById('who').innerHTML =
-    avatarHtml(S.me.avatar_emoji, S.me.avatar_bg) + ' ' + esc(S.me.nickname) + ' <span class="chip team-' + esc(S.me.entity_color || '') + '">' +
+    avatarHtml(S.me.avatar_emoji, S.me.avatar_bg) + ' ' + esc(S.me.nickname) + (S.me.team_id === S.me.entity_id ?
+    ' <span class="chip team-' + esc(S.me.entity_color || '') + '">' +
     esc(S.me.entity_name) + (S.me.entity_color_label ? '・' + esc(S.me.entity_color_label) : '') +
-    '</span>';
+    '</span>' : '');
   const q = S.question;
   document.getElementById('qinfo').textContent =
     S.phase === 'lobby' ? '等待主持人開始…'

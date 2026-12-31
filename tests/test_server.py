@@ -860,6 +860,72 @@ class PhoneAnswerTest(unittest.TestCase):
         self.assertEqual(game.phase, "revealed")
         self.assertEqual(len(game.host_state()["submissions"]), 2)
 
+class SoloModeTest(unittest.TestCase):
+    """個人計分：不分隊，每個人各自累計。"""
+
+    def setUp(self):
+        self.game = server.Game(server.load_banks(), room_code="SOLO")
+        self.game._later = lambda *args: None
+        self.game.host_action("select_bank", {"bank_id": "bank-9"})
+        self.game.host_action("set_answer_mode", {"answer_mode": "choice"})
+
+    def join(self, name, team=None):
+        return self.game.join_player("SOLO", name, team)
+
+    def test_each_player_scores_alone(self):
+        game = self.game
+        game.host_action("set_mode", {"mode": "solo"})
+        a, b, c = (self.join(n) for n in "甲乙丙")
+        self.assertIsNone(a["team_id"])
+        game.host_action("start_game", {})
+        game._countdown_done(game.question_seq)
+        right = game.question["answer"]
+        game.submit_answer(a["token"], right)
+        game.submit_answer(b["token"], "", unknown=True)
+        game.submit_answer(c["token"], right)
+        self.assertEqual(game.phase, "revealed")
+        game.host_action("publish_scores", {})
+        state = game.host_state()
+        self.assertEqual(len(state["leaderboard"]), 3)
+        board = {r["entity_id"]: r["score"] for r in state["leaderboard"]}
+        self.assertEqual(board, {p["id"]: game.player_scores.get(p["id"], 0)
+                                 for p in (a, b, c)})
+        self.assertGreater(board[a["id"]], board[c["id"]])
+        self.assertEqual(board[b["id"]], 0)
+        game.host_action("adjust_score", {"entity_id": b["id"], "delta": 100})
+        self.assertEqual((game.scores[b["id"]], game.player_scores[b["id"]]),
+                         (100, 100))
+
+    def test_back_to_teams_gives_everyone_a_team(self):
+        game = self.game
+        self.join("紅", "team-1")
+        game.host_action("set_mode", {"mode": "solo"})
+        for name in "乙丙丁":
+            self.join(name)
+        game.host_action("set_mode", {"mode": "team"})
+        teams = [p["team_id"] for p in game.players.values()]
+        self.assertEqual(teams[0], "team-1")
+        self.assertEqual(sorted(teams), ["team-1"] * 2 + ["team-2"] * 2)
+
+    def test_mode_is_locked_during_a_game_and_kept_after_reset(self):
+        game = self.game
+        game.host_action("set_mode", {"mode": "solo"})
+        self.join("甲")
+        game.host_action("start_game", {})
+        with self.assertRaises(server.GameError):
+            game.host_action("set_mode", {"mode": "team"})
+        game.host_action("reset", {})
+        self.assertEqual(game.mode, "solo")
+
+    def test_test_mode_restores_solo(self):
+        for leave in ("exit_test_mode", "reset"):
+            self.game.host_action("set_mode", {"mode": "solo"})
+            self.game.host_action("start_test_mode", {})
+            self.assertEqual(self.game.mode, "team")
+            self.game.host_action(leave, {})
+            self.assertEqual(self.game.mode, "solo")
+
+
 class NoNativeDialogTest(unittest.TestCase):
     def test_pages_never_open_browser_dialogs(self):
         """瀏覽器原生視窗會讓電視退出全螢幕。"""
